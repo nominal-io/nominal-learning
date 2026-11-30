@@ -16,6 +16,7 @@ test-and-measurement/leak-test
 measurement-quality
 sensors-and-instrumentation
 test-design
+systems-engineering
 control-and-automation/index
 introduction-to-control
 pid-control

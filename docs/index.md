@@ -50,6 +50,7 @@ guides/test-and-measurement/leak-test
 guides/measurement-quality
 guides/sensors-and-instrumentation
 guides/test-design
+guides/systems-engineering
 ```
 
 ```{toctree}

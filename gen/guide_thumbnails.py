@@ -308,10 +308,14 @@ def _rack(s: Svg, x: float, y: float, w: float, h: float, lights: bool = False) 
 
 
 def distributed_control(s: Svg) -> None:
-    """A laptop above three controllers, each reached by its own link."""
-    s.rect(312, 36, 196, 128, EDGE, "#14243a", 16, 7)
-    s.path("M286 176H534L508 192H312Z", fill=INK)
-    s.line(410, 192, 410, 236, CYAN, 7)
+    """A panel PC above three controllers, each reached by its own link."""
+    s.rect(290, 28, 240, 150, "#4b5568", "#262d3b", 14, 4)  # the bezel
+    s.rect(306, 44, 208, 118, EDGE, "#0f2a33", 6, 2)  # the screen
+    s.poly([318, 350, 382, 420, 470, 500], [140, 112, 126, 84, 98, 70], CYAN, 4)
+    for k, c in enumerate((GREEN, GREEN, AMBER)):
+        s.rect(322 + k * 34, 58, 24, 12, c, c, 3, 0)
+    s.circle(410, 170, 3, "#8a98ae")  # the power light
+    s.line(410, 178, 410, 236, CYAN, 7)
     s.line(160, 236, 660, 236, CYAN, 7)
     for cx in (160, 410, 660):
         s.line(cx, 236, cx, 290, CYAN, 7, arrow=True)
@@ -338,11 +342,33 @@ def engineering_data(s: Svg) -> None:
 
 
 def communications(s: Svg) -> None:
-    """The three industrial Ethernet protocols, as a stack."""
-    for k, name in enumerate(("Modbus TCP", "EtherNet/IP", "PROFINET")):
-        y = (62, 206, 340)[k]
-        s.rect(206, y, 420, 104 if k != 1 else 96, EDGE, "#161e2e", 18, 5, op=0.95)
-        s.text(416, y + (66 if k != 1 else 62), name, 42, INK, "middle", 500)
+    """A PLC and a switch, with a device on each of the three industrial Ethernet protocols."""
+    s.rect(36, 186, 140, 128, CYAN, "#0f2a33", 14, 6)
+    s.text(106, 262, "PLC", 44, INK, "middle", 600)
+    s.line(176, 250, 256, 250, INK, 6)
+    s.rect(256, 200, 120, 100, EDGE, "#1b2434", 12, 5)
+    for k in range(4):
+        s.rect(272 + k * 24, 262, 16, 16, GREEN, GREEN, 3, 0)
+    s.text(316, 244, "Switch", 24, INK, "middle", 500)
+    for y, proto, kind in ((44, "Modbus TCP", "Sensor"), (194, "EtherNet/IP", "Drive"), (344, "PROFINET", "I/O rack")):
+        s.line(376, 250, 500, y + 56, INK, 5, arrow=True)
+        s.rect(500, y, 270, 112, EDGE, "#161e2e", 16, 5)
+        s.text(635, y + 56, proto, 36, INK, "middle", 500)
+        s.text(635, y + 90, kind, 24, MUTE, "middle", 400)
+    _frame(s)
+
+
+def systems_engineering(s: Svg) -> None:
+    """Two subsystems that meet at an interface control document."""
+    for x, name in ((44, "A"), (556, "B")):
+        s.rect(x, 170, 200, 160, EDGE, "#1b2434", 16, 6)
+        s.text(x + 100, 276, name, 80, INK, "middle", 600)
+    s.line(244, 250, 330, 250, CYAN, 6, arrow=True)
+    s.line(556, 250, 470, 250, CYAN, 6, arrow=True)
+    s.rect(330, 120, 140, 260, CYAN, "#0f2a33", 12, 6)
+    for k in range(4):
+        s.line(352, 156 + k * 26, 448 - (k % 2) * 22, 156 + k * 26, MUTE, 5)
+    s.text(400, 330, "ICD", 46, INK, "middle", 600)
     _frame(s)
 
 
@@ -562,6 +588,7 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "data-provenance": (data_provenance, False, 1.0),
     "distributed-control": (distributed_control, False, 1.0),
     "engineering-data": (engineering_data, False, 1.0),
+    "systems-engineering": (systems_engineering, False, 1.0),
     "communications": (communications, False, 1.0),
     "introduction-to-control": (introduction_to_control, False, 1.0),
     "opc-ua": (opc_ua, False, 1.0),

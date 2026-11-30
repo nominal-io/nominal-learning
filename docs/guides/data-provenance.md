@@ -17,7 +17,7 @@ Data provenance is the record of where data came from and what was done to it. T
 
 ## Why record it
 
-The FAIR principles, written for scientific data, ask that metadata record detailed provenance, and that data be described with rich metadata.[^fair] A missing record can cost a lot. The Mars Climate Orbiter was lost because ground software wrote thruster impulse to a file in pound-force seconds, where the file's interface specification required newton-seconds. The navigation team assumed metric units, underestimated the thrusters' effect by a factor of 4.45, and the spacecraft arrived about 170 km lower than planned.[^mco]
+A result you can't trace back to its data, and the steps applied to it, is hard to check or repeat. The FAIR principles, written for scientific data, ask that metadata record detailed provenance, and that data be described with rich metadata.[^fair] Traceability is the other half: from a result back to the recording, the software and the steps, and from a unit forward to every recording of it.
 
 ## What to record
 
@@ -119,7 +119,6 @@ The client's `create_dataset`, `add_channel` and `create_run` take the propertie
 ## References
 
 [^fair]: M. D. Wilkinson et al., ["The FAIR Guiding Principles for scientific data management and stewardship"](https://www.nature.com/articles/sdata201618), *Scientific Data* 3, 160018, 2016. Retrieved 2026-11-24.
-[^mco]: NASA, ["Mars Climate Orbiter Mishap Investigation Board Phase I Report"](https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf), 1999-11-10, executive summary and section 4. Retrieved 2026-11-24.
 [^nominal-data-model]: Nominal, ["Data model core concepts"](https://dev.nominal.io/platform/data-model/). Retrieved 2026-11-24.
 [^nominal-runs]: Nominal, ["Runs"](https://dev.nominal.io/python/guides/runs/), Python client guide. Retrieved 2026-11-24.
 [^nominal-client]: Nominal, `NominalClient.create_dataset`, `NominalClient.create_run` and `Dataset.add_channel` in the [nominal](https://pypi.org/project/nominal/) Python client, version 1.186.0. Retrieved 2026-11-30.

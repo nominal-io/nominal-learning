@@ -67,4 +67,13 @@ Transducers, instruments, DAQ inputs and outputs, and sensors for pressure, temp
 
 Design testing versus production testing, the V-model, HiL and SiL, and where tests come from.
 :::
+:::{grid-item-card} Systems engineering
+:link: /guides/systems-engineering
+:link-type: doc
+:img-top: /_static/thumbnails/systems-engineering.svg
+:img-alt: Two blocks meeting at an interface control document
+:class-card: category-card
+
+Requirements, interface control documents, and failure mode and effects analysis, for parts that have to work together.
+:::
 ::::
