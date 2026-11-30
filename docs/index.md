@@ -44,10 +44,11 @@ guides/notebooks/notebook-display
 :caption: Test & Measurement
 
 Overview <guides/test-and-measurement/index>
+guides/introduction-to-measurement
 guides/test-and-measurement/bench-bringup
 guides/test-and-measurement/leak-test
-guides/sensors-and-instrumentation
 guides/measurement-quality
+guides/sensors-and-instrumentation
 guides/test-design
 ```
 
@@ -56,10 +57,12 @@ guides/test-design
 :caption: Control & Automation
 
 Overview <guides/control-and-automation/index>
-guides/control
+guides/introduction-to-control
+guides/pid-control
 guides/distributed-control
 guides/alarms
 guides/safety
+guides/control
 ```
 
 ```{toctree}
@@ -68,7 +71,9 @@ guides/safety
 
 Overview <guides/communications-and-networking/index>
 guides/communications
+guides/can-bus
 guides/network-performance
+guides/opc-ua
 ```
 
 ```{toctree}
@@ -76,10 +81,10 @@ guides/network-performance
 :caption: Signal Processing & Analysis
 
 Overview <guides/signal-processing-and-analysis/index>
+guides/frequency-domain
 guides/signal-processing-and-analysis/flight-sdr
 guides/signal-processing-and-analysis/rf-radio-field-test
 guides/signal-processing-and-analysis/sigmf-stream
-guides/frequency-domain
 guides/statistical-analysis
 ```
 
@@ -89,6 +94,9 @@ guides/statistical-analysis
 
 Overview <guides/engineering-data-infrastructure/index>
 guides/engineering-data
+guides/telemetry-ingestion
+guides/time-series-data
+guides/data-provenance
 ```
 
 ```{toctree}

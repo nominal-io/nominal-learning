@@ -8,11 +8,21 @@ Acquiring, measuring and validating real-world data from physical systems.
 :gutter: 4
 :margin: 4 0 0 0
 
+:::{grid-item-card} Introduction to measurement
+:link: /guides/introduction-to-measurement
+:link-type: doc
+:img-top: /_static/thumbnails/introduction-to-measurement.svg
+:img-alt: A yellow sine wave on a grid
+:class-card: category-card
+
+From a physical quantity to stored data, and what the sampling rate and resolution limit.
+:::
+
 :::{grid-item-card} Bench bring-up with instro
 :link: bench-bringup
 :link-type: doc
-:img-top: /_static/thumbnails/bench-bringup.svg
-:img-alt: A DMM reading 12 V, then 5 V once its leads move to the 5 V rail
+:img-top: /_static/thumbnails/bench-bringup.png
+:img-alt: An oscilloscope showing a sine wave, with probe leads
 :class-card: category-card
 
 Connect three simulated instruments to Nominal through instro, and use their live data to find a wiring mistake.
@@ -21,11 +31,21 @@ Connect three simulated instruments to Nominal through instro, and use their liv
 :::{grid-item-card} Production leak check
 :link: leak-test
 :link-type: doc
-:img-top: /_static/thumbnails/leak-check.svg
-:img-alt: Each vessel's pressure drop, creeping up toward the limit before any vessel fails
+:img-top: /_static/thumbnails/leak-check.png
+:img-alt: Steel piping with a pressure gauge
 :class-card: category-card
 
 Simulate leak checks on a batch of vessels, pass or fail each one, and catch a slow rise in pressure drop before vessels start to fail.
+:::
+
+:::{grid-item-card} Measurement quality
+:link: /guides/measurement-quality
+:link-type: doc
+:img-top: /_static/thumbnails/measurement-quality.svg
+:img-alt: Readings along a straight line
+:class-card: category-card
+
+Accuracy, resolution, noise and sampling, with an error budget for a pressure reading.
 :::
 
 :::{grid-item-card} Sensors and instrumentation
@@ -36,16 +56,6 @@ Simulate leak checks on a batch of vessels, pass or fail each one, and catch a s
 :class-card: category-card
 
 Transducers, instruments, DAQ inputs and outputs, and sensors for pressure, temperature, force and flow.
-:::
-
-:::{grid-item-card} Measurement quality
-:link: /guides/measurement-quality
-:link-type: doc
-:img-top: /_static/thumbnails/measurement-quality.svg
-:img-alt: A histogram of readings whose mean is off from the true value
-:class-card: category-card
-
-Accuracy, resolution, noise and sampling, with an error budget for a pressure reading.
 :::
 
 :::{grid-item-card} Test design
