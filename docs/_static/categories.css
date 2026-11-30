@@ -59,7 +59,7 @@
 }
 
 
-/* The guides page (docs/guides/index.md): a row for each category. Its title, with a link to all of
+/* The guides page (docs/index.md): a row for each category. Its title, with a link to all of
    its pages, runs across the top; under it, a 220px description beside the category's first four
    cards, 16:10 each. The page uses nearly the whole window: the theme's width limit is lifted, the
    sidebar is 240px, and the contents have 40px of padding. The rows lay out by the width of their

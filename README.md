@@ -1,6 +1,6 @@
 # nominal-learning
 
-The docs for Learning, Nominal's workshops, guides and notebooks on test and measurement: MyST Markdown
+The docs for Learning, Nominal's guides and notebooks on test and measurement: MyST Markdown
 pages in `docs/`, built with Sphinx and
 [nominal-sphinx-theme](https://github.com/nominal-io/nominal-sphinx-theme). The repo also holds
 `learning.data`, the sample datasets that the notebooks use.
@@ -22,7 +22,7 @@ just test         # test learning.data; `just test -m network` also downloads re
 ## Layout
 
 ```text
-docs/                       the site: workshops, guides, notebooks and reference
+docs/                       the site: the guides and the reference
 docs/guides/<category>/     a category's landing page and its notebooks
 docs/guides/notebooks/      Running the notebooks, and the notebooks that fit no category
 docs/reference/sample-data/ the learning.data docs

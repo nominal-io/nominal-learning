@@ -104,11 +104,7 @@ html_theme = "shibuya"
 html_theme_options = theme_options(
     youtube_url="https://www.youtube.com/@nominal-io/shorts",
     nav_links=[
-        {"title": "Workshops", "url": "index"},
-        {"title": "Guides", "url": "guides/index"},
+        {"title": "Guides", "url": "index"},
         {"title": "Reference", "url": "reference/glossary"},
     ],
-    # the sidebar lists each caption's pages and no deeper: guides/index.md also lists every guide, in a
-    # hidden toctree, to make it their parent in the breadcrumbs, and those would nest under its entry
-    toctree_maxdepth=1,
 )

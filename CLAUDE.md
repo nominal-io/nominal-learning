@@ -1,19 +1,18 @@
 # nominal-learning
 
-The docs for Learning, Nominal's site of workshops and guides on test and measurement. Pages are
+The docs for Learning, Nominal's site of guides on test and measurement. Pages are
 MyST Markdown in `docs/`, built with Sphinx and
 [nominal-sphinx-theme](https://github.com/nominal-io/nominal-sphinx-theme).
 
-The site has three tabs:
+The site has two tabs:
 
-- **Workshops**: `docs/index.md`, `docs/test-stand-workshop/`, `docs/integration-workshop/` and
-  `docs/demo-workshop/`.
-- **Guides**: `docs/guides/`, deep dives with worked examples and cited sources, and notebooks.
+- **Guides**: `docs/index.md`, the landing page, and `docs/guides/`, deep dives with worked examples and
+  cited sources, and notebooks.
 - **Reference**: `docs/reference/glossary.md`, and `docs/reference/sample-data/`, the docs of
   `learning.data`.
 
-The guides are grouped into categories, each a captioned toctree in `docs/index.md`, a block on
-`docs/guides/index.md`, and a landing page at `docs/guides/<category>/index.md`. Keep the three in
+The guides are grouped into categories, each a captioned toctree and a row of cards in `docs/index.md`, and
+a landing page at `docs/guides/<category>/index.md`. Keep the three in
 step. A category's notebooks are in its folder, and its landing page lists them. README.md, "Notebooks"
 and "Sample data", covers the notebooks and `src/learning/data/`. `shelved/` holds guides taken off the site for now,
 outside `docs/` so they aren't built. Nothing on the site links to them.

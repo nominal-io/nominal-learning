@@ -1,3 +1,0 @@
-# Facilitator guide
-
-Coming soon.

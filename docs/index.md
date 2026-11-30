@@ -1,40 +1,131 @@
-# Workshops
+# Engineering Guides
 
 {.lead}
-Hands-on sessions on test and measurement with Nominal.
+Learn the fundamentals of test, measurement, control and engineering data analysis. Explore practical tutorials, real-world examples and reproducible Python notebooks.
+
+::::::{div} guides-rows
+
+:::::{div} guides-row
+::::{div} guides-head
+{octicon}`pulse;1.1em` [Test & Measurement](guides/test-and-measurement/index.md)
+
+[View all →](guides/test-and-measurement/index.md)
+::::
+
+::::{div} guides-desc
+Acquiring, measuring and validating real-world data from physical systems.
+::::
+
+::::{div} guides-cards sp-gallery
+[![A yellow sine wave on a grid](/_static/thumbnails/introduction-to-measurement.svg)Introduction to measurement](guides/introduction-to-measurement.md)
+
+[![An oscilloscope showing a sine wave, with probe leads](/_static/thumbnails/bench-bringup.png)Bench bring-up](guides/test-and-measurement/bench-bringup.md)
+
+[![Steel piping with a pressure gauge](/_static/thumbnails/leak-check.png)Production leak check](guides/test-and-measurement/leak-test.md)
+
+[![Readings along a straight line](/_static/thumbnails/measurement-quality.svg)Measurement quality](guides/measurement-quality.md)
+
+::::
+:::::
+
+:::::{div} guides-row
+::::{div} guides-head
+{octicon}`workflow;1.1em` [Control & Automation](guides/control-and-automation/index.md)
+
+[View all →](guides/control-and-automation/index.md)
+::::
+
+::::{div} guides-desc
+Designing, implementing and operating control systems for test and production.
+::::
+
+::::{div} guides-cards sp-gallery
+[![A feedback loop as a block diagram, with C(s) and G(s)](/_static/thumbnails/introduction-to-control.svg)Introduction to control](guides/introduction-to-control.md)
+
+[![Step responses for three controllers](/_static/thumbnails/pid-control.svg)PID control](guides/pid-control.md)
+
+[![A laptop connected to three controllers](/_static/thumbnails/distributed-control.svg)Distributed control](guides/distributed-control.md)
+
+[![A signal rising past its alarm limit, a steady signal and a digital state, with a warning icon](/_static/thumbnails/alarms.svg)Alarms and safety](guides/alarms.md)
+
+::::
+:::::
+
+:::::{div} guides-row
+::::{div} guides-head
+{octicon}`stack;1.1em` [Communications & Networking](guides/communications-and-networking/index.md)
+
+[View all →](guides/communications-and-networking/index.md)
+::::
+
+::::{div} guides-desc
+Moving data between instruments, controllers and systems reliably and at scale.
+::::
+
+::::{div} guides-cards sp-gallery
+[![The Modbus TCP, EtherNet/IP and PROFINET protocols](/_static/thumbnails/communications.svg)Industrial communications](guides/communications.md)
+
+[![A green digital square wave on a grid](/_static/thumbnails/can-bus.svg)CAN bus](guides/can-bus.md)
+
+[![A noisy throughput trace](/_static/thumbnails/network-performance.svg)Network performance](guides/network-performance.md)
+
+[![An OPC UA tree of folders and variables](/_static/thumbnails/opc-ua.svg)OPC UA](guides/opc-ua.md)
+
+::::
+:::::
+
+:::::{div} guides-row
+::::{div} guides-head
+{octicon}`graph;1.1em` [Signal Processing & Analysis](guides/signal-processing-and-analysis/index.md)
+
+[View all →](guides/signal-processing-and-analysis/index.md)
+::::
+
+::::{div} guides-desc
+Analyzing signals in the time and frequency domains, and extracting insight from experimental data.
+::::
+
+::::{div} guides-cards sp-gallery
+[![A spectrum with one strong peak](/_static/thumbnails/frequency-domain.svg)Introduction to frequency domain](guides/frequency-domain.md)
+
+[![A waterfall above a spectrum, around a signal](/_static/thumbnails/flight-sdr.svg)Plane with an SDR](guides/signal-processing-and-analysis/flight-sdr.md)
+
+[![A spectrogram with two bright bands](/_static/thumbnails/rf-radio.svg)W-band radios](guides/signal-processing-and-analysis/rf-radio-field-test.md)
+
+[![Streamed I and Q samples above a spectrogram of the signal](/_static/thumbnails/sigmf-stream.svg)SigMF stream](guides/signal-processing-and-analysis/sigmf-stream.md)
+
+::::
+:::::
+
+:::::{div} guides-row
+::::{div} guides-head
+{octicon}`database;1.1em` [Engineering Data Infrastructure](guides/engineering-data-infrastructure/index.md)
+
+[View all →](guides/engineering-data-infrastructure/index.md)
+::::
+
+::::{div} guides-desc
+Storing, organizing and analyzing engineering data at lab, fleet and manufacturing scale.
+::::
+
+::::{div} guides-cards sp-gallery
+[![A database with an arrow to a bar chart](/_static/thumbnails/engineering-data.svg)Engineering data and warehousing](guides/engineering-data.md)
+
+[![An aircraft circling on a flight path over farmland](/_static/thumbnails/telemetry-ingestion.png)Telemetry ingestion](guides/telemetry-ingestion.md)
+
+[![Three channels on one time axis](/_static/thumbnails/time-series-data.svg)Time-series data](guides/time-series-data.md)
+
+[![A dataset box with an arrow to a result box](/_static/thumbnails/data-provenance.svg)Data provenance](guides/data-provenance.md)
+
+::::
+:::::
+
+::::::
 
 ```{toctree}
 :hidden:
-:caption: Test stand workshop
+:caption: Notebooks
 
-test-stand-workshop/pre-read
-test-stand-workshop/workshop
-test-stand-workshop/facilitator-guide
-```
-
-```{toctree}
-:hidden:
-:caption: Integration workshop
-
-integration-workshop/pre-read
-integration-workshop/workshop
-integration-workshop/facilitator-guide
-```
-
-```{toctree}
-:hidden:
-:caption: Demo workshop
-
-demo-workshop/pre-read
-demo-workshop/workshop
-demo-workshop/facilitator-guide
-```
-
-```{toctree}
-:hidden:
-:caption: Guides
-
-Overview <guides/index>
 guides/notebooks/running
 guides/notebooks/notebook-display
 ```
@@ -119,42 +210,3 @@ Catalog <reference/sample-data/catalog>
 Adding a dataset <reference/sample-data/adding>
 learning.data API <reference/sample-data/api>
 ```
-
-## Test stand workshop
-
-Coming soon.
-
-## Integration workshop
-
-Coming soon.
-
-## Demo workshop
-
-Describe your hardware and how you test it to your agent, then have it build a demo in Nominal with matching sample data.
-
-::::{grid} 3
-:margin: 4 4 0 0
-
-:::{grid-item-card} Before the workshop
-:link: demo-workshop/pre-read
-:link-type: doc
-
-Connect your agent to Nominal, install the Python client and set up a profile.
-:::
-
-:::{grid-item-card} Quick start with your own demo
-:link: demo-workshop/workshop
-:link-type: doc
-
-Describe what you test, review your agent's design, then have it build the demo.
-:::
-
-:::{grid-item-card} Facilitator guide
-:link: demo-workshop/facilitator-guide
-:link-type: doc
-
-Coming soon.
-:::
-::::
-
-To go deeper on any topic in the workshops, see the [guides](guides/index.md).
