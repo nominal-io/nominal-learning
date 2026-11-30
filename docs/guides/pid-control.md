@@ -136,9 +136,7 @@ for name, controller in gains.items():
             "kd": str(controller.kd),
         },
     )
-    dataset.add_tabular_data(
-        f"tuning-{name}.csv", timestamp_column="timestamp", timestamp_type="iso_8601"
-    )
+    dataset.add_tabular_data(f"tuning-{name}.csv", timestamp_column="timestamp", timestamp_type="iso_8601")
 ```
 
 Then plot the attempts' temperature channels in one {gloss}`workbook`, and compare their overshoot and settling time against the gains in each dataset's properties.[^nominal-client]

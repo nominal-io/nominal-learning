@@ -45,7 +45,9 @@ set_matplotlib_style()
 
 ```{code-cell} ipython3
 t = np.linspace(0, 1, 1_000)  # s
-signal = 2.5 + 2.0 * np.sin(2 * np.pi * 3 * t)  # V: a 3 Hz signal between 0.5 V and 4.5 V
+signal = 2.5 + 2.0 * np.sin(
+    2 * np.pi * 3 * t
+)  # V: a 3 Hz signal between 0.5 V and 4.5 V
 
 
 def read(x, bits, full_scale=5.0):
@@ -87,9 +89,7 @@ client = NominalClient.from_profile("default")
 dataset = client.create_dataset("Bench temperature")
 
 # temperature.csv has a "timestamp" column in ISO 8601 and a "temperature" column
-dataset.add_tabular_data(
-    "temperature.csv", timestamp_column="timestamp", timestamp_type="iso_8601"
-)
+dataset.add_tabular_data("temperature.csv", timestamp_column="timestamp", timestamp_type="iso_8601")
 dataset.add_channel("temperature", ChannelDataType.DOUBLE, unit="Cel")
 ```
 

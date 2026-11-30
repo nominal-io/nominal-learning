@@ -41,13 +41,17 @@ temperature = pd.Series(
     name="temperature",
 )
 flow_s = np.arange(0, 10, 0.5)  # s: a steady 2 Hz
-flow = pd.Series(4 + np.sin(flow_s), index=pd.to_timedelta(flow_s, unit="s"), name="flow")
+flow = pd.Series(
+    4 + np.sin(flow_s), index=pd.to_timedelta(flow_s, unit="s"), name="flow"
+)
 
 aligned = pd.concat([temperature, flow], axis=1).sort_index().ffill()
 print(f"{len(temperature)} + {len(flow)} readings give {len(aligned)} aligned rows")
 
 fig, ax = plt.subplots()
-ax.plot(aligned.index.total_seconds(), aligned["temperature"], drawstyle="steps-post")
+ax.plot(
+    aligned.index.total_seconds(), aligned["temperature"], drawstyle="steps-post"
+)
 ax.set_xlabel("Time (s)")
 ax.set_ylabel("Temperature (°C)")
 plt.show()
@@ -76,7 +80,9 @@ bottom.fill_between(x, buckets.min(axis=1), buckets.max(axis=1))
 bottom.set_ylabel("Min to max")
 bottom.set_xlabel("Chart column")
 plt.show()
-print(f"raw maximum: {raw.max():.1f}, largest bucket mean: {buckets.mean(axis=1).max():.1f}")
+print(
+    f"raw maximum: {raw.max():.1f}, largest bucket mean: {buckets.mean(axis=1).max():.1f}"
+)
 ```
 
 The means flatten the spike into the noise, and the minimum and maximum keep it. Use the means to see a trend, and the extremes to see events.
@@ -92,9 +98,7 @@ client = NominalClient.from_profile("default")
 dataset = client.create_dataset("Heater recording")
 
 # readings.csv has a "timestamp" column in ISO 8601, then one column for each channel
-dataset.add_tabular_data(
-    "readings.csv", timestamp_column="timestamp", timestamp_type="iso_8601"
-)
+dataset.add_tabular_data("readings.csv", timestamp_column="timestamp", timestamp_type="iso_8601")
 ```
 
 [Decimate data](https://dev.nominal.io/python/guides/datasets/decimating-data/) shows how to read the buckets with the Python client.

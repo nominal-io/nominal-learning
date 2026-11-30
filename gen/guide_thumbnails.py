@@ -35,8 +35,14 @@ RED = "#ff4a3d"
 BLUE = "#27b5f5"
 SANS = "Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 
-JET = [(0, (5, 12, 92)), (0.3, (16, 48, 205)), (0.5, (12, 140, 240)), (0.66, (28, 214, 218)),
-       (0.8, (255, 228, 40)), (1, (255, 64, 24))]
+JET = [
+    (0, (5, 12, 92)),
+    (0.3, (16, 48, 205)),
+    (0.5, (12, 140, 240)),
+    (0.66, (28, 214, 218)),
+    (0.8, (255, 228, 40)),
+    (1, (255, 64, 24)),
+]
 
 
 def _rng(name: str) -> np.random.Generator:
@@ -67,6 +73,7 @@ def indexed_png_uri(index: np.ndarray, palette: np.ndarray) -> str:
 
 
 def jet_palette() -> np.ndarray:
+    """Return a 256-entry RGB palette that follows the classic jet colormap."""
     pos = [p for p, _ in JET]
     cols = np.array([c for _, c in JET], dtype=float)
     v = np.linspace(0, 1, 256)
@@ -87,33 +94,42 @@ class Svg:
             step = 80 / scale
             x = step
             while x < gw:
-                self.back.append(f'<path d="M{x:.1f} 0V{gh:.1f}" stroke="#fff" stroke-opacity=".07" stroke-dasharray="3 7"/>')
+                self.back.append(
+                    f'<path d="M{x:.1f} 0V{gh:.1f}" stroke="#fff" stroke-opacity=".07" stroke-dasharray="3 7"/>'
+                )
                 x += step
             y = step
             while y < gh:
-                self.back.append(f'<path d="M0 {y:.1f}H{gw:.1f}" stroke="#fff" stroke-opacity=".07" stroke-dasharray="3 7"/>')
+                self.back.append(
+                    f'<path d="M0 {y:.1f}H{gw:.1f}" stroke="#fff" stroke-opacity=".07" stroke-dasharray="3 7"/>'
+                )
                 y += step
 
     def uid(self, prefix: str = "u") -> str:
+        """Draw or emit a uid element."""
         self._n += 1
         return f"{prefix}{self._n}"
 
     def add(self, markup: str) -> None:
+        """Draw or emit a add element."""
         self.body.append(markup)
 
     def rect(self, x, y, w, h, stroke=MUTE, fill="none", r=10, sw=2.5, op=1.0) -> None:
+        """Draw or emit a rect element."""
         self.add(
             f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{fill}" '
             f'stroke="{stroke}" stroke-width="{sw}" opacity="{op}"/>'
         )
 
     def circle(self, x, y, r, fill="none", stroke="none", sw=2, op=1.0) -> None:
+        """Draw or emit a circle element."""
         self.add(
             f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{fill}" stroke="{stroke}" '
             f'stroke-width="{sw}" opacity="{op}"/>'
         )
 
     def line(self, x1, y1, x2, y2, color=MUTE, sw=2.5, dash="", op=1.0, arrow=False) -> None:
+        """Draw or emit a line element."""
         d = f' stroke-dasharray="{dash}"' if dash else ""
         m = ' marker-end="url(#arrow)"' if arrow else ""
         self.add(
@@ -122,6 +138,7 @@ class Svg:
         )
 
     def text(self, x, y, s, size=26, color=INK, anchor="start", weight=500, op=1.0) -> None:
+        """Draw or emit a text element."""
         s = s.replace("&", "&amp;")
         self.add(
             f'<text x="{x:.1f}" y="{y:.1f}" font-family="{SANS}" font-size="{size}" font-weight="{weight}" '
@@ -129,7 +146,8 @@ class Svg:
         )
 
     def poly(self, xs, ys, color=CYAN, sw=4, op=1.0, dash="", fill="none") -> None:
-        pts = " L".join(f"{x:.1f} {y:.1f}" for x, y in zip(xs, ys))
+        """Draw or emit a poly element."""
+        pts = " L".join(f"{x:.1f} {y:.1f}" for x, y in zip(xs, ys, strict=True))
         d = f' stroke-dasharray="{dash}"' if dash else ""
         self.add(
             f'<path d="M{pts}" fill="{fill}" stroke="{color}" stroke-width="{sw}" stroke-linejoin="round" '
@@ -137,6 +155,7 @@ class Svg:
         )
 
     def path(self, d: str, fill="none", stroke="none", sw=2, op=1.0, extra="") -> None:
+        """Draw or emit a path element."""
         self.add(f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" opacity="{op}" {extra}/>')
 
     def raster(self, index: np.ndarray, x, y, w, h) -> None:
@@ -147,6 +166,7 @@ class Svg:
         )
 
     def vgrad(self, top: str, bottom: str) -> str:
+        """Draw or emit a vgrad element."""
         i = self.uid("v")
         self.defs.append(
             f'<linearGradient id="{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/>'
@@ -155,6 +175,7 @@ class Svg:
         return f"url(#{i})"
 
     def render(self) -> str:
+        """Draw or emit a render element."""
         sc = f' transform="scale({self.scale})"' if self.scale != 1 else ""
         return (
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><defs>'
@@ -163,7 +184,7 @@ class Svg:
             f'<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" '
             f'orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="{INK}"/></marker>'
             f'{"".join(self.defs)}</defs><rect width="{W}" height="{H}" fill="url(#bg)"/>'
-            f'<g{sc}>{"".join(self.back)}{"".join(self.body)}</g></svg>\n'
+            f"<g{sc}>{''.join(self.back)}{''.join(self.body)}</g></svg>\n"
         )
 
 
@@ -219,7 +240,7 @@ def measurement_quality(s: Svg) -> None:
     x = np.linspace(52, 756, 21)
     y = _map(x, 52, 756, 438, 70)
     s.line(52, 438, 756, 70, CYAN, 6)
-    for xi, yi in zip(x, y):
+    for xi, yi in zip(x, y, strict=True):
         s.circle(xi, yi, 13, CYAN, "#9ff6ff", 3)
     s.line(20, 472, 780, 472, EDGE, 3, op=0.7)
 
@@ -350,7 +371,9 @@ def opc_ua(s: Svg) -> None:
     s.path("M76 62L92 84L110 54", stroke="#0b2a38", sw=6, extra='stroke-linecap="round" stroke-linejoin="round"')
     s.text(158, 90, "OPC UA", 52, INK, weight=500)
     for x, y, name in ((84, 170, "Objects"), (162, 262, "TestStand")):
-        s.path(f"M{x - 16} {y - 14}l12 12l12 -12", stroke=INK, sw=6, extra='stroke-linecap="round" stroke-linejoin="round"')
+        s.path(
+            f"M{x - 16} {y - 14}l12 12l12 -12", stroke=INK, sw=6, extra='stroke-linecap="round" stroke-linejoin="round"'
+        )
         s.path(f"M{x + 22} {y - 22}h30l9 12h38v52h-77z", fill="#ffd24d")
         s.text(x + 124, y + 22, name, 50, INK, weight=500)
     for y in (330, 430):
@@ -358,7 +381,9 @@ def opc_ua(s: Svg) -> None:
 
 
 # -- Spectrograms, with traces over them ------------------------------------------------------------
-def _spectrogram(rows: int, cols: int, floor: float, bands: list[tuple[float, float, float, float]], name: str) -> np.ndarray:
+def _spectrogram(
+    rows: int, cols: int, floor: float, bands: list[tuple[float, float, float, float]], name: str
+) -> np.ndarray:
     """Power over time (rows) and frequency (columns), as palette indices.
 
     A band is (center, width, strength, beading): its center and width as shares of the columns, how
@@ -377,9 +402,17 @@ def _spectrogram(rows: int, cols: int, floor: float, bands: list[tuple[float, fl
 
 def flight_sdr(s: Svg) -> None:
     """A waterfall above a spectrum, around an air-band signal."""
-    bands = [(0.482, 0.02, 0.7, 0.5), (0.45, 0.012, 0.36, 0.6), (0.515, 0.012, 0.4, 0.6), (0.43, 0.04, 0.12, 0.3),
-             (0.55, 0.04, 0.1, 0.3), (0.31, 0.0018, 0.2, 0.0), (0.64, 0.0018, 0.2, 0.0), (0.075, 0.0018, 0.16, 0.0),
-             (0.93, 0.0018, 0.16, 0.0)]
+    bands = [
+        (0.482, 0.02, 0.7, 0.5),
+        (0.45, 0.012, 0.36, 0.6),
+        (0.515, 0.012, 0.4, 0.6),
+        (0.43, 0.04, 0.12, 0.3),
+        (0.55, 0.04, 0.1, 0.3),
+        (0.31, 0.0018, 0.2, 0.0),
+        (0.64, 0.0018, 0.2, 0.0),
+        (0.075, 0.0018, 0.16, 0.0),
+        (0.93, 0.0018, 0.16, 0.0),
+    ]
     s.raster(_spectrogram(750, 1600, 0.34, bands, "sdr"), 0, 0, W, 375)
     s.add(f'<rect x="0" y="375" width="{W}" height="125" fill="#04070d"/>')
     s.line(0, 376, W, 376, "#8a93a6", 3)
@@ -399,16 +432,26 @@ def sigmf_stream(s: Svg) -> None:
     s.poly(x, q, CYAN, 4)
     s.poly(x, i, AMBER, 4)
     s.add(f'<rect x="0" y="244" width="{W}" height="14" fill="#6c7385"/>')
-    bands = [(0.5, 0.1, 0.5, 0.0), (0.5, 0.05, 0.34, 0.0), (0.5, 0.014, 0.16, 0.0),
-             (0.08, 0.004, 0.15, 0.0), (0.2, 0.003, 0.08, 0.0)]
+    bands = [
+        (0.5, 0.1, 0.5, 0.0),
+        (0.5, 0.05, 0.34, 0.0),
+        (0.5, 0.014, 0.16, 0.0),
+        (0.08, 0.004, 0.15, 0.0),
+        (0.2, 0.003, 0.08, 0.0),
+    ]
     s.raster(_spectrogram(470, 1600, 0.14, bands, "sig"), 0, 258, W, 242)
 
 
 def rf_radio(s: Svg) -> None:
     """A spectrogram of two radios' bands, with a burst across the middle."""
     g = _rng("rfburst")
-    bands = [(0.27, 0.016, 0.8, 0.9), (0.27, 0.05, 0.3, 0.8), (0.495, 0.012, 0.95, 0.25),
-             (0.495, 0.04, 0.25, 0.35), (0.69, 0.012, 0.16, 0.5)]
+    bands = [
+        (0.27, 0.016, 0.8, 0.9),
+        (0.27, 0.05, 0.3, 0.8),
+        (0.495, 0.012, 0.95, 0.25),
+        (0.495, 0.04, 0.25, 0.35),
+        (0.69, 0.012, 0.16, 0.5),
+    ]
     idx = _spectrogram(1000, 1600, 0.28, bands, "rf").astype(float)
     burst = np.exp(-(((np.arange(1000) - 540) / 22) ** 2))[:, None] * (0.4 + 0.2 * g.random(1600))[None, :] * 255 * 0.22
     s.raster(np.clip(idx + burst, 0, 255).astype(np.uint8), 0, 0, W, H)
@@ -448,7 +491,7 @@ def test_design(s: Svg) -> None:
     def rx(i: int) -> float:
         return 446 - gap * i
 
-    for i, (a, b) in enumerate(zip(left, right)):
+    for i, (a, b) in enumerate(zip(left, right, strict=True)):
         y = 50 + i * step
         s.rect(lx(i), y, w, h, CYAN, "#0b1a2c", 12, 4)
         s.rect(rx(i), y, w, h, GREEN, "#0b2418", 12, 4)
@@ -501,7 +544,7 @@ def statistical_analysis(s: Svg) -> None:
         yy = float(_map(lvl, -4.4, 4.4, 340, 50))
         s.line(60, yy, 610, yy, c, 3, d, op=0.9 if lvl else 0.5)
     s.poly(x, ypix, CYAN, 5)
-    for i, (xi, yi) in enumerate(zip(x, ypix)):
+    for i, (xi, yi) in enumerate(zip(x, ypix, strict=True)):
         s.circle(xi, yi, 13 if i == 16 else 8, RED if i == 16 else CYAN)
     s.line(60, 40, 60, 350, INK, 2.5)
 

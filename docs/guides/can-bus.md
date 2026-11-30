@@ -64,9 +64,7 @@ with can.Bus("can0", interface="socketcan") as bus:
     with dataset.get_write_stream() as stream:
         while True:
             message = bus.recv()
-            signals = db.decode_message(
-                message.arbitration_id, message.data, decode_choices=False
-            )
+            signals = db.decode_message(message.arbitration_id, message.data, decode_choices=False)
             now = datetime.now(timezone.utc)  # when the computer received the frame
             for signal, value in signals.items():
                 stream.enqueue(f"{message.arbitration_id:#x}.{signal}", now, float(value))

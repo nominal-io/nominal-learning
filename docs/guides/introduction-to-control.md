@@ -56,7 +56,9 @@ def simulate(controller):
 
 
 controllers = {
-    "Open loop": lambda sp, measured: 37.5,  # the power that holds 50 °C in a 20 °C room
+    "Open loop": lambda sp, measured: (
+        37.5
+    ),  # the power that holds 50 °C in a 20 °C room
     "On/off": lambda sp, measured: 100 if measured < sp else 0,
     "Proportional": lambda sp, measured: 10 * (sp - measured),
 }

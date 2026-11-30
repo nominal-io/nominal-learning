@@ -52,8 +52,14 @@ manifest = {
     "sha256": hashlib.sha256(recording).hexdigest(),
     "recorded_at": datetime(2026, 1, 1, tzinfo=timezone.utc).isoformat(),
     "unit_under_test": {"serial": "0042", "type": "oven"},
-    "source": {"channel": "temperature", "sensor": "thermocouple t_1", "calibrated": "2025-12-01"},
-    "channels": {"temperature": {"unit": "Cel", "description": "Oven air temperature"}},
+    "source": {
+        "channel": "temperature",
+        "sensor": "thermocouple t_1",
+        "calibrated": "2025-12-01",
+    },
+    "channels": {
+        "temperature": {"unit": "Cel", "description": "Oven air temperature"}
+    },
     "software": {"logger": "soak-logger 1.4.2"},
     "steps": ["none: the file is as recorded"],
 }
@@ -91,12 +97,8 @@ dataset = client.create_dataset(
     },
     labels=["soak"],
 )
-dataset.add_tabular_data(
-    "oven-0042-soak.csv", timestamp_column="timestamp", timestamp_type="iso_8601"
-)
-dataset.add_channel(
-    "temperature", ChannelDataType.DOUBLE, unit="Cel", description="Oven air temperature"
-)
+dataset.add_tabular_data("oven-0042-soak.csv", timestamp_column="timestamp", timestamp_type="iso_8601")
+dataset.add_channel("temperature", ChannelDataType.DOUBLE, unit="Cel", description="Oven air temperature")
 
 run = client.create_run(
     "Oven 0042 soak",

@@ -44,13 +44,22 @@ set_matplotlib_style()
 t = np.arange(0, 60, 0.1)  # s: a read every 0.1 s
 rng = np.random.default_rng(3)
 temperature = np.where(t < 20, 21.0, np.where(t < 40, 24.5, 22.0))  # °C, in steps
-temperature = np.round(temperature + rng.normal(0, 0.02, t.size), 1)  # 0.1 °C resolution
+temperature = np.round(
+    temperature + rng.normal(0, 0.02, t.size), 1
+)  # 0.1 °C resolution
 
-changed = np.r_[True, np.diff(temperature) != 0]  # values that differ from the last one
+changed = np.r_[
+    True, np.diff(temperature) != 0
+]  # values that differ from the last one
 
 fig, ax = plt.subplots()
 ax.plot(t, temperature, color="0.7", label=f"Polled: {t.size} values")
-ax.plot(t[changed], temperature[changed], "o", label=f"Reported on change: {changed.sum()} values")
+ax.plot(
+    t[changed],
+    temperature[changed],
+    "o",
+    label=f"Reported on change: {changed.sum()} values",
+)
 ax.set_xlabel("Time (s)")
 ax.set_ylabel("Temperature (°C)")
 ax.legend()
