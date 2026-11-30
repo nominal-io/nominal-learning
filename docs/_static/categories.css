@@ -37,9 +37,9 @@
   box-shadow: none;
 }
 .yue .category-card .sd-card-img-top {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
-  object-position: top left;
+  background: #0a1222;
   border: 1px solid var(--sy-c-border);
   border-radius: 8px;
 }
@@ -56,4 +56,137 @@
 }
 .yue .category-card:hover .sd-card-title {
   color: var(--sy-c-link-hover);
+}
+
+
+/* The guides page (docs/index.md): a row for each category. Its title, with a link to all of
+   its pages, runs across the top; under it, a 220px description beside the category's first four
+   cards, 16:10 each. The page uses nearly the whole window: the theme's width limit is lifted, the
+   sidebar is 240px, and the contents have 40px of padding. The rows lay out by the width of their
+   own column (a container query), so they hold up when the window is narrow: 2 cards across when
+   narrow, 4 when wider, and the description beside the cards when wider still. A faint rule
+   separates the rows. */
+html:has(.guides-rows) .sy-container {
+  max-width: 98%;
+}
+@media (min-width: 768px) {
+  html:has(.guides-rows) .sy-lside {
+    width: 240px !important;
+  }
+  .sy-page:has(.guides-rows) .sy-main {
+    width: calc(100% - 240px);
+    max-width: none;
+    padding-inline: 40px;
+  }
+  .sy-page:has(.guides-rows) .sy-rside {
+    display: none;
+  }
+  /* the theme's max-w-6xl wrapper around every page's contents */
+  .sy-main .max-w-6xl:has(.guides-rows) {
+    max-width: none !important;
+    padding-inline: 0 !important;
+  }
+}
+.yue:has(.guides-rows) h1 {
+  font-size: 2rem;
+}
+.yue:has(.guides-rows) .lead {
+  color: var(--sy-c-text);
+  font-size: 1.1rem;
+}
+.yue .guides-rows {
+  container: guides / inline-size;
+}
+.yue .guides-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 2rem;
+  padding: 3.25rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.yue .guides-row:first-child {
+  border-top: 0;
+  padding-top: 2.5rem;
+}
+.yue .guides-row p {
+  margin: 0;
+}
+.yue .guides-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.yue .guides-head p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--sy-c-heading, #fff);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.yue .guides-head a {
+  color: inherit;
+  text-decoration: none;
+}
+.yue .guides-head p:last-child a {
+  font-size: 0.9rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.yue .guides-head a:hover {
+  color: var(--sy-c-link-hover);
+}
+.yue .guides-desc p {
+  color: var(--sy-c-text);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.yue .guides-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1.25rem;
+  align-content: start;
+}
+.yue .guides-cards a {
+  display: block;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.yue .guides-cards a:hover {
+  color: var(--sy-c-link-hover);
+}
+.yue .guides-cards img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  margin: 0 0 0.75rem;
+  background: #0a1222;
+  border: 0;
+  border-radius: 5px;
+}
+@container guides (min-width: 32rem) {
+  .yue .guides-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@container guides (min-width: 54rem) {
+  .yue .guides-row {
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-areas: "head head" "desc cards";
+  }
+  .yue .guides-head {
+    grid-area: head;
+  }
+  .yue .guides-desc {
+    grid-area: desc;
+  }
+  .yue .guides-cards {
+    grid-area: cards;
+  }
 }

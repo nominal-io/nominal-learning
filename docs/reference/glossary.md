@@ -3,7 +3,7 @@
 # Glossary
 
 {.lead}
-Test and measurement terms, with the other names you may hear for them. The [guides](../guides/index.md) cover each area in depth.
+Test and measurement terms, with the other names you may hear for them. The [guides](../index.md) cover each area in depth.
 
 ## Accuracy
 

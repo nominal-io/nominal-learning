@@ -85,6 +85,10 @@ An ICD covers what each side needs to know:
 
 Define interfaces early, mark the tentative parts as tentative, and make each one a testable contract: "If you can't test an interface, it doesn't really exist."[^flow-3]
 
+### When an interface isn't pinned down
+
+The Mars Climate Orbiter was lost because ground software wrote thruster impulse to a file in pound-force seconds, where the file's interface specification required newton-seconds. The navigation team assumed metric units, underestimated the thrusters' effect by a factor of 4.45, and the spacecraft arrived about 170 km lower than planned.[^mco] Each side worked correctly to its own assumption, and the interface was where they disagreed.
+
 ### Worked example: the dyno's DUT motor controller
 
 An ICD for the connection between the dyno's software and its DUT motor controller would hold rows like these:
@@ -146,3 +150,4 @@ Each entry in the last column is a claim that needs evidence. The E-stop check i
 [^flow-3]: Flow Engineering, ["The Iterative Systems Engineering Handbook, Volume III: In Practice"](https://www.flowengineering.com/handbook/iterative-systems-engineering/volume-3). Retrieved 2026-11-12.
 [^nasa-interfaces]: NASA, ["6.3 Interface Management"](https://www.nasa.gov/reference/6-3-interface-management/), NASA Systems Engineering Handbook. Retrieved 2026-11-12.
 [^aiag-fmea]: AIAG, ["New AIAG & VDA FMEA Handbook and Trainings Available!"](https://blog.aiag.org/new-aiag-vda-fmea-handbook-and-trainings-available), 2019-06-13. Retrieved 2026-11-12.
+[^mco]: NASA, ["Mars Climate Orbiter Mishap Investigation Board Phase I Report"](https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf), 1999-11-10, executive summary and section 4. Retrieved 2026-11-24.

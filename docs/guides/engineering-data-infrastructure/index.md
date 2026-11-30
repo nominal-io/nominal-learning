@@ -12,9 +12,39 @@ Storing, organizing and analyzing engineering data at lab, fleet and manufacturi
 :link: /guides/engineering-data
 :link-type: doc
 :img-top: /_static/thumbnails/engineering-data.svg
-:img-alt: Three channels sampled over the same time
+:img-alt: A database with an arrow to a bar chart
 :class-card: category-card
 
 File formats, historians, time-series databases and data lakes: how data from industrial systems is stored, how much space it takes, and how you find it again.
+:::
+
+:::{grid-item-card} Telemetry ingestion
+:link: /guides/telemetry-ingestion
+:link-type: doc
+:img-top: /_static/thumbnails/telemetry-ingestion.png
+:img-alt: An aircraft circling on a flight path over farmland
+:class-card: category-card
+
+Moving values from their source to a store as they're measured, and how batching trades delay for fewer requests.
+:::
+
+:::{grid-item-card} Time-series data
+:link: /guides/time-series-data
+:link-type: doc
+:img-top: /_static/thumbnails/time-series-data.svg
+:img-alt: Three channels on one time axis
+:class-card: category-card
+
+Channels, timestamps and values: lining up channels and drawing long recordings.
+:::
+
+:::{grid-item-card} Data provenance
+:link: /guides/data-provenance
+:link-type: doc
+:img-top: /_static/thumbnails/data-provenance.svg
+:img-alt: A dataset box with an arrow to a result box
+:class-card: category-card
+
+Recording where data came from and what was done to it.
 :::
 ::::

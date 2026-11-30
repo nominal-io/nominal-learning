@@ -1,258 +1,615 @@
-"""Draw the thumbnails on the category pages' cards, as SVGs in ``docs/_static/thumbnails/``.
+"""Draw the thumbnails on the guides' cards, as SVGs in ``docs/_static/thumbnails/``.
 
-Run with ``just gen-thumbnails``. Each is a small, simplified picture of the page's topic, drawn in
-grey and teal on a transparent background, so it reads in the light and dark themes. The data is
-made up, and seeded, so rerunning the script reproduces the files.
+Run with ``just gen-thumbnails``. Every plot and diagram is drawn as vector graphics, so it is sharp
+at any size. Spectrograms are rendered at 1600 x 1000 pixels (twice a card's width on a high-density
+screen) and embedded in their SVG, with their axes and traces drawn over them as vectors. The data
+is made up and seeded, so rerunning the script reproduces the files. Only NumPy is needed.
+
+Three thumbnails are photographs, not drawings, and are PNG files kept as they are: bench-bringup,
+leak-check and telemetry-ingestion. Each article has one thumbnail, used by the guides page and by
+its category page alike.
 """
 
 from __future__ import annotations
 
+import base64
+import struct
+import zlib
 from collections.abc import Callable
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("svg")
-
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-from matplotlib.axes import Axes  # noqa: E402
+import numpy as np
 
 OUT = Path(__file__).parent.parent / "docs" / "_static" / "thumbnails"
-GREY = "#8c8c8c"
-TEAL = "#00b386"
-ORANGE = "#f28e2b"
-RNG = np.random.default_rng(42)
+W, H = 800, 500  # 16:10
 
-plt.rcParams.update(
-    {
-        "svg.fonttype": "path",
-        "svg.hashsalt": "learning",
-        "font.size": 9,
-        "text.color": GREY,
-        "axes.edgecolor": GREY,
-        "axes.labelcolor": GREY,
-        "axes.spines.top": False,
-        "axes.spines.right": False,
-        "axes.linewidth": 1,
-        "lines.linewidth": 1.6,
-    }
-)
+INK = "#f2f5fb"
+MUTE = "#8e9ab5"
+EDGE = "#c5cbd8"
+CYAN = "#12e6ff"
+YELLOW = "#ffe01a"
+AMBER = "#ffb000"
+GREEN = "#4cff5c"
+MAGENTA = "#d56bff"
+RED = "#ff4a3d"
+BLUE = "#27b5f5"
+SANS = "Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 
-
-def _axes(ax: Axes, xlabel: str, ylabel: str) -> None:
-    """Label a plot's axes and leave out its ticks."""
-    ax.set_xlabel(xlabel)
-    ax.set_ylabel(ylabel)
-    ax.set_xticks([])
-    ax.set_yticks([])
-    ax.set_facecolor("none")
+JET = [
+    (0, (5, 12, 92)),
+    (0.3, (16, 48, 205)),
+    (0.5, (12, 140, 240)),
+    (0.66, (28, 214, 218)),
+    (0.8, (255, 228, 40)),
+    (1, (255, 64, 24)),
+]
 
 
-def _diagram(ax: Axes) -> None:
-    """Turn the axes off, for a drawing rather than a plot."""
-    ax.set_axis_off()
-    ax.set_xlim(0, 4)
-    ax.set_ylim(0, 3)
+def _rng(name: str) -> np.random.Generator:
+    return np.random.default_rng(sum(map(ord, name)))
 
 
-def frequency_domain(ax: Axes) -> None:
-    """A spectrum: a noise floor with peaks at a few frequencies."""
-    f = np.linspace(0, 500, 2000)
-    level = -80 + 3 * RNG.standard_normal(f.size)
-    for f0, height in [(50, 25), (120, 18), (180, 40), (240, 70), (300, 35), (360, 25), (420, 12)]:
-        level = np.maximum(level, -80 + height * np.exp(-(((f - f0) / 2.5) ** 2)))
-    ax.plot(f, level, color=TEAL, linewidth=1.2)
-    _axes(ax, "Frequency (Hz)", "Magnitude (dB)")
+def _map(v, lo, hi, a, b):
+    """Map values from [lo, hi] to [a, b]."""
+    return a + (np.asarray(v, dtype=float) - lo) / (hi - lo) * (b - a)
 
 
-def statistical_analysis(ax: Axes) -> None:
-    """A control chart: points around a mean, between control limits."""
-    x = np.arange(25)
-    y = RNG.normal(0, 1, x.size)
-    for level, style in [(0, "-"), (3, "--"), (-3, "--")]:
-        ax.axhline(level, color=GREY, linestyle=style, linewidth=1)
-    ax.plot(x, y, color=TEAL, marker="o", markersize=3.5)
-    ax.set_ylim(-4, 4)
-    _axes(ax, "Sample", "Value")
+def indexed_png_uri(index: np.ndarray, palette: np.ndarray) -> str:
+    """Encode an (h, w) array of palette indices as an 8-bit PNG data URI, with no imaging library."""
+    h, w = index.shape
+    raw = b"".join(b"\x00" + index[y].astype(np.uint8).tobytes() for y in range(h))
+
+    def chunk(tag: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+
+    png = (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 3, 0, 0, 0))
+        + chunk(b"PLTE", palette.astype(np.uint8).tobytes())
+        + chunk(b"IDAT", zlib.compress(raw, 9))
+        + chunk(b"IEND", b"")
+    )
+    return "data:image/png;base64," + base64.b64encode(png).decode()
 
 
-def sensors_and_instrumentation(ax: Axes) -> None:
-    """A 4–20 mA transmitter's output: 4 mA at the bottom of its range, 20 mA at the top."""
-    ax.plot([0, 100], [4, 20], color=TEAL)
-    ax.set_xlim(0, 100)
-    ax.set_ylim(0, 22)
-    _axes(ax, "Pressure", "Current (mA)")
-    ax.set_yticks([4, 20])
-    ax.tick_params(colors=GREY)
+def jet_palette() -> np.ndarray:
+    """Return a 256-entry RGB palette that follows the classic jet colormap."""
+    pos = [p for p, _ in JET]
+    cols = np.array([c for _, c in JET], dtype=float)
+    v = np.linspace(0, 1, 256)
+    return np.stack([np.interp(v, pos, cols[:, k]) for k in range(3)], axis=-1)
 
 
-def measurement_quality(ax: Axes) -> None:
-    """Readings spread around a mean that is off from the true value."""
-    readings = RNG.normal(10.4, 0.25, 400)
-    ax.hist(readings, bins=24, color=TEAL, alpha=0.8)
-    ax.axvline(10, color=GREY, linestyle="--", linewidth=1)
-    ax.text(9.97, ax.get_ylim()[1] * 0.92, "true value", ha="right")
-    _axes(ax, "Reading", "Count")
+class Svg:
+    """A small SVG builder: a dark panel with a faint dashed grid, and helpers for drawing on it."""
+
+    def __init__(self, grid: bool = True, scale: float = 1.0) -> None:
+        self.scale = scale
+        self.defs: list[str] = []
+        self.body: list[str] = []
+        self.back: list[str] = []
+        self._n = 0
+        gw, gh = W / scale, H / scale
+        if grid:
+            step = 80 / scale
+            x = step
+            while x < gw:
+                self.back.append(
+                    f'<path d="M{x:.1f} 0V{gh:.1f}" stroke="#fff" stroke-opacity=".07" stroke-dasharray="3 7"/>'
+                )
+                x += step
+            y = step
+            while y < gh:
+                self.back.append(
+                    f'<path d="M0 {y:.1f}H{gw:.1f}" stroke="#fff" stroke-opacity=".07" stroke-dasharray="3 7"/>'
+                )
+                y += step
+
+    def uid(self, prefix: str = "u") -> str:
+        """Draw or emit a uid element."""
+        self._n += 1
+        return f"{prefix}{self._n}"
+
+    def add(self, markup: str) -> None:
+        """Draw or emit a add element."""
+        self.body.append(markup)
+
+    def rect(self, x, y, w, h, stroke=MUTE, fill="none", r=10, sw=2.5, op=1.0) -> None:
+        """Draw or emit a rect element."""
+        self.add(
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{fill}" '
+            f'stroke="{stroke}" stroke-width="{sw}" opacity="{op}"/>'
+        )
+
+    def circle(self, x, y, r, fill="none", stroke="none", sw=2, op=1.0) -> None:
+        """Draw or emit a circle element."""
+        self.add(
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{fill}" stroke="{stroke}" '
+            f'stroke-width="{sw}" opacity="{op}"/>'
+        )
+
+    def line(self, x1, y1, x2, y2, color=MUTE, sw=2.5, dash="", op=1.0, arrow=False) -> None:
+        """Draw or emit a line element."""
+        d = f' stroke-dasharray="{dash}"' if dash else ""
+        m = ' marker-end="url(#arrow)"' if arrow else ""
+        self.add(
+            f'<path d="M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}" stroke="{color}" stroke-width="{sw}" fill="none" '
+            f'opacity="{op}" stroke-linecap="round"{d}{m}/>'
+        )
+
+    def text(self, x, y, s, size=26, color=INK, anchor="start", weight=500, op=1.0) -> None:
+        """Draw or emit a text element."""
+        s = s.replace("&", "&amp;")
+        self.add(
+            f'<text x="{x:.1f}" y="{y:.1f}" font-family="{SANS}" font-size="{size}" font-weight="{weight}" '
+            f'fill="{color}" text-anchor="{anchor}" opacity="{op}">{s}</text>'
+        )
+
+    def poly(self, xs, ys, color=CYAN, sw=4, op=1.0, dash="", fill="none") -> None:
+        """Draw or emit a poly element."""
+        pts = " L".join(f"{x:.1f} {y:.1f}" for x, y in zip(xs, ys, strict=True))
+        d = f' stroke-dasharray="{dash}"' if dash else ""
+        self.add(
+            f'<path d="M{pts}" fill="{fill}" stroke="{color}" stroke-width="{sw}" stroke-linejoin="round" '
+            f'stroke-linecap="round" opacity="{op}"{d}/>'
+        )
+
+    def path(self, d: str, fill="none", stroke="none", sw=2, op=1.0, extra="") -> None:
+        """Draw or emit a path element."""
+        self.add(f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" opacity="{op}" {extra}/>')
+
+    def raster(self, index: np.ndarray, x, y, w, h) -> None:
+        """Embed a picture of palette indices (see jet_palette), drawn into a box of w x h."""
+        self.add(
+            f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="none" '
+            f'href="{indexed_png_uri(index, jet_palette())}"/>'
+        )
+
+    def vgrad(self, top: str, bottom: str) -> str:
+        """Draw or emit a vgrad element."""
+        i = self.uid("v")
+        self.defs.append(
+            f'<linearGradient id="{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/>'
+            f'<stop offset="1" stop-color="{bottom}"/></linearGradient>'
+        )
+        return f"url(#{i})"
+
+    def render(self) -> str:
+        """Draw or emit a render element."""
+        sc = f' transform="scale({self.scale})"' if self.scale != 1 else ""
+        return (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><defs>'
+            f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e1626"/>'
+            f'<stop offset="1" stop-color="#070b14"/></linearGradient>'
+            f'<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" '
+            f'orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="{INK}"/></marker>'
+            f'{"".join(self.defs)}</defs><rect width="{W}" height="{H}" fill="url(#bg)"/>'
+            f"<g{sc}>{''.join(self.back)}{''.join(self.body)}</g></svg>\n"
+        )
 
 
-def test_design(ax: Axes) -> None:
-    """The V-model, simplified to three levels: design down the left, tests up the right."""
-    _diagram(ax)
-    left = ["Requirements", "System design", "Component\ndesign"]
-    right = ["Acceptance test", "System test", "Component\ntest"]
-    for level, (design, test) in enumerate(zip(left, right, strict=True)):
-        y = 2.65 - 0.75 * level
-        x0, x1 = 0.1 + 0.55 * level, 3.9 - 0.55 * level
-        ax.plot([x0 + 0.05, x1 - 0.05], [y, y], color=GREY, linewidth=0.8, linestyle=":")
-        ax.text(x0, y + 0.1, design, ha="left", va="bottom", fontsize=8.5)
-        ax.text(x1, y + 0.1, test, ha="right", va="bottom", fontsize=8.5)
-    ax.plot([0.1, 2, 3.9], [2.65, 0.05, 2.65], color=TEAL)
-    ax.text(2, 0.4, "Build", ha="center", fontsize=8.5)
+def _frame(s: Svg) -> None:
+    """The thin rounded edge that the diagrams' panels have."""
+    s.rect(5, 5, W - 10, H - 10, "#1c2740", "none", 14, 2)
 
 
-def control(ax: Axes) -> None:
-    """A step response: the measurement overshoots the new setpoint, then settles on it."""
+# -- Plots ------------------------------------------------------------------------------------------
+def introduction_to_measurement(s: Svg) -> None:
+    """A sine wave on a grid."""
+    x = np.linspace(-10, 800, 500)
+    s.poly(x, 240 - 95 * np.sin((x - 80) / 170 * 2 * np.pi + np.pi / 2), YELLOW, 7)
+
+
+def alarms(s: Svg) -> None:
+    """A signal rising past its limit, a steady one, and a digital state, with a warning icon."""
+    g = _rng("alarms")
+    x = np.linspace(24, 790, 380)
+    hump = 172 - 100 * np.exp(-(((x - 548) / 62) ** 2)) - 30 * np.exp(-(((x - 362) / 22) ** 2))
+    s.poly(np.r_[x, x[::-1]], np.r_[hump, np.full(x.size, 188.0)], "none", 0, fill="#7a1f1a", op=0.55)
+    s.poly(x, hump + g.normal(0, 3.5, x.size), RED, 5)
+    s.poly(x, 300 + 13 * np.sin(x / 55) + g.normal(0, 5, x.size), GREEN, 5)
+    s.poly([24, 182, 182, 626, 626, 706, 706, 790], [456, 456, 410, 410, 456, 456, 410, 410], AMBER, 7)
+    s.path("M726 52L778 142H674Z", fill=RED, stroke=RED, sw=8, extra='stroke-linejoin="round"')
+    s.text(726, 128, "!", 62, INK, "middle", 800)
+    s.line(34, 40, 34, 470, INK, 2, op=0.25)
+
+
+def can_bus(s: Svg) -> None:
+    """A digital waveform: a green square wave."""
+    xs = [24, 150, 280, 365, 445, 525, 600, 680, 790]
+    ys = [432, 345, 432, 345, 432, 345, 432, 345]
+    px, py = [xs[0]], [ys[0]]
+    for k, y in enumerate(ys):
+        px += [xs[k], xs[k + 1]]
+        py += [y, y]
+    s.poly(px[1:], py[1:], GREEN, 7)
+    _frame(s)
+
+
+def frequency_domain(s: Svg) -> None:
+    """A spectrum: a noise floor under one strong peak."""
+    g = _rng("fft")
+    x = np.linspace(30, 800, 700)
+    y = 412 + g.normal(0, 7, x.size) - 360 * np.exp(-(((x - 332) / 7.5) ** 2)) - 30 * np.exp(-(((x - 332) / 22) ** 2))
+    s.poly(x, y, CYAN, 6)
+    _frame(s)
+
+
+def measurement_quality(s: Svg) -> None:
+    """Readings on a straight line."""
+    x = np.linspace(52, 756, 21)
+    y = _map(x, 52, 756, 438, 70)
+    s.line(52, 438, 756, 70, CYAN, 6)
+    for xi, yi in zip(x, y, strict=True):
+        s.circle(xi, yi, 13, CYAN, "#9ff6ff", 3)
+    s.line(20, 472, 780, 472, EDGE, 3, op=0.7)
+
+
+def network_performance(s: Svg) -> None:
+    """A noisy throughput trace."""
+    g = _rng("net")
+    x = np.linspace(76, 786, 190)
+    s.poly(x, 178 + 26 * np.sin(x / 36) + g.normal(0, 22, x.size), BLUE, 6)
+    s.line(50, 40, 50, 450, INK, 2, op=0.25)
+    _frame(s)
+
+
+def pid_control(s: Svg) -> None:
+    """Step responses of three controllers: one overshoots, two settle smoothly."""
     t = np.linspace(0, 10, 500)
-    setpoint = np.where(t < 1, 0, 1.0)
+    x = _map(t, 0, 10, 55, 780)
+
+    def second_order(zeta: float, wn: float) -> np.ndarray:
+        wd = wn * np.sqrt(1 - zeta**2)
+        return 1 - np.exp(-zeta * wn * t) * (np.cos(wd * t) + zeta / np.sqrt(1 - zeta**2) * np.sin(wd * t))
+
+    slow = 1 - np.exp(-0.62 * t) * (1 + 0.62 * t)  # critically damped
+    for v, c in ((slow, YELLOW), (second_order(0.8, 1.15), AMBER), (second_order(0.4, 1.18), CYAN)):
+        s.poly(x, _map(v, 0, 1, 455, 140), c, 8)
+    _frame(s)
+
+
+def time_series_data(s: Svg) -> None:
+    """Three channels on one time axis: two noisy signals above a stepped one."""
+    g = _rng("tsd")
+    x = np.linspace(6, 794, 330)
+    spikes = np.where(np.sin(x / 7.5) > 0.55, 1.0, 0.0)
+    s.poly(x, 118 + 20 * np.sin(x / 9) - 36 * spikes * (0.5 + g.random(x.size)) + g.normal(0, 8, x.size), CYAN, 5)
+    s.line(0, 190, 800, 190, INK, 2, op=0.25)
+    s.poly(x, 275 + 18 * np.sin(x / 8 + 2) + g.normal(0, 9, x.size), AMBER, 5)
+    s.line(0, 356, 800, 356, INK, 2, op=0.25)
+    xs = [8, 80, 80, 140, 140, 200, 200, 290, 290, 350, 350, 420, 420, 480, 480, 560, 560, 640, 640, 770]
+    ys = [420, 420, 460, 460, 425, 425, 450, 450, 400, 400, 440, 440, 395, 395, 430, 430, 392, 392, 405, 405]
+    s.poly(xs, ys, MAGENTA, 6)
+
+
+# -- Diagrams ---------------------------------------------------------------------------------------
+def data_provenance(s: Svg) -> None:
+    """A dataset, with an arrow to the result it produces."""
+    s.rect(26, 166, 350, 168, EDGE, "#14243a", 22, 5)
+    s.text(201, 268, "Dataset", 50, INK, "middle", 500)
+    s.line(412, 250, 502, 250, INK, 6, arrow=True)
+    s.rect(526, 166, 280, 168, GREEN, "#10321c", 22, 5)
+    s.text(666, 268, "Result", 50, INK, "middle", 500)
+    _frame(s)
+
+
+def _rack(s: Svg, x: float, y: float, w: float, h: float, lights: bool = False) -> None:
+    """Four I/O modules in a rack, with status lights on two of them."""
+    body = s.vgrad("#d3d8e2", "#8a91a0")
+    s.rect(x, y, w, h, EDGE, body, 10, 4)
+    mw = (w - 16) / 4
+    for k in range(4):
+        mx = x + 8 + k * mw
+        s.rect(mx + 3, y + 10, mw - 6, h - 20, "#3b4453", "#252c38", 5, 2)
+        s.rect(mx + mw / 2 - 7, y + 24, 14, h * 0.42, GREEN if (lights and k in (1, 3)) else "#3a4456", "none", 4, 0)
+        for j in range(3):
+            s.circle(mx + mw / 2, y + h * 0.72 + j * 13, 4, GREEN if (lights and (j + k) % 2) else "#8a98ae")
+
+
+def distributed_control(s: Svg) -> None:
+    """A panel PC above three controllers, each reached by its own link."""
+    s.rect(290, 28, 240, 150, "#4b5568", "#262d3b", 14, 4)  # the bezel
+    s.rect(306, 44, 208, 118, EDGE, "#0f2a33", 6, 2)  # the screen
+    s.poly([318, 350, 382, 420, 470, 500], [140, 112, 126, 84, 98, 70], CYAN, 4)
+    for k, c in enumerate((GREEN, GREEN, AMBER)):
+        s.rect(322 + k * 34, 58, 24, 12, c, c, 3, 0)
+    s.circle(410, 170, 3, "#8a98ae")  # the power light
+    s.line(410, 178, 410, 236, CYAN, 7)
+    s.line(160, 236, 660, 236, CYAN, 7)
+    for cx in (160, 410, 660):
+        s.line(cx, 236, cx, 290, CYAN, 7, arrow=True)
+    _rack(s, 70, 318, 190, 128)
+    _rack(s, 316, 318, 190, 128, lights=True)
+    _rack(s, 562, 318, 190, 128)
+    _frame(s)
+
+
+def engineering_data(s: Svg) -> None:
+    """A database with an arrow to a chart."""
+    cx, top, w, h, ry = 170, 150, 190, 205, 32
+    for d in (
+        f"M{cx - w / 2} {top + ry}V{top + h - ry}A{w / 2} {ry} 0 0 0 {cx + w / 2} {top + h - ry}V{top + ry}",
+        f"M{cx - w / 2} {top + h / 2}A{w / 2} {ry} 0 0 0 {cx + w / 2} {top + h / 2}",
+    ):
+        s.path(d, stroke=INK, sw=12, extra='stroke-linecap="round"')
+    s.add(f'<ellipse cx="{cx}" cy="{top + ry}" rx="{w / 2}" ry="{ry}" fill="none" stroke="{INK}" stroke-width="12"/>')
+    s.line(304, 250, 486, 250, INK, 7, arrow=True)
+    s.rect(516, 150, 224, 206, EDGE, "#16233a", 16, 5)
+    for k, v in enumerate((38, 74, 112, 112)):
+        s.rect(556 + k * 42, 318 - v, 26, v, "#dfe4ee", "#dfe4ee", 3, 0)
+    _frame(s)
+
+
+def communications(s: Svg) -> None:
+    """A PLC and a switch, with a device on each of the three industrial Ethernet protocols."""
+    s.rect(36, 186, 140, 128, CYAN, "#0f2a33", 14, 6)
+    s.text(106, 262, "PLC", 44, INK, "middle", 600)
+    s.line(176, 250, 256, 250, INK, 6)
+    s.rect(256, 200, 120, 100, EDGE, "#1b2434", 12, 5)
+    for k in range(4):
+        s.rect(272 + k * 24, 262, 16, 16, GREEN, GREEN, 3, 0)
+    s.text(316, 244, "Switch", 24, INK, "middle", 500)
+    for y, proto, kind in ((44, "Modbus TCP", "Sensor"), (194, "EtherNet/IP", "Drive"), (344, "PROFINET", "I/O rack")):
+        s.line(376, 250, 500, y + 56, INK, 5, arrow=True)
+        s.rect(500, y, 270, 112, EDGE, "#161e2e", 16, 5)
+        s.text(635, y + 56, proto, 36, INK, "middle", 500)
+        s.text(635, y + 90, kind, 24, MUTE, "middle", 400)
+    _frame(s)
+
+
+def systems_engineering(s: Svg) -> None:
+    """Two subsystems that meet at an interface control document."""
+    for x, name in ((44, "A"), (556, "B")):
+        s.rect(x, 170, 200, 160, EDGE, "#1b2434", 16, 6)
+        s.text(x + 100, 276, name, 80, INK, "middle", 600)
+    s.line(244, 250, 330, 250, CYAN, 6, arrow=True)
+    s.line(556, 250, 470, 250, CYAN, 6, arrow=True)
+    s.rect(330, 120, 140, 260, CYAN, "#0f2a33", 12, 6)
+    for k in range(4):
+        s.line(352, 156 + k * 26, 448 - (k % 2) * 22, 156 + k * 26, MUTE, 5)
+    s.text(400, 330, "ICD", 46, INK, "middle", 600)
+    _frame(s)
+
+
+def introduction_to_control(s: Svg) -> None:
+    """A feedback loop: r(t) meets the measurement at a sum, and drives C(s) then G(s)."""
+    s.text(46, 192, "r(t)", 46, INK, weight=600)
+    s.line(40, 244, 148, 244, INK, 5, arrow=True)
+    s.circle(190, 244, 38, "none", INK, 5)
+    s.text(96, 222, "+", 34, INK)
+    s.text(150, 298, "−", 44, INK)
+    s.line(230, 244, 252, 244, INK, 5)
+    s.rect(260, 176, 186, 130, CYAN, "#0f2a33", 14, 7)
+    s.text(353, 258, "C(s)", 48, INK, "middle", 500)
+    s.line(446, 244, 504, 244, INK, 5, arrow=True)
+    s.rect(512, 176, 180, 130, EDGE, "#1b2434", 14, 6)
+    s.text(602, 258, "G(s)", 48, INK, "middle", 500)
+    s.line(692, 244, 790, 244, INK, 5, arrow=True)
+    s.path("M742 244V404H190V288", stroke=INK, sw=5, extra='marker-end="url(#arrow)"')
+    s.circle(742, 244, 8, INK)
+    _frame(s)
+
+
+def opc_ua(s: Svg) -> None:
+    """An OPC UA address space as a tree of folders and variables."""
+    s.circle(92, 70, 33, "#28c4e6")
+    s.path("M76 62L92 84L110 54", stroke="#0b2a38", sw=6, extra='stroke-linecap="round" stroke-linejoin="round"')
+    s.text(158, 90, "OPC UA", 52, INK, weight=500)
+    for x, y, name in ((84, 170, "Objects"), (162, 262, "TestStand")):
+        s.path(
+            f"M{x - 16} {y - 14}l12 12l12 -12", stroke=INK, sw=6, extra='stroke-linecap="round" stroke-linejoin="round"'
+        )
+        s.path(f"M{x + 22} {y - 22}h30l9 12h38v52h-77z", fill="#ffd24d")
+        s.text(x + 124, y + 22, name, 50, INK, weight=500)
+    for y in (330, 430):
+        s.rect(262, y, 52, 52, GREEN, GREEN, 8, 0)
+
+
+# -- Spectrograms, with traces over them ------------------------------------------------------------
+def _spectrogram(
+    rows: int, cols: int, floor: float, bands: list[tuple[float, float, float, float]], name: str
+) -> np.ndarray:
+    """Power over time (rows) and frequency (columns), as palette indices.
+
+    A band is (center, width, strength, beading): its center and width as shares of the columns, how
+    far it rises above the floor, and how much each row's strength varies, in beads along it.
+    """
+    g = _rng(name)
+    x = np.linspace(0, 1, cols)
+    t = np.arange(rows)
+    power = floor + 0.06 * g.standard_normal((rows, cols))
+    for center, width, strength, beading in bands:
+        beads = 1 - beading + beading * (0.5 + 0.5 * np.cos(t / rows * 2 * np.pi * 13 + g.random() * 6))
+        beads = beads * (0.75 + 0.25 * g.random(rows))
+        power += strength * beads[:, None] * np.exp(-(((x - center) / width) ** 2))[None, :]
+    return np.clip(power * 255, 0, 255).astype(np.uint8)
+
+
+def flight_sdr(s: Svg) -> None:
+    """A waterfall above a spectrum, around an air-band signal."""
+    bands = [
+        (0.482, 0.02, 0.7, 0.5),
+        (0.45, 0.012, 0.36, 0.6),
+        (0.515, 0.012, 0.4, 0.6),
+        (0.43, 0.04, 0.12, 0.3),
+        (0.55, 0.04, 0.1, 0.3),
+        (0.31, 0.0018, 0.2, 0.0),
+        (0.64, 0.0018, 0.2, 0.0),
+        (0.075, 0.0018, 0.16, 0.0),
+        (0.93, 0.0018, 0.16, 0.0),
+    ]
+    s.raster(_spectrogram(750, 1600, 0.34, bands, "sdr"), 0, 0, W, 375)
+    s.add(f'<rect x="0" y="375" width="{W}" height="125" fill="#04070d"/>')
+    s.line(0, 376, W, 376, "#8a93a6", 3)
+    g = _rng("sdr2")
+    x = np.linspace(0, W, 320)
+    y = 468 + g.normal(0, 4.5, x.size) - 78 * np.exp(-(((x - 404) / 15) ** 2)) - 20 * np.exp(-(((x - 404) / 48) ** 2))
+    s.poly(x, y, INK, 4)
+
+
+def sigmf_stream(s: Svg) -> None:
+    """Streamed I and Q samples above a spectrogram of the same signal."""
+    g = _rng("sigmf")
+    x = np.linspace(0, W, 400)
+    spikes = np.where(np.sin(x / 6.0) > 0.7, 1.0, 0.0)
+    q = 122 + 12 * np.sin(x / 6) + g.normal(0, 7, x.size) + (-1) ** np.arange(x.size) * 62 * spikes * g.random(x.size)
+    i = 122 + 22 * np.sin(x / 15 + 1) * np.cos(x / 41) + g.normal(0, 9, x.size)
+    s.poly(x, q, CYAN, 4)
+    s.poly(x, i, AMBER, 4)
+    s.add(f'<rect x="0" y="244" width="{W}" height="14" fill="#6c7385"/>')
+    bands = [
+        (0.5, 0.1, 0.5, 0.0),
+        (0.5, 0.05, 0.34, 0.0),
+        (0.5, 0.014, 0.16, 0.0),
+        (0.08, 0.004, 0.15, 0.0),
+        (0.2, 0.003, 0.08, 0.0),
+    ]
+    s.raster(_spectrogram(470, 1600, 0.14, bands, "sig"), 0, 258, W, 242)
+
+
+def rf_radio(s: Svg) -> None:
+    """A spectrogram of two radios' bands, with a burst across the middle."""
+    g = _rng("rfburst")
+    bands = [
+        (0.27, 0.016, 0.8, 0.9),
+        (0.27, 0.05, 0.3, 0.8),
+        (0.495, 0.012, 0.95, 0.25),
+        (0.495, 0.04, 0.25, 0.35),
+        (0.69, 0.012, 0.16, 0.5),
+    ]
+    idx = _spectrogram(1000, 1600, 0.28, bands, "rf").astype(float)
+    burst = np.exp(-(((np.arange(1000) - 540) / 22) ** 2))[:, None] * (0.4 + 0.2 * g.random(1600))[None, :] * 255 * 0.22
+    s.raster(np.clip(idx + burst, 0, 255).astype(np.uint8), 0, 0, W, H)
+
+
+# -- Guides without a picture from the mock ---------------------------------------------------------
+def sensors_and_instrumentation(s: Svg) -> None:
+    """A 4-20 mA transmitter's output rising with pressure, between its fault bands."""
+    x0, x1, y0, y1 = 70, 600, 330, 60
+
+    def yc(i: float) -> float:
+        return float(_map(i, 3, 21, y0, y1))
+
+    s.rect(x0, yc(4), x1 - x0, y0 - yc(4), RED, RED, 0, 0, op=0.14)
+    s.rect(x0, y1, x1 - x0, yc(20) - y1, RED, RED, 0, 0, op=0.14)
+    for i in (4, 20):
+        s.line(x0, yc(i), x1, yc(i), YELLOW, 3, "10 8")
+    x = np.linspace(x0 + 40, x1 - 40, 30)
+    s.poly(x, _map(np.linspace(4, 20, 30), 3, 21, y0, y1), CYAN, 6)
+    s.circle(x[0], yc(4), 11, CYAN, INK, 3)
+    s.circle(x[-1], yc(20), 11, CYAN, INK, 3)
+    s.text(x0 + 14, yc(20) + 40, "20 mA", 32, YELLOW, weight=600)
+    s.text(x1 - 14, yc(4) - 16, "4 mA", 32, YELLOW, "end", 600)
+    s.line(x0, y0, x0, y1 - 10, INK, 2.5)
+    s.line(x0, y0, x1, y0, INK, 2.5)
+
+
+def test_design(s: Svg) -> None:
+    """The V-model: design levels down the left, test levels up the right, joined across."""
+    left = ["Requirements", "Design", "Build"]
+    right = ["Acceptance", "Integration", "Unit test"]
+    w, h, step, gap = 170, 62, 108, 56
+
+    def lx(i: int) -> float:
+        return 24 + gap * i
+
+    def rx(i: int) -> float:
+        return 446 - gap * i
+
+    for i, (a, b) in enumerate(zip(left, right, strict=True)):
+        y = 50 + i * step
+        s.rect(lx(i), y, w, h, CYAN, "#0b1a2c", 12, 4)
+        s.rect(rx(i), y, w, h, GREEN, "#0b2418", 12, 4)
+        s.text(lx(i) + w / 2, y + 40, a, 24, INK, "middle", 500)
+        s.text(rx(i) + w / 2, y + 40, b, 24, INK, "middle", 500)
+        s.line(lx(i) + w, y + h / 2, rx(i), y + h / 2, MUTE, 2.5, "6 8", op=0.8)
+        if i < 2:
+            s.line(lx(i) + w / 2, y + h, lx(i + 1) + w / 2, y + step, CYAN, 3.5, arrow=True)
+            s.line(rx(i + 1) + w / 2, y + step, rx(i) + w / 2, y + h, GREEN, 3.5, arrow=True)
+
+
+def safety(s: Svg) -> None:
+    """An emergency stop button: a red mushroom head on a yellow collar."""
+    cx, cy = 320, 205
+    collar = s.vgrad("#ffe082", "#ff8f00")
+    s.circle(cx, cy, 158, "#1b1604", collar, 18)
+    s.circle(cx, cy, 138, "#120e02", "#3a2d06", 3)
+    cap = s.vgrad("#ff8a80", "#9e0f0f")
+    s.circle(cx, cy, 116, cap, "#ffd0cb", 4)
+    s.circle(cx - 38, cy - 46, 34, "#fff", op=0.2)
+    s.text(cx, cy + 18, "STOP", 50, INK, "middle", 800)
+
+
+def control(s: Svg) -> None:
+    """A closed-loop step response that overshoots the setpoint and settles on it."""
+    t = np.linspace(0, 10, 400)
+    x = _map(t, 0, 10, 60, 600)
+    sp = np.where(t < 1, 0.0, 1.0)
     tau = np.clip(t - 1, 0, None)
     zeta, wn = 0.35, 2.2
     wd = wn * np.sqrt(1 - zeta**2)
-    response = 1 - np.exp(-zeta * wn * tau) * (np.cos(wd * tau) + zeta / np.sqrt(1 - zeta**2) * np.sin(wd * tau))
-    ax.plot(t, setpoint, color=GREY, linestyle="--", linewidth=1)
-    ax.plot(t, np.where(t < 1, 0, response), color=TEAL)
-    ax.text(9.8, 1.06, "setpoint", ha="right")
-    ax.set_ylim(-0.1, 1.5)
-    _axes(ax, "Time", "Measurement")
+    resp = np.where(
+        t < 1, 0, 1 - np.exp(-zeta * wn * tau) * (np.cos(wd * tau) + zeta / np.sqrt(1 - zeta**2) * np.sin(wd * tau))
+    )
+    s.poly(x, _map(sp, 0, 1.45, 330, 50), YELLOW, 4, dash="12 10")
+    s.poly(x, _map(resp, 0, 1.45, 330, 50), CYAN, 7)
+    s.line(60, 330, 60, 40, INK, 2.5)
+    s.line(60, 330, 610, 330, INK, 2.5)
 
 
-def distributed_control(ax: Axes) -> None:
-    """Three controllers on one network, each with its own I/O."""
-    _diagram(ax)
-    ax.plot([0.3, 3.7], [2.4, 2.4], color=GREY, linewidth=1)
-    for x in (0.8, 2, 3.2):
-        ax.plot([x, x], [2.4, 1.9], color=GREY, linewidth=1)
-        ax.add_patch(plt.Rectangle((x - 0.4, 1.4), 0.8, 0.5, fill=False, edgecolor=TEAL, linewidth=1.6))
-        for dx in (-0.25, 0.25):
-            ax.plot([x + dx, x + dx], [1.4, 0.95], color=GREY, linewidth=1)
-            ax.add_patch(plt.Circle((x + dx, 0.8), 0.15, fill=False, edgecolor=GREY, linewidth=1))
-    ax.text(2, 2.55, "network", ha="center")
+def statistical_analysis(s: Svg) -> None:
+    """A control chart: points about a centerline between control limits, with one point out."""
+    g = _rng("spc")
+    n = 24
+    x = _map(np.arange(n), 0, n - 1, 70, 590)
+    y = g.normal(0, 0.8, n)
+    y[16] = 3.6
+    ypix = _map(y, -4.4, 4.4, 340, 50)
+    for lvl, c, d in ((0, INK, "10 8"), (3, YELLOW, "12 9"), (-3, YELLOW, "12 9")):
+        yy = float(_map(lvl, -4.4, 4.4, 340, 50))
+        s.line(60, yy, 610, yy, c, 3, d, op=0.9 if lvl else 0.5)
+    s.poly(x, ypix, CYAN, 5)
+    for i, (xi, yi) in enumerate(zip(x, ypix, strict=True)):
+        s.circle(xi, yi, 13 if i == 16 else 8, RED if i == 16 else CYAN)
+    s.line(60, 40, 60, 350, INK, 2.5)
 
 
-def alarms(ax: Axes) -> None:
-    """A measurement crosses its alarm limit, and comes back down after the operator responds."""
-    t = np.linspace(0, 10, 500)
-    y = 50 + 25 * np.exp(-(((t - 5) / 1.6) ** 2)) + RNG.normal(0, 0.6, t.size)
-    limit = 65
-    ax.axhline(limit, color=GREY, linestyle="--", linewidth=1)
-    ax.plot(t, y, color=TEAL)
-    ax.fill_between(t, limit, y, where=y > limit, color=ORANGE, alpha=0.5)
-    ax.text(0.2, limit + 1.5, "alarm limit")
-    ax.set_ylim(40, 82)
-    _axes(ax, "Time", "Temperature")
-
-
-def safety(ax: Axes) -> None:
-    """A measurement reaches its trip limit, and the safety function shuts the equipment down."""
-    t = np.linspace(0, 10, 500)
-    trip = 6.2
-    y = np.where(t < trip, 20 + 60 / (1 + np.exp(-(t - 4.2) * 1.2)), 0)
-    y = np.where(t < trip, y, 80 * np.exp(-(t - trip) * 3))
-    ax.axhline(75, color=GREY, linestyle="--", linewidth=1)
-    ax.plot(t, y, color=TEAL)
-    ax.text(0.2, 77, "trip limit")
-    ax.set_ylim(-5, 92)
-    _axes(ax, "Time", "Pressure")
-
-
-def communications(ax: Axes) -> None:
-    """The three layers that the communications guide merges the OSI model into."""
-    _diagram(ax)
-    for i, name in enumerate(["Physical layer", "Protocol layer", "Application layer"]):
-        y = 0.3 + 0.85 * i
-        color = TEAL if i == 0 else GREY
-        ax.add_patch(plt.Rectangle((0.6, y), 2.8, 0.65, fill=False, edgecolor=color, linewidth=1.6))
-        ax.text(2, y + 0.325, name, ha="center", va="center", fontsize=10)
-
-
-def network_performance(ax: Axes) -> None:
-    """Data offered faster than the link carries: the link delivers its capacity, and the rest waits."""
-    t = np.linspace(0, 10, 500)
-    offered = 30 + 70 / (1 + np.exp(-(t - 5) * 1.3))
-    capacity = 70
-    ax.axhline(capacity, color=GREY, linestyle="--", linewidth=1)
-    ax.plot(t, offered, color=GREY, linewidth=1.2)
-    ax.plot(t, np.minimum(offered, capacity), color=TEAL)
-    ax.text(0.2, capacity + 3, "link capacity")
-    ax.text(9.8, 92, "offered", ha="right")
-    ax.set_ylim(0, 110)
-    _axes(ax, "Time", "Data rate")
-
-
-def engineering_data(ax: Axes) -> None:
-    """Several channels, sampled over the same time."""
-    t = np.linspace(0, 10, 600)
-    channels = [
-        np.sin(2 * np.pi * 0.6 * t) + 0.15 * RNG.standard_normal(t.size),
-        np.clip((t - 2) / 4, 0, 1) + 0.04 * RNG.standard_normal(t.size),
-        np.where((t % 3) < 1.5, 1.0, 0.0),
-    ]
-    for i, y in enumerate(channels):
-        y = (y - y.min()) / (y.max() - y.min())
-        ax.plot(t, y * 0.8 + 1.2 * i, color=TEAL if i == 0 else GREY, linewidth=1.2)
-    _axes(ax, "Time", "Channels")
-
-
-def bench_bringup(ax: Axes) -> None:
-    """The DMM reads 12 V until its leads move from the 12 V output to the 5 V rail."""
-    t = np.linspace(0, 10, 500)
-    v = np.where(t < 6, 12.0, 5.0) + RNG.normal(0, 0.05, t.size)
-    ax.axhline(5, color=GREY, linestyle="--", linewidth=1)
-    ax.plot(t, v, color=TEAL)
-    ax.text(0.2, 5.5, "5 V rail")
-    ax.set_ylim(0, 14)
-    _axes(ax, "Time", "DMM voltage")
-
-
-def leak_check(ax: Axes) -> None:
-    """Each vessel's pressure drop: passing units creep up toward the limit before any fails."""
-    units = np.arange(1, 61)
-    drop = 0.3 + 0.012 * np.clip(units - 25, 0, None) + RNG.normal(0, 0.04, units.size)
-    ax.axhline(1.0, color=GREY, linestyle="--", linewidth=1)
-    ax.plot(units, drop, color=TEAL, marker="o", markersize=3, linewidth=1)
-    ax.text(1, 1.04, "limit")
-    ax.set_ylim(0, 1.2)
-    _axes(ax, "Vessel", "Pressure drop")
-
-
-THUMBNAILS: dict[str, Callable[[Axes], None]] = {
-    "frequency-domain": frequency_domain,
-    "statistical-analysis": statistical_analysis,
-    "sensors-and-instrumentation": sensors_and_instrumentation,
-    "measurement-quality": measurement_quality,
-    "test-design": test_design,
-    "control": control,
-    "distributed-control": distributed_control,
-    "alarms": alarms,
-    "safety": safety,
-    "communications": communications,
-    "network-performance": network_performance,
-    "engineering-data": engineering_data,
-    "bench-bringup": bench_bringup,
-    "leak-check": leak_check,
+# name: (drawing, whether the panel has its dashed grid, scale of a drawing made on a 640 x 400 panel)
+THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
+    "introduction-to-measurement": (introduction_to_measurement, True, 1.0),
+    "alarms": (alarms, True, 1.0),
+    "can-bus": (can_bus, True, 1.0),
+    "frequency-domain": (frequency_domain, True, 1.0),
+    "measurement-quality": (measurement_quality, True, 1.0),
+    "network-performance": (network_performance, True, 1.0),
+    "pid-control": (pid_control, True, 1.0),
+    "time-series-data": (time_series_data, False, 1.0),
+    "data-provenance": (data_provenance, False, 1.0),
+    "distributed-control": (distributed_control, False, 1.0),
+    "engineering-data": (engineering_data, False, 1.0),
+    "systems-engineering": (systems_engineering, False, 1.0),
+    "communications": (communications, False, 1.0),
+    "introduction-to-control": (introduction_to_control, False, 1.0),
+    "opc-ua": (opc_ua, False, 1.0),
+    "flight-sdr": (flight_sdr, False, 1.0),
+    "sigmf-stream": (sigmf_stream, False, 1.0),
+    "rf-radio": (rf_radio, False, 1.0),
+    "sensors-and-instrumentation": (sensors_and_instrumentation, True, 1.25),
+    "test-design": (test_design, True, 1.25),
+    "safety": (safety, True, 1.25),
+    "control": (control, True, 1.25),
+    "statistical-analysis": (statistical_analysis, True, 1.25),
 }
 
 
 def main() -> None:
     """Draw every thumbnail."""
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, draw in THUMBNAILS.items():
-        fig, ax = plt.subplots(figsize=(4, 3))
-        fig.patch.set_alpha(0)
-        draw(ax)
-        fig.tight_layout()
-        fig.savefig(OUT / f"{name}.svg", transparent=True, metadata={"Date": None})
-        plt.close(fig)
+    for name, (draw, grid, scale) in THUMBNAILS.items():
+        svg = Svg(grid=grid, scale=scale)
+        draw(svg)
+        (OUT / f"{name}.svg").write_text(svg.render(), encoding="utf-8")
 
 
 if __name__ == "__main__":
