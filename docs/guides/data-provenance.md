@@ -42,15 +42,15 @@ import pandas as pd
 
 recording = (
     "timestamp,temperature\n"
-    "2026-01-01T00:00:00Z,21.0\n"
-    "2026-01-01T00:00:01Z,21.1\n"
-    "2026-01-01T00:00:02Z,21.1\n"
+    "2026-01-01T12:00:00Z,21.0\n"
+    "2026-01-01T12:00:01Z,21.1\n"
+    "2026-01-01T12:00:02Z,21.1\n"
 ).encode()
 
 manifest = {
     "file": "oven-0042-soak.csv",
     "sha256": hashlib.sha256(recording).hexdigest(),
-    "recorded_at": datetime(2026, 1, 1, tzinfo=timezone.utc).isoformat(),
+    "recorded_at": datetime(2026, 1, 1, 12, tzinfo=timezone.utc).isoformat(),
     "unit_under_test": {"serial": "0042", "type": "oven"},
     "source": {
         "channel": "temperature",
@@ -85,7 +85,7 @@ from datetime import datetime, timedelta, timezone
 from nominal.core import ChannelDataType, NominalClient
 
 client = NominalClient.from_profile("default")
-start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+start = datetime(2026, 1, 1, 12, tzinfo=timezone.utc)
 
 dataset = client.create_dataset(
     "Oven 0042 soak",
