@@ -13,13 +13,13 @@ kernelspec:
 {.lead}
 OPC UA is a standard for reading data from industrial systems by name. This page covers how a client finds a value, the two ways to get it, and how to send it to Nominal.
 
-{download}`Download this page as a notebook <opc-ua.md>` to run its code in JupyterLab. [Running the notebooks](notebooks/running.md) explains how to set it up.
+{download}`Download this page as a notebook <opc-ua.md>` to run its code in JupyterLab. [Running the notebooks](notebooks/running.md) explains how to set it up. To open the downloaded guide as an ordinary notebook, run `jupytext --from md:myst --to ipynb opc-ua.md` and open `opc-ua.ipynb`.
 
 ## How OPC UA works
 
 OPC UA is "a platform independent service-oriented architecture" that integrates all the functionality of the individual OPC Classic specifications into one extensible framework.[^opc-page] It models data with its meaning, such as units and relationships, and supports both client-server requests and publish-subscribe.[^opc-page]
 
-A server holds its data in an address space, which represents data hierarchically, like files and folders.[^opc-page] A node is a "fundamental component of an AddressSpace".[^opc-part1] A client gets a node by its node ID, such as `i=85` in asyncua's example, and reads its value.[^asyncua]
+A server holds its data in an address space, which represents data hierarchically, like files and folders.[^opc-page] A node is a "fundamental component of an AddressSpace".[^opc-part1] Each node has a node ID. A client can also follow a browse path from the root, such as `/Objects/2:Furnace/2:Temperature`, to find a variable and read its value.[^instro]
 
 ## Polling and subscriptions
 
@@ -70,46 +70,86 @@ The changed values describe the same temperature as the polled ones with far few
 
 ## In Nominal
 
-Nominal's channels hold timestamped values, so each value you read becomes a point. This code reads a node with the asyncua library and streams it, polling once a second:[^asyncua]
+Nominal's channels hold timestamped values. To poll a furnace temperature, install the OPC UA client and Nominal SDK in the environment where you will run the example.
+
+```bash
+python -m pip install instro-opcua nominal
+```
+
+Start your OPC UA server or simulator and enable a readable scalar Double variable for temperature. The example assumes a local endpoint allowing anonymous access, with a `Furnace` object under `Objects` and a `Temperature` variable beneath it, both in namespace 2. Substitute your server's endpoint and browse path. For an authenticated endpoint, use the connection settings in the [instro client guide](https://instro.nominal.io/library/protocols/opcua/).
+
+Configure the `default` Nominal profile and replace `<dataset RID>` with a dataset you can write to. Run the following code and interrupt it to disconnect and close the write stream.
 
 ```python
-import asyncio
 from datetime import datetime, timezone
+from time import sleep
 
-from asyncua import Client
+from instro.opcua import OpcUaClient
 from nominal.core import NominalClient
 
 client = NominalClient.from_profile("default")
 dataset = client.get_dataset("<dataset RID>")
 
-
-async def main():
-    async with Client(url="opc.tcp://localhost:4840/freeopcua/server/") as opc:
-        node = opc.get_node("ns=2;s=Furnace.Temperature")  # your node's ID
-        with dataset.get_write_stream() as stream:
-            while True:
-                value = await node.read_value()
-                now = datetime.now(timezone.utc)  # when the computer read the value
-                stream.enqueue("furnace.temperature", now, float(value))
-                await asyncio.sleep(1.0)
-
-
-asyncio.run(main())
+with OpcUaClient.connect("opc.tcp://127.0.0.1:4840") as opc:
+    node = opc.get_node("/Objects/2:Furnace/2:Temperature")
+    with dataset.get_write_stream() as stream:
+        while True:
+            sample = node.value
+            read_time = datetime.now(timezone.utc)
+            if sample.status.is_good and isinstance(sample.value, float):
+                stream.enqueue("furnace.temperature", read_time, sample.value)
+            sleep(1.0)
 ```
 
-`get_write_stream` sends the values in batches.[^nominal-client] The timestamp is the time of the read, not of the measurement, so it can lag the real change by up to the polling period. [What the link means for your data](communications.md#what-the-link-means-for-your-data) explains why that matters.
+Each read returns a sample with a payload, quality status, and timestamps.[^instro] The loop sends good floating-point values, skips missing or unexpected payloads, and waits one second between reads. `get_write_stream` sends the values in batches.[^nominal-client] The channel timestamp records when the computer finished the read. A change between polls can therefore appear about one polling interval late. [What the link means for your data](communications.md#what-the-link-means-for-your-data) explains why that matters.
+
+### Publish temperature changes with a subscription
+
+Save the following configuration as `furnace.json` in your working directory. It requests a temperature sample every 100 ms and delivery of change notifications every 500 ms. Setting `poll_interval_ms` to `null` disables fallback polling.
+
+```json
+{
+  "connection": {"endpoint_url": "opc.tcp://127.0.0.1:4840"},
+  "nodes": {"temperature": "/Objects/2:Furnace/2:Temperature"},
+  "sampling": {
+    "kind": "subscription",
+    "sampling_interval_ms": 100,
+    "publishing_interval_ms": 500,
+    "poll_interval_ms": null
+  }
+}
+```
+
+Replace `<dataset RID>` with the same dataset RID as above. Opening the device starts the subscription. For the next ten seconds, change the temperature on the server to see new values arrive in Nominal.
+
+```python
+from time import sleep
+
+from instro.lib import NominalCorePublisher
+from instro.opcua import OpcUaDevice
+
+publisher = NominalCorePublisher("<dataset RID>", profile="default")
+device = OpcUaDevice("furnace", "furnace.json", publishers=[publisher])
+try:
+    device.open()
+    sleep(10)
+finally:
+    device.close()
+```
+
+The device automatically publishes good temperature samples under the device name and browse path. It uses the source timestamp when available, then the server timestamp, and finally the local clock. Closing the device drains the subscription, closes the publisher's write stream, and disconnects from the server.
 
 ## Further reading
 
 - [Communications](communications.md), on the other links a test system uses, and how to check what each does to your data.
 - OPC Foundation, [Unified Architecture](https://opcfoundation.org/about/opc-technologies/opc-ua/).
 - OPC Foundation, [OPC 10000-4: Services](https://reference.opcfoundation.org/specs/OPC-10000-4/1), the full definitions of subscriptions and monitored items.
-- opcua-asyncio, [the asyncua library](https://github.com/FreeOpcUa/opcua-asyncio).
+- Nominal, [OPC UA client guide](https://instro.nominal.io/library/protocols/opcua/), including subscriptions and secure connections.
 
 ## References
 
 [^opc-page]: OPC Foundation, ["Unified Architecture"](https://opcfoundation.org/about/opc-technologies/opc-ua/). Retrieved 2026-11-30.
 [^opc-part1]: OPC Foundation, ["OPC 10000-1: Overview and Concepts"](https://reference.opcfoundation.org/specs/OPC-10000-1/1), the definitions of Node, Subscription and MonitoredItem. Retrieved 2026-11-30.
 [^opc-part4]: OPC Foundation, ["OPC 10000-4: Services"](https://reference.opcfoundation.org/specs/OPC-10000-4/1), sections 5.13.1.2 and 5.14.1.1. Retrieved 2026-11-30.
-[^asyncua]: opcua-asyncio, [README](https://github.com/FreeOpcUa/opcua-asyncio), the `Client` example: `get_node` and `read_value`. Retrieved 2026-11-30.
+[^instro]: Nominal, [OPC UA API reference](https://github.com/nominal-io/instro/blob/main/docs/ref/protocols/opcua.md), on browse paths, attribute values and quality.
 [^nominal-client]: Nominal, `Dataset.get_write_stream` in the [nominal](https://pypi.org/project/nominal/) Python client, version 1.186.0. Retrieved 2026-11-30.
