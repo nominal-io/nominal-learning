@@ -103,6 +103,42 @@ with OpcUaClient.connect("opc.tcp://127.0.0.1:4840") as opc:
 
 Each read returns a sample with a payload, quality status, and timestamps.[^instro] The loop sends good floating-point values, skips missing or unexpected payloads, and waits one second between reads. `get_write_stream` sends the values in batches.[^nominal-client] The channel timestamp records when the computer finished the read. A change between polls can therefore appear about one polling interval late. [What the link means for your data](communications.md#what-the-link-means-for-your-data) explains why that matters.
 
+### Publish temperature changes with a subscription
+
+Save the following configuration as `furnace.json` in your working directory. It requests a temperature sample every 100 ms and delivery of change notifications every 500 ms. Setting `poll_interval_ms` to `null` disables fallback polling.
+
+```json
+{
+  "connection": {"endpoint_url": "opc.tcp://127.0.0.1:4840"},
+  "nodes": {"temperature": "/Objects/2:Furnace/2:Temperature"},
+  "sampling": {
+    "kind": "subscription",
+    "sampling_interval_ms": 100,
+    "publishing_interval_ms": 500,
+    "poll_interval_ms": null
+  }
+}
+```
+
+Replace `<dataset RID>` with the same dataset RID as above. Opening the device starts the subscription. For the next ten seconds, change the temperature on the server to see new values arrive in Nominal.
+
+```python
+from time import sleep
+
+from instro.lib import NominalCorePublisher
+from instro.opcua import OpcUaDevice
+
+publisher = NominalCorePublisher("<dataset RID>", profile="default")
+device = OpcUaDevice("furnace", "furnace.json", publishers=[publisher])
+try:
+    device.open()
+    sleep(10)
+finally:
+    device.close()
+```
+
+The device automatically publishes good temperature samples under the device name and browse path. It uses the source timestamp when available, then the server timestamp, and finally the local clock. Closing the device drains the subscription, closes the publisher's write stream, and disconnects from the server.
+
 ## Further reading
 
 - [Communications](communications.md), on the other links a test system uses, and how to check what each does to your data.
