@@ -155,6 +155,7 @@ guides/distributed-control
 guides/alarms
 guides/safety
 guides/control
+guides/control-and-automation/what-is-a-plc
 ```
 
 ```{toctree}

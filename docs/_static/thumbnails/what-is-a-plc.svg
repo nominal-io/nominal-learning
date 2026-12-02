@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="t">
+  <title id="t">A PLC processor with digital input and output modules</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0e1626"/><stop offset="1" stop-color="#070b14"/></linearGradient>
+    <g id="terminal"><rect x="-13" y="-16" width="26" height="33" fill="#344554" stroke="#8098a5" stroke-width="2"/>
+      <circle r="7" fill="#182e3c" stroke="#96a8b1" stroke-width="2"/><path d="m-4 3 8-6" stroke="#96a8b1" stroke-width="2"/></g>
+    <g id="vents" stroke="#485763" stroke-width="4"><path d="M0 0h20m6 0h20m6 0h20"/></g>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect x="5" y="5" width="790" height="490" rx="14" fill="none" stroke="#1c2740" stroke-width="2"/>
+  <g stroke-linejoin="round">
+    <path d="M55 212H745V272H55Z" fill="#3e4a59" stroke="#9ba6ad" stroke-width="3"/>
+    <path d="M55 224h690m-690 37h690" fill="none" stroke="#1e2938" stroke-width="5"/>
+    <rect x="109" y="101" width="232" height="282" rx="9" fill="#d7dfe4" stroke="#788995" stroke-width="3"/>
+    <rect x="347" y="101" width="168" height="282" rx="9" fill="#c5cbd8" stroke="#788995" stroke-width="3"/>
+    <rect x="521" y="101" width="168" height="282" rx="9" fill="#c5cbd8" stroke="#788995" stroke-width="3"/>
+    <path d="M124 135h202v164H124Z" fill="#253e4b"/>
+    <path d="M360 135h142v164H360zm174 0h142v164H534Z" fill="#324d56"/>
+    <path d="M124 135h202m34 0h142m32 0h142" stroke="#12e6ff" stroke-width="7"/>
+    <g fill="#f2f5fb" font-family="Geist, system-ui, sans-serif" font-weight="650" font-size="28">
+      <text x="145" y="188">CPU</text><text x="378" y="188">DI</text><text x="552" y="188">DO</text>
+    </g>
+    <g fill="#4cff5c"><circle cx="153" cy="232" r="7"/><circle cx="388" cy="236" r="8"/>
+      <circle cx="415" cy="236" r="8"/><circle cx="562" cy="236" r="8"/></g>
+    <g fill="#70838c"><circle cx="442" cy="236" r="8"/><circle cx="469" cy="236" r="8"/>
+      <circle cx="589" cy="236" r="8"/><circle cx="616" cy="236" r="8"/><circle cx="643" cy="236" r="8"/></g>
+    <path d="M147 319h56v34h-56Zm8 5h40v18h-7v6h-26v-6h-7Z" fill="#263e49" fill-rule="evenodd" stroke="#7a8c96" stroke-width="2"/>
+    <use href="#vents" x="240" y="330"/><use href="#vents" x="240" y="340"/>
+    <use href="#terminal" x="383" y="339"/><use href="#terminal" x="414" y="339"/>
+    <use href="#terminal" x="445" y="339"/><use href="#terminal" x="476" y="339"/>
+    <use href="#terminal" x="557" y="339"/><use href="#terminal" x="588" y="339"/>
+    <use href="#terminal" x="619" y="339"/><use href="#terminal" x="650" y="339"/>
+  </g>
+</svg>

@@ -50,6 +50,21 @@ workspace, so the build runs it only when `LEARNING_RUN_NOTEBOOKS=1` is set, and
 with its code and no outputs. Keep a guide's code cells free of Nominal connections, so it always runs;
 show Nominal code there as a plain `python` block.
 
+## Structured Text highlighting
+
+The PLC guide reads its Structured Text example from a generated HTML file. After editing
+`tray-indicator.st`, regenerate the HTML from the repository root. This uses Highlight.js and
+the [Structured Text grammar](https://github.com/highlightjs/highlightjs-structured-text) (both
+BSD-3-Clause). Node.js and npm are only needed to regenerate the HTML, not to build the docs.
+
+```sh
+deps="$(mktemp -d)"
+npm install --prefix "$deps" --ignore-scripts --no-save --no-package-lock \
+  highlight.js@11.12.0 highlightjs-structured-text@1.7.11
+example=docs/guides/control-and-automation/plc-examples/tray-indicator
+NODE_PATH="$deps/node_modules" node gen/highlight_structured_text.cjs "$example.st" > "$example.html"
+```
+
 ## Sample data
 
 `learning.data` holds sample datasets, grouped by domain (`aero`, `med`, `rf`). It has no

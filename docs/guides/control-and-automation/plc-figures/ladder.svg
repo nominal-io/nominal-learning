@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 125" width="620" height="125" role="img" aria-labelledby="t d">
+  <title id="t">The tray indicator in ladder logic</title>
+  <desc id="d">Two normally open contacts, LeftPart and RightPart, are in series with an ordinary coil named FullLamp.</desc>
+  <style>
+    svg { --ink: #333333; --surface: #f5f5f5; --frame: #dedede; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink: #dedede; --surface: #1e2433; --frame: #424b60; }
+    }
+    .panel { fill: var(--surface); stroke: var(--frame); }
+    .rung { fill: none; stroke: var(--ink); }
+    .label { fill: var(--ink); }
+  </style>
+  <rect class="panel" x="1" y="1" width="618" height="123"/>
+  <g class="rung" stroke-width="3">
+    <path d="M34 20V105 M586 20V105"/>
+    <path d="M34 77H122 M138 77H275 M291 77H459 M499 77H586"/>
+    <path d="M122 60V94 M138 60V94 M275 60V94 M291 60V94"/>
+    <path d="M471 57Q449 77 471 97 M487 57Q509 77 487 97"/>
+  </g>
+  <!-- JetBrains Mono SemiBold outlines keep the labels independent of external fonts. -->
+  <g class="label" aria-hidden="true">
+    <defs>
+      <path id="glyph-F" d="M88 0V730H530V631H194V413H504V313H196V0Z"/>
+      <path id="glyph-L" d="M126 0V730H234V98H553V0Z"/>
+      <path id="glyph-P" d="M84 0V730H323Q394 730 446.5 703.0Q499 676 527.5 626.5Q556 577 556 510Q556 443 527.0 393.5Q498 344 446.0 317.0Q394 290 323 290H192V0ZM192 386H323Q379 386 412.5 420.0Q446 454 446 510Q446 566 412.5 600.0Q379 634 323 634H192Z"/>
+      <path id="glyph-R" d="M85 0V730H313Q381 730 432.5 703.5Q484 677 512.5 629.0Q541 581 541 516Q541 443 504.0 389.0Q467 335 405 313L551 0H433L297 300H192V0ZM192 396H313Q367 396 399.0 428.0Q431 460 431 514Q431 569 398.5 601.5Q366 634 313 634H192Z"/>
+      <path id="glyph-a" d="M245 -10Q161 -10 111.5 37.5Q62 85 62 162Q62 240 115.0 287.5Q168 335 256 335H408V375Q408 470 301 470Q253 470 224.0 452.0Q195 434 193 402H87Q92 471 149.0 515.5Q206 560 302 560Q404 560 460.0 511.5Q516 463 516 376V0H410V103H409Q402 50 359.0 20.0Q316 -10 245 -10ZM276 79Q337 79 372.5 108.5Q408 138 408 188V259H264Q221 259 195.5 234.0Q170 209 170 170Q170 128 198.0 103.5Q226 79 276 79Z"/>
+      <path id="glyph-e" d="M300 -10Q199 -10 138.0 49.0Q77 108 77 210V340Q77 442 138.0 501.0Q199 560 300 560Q368 560 418.0 533.5Q468 507 495.5 459.0Q523 411 523 347V248H181V203Q181 145 213.0 113.0Q245 81 300 81Q345 81 375.0 97.5Q405 114 411 143H518Q507 73 447.5 31.5Q388 -10 300 -10ZM181 347V324H419V348Q419 409 388.0 442.0Q357 475 300 475Q243 475 212.0 441.5Q181 408 181 347Z"/>
+      <path id="glyph-f" d="M208 0V377H52V475H208V581Q208 650 252.0 690.0Q296 730 372 730H533V634H374Q316 634 316 580V475H533V377H316V0Z"/>
+      <path id="glyph-g" d="M156 -180V-87H311Q356 -87 382.0 -62.0Q408 -37 408 6V47L410 139Q397 90 358.5 63.0Q320 36 263 36Q178 36 129.0 91.0Q80 146 80 242V353Q80 448 129.0 504.0Q178 560 263 560Q320 560 358.0 533.0Q396 506 409 457V550H515V4Q515 -81 460.5 -130.5Q406 -180 312 -180ZM298 127Q349 127 378.5 158.5Q408 190 408 247V347Q408 403 378.5 434.5Q349 466 298 466Q245 466 216.5 436.0Q188 406 188 354V240Q188 187 216.5 157.0Q245 127 298 127Z"/>
+      <path id="glyph-h" d="M84 0V730H192V550L191 445Q199 499 237.5 529.5Q276 560 338 560Q420 560 469.0 507.5Q518 455 518 366V0H410V351Q410 407 381.0 437.5Q352 468 302 468Q251 468 221.5 436.0Q192 404 192 347V0Z"/>
+      <path id="glyph-i" d="M81 0V98H272V452H101V550H380V98H557V0ZM317 645Q282 645 261.0 663.5Q240 682 240 713Q240 745 261.0 763.5Q282 782 317 782Q352 782 373.0 763.5Q394 745 394 713Q394 682 373.0 663.5Q352 645 317 645Z"/>
+      <path id="glyph-l" d="M385 0Q307 0 260.5 45.5Q214 91 214 167V632H29V730H322V169Q322 136 340.0 117.0Q358 98 389 98H555V0Z"/>
+      <path id="glyph-m" d="M53 0V550H145V473H147Q151 512 176.0 536.0Q201 560 239 560Q275 560 300.5 537.5Q326 515 336 477Q342 515 367.0 537.5Q392 560 431 560Q482 560 514.5 520.5Q547 481 547 419V0H449V414Q449 444 435.0 461.5Q421 479 396 479Q371 479 357.5 462.0Q344 445 344 415V0H256V414Q256 444 242.5 461.5Q229 479 204 479Q179 479 165.0 462.0Q151 445 151 415V0Z"/>
+      <path id="glyph-p" d="M84 -180V550H191V446Q202 500 241.5 530.0Q281 560 341 560Q423 560 472.0 503.5Q521 447 521 353V198Q521 103 472.0 46.5Q423 -10 341 -10Q281 -10 241.0 21.5Q201 53 190 108H189L192 -23V-180ZM303 84Q355 84 384.0 111.5Q413 139 413 200V351Q413 411 384.0 438.5Q355 466 303 466Q251 466 221.5 434.5Q192 403 192 346V205Q192 147 221.5 115.5Q251 84 303 84Z"/>
+      <path id="glyph-r" d="M104 0V550H211V442Q219 497 258.0 528.5Q297 560 361 560Q446 560 493.0 507.0Q540 454 540 358V309H432V355Q432 466 323 466Q269 466 240.5 434.5Q212 403 212 343V0Z"/>
+      <path id="glyph-t" d="M355 0Q282 0 239.0 42.0Q196 84 196 156V452H41V550H196V705H304V550H526V452H304V157Q304 131 319.0 114.5Q334 98 360 98H521V0Z"/>
+      <path id="glyph-u" d="M299 -10Q199 -10 140.5 47.5Q82 105 82 204V550H190V205Q190 149 219.0 116.5Q248 84 299 84Q351 84 380.5 116.5Q410 149 410 205V550H518V204Q518 105 458.5 47.5Q399 -10 299 -10Z"/>
+    </defs>
+    <!-- LeftPart -->
+    <g transform="translate(82 45) scale(0.02 -0.02)">
+      <use href="#glyph-L" x="0"/>
+      <use href="#glyph-e" x="600"/>
+      <use href="#glyph-f" x="1200"/>
+      <use href="#glyph-t" x="1800"/>
+      <use href="#glyph-P" x="2400"/>
+      <use href="#glyph-a" x="3000"/>
+      <use href="#glyph-r" x="3600"/>
+      <use href="#glyph-t" x="4200"/>
+    </g>
+    <!-- RightPart -->
+    <g transform="translate(229 45) scale(0.02 -0.02)">
+      <use href="#glyph-R" x="0"/>
+      <use href="#glyph-i" x="600"/>
+      <use href="#glyph-g" x="1200"/>
+      <use href="#glyph-h" x="1800"/>
+      <use href="#glyph-t" x="2400"/>
+      <use href="#glyph-P" x="3000"/>
+      <use href="#glyph-a" x="3600"/>
+      <use href="#glyph-r" x="4200"/>
+      <use href="#glyph-t" x="4800"/>
+    </g>
+    <!-- FullLamp -->
+    <g transform="translate(431 45) scale(0.02 -0.02)">
+      <use href="#glyph-F" x="0"/>
+      <use href="#glyph-u" x="600"/>
+      <use href="#glyph-l" x="1200"/>
+      <use href="#glyph-l" x="1800"/>
+      <use href="#glyph-L" x="2400"/>
+      <use href="#glyph-a" x="3000"/>
+      <use href="#glyph-m" x="3600"/>
+      <use href="#glyph-p" x="4200"/>
+    </g>
+  </g>
+</svg>
