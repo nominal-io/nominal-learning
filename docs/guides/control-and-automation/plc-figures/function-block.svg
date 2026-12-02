@@ -1,23 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200" width="620" height="200" role="img" aria-labelledby="t d">
   <title id="t">TrayIndicator in a function block editor</title>
   <desc id="d">An original illustration of one network: the inputs LeftPart and RightPart connect to the two pins of an AND block. Its result connects to FullLamp.</desc>
+  <style>
+    svg {
+      --surface: #f5f5f5;
+      --frame: #dedede;
+      --bar: #ebebeb;
+      --ink: #333333;
+      --wire: #646970;
+      --grid: #a3a3a3;
+      --block: #d3f2e7;
+      --block-edge: #087258;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --surface: #1e2433;
+        --frame: #424b60;
+        --bar: #262e40;
+        --ink: #eeeeee;
+        --wire: #a7afbd;
+        --grid: #949aa7;
+        --block: #153d35;
+        --block-edge: #52d9b1;
+      }
+    }
+    .panel { fill: var(--surface); stroke: var(--frame); }
+    .title-bar { fill: var(--bar); stroke: var(--frame); }
+    .dot { fill: var(--grid); opacity: 0.35; }
+    .heading { fill: var(--ink); font: 600 19px Geist, system-ui, sans-serif; }
+    .wire { fill: none; stroke: var(--wire); }
+    .block { fill: var(--block); stroke: var(--block-edge); }
+    .label { fill: var(--ink); font: 24px "JetBrains Mono", ui-monospace, monospace; }
+  </style>
   <defs>
     <pattern id="dots" x="5" y="5" width="14" height="14" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="1" fill="#ccdadf"/>
+      <circle class="dot" cx="1" cy="1" r="1"/>
     </pattern>
   </defs>
-  <rect x="1" y="1" width="618" height="198" rx="9" fill="#f6f9fa" stroke="#bbccd1"/>
-  <path d="M10 1H610Q619 1 619 10V40H1V10Q1 1 10 1Z" fill="#214452"/>
-  <g fill="#fff" font-family="system-ui, sans-serif" font-size="17" font-weight="600">
+  <rect class="panel" x="1" y="1" width="618" height="198"/>
+  <rect class="title-bar" x="1" y="1" width="618" height="39"/>
+  <g class="heading">
     <text x="18" y="27">TrayIndicator</text>
-    <text x="598" y="27" text-anchor="end" font-size="13">FBD</text>
+    <text x="598" y="27" text-anchor="end" style="font-size: 16px; letter-spacing: 0.1em;">FBD</text>
   </g>
   <rect x="19" y="50" width="582" height="138" fill="url(#dots)"/>
-  <g stroke="#316879" stroke-width="3" fill="none">
+  <g class="wire" stroke-width="2.5">
     <path d="M170 92H260 M170 151H260 M358 121H423"/>
   </g>
-  <rect x="260" y="73" width="98" height="97" rx="4" fill="#dfefe9" stroke="#377565" stroke-width="2.5"/>
-  <g fill="#153847" font-family="ui-monospace, monospace" font-size="20">
+  <rect class="block" x="260" y="73" width="98" height="97" stroke-width="2"/>
+  <g class="label">
     <text x="158" y="99" text-anchor="end">LeftPart</text>
     <text x="158" y="158" text-anchor="end">RightPart</text>
     <text x="309" y="128" text-anchor="middle" font-weight="bold">AND</text>

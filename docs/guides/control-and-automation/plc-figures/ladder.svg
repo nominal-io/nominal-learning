@@ -1,14 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 125" width="620" height="125" role="img" aria-labelledby="t d">
   <title id="t">The tray indicator in ladder logic</title>
   <desc id="d">Two normally open contacts, LeftPart and RightPart, are in series with an ordinary coil named FullLamp.</desc>
-  <rect x="1" y="1" width="618" height="123" rx="9" fill="#f6f9fa" stroke="#bbccd1"/>
-  <g stroke="#245465" stroke-width="3.5" fill="none">
+  <style>
+    svg { --ink: #333333; --surface: #f5f5f5; --frame: #dedede; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink: #dedede; --surface: #1e2433; --frame: #424b60; }
+    }
+    .panel { fill: var(--surface); stroke: var(--frame); }
+    .rung { fill: none; stroke: var(--ink); }
+    .label { fill: var(--ink); font: 24px "JetBrains Mono", ui-monospace, monospace; text-anchor: middle; }
+  </style>
+  <rect class="panel" x="1" y="1" width="618" height="123"/>
+  <g class="rung" stroke-width="3">
     <path d="M34 20V105 M586 20V105"/>
     <path d="M34 77H122 M138 77H275 M291 77H459 M499 77H586"/>
     <path d="M122 60V94 M138 60V94 M275 60V94 M291 60V94"/>
     <path d="M471 57Q449 77 471 97 M487 57Q509 77 487 97"/>
   </g>
-  <g fill="#153847" font-family="ui-monospace, monospace" font-size="20" text-anchor="middle">
+  <g class="label">
     <text x="130" y="45">LeftPart</text>
     <text x="283" y="45">RightPart</text>
     <text x="479" y="45">FullLamp</text>
