@@ -108,3 +108,13 @@ html_theme_options = theme_options(
         {"title": "Reference", "url": "reference/glossary"},
     ],
 )
+
+
+def _plc_exhibits(app, pagename, _templatename, _context, _doctree):
+    if pagename == "guides/control-and-automation/what-is-a-plc":
+        app.add_css_file("plc-exhibits.css")
+        app.add_js_file("plc-exhibits.js", type="module")
+
+
+def setup(app):
+    app.connect("html-page-context", _plc_exhibits)

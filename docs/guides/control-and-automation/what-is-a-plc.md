@@ -83,7 +83,11 @@ Switch PLC families and the lamp rule still makes sense. You'll have to set up t
 
 ### The tray rule in three languages
 
-**Structured Text (ST).** Look at `LeftPart AT %IX0.0`. The `AT` ties the name to an I/O address. `%IX` means an input bit and `%QX` an output bit. Use addresses that match your controller's I/O configuration.[^addresses]
+#### Structured Text (ST)
+
+In Structured Text you write declarations and statements. Look at `LeftPart AT %IX0.0 : BOOL` inside `VAR`. It gives the input bit a name and declares it as `BOOL`, a value that can be `TRUE` or `FALSE`. The `AT` ties the name to an I/O address: `%IX` marks an input bit and `%QX` an output bit. Use addresses that match your controller's I/O configuration.[^addresses][^st]
+
+On each scan, `IF` tests the expression `LeftPart AND RightPart`. The operator `:=` writes the value on its right to the variable on its left. One branch writes `TRUE` to `FullLamp`; the other writes `FALSE`. The lamp command depends on the readings for this scan, not on its previous value.[^st]
 
 ```{raw} html
 :file: plc-examples/tray-indicator.html
@@ -91,21 +95,47 @@ Switch PLC families and the lamp rule still makes sense. You'll have to set up t
 
 To command the lamp on when *either* pocket holds a part, change `AND` to `OR`. The wiring stays the same.
 
-**Ladder Diagram (LD).** Start at the left end of the horizontal line, or *rung*. Each pair of bars is a contact that passes a true value only if its input is true. The two contacts are in series, so the coil on the right sets `FullLamp` to true only if both inputs are true.[^graphics]
+#### Ladder Diagram (LD)
 
+A ladder rung looks like a relay circuit. Read it from left to right. Each pair of bars is a contact that tests a Boolean variable. The contacts for `LeftPart` and `RightPart` are in series, so both must pass for the rung to be true. The coil on the right writes the rung's result to `FullLamp`.[^graphics]
+
+An editor such as CODESYS highlights the rung using values from the running PLC. That *power flow* is a view of the logic, not a measurement of current through the lamp.[^ladder-monitor] The exhibit slows down one pass through a single rung using inputs you set yourself.
+
+**Try it:** Press **LeftPart** to turn it on, leave **RightPart** off, then select **Cycle** to trace the rung from left to right. The highlight stops at the open contact. Turn **RightPart** on and run another cycle to see the coil go true. Select **Add contact** to put another condition in series.
+
+```{raw} html
+<div class="plc-lab" data-plc-exhibit="ladder" hidden></div>
+```
+
+:::{div} plc-fallback
 ```{image} plc-figures/ladder.svg
 :width: 540px
 :align: center
 :alt: One ladder rung with LeftPart and RightPart contacts in series driving the FullLamp coil.
 ```
+:::
 
-**Function Block Diagram (FBD).** Follow the two lines into the `AND` block. Each line carries one sensor value. The line coming out carries the result to `FullLamp`: true only if both inputs are true.[^graphics]
+#### Function Block Diagram (FBD)
 
+In a Function Block Diagram, you connect output pins to input pins. Each pin has a data type. Here the two `AND` inputs take `BOOL` values from the sensors, and the output sends a `BOOL` result to `FullLamp`. A numeric pin could instead carry a measurement into a comparison.[^graphics][^fbd-order]
+
+Logix Designer uses those connections to work out execution order: a block produces a value before another block uses it. Moving a block doesn't change that dependency; rewiring it can.[^fbd-order] This exhibit uses only Boolean logic and evaluates it on demand instead of showing live values from a PLC.
+
+In a network-based editor like TwinCAT, you lay out blocks in numbered rows called networks. Here you can place blocks anywhere on the canvas.[^graphics]
+
+**Try it:** Make either sensor turn on the lamp. Choose **OR** in the **Node** menu and select **Add node**. Drag each sensor's **OUT** to one of the new block's inputs, **A** and **B**, or select the pins in the same order. Connect the **OR** block's **OUT** to **A** on `FullLamp` to replace its old connection. Check just one sensor and select **Cycle** to see the lamp command go true.
+
+```{raw} html
+<div class="plc-lab" data-plc-exhibit="fbd" hidden></div>
+```
+
+:::{div} plc-fallback
 ```{image} plc-figures/function-block.svg
 :width: 540px
 :align: center
 :alt: Illustrated function block editor with LeftPart and RightPart connected to an AND block whose output is FullLamp.
 ```
+:::
 
 ## References
 
@@ -113,7 +143,10 @@ To command the lamp on when *either* pocket holds a part, change `AND` to `OR`. 
 [^bus]: ABB, [I/O bus: Bus cycle task](https://help.plc.abb.com/buscycle_task_general.html), on when a task reads and writes buffered data and when the hardware exchanges it.
 [^iec]: International Electrotechnical Commission, [IEC 61131-3:2025, *Programmable controllers – Part 3: Programming languages*](https://webstore.iec.ch/en/publication/68533).
 [^addresses]: CODESYS, [Addresses](https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_operands_addresses.html), on input and output bit addresses.
+[^st]: Beckhoff, [Declaring variables](https://infosys.beckhoff.com/content/1033/tc3_plc_intro/2526557579.html) and [Structured Text (ST)](https://infosys.beckhoff.com/content/1033/tcplccontrol/925248523.html), on declarations, Boolean expressions and assignments.
 [^graphics]: Beckhoff, [FBD/LD/IL](https://infosys.beckhoff.com/content/1033/tc3_plc_intro/2526631051.html), on signal flow in function block and ladder diagrams.
+[^ladder-monitor]: CODESYS, [Monitoring](https://content.helpme-codesys.com/en/CODESYS%20LD%20FBD/_cds_using_monitoring_in_pous.html), on displaying live ladder values.
+[^fbd-order]: Rockwell Automation, [*Logix 5000 Controllers Function Block Diagram*](https://literature.rockwellautomation.com/idc/groups/literature/documents/pm/1756-pm009_-en-p.pdf#page=13), on typed connections and block execution order.
 [^s7]: Siemens, [*S7-1200 Programmable Controller System Manual*](https://cache.industry.siemens.com/dl/files/302/109977302/att_1307432/v1/s71200_system_manual_en-US.pdf), on memory, cyclic program execution, hardware configuration and S7-1200 signal modules.
 [^io]: AutomationDirect, [Sinking and Sourcing Concepts](https://library.automationdirect.com/sinking-sourcing-concepts/), on field wiring and power supplies.
 [^cx]: Beckhoff, [CX1020 and CX1030 System Overview](https://infosys.beckhoff.com/content/1033/cx1020_cx1030_hw/1489416715.html) and [CX1020 Technical Data](https://infosys.beckhoff.com/content/1033/cx1020_cx1030_hw/1489419659.html).
