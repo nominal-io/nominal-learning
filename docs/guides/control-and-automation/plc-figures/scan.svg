@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 258" width="380" height="258" role="img" aria-labelledby="t d">
+  <title id="t">The PLC scan</title>
+  <desc id="d">Read inputs, run the program, update outputs and repeat.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5"
+      markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1 8 5 1 9" fill="none" stroke="#59808e" stroke-width="1.7"/>
+    </marker>
+  </defs>
+  <style>
+    .step { fill: #e9f3f5; stroke: #426776; stroke-width: 2; }
+    .label { fill: #123444; font: 600 18px system-ui, sans-serif; text-anchor: middle; }
+    .return-pulse { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .step { animation: scan 4.8s linear infinite; }
+      .run { animation-delay: 1.6s; }
+      .write { animation-delay: 3.2s; }
+      .return-pulse { animation: return 4.8s linear infinite; }
+      @keyframes return {
+        0%, 87% { opacity: 0; stroke-dashoffset: 7; }
+        88% { opacity: 1; stroke-dashoffset: 7; }
+        99% { opacity: 1; stroke-dashoffset: -100; }
+        100% { opacity: 0; stroke-dashoffset: -100; }
+      }
+      @keyframes scan {
+        0%, 27% { fill: #a4e5d6; stroke: #066954; stroke-width: 4; }
+        33.33%, 100% { fill: #e9f3f5; stroke: #426776; stroke-width: 2; }
+      }
+    }
+  </style>
+  <rect width="380" height="258" rx="12" fill="#f6f9fa"/>
+  <g fill="none" stroke="#59808e" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M165 68V99"/>
+    <path d="M165 150V181"/>
+    <path d="M266 211H308Q321 211 321 198V60Q321 47 308 47H272"/>
+  </g>
+  <path class="return-pulse" d="M266 211H308Q321 211 321 198V60Q321 47 308 47H272"
+    fill="none" stroke="#066954" stroke-width="4" stroke-linecap="round"
+    pathLength="100" stroke-dasharray="7 105"/>
+  <g>
+    <rect class="step read" x="64" y="24" width="202" height="46" rx="8"/>
+    <rect class="step run" x="64" y="106" width="202" height="46" rx="8"/>
+    <rect class="step write" x="64" y="188" width="202" height="46" rx="8"/>
+  </g>
+  <g class="label">
+    <text x="165" y="53">Read inputs</text>
+    <text x="165" y="135">Run program</text>
+    <text x="165" y="217">Update outputs</text>
+  </g>
+</svg>

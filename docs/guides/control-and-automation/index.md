@@ -67,4 +67,14 @@ Protecting people and protecting equipment, what sets a safety function apart fr
 
 Setpoints, open and closed loops, PID, and how a measurement responds to a change in its command.
 :::
+
+:::{grid-item-card} What is a PLC?
+:link: /guides/control-and-automation/what-is-a-plc
+:link-type: doc
+:img-top: /_static/thumbnails/what-is-a-plc.svg
+:img-alt: A PLC processor and two digital I/O modules on a mounting rail
+:class-card: category-card
+
+How a PLC reads two sensors and switches a lamp, with the same rule written three ways.
+:::
 ::::
