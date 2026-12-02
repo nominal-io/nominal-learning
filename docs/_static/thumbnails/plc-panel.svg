@@ -1,18 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
   <title id="title">Simulated lab panel</title>
   <desc id="desc">A voltage display reads 4.98 volts. The run label below reads calibration.</desc>
-  <rect width="800" height="500" fill="#0c1321"/>
-  <rect x="46" y="47" width="708" height="406" rx="24" fill="#1b2a3a" stroke="#536780" stroke-width="5"/>
-  <g fill="#536780">
-    <circle cx="73" cy="75" r="7"/><circle cx="727" cy="75" r="7"/>
-    <circle cx="73" cy="425" r="7"/><circle cx="727" cy="425" r="7"/>
-  </g>
-  <rect x="102" y="89" width="596" height="321" rx="9" fill="#08131b"/>
-  <g font-family="monospace">
-    <text x="140" y="150" font-size="34" fill="#9db0c2">SUPPLY VOLTAGE</text>
-    <text x="135" y="264" font-size="112" fill="#75e6d2">4.98<tspan font-size="62"> V</tspan></text>
-    <path d="M140 306H658" stroke="#405867" stroke-width="3"/>
-    <text x="140" y="369" font-size="29" fill="#9db0c2">RUN</text>
-    <text x="246" y="369" font-size="41" fill="#f2f5fb">calibration</text>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e1626"/>
+      <stop offset="1" stop-color="#070b14"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect x="5" y="5" width="790" height="490" rx="14" fill="none" stroke="#1c2740" stroke-width="2"/>
+  <rect x="52" y="82" width="696" height="154" rx="16" fill="#0f2a33" stroke="#12e6ff" stroke-width="5"/>
+  <rect x="52" y="264" width="696" height="154" rx="16" fill="#161e2e" stroke="#c5cbd8" stroke-width="5"/>
+  <g font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#f2f5fb">
+    <text x="86" y="174" font-size="44" font-weight="500">Supply voltage</text>
+    <text x="714" y="181" font-size="68" font-weight="600" text-anchor="end">4.98 V</text>
+    <text x="86" y="356" font-size="44" font-weight="500">Run label</text>
+    <text x="714" y="356" font-size="52" font-weight="600" text-anchor="end">calibration</text>
   </g>
 </svg>
