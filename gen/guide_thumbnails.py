@@ -200,6 +200,25 @@ def introduction_to_measurement(s: Svg) -> None:
     s.poly(x, 240 - 95 * np.sin((x - 80) / 170 * 2 * np.pi + np.pi / 2), YELLOW, 7)
 
 
+def opc_ua_and_twincat(s: Svg) -> None:
+    """Trace a carton count from the conveyor input to the line display."""
+    stages = (
+        ("Input terminal", "beam blocked", CYAN),
+        ("TwinCAT PLC", "count = 42", YELLOW),
+        ("OPC UA server", "count = 42", YELLOW),
+        ("Line display", "42 cartons", GREEN),
+    )
+    for i, (device, value, color) in enumerate(stages):
+        y = 18 + 132 * i
+        s.rect(56, y, 688, 68, EDGE, "#141e30", 10, 2)
+        s.text(84, y + 46, device, 35, INK, weight=650)
+        s.text(716, y + 45, value, 32, color, "end")
+    for i, protocol in enumerate(("EtherCAT", "ADS", "OPC UA")):
+        y = 86 + 132 * i
+        s.line(104, y + 6, 104, y + 56, INK, 3, arrow=True)
+        s.text(136, y + 42, protocol, 29, INK)
+
+
 def alarms(s: Svg) -> None:
     """A signal rising past its limit, a steady one, and a digital state, with a warning icon."""
     g = _rng("alarms")
@@ -578,6 +597,7 @@ def statistical_analysis(s: Svg) -> None:
 # name: (drawing, whether the panel has its dashed grid, scale of a drawing made on a 640 x 400 panel)
 THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "introduction-to-measurement": (introduction_to_measurement, True, 1.0),
+    "opc-ua-and-twincat": (opc_ua_and_twincat, False, 1.0),
     "alarms": (alarms, True, 1.0),
     "can-bus": (can_bus, True, 1.0),
     "frequency-domain": (frequency_domain, True, 1.0),

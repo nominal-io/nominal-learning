@@ -65,8 +65,6 @@ Moving data between instruments, controllers and systems reliably and at scale.
 ::::{div} guides-cards sp-gallery
 [![The Modbus TCP, EtherNet/IP and PROFINET protocols](/_static/thumbnails/communications.svg)Industrial communications](guides/communications.md)
 
-[![An input module, a TwinCAT controller and a dashboard linked in sequence](/_static/thumbnails/opc-ua-and-twincat.svg)OPC UA, TwinCAT and ADS](guides/opc-ua-and-twincat.md)
-
 [![A green digital square wave on a grid](/_static/thumbnails/can-bus.svg)CAN bus](guides/can-bus.md)
 
 [![A noisy throughput trace](/_static/thumbnails/network-performance.svg)Network performance](guides/network-performance.md)
@@ -165,7 +163,7 @@ guides/control
 
 Overview <guides/communications-and-networking/index>
 guides/communications
-guides/opc-ua-and-twincat
+guides/communications-and-networking/opc-ua-and-twincat
 guides/can-bus
 guides/network-performance
 guides/opc-ua
