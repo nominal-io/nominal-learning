@@ -69,6 +69,8 @@ Moving data between instruments, controllers and systems reliably and at scale.
 
 [![A noisy throughput trace](/_static/thumbnails/network-performance.svg)Network performance](guides/network-performance.md)
 
+[![An OPC UA tree of folders and variables](/_static/thumbnails/opc-ua.svg)Read and write PLC values with OPC UA](guides/opc-ua-plc-first-steps.md)
+
 [![An OPC UA tree of folders and variables](/_static/thumbnails/opc-ua.svg)OPC UA](guides/opc-ua.md)
 
 ::::
@@ -165,6 +167,7 @@ Overview <guides/communications-and-networking/index>
 guides/communications
 guides/can-bus
 guides/network-performance
+guides/opc-ua-plc-first-steps
 guides/opc-ua
 ```
 

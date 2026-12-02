@@ -38,6 +38,16 @@ How CAN nodes share one pair of wires, and how to decode their frames into chann
 Bandwidth, latency and backpressure: how much data a link carries, how long it takes, and what happens when a receiver falls behind.
 :::
 
+:::{grid-item-card} Read and write PLC values with OPC UA
+:link: /guides/opc-ua-plc-first-steps
+:link-type: doc
+:img-top: /_static/thumbnails/opc-ua.svg
+:img-alt: An OPC UA tree of folders and variables
+:class-card: category-card
+
+Browse a simulated controller, read a measurement and verify a target change.
+:::
+
 :::{grid-item-card} OPC UA
 :link: /guides/opc-ua
 :link-type: doc
