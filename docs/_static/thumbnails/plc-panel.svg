@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Simulated lab panel</title>
+  <desc id="desc">A voltage display reads 4.98 volts. The run label below reads calibration.</desc>
+  <rect width="800" height="500" fill="#0c1321"/>
+  <rect x="46" y="47" width="708" height="406" rx="24" fill="#1b2a3a" stroke="#536780" stroke-width="5"/>
+  <g fill="#536780">
+    <circle cx="73" cy="75" r="7"/><circle cx="727" cy="75" r="7"/>
+    <circle cx="73" cy="425" r="7"/><circle cx="727" cy="425" r="7"/>
+  </g>
+  <rect x="102" y="89" width="596" height="321" rx="9" fill="#08131b"/>
+  <g font-family="monospace">
+    <text x="140" y="150" font-size="34" fill="#9db0c2">SUPPLY VOLTAGE</text>
+    <text x="135" y="264" font-size="112" fill="#75e6d2">4.98<tspan font-size="62"> V</tspan></text>
+    <path d="M140 306H658" stroke="#405867" stroke-width="3"/>
+    <text x="140" y="369" font-size="29" fill="#9db0c2">RUN</text>
+    <text x="246" y="369" font-size="41" fill="#f2f5fb">calibration</text>
+  </g>
+</svg>
