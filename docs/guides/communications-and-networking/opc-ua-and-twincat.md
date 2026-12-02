@@ -9,9 +9,21 @@ Suppose a conveyor display reads **42 cartons**. The sensor on the line has only
 
 In TwinCAT's engineering environment, you write the program for the programmable logic controller ({gloss}`PLC`). TwinCAT's runtime executes it on the machine. Here the program adds one to `CartonCount` each time the input changes from off to on. A carton that stops in the beam still counts only once.[^twincat][^counter]
 
-![The input bit travels over EtherCAT to the TwinCAT PLC. The OPC UA server reads the count over ADS, and the display reads it over OPC UA.](/_static/thumbnails/opc-ua-and-twincat.svg)
-
 To show the count, configure the TwinCAT OPC UA Server to expose `CartonCount`. The server reads the variable from the PLC over **ADS** (Automation Device Specification).[^server][^ads] The display acts as an **OPC UA client**: it browses the variables the server exposes, finds the count and subscribes to changes.[^ua] If you unplug the display, the PLC in this example keeps counting.
+
+```{mermaid}
+:name: carton-count-flow
+:caption: EtherCAT carries the input bit to the PLC. The server reads the carton count over ADS, and the display receives the count over OPC UA.
+
+block-beta
+    columns 3
+    INPUT["Input terminal<br>beam blocked"] space PLC["TwinCAT PLC<br>count = 42"]
+    space:3
+    DISPLAY["Line display<br>42 cartons"] space SERVER["OPC UA server<br>42"]
+    INPUT -- "EtherCAT" --> PLC
+    PLC -- "ADS" --> SERVER
+    SERVER -- "OPC UA" --> DISPLAY
+```
 
 ## Which interface do you need?
 
