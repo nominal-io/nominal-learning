@@ -200,25 +200,6 @@ def introduction_to_measurement(s: Svg) -> None:
     s.poly(x, 240 - 95 * np.sin((x - 80) / 170 * 2 * np.pi + np.pi / 2), YELLOW, 7)
 
 
-def opc_ua_and_twincat(s: Svg) -> None:
-    """Trace a carton count from the conveyor input to the line display."""
-    stages = (
-        ("Input terminal", "beam blocked", CYAN),
-        ("TwinCAT PLC", "count = 42", YELLOW),
-        ("OPC UA server", "count = 42", YELLOW),
-        ("Line display", "42 cartons", GREEN),
-    )
-    for i, (device, value, color) in enumerate(stages):
-        y = 18 + 132 * i
-        s.rect(56, y, 688, 68, EDGE, "#141e30", 10, 2)
-        s.text(84, y + 46, device, 35, INK, weight=650)
-        s.text(716, y + 45, value, 32, color, "end")
-    for i, protocol in enumerate(("EtherCAT", "ADS", "OPC UA")):
-        y = 86 + 132 * i
-        s.line(104, y + 6, 104, y + 56, INK, 3, arrow=True)
-        s.text(136, y + 42, protocol, 29, INK)
-
-
 def alarms(s: Svg) -> None:
     """A signal rising past its limit, a steady one, and a digital state, with a warning icon."""
     g = _rng("alarms")
@@ -341,6 +322,22 @@ def distributed_control(s: Svg) -> None:
     _rack(s, 70, 318, 190, 128)
     _rack(s, 316, 318, 190, 128, lights=True)
     _rack(s, 562, 318, 190, 128)
+    _frame(s)
+
+
+def opc_ua_and_twincat(s: Svg) -> None:
+    """A carton on a conveyor, a controller rack, and a display showing the count."""
+    s.rect(72, 177, 138, 108, AMBER, "#54351e", 10, 5)
+    s.path("M122 177V216L141 209L160 216V177", stroke=AMBER, sw=4, extra='stroke-linejoin="round"')
+    s.rect(35, 287, 212, 32, EDGE, "#1b2434", 16, 5)
+    for x in (54, 98, 141, 185, 228):
+        s.circle(x, 303, 5, MUTE)
+    s.line(218, 248, 278, 248, CYAN, 5, arrow=True)
+    _rack(s, 292, 174, 190, 148, lights=True)
+    s.line(482, 248, 543, 248, CYAN, 5, arrow=True)
+    s.rect(557, 174, 208, 148, "#4b5568", "#262d3b", 14, 4)
+    s.rect(573, 190, 176, 116, EDGE, "#0f2a33", 6, 2)
+    s.text(661, 277, "42", 84, INK, "middle", 600)
     _frame(s)
 
 
@@ -597,7 +594,6 @@ def statistical_analysis(s: Svg) -> None:
 # name: (drawing, whether the panel has its dashed grid, scale of a drawing made on a 640 x 400 panel)
 THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "introduction-to-measurement": (introduction_to_measurement, True, 1.0),
-    "opc-ua-and-twincat": (opc_ua_and_twincat, False, 1.0),
     "alarms": (alarms, True, 1.0),
     "can-bus": (can_bus, True, 1.0),
     "frequency-domain": (frequency_domain, True, 1.0),
@@ -612,6 +608,7 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "communications": (communications, False, 1.0),
     "introduction-to-control": (introduction_to_control, False, 1.0),
     "opc-ua": (opc_ua, False, 1.0),
+    "opc-ua-and-twincat": (opc_ua_and_twincat, False, 1.0),
     "flight-sdr": (flight_sdr, False, 1.0),
     "sigmf-stream": (sigmf_stream, False, 1.0),
     "rf-radio": (rf_radio, False, 1.0),
