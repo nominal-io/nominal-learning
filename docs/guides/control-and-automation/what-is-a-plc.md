@@ -11,7 +11,7 @@ The central processing unit (CPU) is the processor. It runs the PLC runtime, the
 
 The controller's electronics need a power supply. Field devices, such as sensors and lamps, also need power. The two can use the same supply if the hardware supports it. An input circuit senses a signal. An output circuit switches power to a load or sends a command to another device. The program sees values, not the current flowing through the wires.[^io][^s7]
 
-At the packing station, each sensor can send a 24 V DC signal to its own digital input. The input circuit interprets the signal as on or off, which the program reads as `TRUE` or `FALSE`. The lamp uses a digital output. When the program sets it to `TRUE`, the output switches the lamp circuit on. An analog input instead turns a range of voltages or currents into numbers. A pressure transmitter can send a 4–20 mA signal, for example, and the program scales the reading to pressure units.[^io][^s7]
+At the packing station, each sensor can send a 24 V DC on/off signal to its own digital input. The lamp uses a digital output. An analog input instead turns a range of voltages or currents into numbers. A pressure transmitter can send a 4–20 mA signal, for example, and the program scales the reading to pressure units.[^io][^s7]
 
 A network port can connect the PLC to a programming computer or an operator screen. The port exchanges messages. It doesn't measure the electrical signals from the sensors.[^s7]
 
@@ -59,7 +59,9 @@ An Allen-Bradley [CompactLogix 5380 controller](https://www.rockwellautomation.c
 
 ## What happens in a scan
 
-One trip around a cyclic PLC program is a *scan*. In this model, the scan is a simple state machine: read inputs, run the program, update outputs, then repeat. When each phase finishes, the runtime moves to the next. These phases describe the runtime. The program can model its own machine states, such as waiting for a tray or marking it complete. A controller can run several tasks or update its physical I/O on a separate schedule.[^plc][^bus]
+At the packing station, the input circuit turns the right sensor's electrical signal into an on/off bit. The configured I/O mapping makes that bit available to the program as `RightPart`. In the other direction, the runtime passes the value of `FullLamp` to the mapped output circuit as a command to switch the lamp.[^io][^s7]
+
+A loop is one way to schedule when the program reads inputs and computes output commands. One trip around the loop is a *scan*. In this model, the scan is a simple state machine: read inputs, run the program, update outputs, then repeat. When each phase finishes, the runtime moves to the next. These phases describe the runtime. The program can model its own machine states, such as waiting for a tray or marking it complete. A controller can run several tasks or update its physical I/O on a separate schedule.[^plc][^bus]
 
 ```{image} plc-figures/scan.svg
 :width: 380px
