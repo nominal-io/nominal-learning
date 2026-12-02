@@ -65,7 +65,9 @@ Suppose a lamp should turn on only when both inputs are true. The PLC reads the 
 
 ## How the program is written
 
-IEC 61131-3 defines text and graphical languages for PLCs. It describes how to express a rule such as “turn on the lamp when both sensors are on.” The controller's engineering software is where you put that rule in a project and connect it to the machine.[^iec][^s7][^twincat][^studio]
+In this cyclic example, the PLC evaluates the lamp rule on every scan, even if neither input changes. It uses the input values read on that pass whether the rule is written in Structured Text, Ladder Diagram or Function Block Diagram.[^plc]
+
+IEC 61131-3 defines those three languages.[^iec] You put the rule in a project and connect it to the machine in the controller's engineering software.[^s7][^twincat][^studio]
 
 ### From editor to controller
 
