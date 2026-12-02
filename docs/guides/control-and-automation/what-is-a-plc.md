@@ -3,25 +3,19 @@
 {.lead}
 A programmable logic controller (PLC) is an industrial computer that runs a machine. Its inputs tell it what's happening at the machine. Its program decides which outputs to turn on or off, or what value to set.[^plc]
 
-At a packing station, a tray holds two parts, one in each pocket. Each pocket has a sensor wired to a PLC input. A green lamp connects to an output. The packer wants the lamp on when both parts are in place and off when either pocket is empty.
+Once an engineer loads a control program, the PLC stores it and runs it locally. While the controller is in Run mode, its processor (CPU) executes the assigned logic over and over. The PLC runtime is the software that schedules that work. The programming computer does not need to stay connected.[^s7][^twincat]
 
-## What's inside a PLC?
+An ordinary desktop can evaluate the same logic, but it needs a separate interface to read a 24 V sensor signal or switch a lamp circuit. A PLC is designed to connect to that equipment through its input and output (I/O) channels. The hardware is also designed to operate near the equipment. A CompactLogix 5380, for example, mounts inside a control enclosure and has specified operating limits for temperature and vibration.[^plc][^io][^plc-environment]
 
-The central processing unit (CPU) is the processor. It runs the PLC runtime, the software that schedules your control program and exchanges its input and output values with the hardware. The controller keeps a copy in memory that survives loss of power. It also uses working memory for values that change while it runs, such as the latest sensor reading or the count of packed trays.[^plc][^bus][^s7]
-
-The controller's electronics need a power supply. Field devices, such as sensors and lamps, also need power. The two can use the same supply if the hardware supports it. An input circuit senses a signal. An output circuit switches power to a load or sends a command to another device. The program sees values, not the current flowing through the wires.[^io][^s7]
-
-At the packing station, each sensor can send a 24 V DC on/off signal to its own digital input. The lamp uses a digital output. An analog input instead turns a range of voltages or currents into numbers. A pressure transmitter can send a 4–20 mA signal, for example, and the program scales the reading to pressure units.[^io][^s7]
-
-A network port can connect the PLC to a programming computer or an operator screen. The port exchanges messages. It doesn't measure the electrical signals from the sensors.[^s7]
+The PLC runtime can schedule a task to run at regular intervals. If the task finishes on time, the logic runs on a predictable schedule. The time from a change at the sensor to a change at the output also depends on when the I/O hardware updates. An industrial PC such as the Beckhoff CX can fill the same role when it runs a PLC runtime and connects to machine I/O.[^task-timing][^bus][^cx]
 
 ## Where the wires connect
 
-Inputs and outputs (I/O) can sit in the CPU housing, on modules next to it or at a separate station on a network. A controller can use more than one of these arrangements.[^s7][^logix]
+I/O channels can sit in the CPU housing, on modules next to it or at a separate station on a network. A controller can use more than one of these arrangements.[^s7][^logix]
 
 ### Integrated I/O
 
-Integrated I/O puts the terminals on the CPU unit itself. If the unit has the right input and output channels, you can wire the two tray sensors and the lamp to it without adding a module.[^s7]
+Integrated I/O puts the terminals on the CPU unit itself. If the unit has the channels you need, you can wire sensors and loads to it without adding a module.[^s7]
 
 ```{figure} plc-figures/siemens-s7-1200.jpg
 :width: 460px
@@ -59,8 +53,6 @@ An Allen-Bradley [CompactLogix 5380 controller](https://www.rockwellautomation.c
 
 ## What happens in a scan
 
-At the packing station, the input circuit turns the right sensor's electrical signal into an on/off bit. The configured I/O mapping makes that bit available to the program as `RightPart`. In the other direction, the runtime passes the value of `FullLamp` to the mapped output circuit as a command to switch the lamp.[^io][^s7]
-
 A loop is one way to schedule when the program reads inputs and computes output commands. One trip around the loop is a *scan*. In this model, the scan is a simple state machine: read inputs, run the program, update outputs, then repeat. When each phase finishes, the runtime moves to the next. These phases describe the runtime. The program can model its own machine states, such as waiting for a tray or marking it complete. A controller can run several tasks or update its physical I/O on a separate schedule.[^plc][^bus]
 
 ```{image} plc-figures/scan.svg
@@ -69,7 +61,7 @@ A loop is one way to schedule when the program reads inputs and computes output 
 :alt: Read inputs, run the program, update outputs, then return to read inputs.
 ```
 
-Suppose the left pocket is full. The PLC reads the right pocket as empty, then the packer puts the second part in before the program runs. The lamp stays off for this scan: the program still sees the snapshot with one part. On the next scan it sees both and turns the lamp on.
+Suppose the program commands a lamp on when both of its sensor inputs are true. If the second input changes to true after the PLC reads the inputs, this scan still uses the earlier value. The program sets the lamp command on the next scan if both inputs are still true.
 
 ## How the program is written
 
@@ -91,7 +83,7 @@ The Boolean rule can carry over to another PLC, but shared syntax doesn't make t
 :file: plc-examples/tray-indicator.html
 ```
 
-If the packer wants the lamp on when *either* pocket holds a part, change `AND` to `OR`. The wiring stays the same.
+To command the lamp on when *either* pocket holds a part, change `AND` to `OR`. The wiring stays the same.
 
 **Ladder Diagram (LD).** Read the horizontal line, or *rung*, from left to right. Each pair of bars is a contact that passes a true value only when its named input is true. With the contacts in series, both must pass for the coil at the right to set `FullLamp` to true.[^graphics]
 
@@ -123,3 +115,5 @@ If the packer wants the lamp on when *either* pocket holds a part, change `AND` 
 [^remote]: Siemens, [*ET 200M Operating Instructions*](https://cache.industry.siemens.com/dl/files/798/1142798/att_859626/v1/et200M_operating_instructions_en-US_en-US.pdf#page=36), on the IM 153-1 adapter and a separate controller linked over PROFIBUS DP.
 [^twincat]: Beckhoff, [Your first TwinCAT 3 PLC project](https://infosys.beckhoff.com/content/1033/tc3_plc_intro/2525041803.html) and [Linking variables](https://infosys.beckhoff.com/content/1033/cx8180_hw/5115677067.html).
 [^studio]: Rockwell Automation, [About Logix Designer project components](https://www.rockwellautomation.com/en-us/docs/studio-5000-logix-designer/39-00/contents-ditamap/studio-5000-logix-designer/about_rsl5k_project_components.html) and [Logix Designer Instruction Set](https://www.rockwellautomation.com/en-us/docs/studio-5000-logix-designer/39-00/contents-ditamap/instruction-set/logix-designer-instruction-set.html).
+[^plc-environment]: Rockwell Automation, [*CompactLogix 5380 Controllers Installation Instructions*](https://literature.rockwellautomation.com/idc/groups/literature/documents/in/5069-in013_-en-p.pdf#page=3) and [*CompactLogix 5380 Controllers Product Profile*](https://literature.rockwellautomation.com/idc/groups/literature/documents/pp/5069-pp003_-en-p.pdf#page=3), on enclosure and environmental ratings.
+[^task-timing]: Beckhoff, [Tasks](https://infosys.beckhoff.com/content/1033/tc3_grundlagen/17677068555.html) and [TwinCAT 3 Real-Time](https://infosys.beckhoff.com/content/1033/te1010_tc3_realtime_monitor/6828869003.html), on cycle times, priorities and overruns.
