@@ -325,6 +325,22 @@ def distributed_control(s: Svg) -> None:
     _frame(s)
 
 
+def opc_ua_and_twincat(s: Svg) -> None:
+    """A carton on a conveyor, a controller rack, and a display showing the count."""
+    s.rect(72, 177, 138, 108, AMBER, "#54351e", 10, 5)
+    s.path("M122 177V216L141 209L160 216V177", stroke=AMBER, sw=4, extra='stroke-linejoin="round"')
+    s.rect(35, 287, 212, 32, EDGE, "#1b2434", 16, 5)
+    for x in (54, 98, 141, 185, 228):
+        s.circle(x, 303, 5, MUTE)
+    s.line(218, 248, 278, 248, CYAN, 5, arrow=True)
+    _rack(s, 292, 174, 190, 148, lights=True)
+    s.line(482, 248, 543, 248, CYAN, 5, arrow=True)
+    s.rect(557, 174, 208, 148, "#4b5568", "#262d3b", 14, 4)
+    s.rect(573, 190, 176, 116, EDGE, "#0f2a33", 6, 2)
+    s.text(661, 277, "42", 84, INK, "middle", 600)
+    _frame(s)
+
+
 def engineering_data(s: Svg) -> None:
     """A database with an arrow to a chart."""
     cx, top, w, h, ry = 170, 150, 190, 205, 32
@@ -592,6 +608,7 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "communications": (communications, False, 1.0),
     "introduction-to-control": (introduction_to_control, False, 1.0),
     "opc-ua": (opc_ua, False, 1.0),
+    "opc-ua-and-twincat": (opc_ua_and_twincat, False, 1.0),
     "flight-sdr": (flight_sdr, False, 1.0),
     "sigmf-stream": (sigmf_stream, False, 1.0),
     "rf-radio": (rf_radio, False, 1.0),
