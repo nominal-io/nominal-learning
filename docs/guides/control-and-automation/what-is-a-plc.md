@@ -1,21 +1,27 @@
 # What is a PLC?
 
 {.lead}
-A programmable logic controller (PLC) is an industrial computer that runs a machine. Its inputs tell it what's happening at the machine. Its program decides which outputs to turn on or off, or what value to set.[^plc]
+A programmable logic controller (PLC) is an industrial computer built to control machines. It reads what's happening at the machine, runs the logic you give it, and sends commands back through its outputs.[^plc]
 
-Once an engineer loads a control program, the PLC stores it and runs it locally. While the controller is in Run mode, its processor (CPU) executes the assigned logic over and over. The PLC runtime is the software that schedules that work. The programming computer does not need to stay connected.[^s7][^twincat]
+You load the program from a computer, but the code runs on the PLC. While the PLC is in Run mode, its processor (CPU) runs the stored logic over and over. The software that runs the logic is called the PLC runtime. Your programming computer doesn't need to stay connected.[^s7][^twincat]
 
-An ordinary desktop can evaluate the same logic, but it needs a separate interface to read a 24 V sensor signal or switch a lamp circuit. A PLC is designed to connect to that equipment through its input and output (I/O) channels. The hardware is also designed to operate near the equipment. A CompactLogix 5380, for example, mounts inside a control enclosure and has specified operating limits for temperature and vibration.[^plc][^io][^plc-environment]
+## What makes a PLC different
+
+PLCs look different from the computer you're using to read this article, but a desktop can run the same control logic.
+
+> _"Why do we use them then?"_
+
+A typical desktop needs a separate interface to read a sensor's electrical signal or switch a circuit. A PLC is built to connect to that equipment through its input and output (I/O) channels. It's also designed for industrial conditions. A CompactLogix 5380, for example, mounts inside a control enclosure and has specified operating limits for temperature and vibration.[^plc][^io][^plc-environment]
 
 The PLC runtime can schedule a task to run at regular intervals. If the task finishes on time, the logic runs on a predictable schedule. The time from a change at the sensor to a change at the output also depends on when the I/O hardware updates. An industrial PC such as the Beckhoff CX can fill the same role when it runs a PLC runtime and connects to machine I/O.[^task-timing][^bus][^cx]
 
 ## Where the wires connect
 
-I/O channels can sit in the CPU housing, on modules next to it or at a separate station on a network. A controller can use more than one of these arrangements.[^s7][^logix]
+Follow a sensor wire back from the machine. It can land on the PLC itself, on a module beside it, or at an I/O station across the network. One PLC can use more than one of these arrangements.[^s7][^logix]
 
 ### Integrated I/O
 
-Integrated I/O puts the terminals on the CPU unit itself. If the unit has the channels you need, you can wire sensors and loads to it without adding a module.[^s7]
+Look for terminals on the CPU unit itself. That's integrated I/O. If the unit has the channels you need, you can wire the sensors and loads right to it.[^s7]
 
 ```{figure} plc-figures/siemens-s7-1200.jpg
 :width: 460px
@@ -27,7 +33,7 @@ Integrated I/O puts the terminals on the CPU unit itself. If the unit has the ch
 
 ### Expansion I/O
 
-Local expansion modules add channels beside the CPU. The CPU exchanges values with them over a shared electrical connection, such as a rack backplane or a bus that passes from one module to the next.[^cx][^logix]
+Expansion modules give you more channels right beside the CPU. You wire the devices to the modules, and the CPU exchanges values with them through a shared connection, like a rack backplane or connectors that join adjacent modules.[^cx][^logix]
 
 ```{figure} plc-figures/beckhoff-cx1020.jpg
 :width: 460px
@@ -39,7 +45,7 @@ Local expansion modules add channels beside the CPU. The CPU exchanges values wi
 
 ### Remote I/O
 
-Remote I/O puts the terminals at a separate station. You wire sensors and loads to that station instead of running each wire back to the controller. A network adapter at the station relays input values and output commands between the I/O modules and the PLC. The control program still runs on the PLC.[^remote][^logix]
+If the sensors are at the far end of a machine, you can put an I/O station near them instead of running every wire back to the PLC. The station's network adapter sends input values to the PLC and receives output commands from it. The program still runs on the PLC.[^remote][^logix]
 
 ```{figure} plc-figures/siemens-et-200m-remote-io.jpg
 :width: 460px
@@ -49,11 +55,11 @@ Remote I/O puts the terminals at a separate station. You wire sensors and loads 
 **Siemens SIMATIC ET 200M remote station.** The purple PROFIBUS cable plugs into the IM 153-1 adapter, next to the digital input module labeled DI. The photo shows the remote station, not the PLC.[^remote] [Photo by Alf van Beem](https://commons.wikimedia.org/wiki/File:Siemens_PS307_%26_ET_200M_%26_DI_%26_Profibus.JPG), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), resized.
 ```
 
-An Allen-Bradley [CompactLogix 5380 controller](https://www.rockwellautomation.com/en-us/products/hardware/programmable-controllers/compactlogix-5380-controllers.html) can use the same arrangement over EtherNet/IP. The [5069-AENTR adapter](https://www.rockwellautomation.com/en-us/products/details.5069-AENTR.html) sits with the remote Compact 5000 I/O modules on a separate station. [Rockwell's network diagram](https://literature.rockwellautomation.com/idc/groups/literature/documents/um/5069-um001_-en-p.pdf#page=144) shows how the controller and remote station connect.[^logix]
+The same idea works over EtherNet/IP with an Allen-Bradley [CompactLogix 5380](https://www.rockwellautomation.com/en-us/products/hardware/programmable-controllers/compactlogix-5380-controllers.html). The [5069-AENTR adapter](https://www.rockwellautomation.com/en-us/products/details.5069-AENTR.html) connects the Compact 5000 I/O modules at the remote station to the network. [Rockwell's diagram](https://literature.rockwellautomation.com/idc/groups/literature/documents/um/5069-um001_-en-p.pdf#page=144) shows the path from the PLC to the station.[^logix]
 
 ## What happens in a scan
 
-A scan is one pass through the control program. In this simple scan, the PLC reads the inputs, runs the program with those values, and updates the outputs. Then it reads the inputs again. The scan is a simple state machine: when one step finishes, the PLC moves to the next.[^plc]
+One pass through your control program is a *scan*. Here the PLC reads the inputs, runs your code with the values it just read, then updates the outputs and starts over. That's a simple state machine: finish one step, move to the next.[^plc]
 
 ```{image} plc-figures/scan.svg
 :width: 380px
@@ -61,25 +67,23 @@ A scan is one pass through the control program. In this simple scan, the PLC rea
 :alt: Read inputs, run the program, update outputs, then return to read inputs.
 ```
 
-Suppose a lamp should turn on only when both inputs are true. The PLC reads the first input as true and the second as false. If the second input changes while the program runs, the program still sets the lamp command to off on this pass. If both inputs are true when the PLC reads them again, the next pass commands the lamp on.
+Say you want a lamp on only when both inputs are true. The PLC reads the first input as true and the second as false. If the second input goes true while your code runs, the code still sees the earlier value and commands the lamp off. If both read true on the next scan, the code commands the lamp on.
 
 ## How the program is written
 
-In this cyclic example, the PLC evaluates the lamp rule on every scan, even if neither input changes. It uses the input values read on that pass whether the rule is written in Structured Text, Ladder Diagram or Function Block Diagram.[^plc]
-
-IEC 61131-3 defines those three languages.[^iec] You put the rule in a project and connect it to the machine in the controller's engineering software.[^s7][^twincat][^studio]
+In this example, the PLC evaluates the lamp rule every scan, even if neither sensor changes, using the inputs it read on that pass. That's true whether you write the rule in Structured Text, Ladder Diagram or Function Block Diagram. IEC 61131-3 defines all three languages.[^plc][^iec]
 
 ### From editor to controller
 
-You select the controller and I/O modules in the project, then map program variables to the channels they represent. For the tray, that means mapping `LeftPart` and `RightPart` to the two sensor inputs and `FullLamp` to the lamp output. The project also defines when to run the code. For example, a cyclic task runs the assigned code at a configured interval. The engineering software checks and builds the project and downloads it to the controller, where the runtime runs it.[^s7][^twincat][^studio]
+In the controller's engineering software, you set up a project for your hardware. That's where you link `LeftPart` and `RightPart` to the tray's sensor inputs and `FullLamp` to the lamp output. Build the project and download it to the PLC. The PLC runs it from there.[^s7][^twincat][^studio]
 
-Siemens calls its engineering software STEP 7 in TIA Portal. On an S7-1200, the cyclic block OB1 can call the control logic. In Beckhoff TwinCAT XAE, you can assign a program to a PLC task and link its variables to hardware channels. In Rockwell Studio 5000 Logix Designer, a task schedules programs, which contain routines written in a selected language.[^s7][^twincat][^studio]
+On a Siemens S7-1200, you'd use STEP 7 in TIA Portal. The cyclic block `OB1` can call your logic. In Beckhoff TwinCAT XAE, you assign the program to a PLC task. In Rockwell Studio 5000 Logix Designer, you write the logic in a routine within a program.[^s7][^twincat][^studio]
 
-The Boolean rule can carry over to another PLC, but shared syntax doesn't make the project portable. The target may support different instructions or vendor libraries, and you have to set up its tasks and I/O mappings.[^s7][^twincat][^studio]
+Switch PLC families and the lamp rule still makes sense. You'll have to set up the new controller's tasks and I/O mappings and check whether it supports the instructions and libraries you used.[^s7][^twincat][^studio]
 
 ### The tray rule in three languages
 
-**Structured Text (ST).** In this program, `AT` ties each name to a single input bit (`%IX`) or output bit (`%QX`). The addresses here belong to the example. On a machine they must match its input and output configuration.[^addresses]
+**Structured Text (ST).** Look at `LeftPart AT %IX0.0`. The `AT` ties the name to an I/O address. `%IX` means an input bit and `%QX` an output bit. Use addresses that match your controller's I/O configuration.[^addresses]
 
 ```{raw} html
 :file: plc-examples/tray-indicator.html
@@ -87,7 +91,7 @@ The Boolean rule can carry over to another PLC, but shared syntax doesn't make t
 
 To command the lamp on when *either* pocket holds a part, change `AND` to `OR`. The wiring stays the same.
 
-**Ladder Diagram (LD).** Read the horizontal line, or *rung*, from left to right. Each pair of bars is a contact that passes a true value only when its named input is true. With the contacts in series, both must pass for the coil at the right to set `FullLamp` to true.[^graphics]
+**Ladder Diagram (LD).** Start at the left end of the horizontal line, or *rung*. Each pair of bars is a contact that passes a true value only if its input is true. The two contacts are in series, so the coil on the right sets `FullLamp` to true only if both inputs are true.[^graphics]
 
 ```{image} plc-figures/ladder.svg
 :width: 540px
@@ -95,7 +99,7 @@ To command the lamp on when *either* pocket holds a part, change `AND` to `OR`. 
 :alt: One ladder rung with LeftPart and RightPart contacts in series driving the FullLamp coil.
 ```
 
-**Function Block Diagram (FBD).** The lines in a function block editor carry values from one element to the next. Here the two sensor values feed an `AND` block. Its one output supplies the value of `FullLamp`.[^graphics]
+**Function Block Diagram (FBD).** Follow the two lines into the `AND` block. Each line carries one sensor value. The line coming out carries the result to `FullLamp`: true only if both inputs are true.[^graphics]
 
 ```{image} plc-figures/function-block.svg
 :width: 540px
