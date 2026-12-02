@@ -53,7 +53,7 @@ An Allen-Bradley [CompactLogix 5380 controller](https://www.rockwellautomation.c
 
 ## What happens in a scan
 
-A loop is one way to schedule when the program reads inputs and computes output commands. One trip around the loop is a *scan*. In this model, the scan is a simple state machine: read inputs, run the program, update outputs, then repeat. When each phase finishes, the runtime moves to the next. These phases describe the runtime. The program can model its own machine states, such as waiting for a tray or marking it complete. A controller can run several tasks or update its physical I/O on a separate schedule.[^plc][^bus]
+A scan is one pass through the control program. In this simple scan, the PLC reads the inputs, runs the program with those values, and updates the outputs. Then it reads the inputs again. The scan is a simple state machine: when one step finishes, the PLC moves to the next.[^plc]
 
 ```{image} plc-figures/scan.svg
 :width: 380px
@@ -61,7 +61,7 @@ A loop is one way to schedule when the program reads inputs and computes output 
 :alt: Read inputs, run the program, update outputs, then return to read inputs.
 ```
 
-Suppose the program commands a lamp on when both of its sensor inputs are true. If the second input changes to true after the PLC reads the inputs, this scan still uses the earlier value. The program sets the lamp command on the next scan if both inputs are still true.
+Suppose a lamp should turn on only when both inputs are true. The PLC reads the first input as true and the second as false. If the second input changes while the program runs, the program still sets the lamp command to off on this pass. If both inputs are true when the PLC reads them again, the next pass commands the lamp on.
 
 ## How the program is written
 
