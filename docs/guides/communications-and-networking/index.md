@@ -20,6 +20,16 @@ This section is for engineers who connect computers to instruments and controlle
 How a computer talks to instruments and controllers: the OSI layers, CAN, serial, Ethernet, Modbus and SCPI.
 :::
 
+:::{grid-item-card} TwinCAT, ADS and OPC UA
+:link: /guides/communications-and-networking/opc-ua-and-twincat
+:link-type: doc
+:img-top: /_static/thumbnails/opc-ua-and-twincat.svg
+:img-alt: A carton count traveling from a TwinCAT controller to a display
+:class-card: category-card
+
+Follow a carton counter from the conveyor to its display through EtherCAT, TwinCAT, ADS and OPC UA.
+:::
+
 :::{grid-item-card} CAN bus
 :link: /guides/can-bus
 :link-type: doc
