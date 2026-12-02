@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e1626"/>
+      <stop offset="1" stop-color="#070b14"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M209 250h84m-16-16 16 16-16 16M507 250h84m-16-16 16 16-16 16" stroke="#f2f5fb"/>
+    <rect x="62" y="190" width="132" height="120" rx="16" stroke="#ffd24d"/>
+    <rect x="307" y="160" width="186" height="180" rx="16" stroke="#28c4e6"/>
+    <rect x="606" y="190" width="132" height="120" rx="16" stroke="#80ed9b"/>
+    <path d="M91 266h17v-32h16v32h16v-32h24" stroke="#ffd24d"/>
+    <path d="M630 277h84m-69-1v-20m27 20v-44m27 44v-32" stroke="#80ed9b"/>
+  </g>
+  <g fill="#f2f5fb" font-family="system-ui, sans-serif" font-size="30" text-anchor="middle">
+    <text x="128" y="369">Input</text>
+    <text x="400" y="260" font-size="36">TwinCAT</text>
+    <text x="672" y="369">Dashboard</text>
+  </g>
+</svg>

@@ -18,6 +18,16 @@ Moving data between instruments, controllers and systems reliably and at scale.
 How a computer talks to instruments and controllers: the OSI layers, CAN, serial, Ethernet, Modbus and SCPI.
 :::
 
+:::{grid-item-card} OPC UA, TwinCAT and ADS
+:link: /guides/opc-ua-and-twincat
+:link-type: doc
+:img-top: /_static/thumbnails/opc-ua-and-twincat.svg
+:img-alt: An input module, a TwinCAT controller and a dashboard linked in sequence
+:class-card: category-card
+
+How a temperature reading gets from an input module to a TwinCAT controller and an OPC UA dashboard.
+:::
+
 :::{grid-item-card} CAN bus
 :link: /guides/can-bus
 :link-type: doc
