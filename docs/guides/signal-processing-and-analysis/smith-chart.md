@@ -11,23 +11,31 @@ kernelspec:
 # What is a Smith chart, and what is it used for?
 
 {.lead}
-A Smith chart is a circular graph of the complex reflection coefficient, with a grid drawn on it that reads as impedance. Engineers use it to see how well a load, such as an antenna, is matched to the cable that feeds it, and to design the circuit that fixes a poor match.[^keysight-vna][^mw101-smith]
+A Smith chart is a round map that shows how much of a radio signal bounces back when it reaches the end of a cable. A dot in the middle means none of it bounces back, and a dot on the edge means all of it does. Engineers use it to get as much signal as possible into things like antennas.[^keysight-vna][^mw101-smith]
 
 Every chart on this page is interactive: hover to read values, and drag the sliders. {download}`Download this page as a notebook <smith-chart.md>` to run its code in JupyterLab. [Running the notebooks](../notebooks/running.md) explains how to set it up.
 
 ## The problem the Smith chart solves
 
-At radio frequencies, a signal travels along a cable as a wave. A cable built to carry such signals is called a transmission line, and it has a {gloss}`characteristic impedance`, Z0. RF and microwave systems usually use 50 Ω, and broadcast and cable television systems 75 Ω.[^keysight-vna]
+Shout across a canyon, and part of your voice comes back as an echo. Radio signals in a cable do the same thing. A signal travels along the cable as a wave. When the wave reaches whatever is plugged into the far end, such as an antenna, some of it can bounce back toward where it came from. The part that bounces back never gets into the antenna.[^keysight-vna]
 
-A load at the end of the line, such as an antenna, has its own impedance, ZL. If ZL equals Z0, the load absorbs the whole wave, and the load is said to be matched. If it doesn't, part of the wave reflects back toward the source. The {gloss}`reflection coefficient`, written Γ (gamma), is the reflected voltage wave divided by the incident one:[^keysight-vna]
+The thing at the end of the cable is called the load. How much bounces back depends on how well the load suits the cable. Three ideas describe that, and the rest of this page uses all three.
+
+**Impedance** is how hard something pushes back against an electrical signal. It's measured in ohms, written Ω. A cable has an impedance of its own, called its {gloss}`characteristic impedance` and written Z0. For radio equipment it's usually 50 Ω, and for television cable 75 Ω. If the load's impedance, written ZL, is the same as the cable's, the load soaks up the whole wave and nothing bounces back. The load is then said to be matched.[^keysight-vna]
+
+**The {gloss}`reflection coefficient`** is the size of the echo. It's the wave that bounces back divided by the wave that was sent, and it's written Γ, the Greek letter gamma. A Γ of 0 means no echo. A Γ of 1 means everything bounces back. You can work it out from the two impedances:[^keysight-vna]
 
 ```text
 Γ = (ZL − Z0) / (ZL + Z0)
 ```
 
-Impedance is a complex number, a resistance R plus a reactance X, written Z = R + jX, where j is the square root of −1. A positive reactance is inductive, and a negative one is capacitive. Γ is complex too, so it has a magnitude, |Γ|, and an angle.[^caspers]
+Try it with a 50 Ω cable. A 50 Ω load gives (50 − 50) / (50 + 50) = 0, no echo. A 150 Ω load gives (150 − 50) / (150 + 50) = 0.5, so half the wave's voltage bounces back.
 
-Three other numbers say the same thing as |Γ|: the fraction of the power that reflects, the {gloss}`return loss`, and the {gloss}`voltage standing wave ratio` (VSWR):[^keysight-vna][^uiuc-power]
+**Complex numbers** are numbers with two parts. An impedance needs two parts, because a load can push back in two ways. One part is its resistance, R. The other is its reactance, X, which comes from parts such as coils and capacitors. Engineers write the pair as Z = R + jX. The j marks the second part: it stands for the square root of −1, but here you can read it as a label. A coil gives a positive X, which is called inductive. A capacitor gives a negative X, which is called capacitive.[^caspers]
+
+Two numbers are also what you need to place a dot on a map, and that's the idea behind the Smith chart. Γ has two parts as well: how big the echo is, written |Γ|, and an angle.[^caspers]
+
+Engineers state the size of the echo in three other ways. They all come from |Γ|: the fraction of the power that bounces back, the {gloss}`return loss`, and the {gloss}`voltage standing wave ratio` (VSWR):[^keysight-vna][^uiuc-power]
 
 ```text
 power reflected:   |Γ|²
@@ -71,9 +79,9 @@ This load reflects 38% of the power that reaches it. Working out what to add to 
 
 ## What a Smith chart plots
 
-Γ is a complex number, so it's a point on a plane. Every impedance with a positive resistance has a |Γ| of at most 1, so it falls inside a circle of radius 1. That circle is the {gloss}`Smith chart`. The center is Γ = 0, no reflection. The rim is |Γ| = 1, total reflection.[^caspers]
+Γ has two parts, so you can draw it as a dot on a flat map. For any load with a positive resistance, the echo is never bigger than the signal that was sent, so |Γ| is at most 1 and the dot lands inside a circle of radius 1. That circle is the {gloss}`Smith chart`. The center is Γ = 0, no echo. The rim is |Γ| = 1, where everything bounces back.[^caspers]
 
-The grid is what makes the chart useful. Instead of marking Γ, the grid marks the impedance that produces each Γ. Impedance is first divided by Z0, which makes one chart work for any system. The result is the normalized impedance, written in lower case:[^caspers][^keysight-vna]
+The grid is what makes the chart useful. Instead of marking Γ, the grid marks the impedance that produces each Γ, so you can find a load on the chart from its impedance. The impedance is first divided by the cable's Z0, which makes one chart work for any cable. The result is called the normalized impedance, and it's written in lower case, with r for its resistance part and x for its reactance part:[^caspers][^keysight-vna]
 
 ```text
 z = Z / Z0 = r + jx
