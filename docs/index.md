@@ -158,6 +158,7 @@ guides/introduction-to-control
 guides/pid-control
 guides/distributed-control
 guides/alarms
+guides/live-monitoring-vs-post-test-review
 guides/safety
 guides/control
 guides/control-and-automation/what-is-a-plc
