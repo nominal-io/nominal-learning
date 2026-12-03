@@ -93,6 +93,12 @@ Also called a tag in SCADA, PLC and historian software, a signal, a point, or in
 
 A channel has a data type, and units if it's a quantity. It can hold a measurement, a command, a calculated value such as power from voltage and current, or a state such as whether a machine is running. Nominal's own definition is in the [platform glossary](https://dev.nominal.io/platform/reference/glossary/#channel).
 
+## Characteristic impedance
+
+The impedance that a transmission line, such as a coaxial cable, presents to a wave traveling along it, written Z0. RF and microwave systems usually use 50 Ω, and broadcast and cable television systems 75 Ω.
+
+A load equal to Z0 absorbs the whole wave. See [The problem the Smith chart solves](../guides/signal-processing-and-analysis/smith-chart.md#the-problem-the-smith-chart-solves).
+
 ## Characterization
 
 Testing that maps how a DUT behaves across its operating range, rather than checking that it passes.
@@ -440,6 +446,12 @@ One input or output on a DAQ, wired to one sensor or actuator.
 
 Also called a point, an I/O channel, a physical channel, or a control point. The four kinds are analog input, digital input, analog output and digital output, abbreviated AI, DI, AO and DO. See [Sensors and instrumentation](../guides/sensors-and-instrumentation.md#daq-inputs-and-outputs).
 
+## Impedance matching
+
+Adding parts between a source and a load, such as inductors and capacitors, so that the load reflects none of the signal sent to it.
+
+See [Designing a matching network](../guides/signal-processing-and-analysis/smith-chart.md#designing-a-matching-network).
+
 ## Instrument
 
 A self-contained device with its own transducers and electronics built in, and any actuators it needs, which a computer controls over a communications bus and a person through its front panel.
@@ -650,6 +662,12 @@ Using two or more independent parts for one function, so that one failure doesn'
 
 Safety circuits use redundancy, such as an E-stop with two separate contacts, each able to stop the machine. A single point of failure is a part whose failure alone defeats a function.
 
+## Reflection coefficient
+
+The reflected voltage wave at a load divided by the incident one, written Γ. It's a complex number: 0 for a matched load, −1 for a short circuit and +1 for an open circuit.
+
+Measured on a one-port device with a [vector network analyzer](#vector-network-analyzer-vna), it's called S11. [Return loss](#return-loss) and [VSWR](#voltage-standing-wave-ratio-vswr) are other ways to state its magnitude. See [What is a Smith chart?](../guides/signal-processing-and-analysis/smith-chart.md).
+
 ## Regen
 
 Short for regenerative braking: a motor braking by working as a generator, which turns the energy it absorbs into electrical power.
@@ -664,6 +682,12 @@ A good requirement says one thing, states what is needed rather than how, and ca
 The smallest change a measurement can show.
 
 For a DAQ, the [ADC](#analog-to-digital-converter-adc)'s number of bits sets the smallest step it can show, but noise can hide changes smaller than that. Resolution isn't [accuracy](#accuracy): a reading can show many digits and still be wrong.
+
+## Return loss
+
+How far the reflection from a load is below the signal sent to it, in decibels: −20 log10 of the magnitude of the [reflection coefficient](#reflection-coefficient). A higher return loss is a better match.
+
+See [Judging a match](../guides/signal-processing-and-analysis/smith-chart.md#judging-a-match).
 
 ## Risk assessment
 
@@ -744,6 +768,12 @@ Also called a target, a demand, a reference, or SP.
 Hiding an alarm from operators for a limited time, such as while someone works on its cause.
 
 Shelving hides an alarm without fixing it, so alarm software such as Ignition limits how long an alarm stays shelved. See [Alarms](../guides/alarms.md#fixing-nuisance-alarms).
+
+## Smith chart
+
+A circular graph of the complex [reflection coefficient](#reflection-coefficient), with a grid of circles and arcs that reads as normalized impedance. The center is a matched load.
+
+Used to judge and design [impedance matching](#impedance-matching), and to show what a [vector network analyzer](#vector-network-analyzer-vna) measures. See [What is a Smith chart?](../guides/signal-processing-and-analysis/smith-chart.md).
 
 ## Software-in-the-loop (SiL)
 
@@ -902,6 +932,18 @@ See [Device under test (DUT)](#device-under-test-dut).
 A layout of a project as a V: requirements split into designs down the left side, and parts built, integrated and tested up the right, each level against its matching specification.
 
 Also called the Vee. See [Test design](../guides/test-design.md#the-v-model).
+
+## Vector network analyzer (VNA)
+
+An instrument that sends a sine wave into a device and measures the waves that reflect from it and pass through it, in magnitude and phase, across a [sweep](#sweep) of frequencies.
+
+Its results are S-parameters, often saved as a Touchstone file. See [Reading a frequency sweep](../guides/signal-processing-and-analysis/smith-chart.md#reading-a-frequency-sweep).
+
+## Voltage standing wave ratio (VSWR)
+
+The ratio of the largest to the smallest voltage along a transmission line whose load reflects part of the signal: (1 + |Γ|) / (1 − |Γ|), where Γ is the [reflection coefficient](#reflection-coefficient). A matched load has a VSWR of 1.
+
+See [Judging a match](../guides/signal-processing-and-analysis/smith-chart.md#judging-a-match).
 
 ## Watchdog
 

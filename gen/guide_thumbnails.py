@@ -236,6 +236,30 @@ def frequency_domain(s: Svg) -> None:
     _frame(s)
 
 
+def smith_chart(s: Svg) -> None:
+    """A Smith chart: resistance circles and reactance arcs, with a sweep curving through the center."""
+    cx, cy, radius = 400, 250, 205
+
+    def draw(z, color, sw, op=1.0):
+        g = (z - 1) / (z + 1)  # the reflection coefficient of each normalized impedance
+        s.poly(cx + radius * g.real, cy - radius * g.imag, color, sw, op)
+
+    x = np.tan(np.linspace(-np.pi / 2, np.pi / 2, 201)[1:-1])
+    for r in (0.2, 0.5, 1, 2, 5):
+        draw(r + 1j * x, MUTE, 2, 0.55)
+    for b in (0.2, 0.5, 1, 2, 5):
+        for sign in (1, -1):
+            draw(np.geomspace(1e-3, 1e3, 200) + sign * 1j * b, MUTE, 2, 0.55)
+    s.line(cx - radius, cy, cx + radius, cy, MUTE, 2, op=0.55)
+    s.circle(cx, cy, radius, stroke=EDGE, sw=3)
+    # A matched load swept in frequency: a loop that passes through the center
+    w = np.linspace(0.8, 1.2, 200)
+    load = 0.4 + 1j * (2.5 * w - 3.2 / w)
+    draw(1 / (1 / (load + 0.9j * w) + 1.22j * w), CYAN, 6)
+    s.circle(cx, cy, 9, fill=YELLOW)
+    _frame(s)
+
+
 def measurement_quality(s: Svg) -> None:
     """Readings on a straight line."""
     x = np.linspace(52, 756, 21)
@@ -637,6 +661,7 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "alarms": (alarms, True, 1.0),
     "can-bus": (can_bus, True, 1.0),
     "frequency-domain": (frequency_domain, True, 1.0),
+    "smith-chart": (smith_chart, False, 1.0),
     "measurement-quality": (measurement_quality, True, 1.0),
     "network-performance": (network_performance, True, 1.0),
     "pid-control": (pid_control, True, 1.0),
