@@ -43,10 +43,10 @@ Each task below shows the lakehouse on the left and Nominal on the right, then t
 :gutter: 3
 
 :::{grid-item-card} General-purpose lakehouse (Databricks)
-- You work in a workspace, and find tables through Unity Catalog: a metastore, then a catalog, then a schema. A query runs on compute, such as a SQL warehouse.[^dbx-concepts]
 - The MATLAB Interface for Databricks needs MATLAB R2024b or newer.[^mw-dbx-interface]
 - SQL queries need Database Toolbox and the Databricks JDBC or ODBC driver.[^mw-dbx-interface]
 - Spark commands go through Databricks Connect, which needs Python 3.10, 3.11 or 3.12.[^mw-dbx-interface]
+- A query from MATLAB runs on Databricks compute, such as a SQL warehouse, and addresses a table by its catalog and schema, so those have to exist before the first query.[^dbx-concepts]
 - To run MATLAB on Databricks compute, an administrator enables Databricks Container Services, builds and pushes a Docker image that contains MATLAB, sets up the license manager, and creates a compute policy.[^mw-on-dbx]
 :::
 

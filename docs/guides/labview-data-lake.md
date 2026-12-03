@@ -28,7 +28,7 @@ Rankings of programming languages in general place LabVIEW low. In the TIOBE ind
 
 ## What the data lake has to do
 
-A TDMS file on a test stand's disk can't be searched by anyone else. A {gloss}`data lake` holds everyone's recordings in one store. [Engineering data and warehousing](engineering-data.md#warehouses-lakes-and-lakehouses) covers lakes, warehouses and lakehouses in general. For a team that works in LabVIEW, compare candidates on five tasks:
+LabVIEW and FlexLogger save measurements as TDMS files. TDMS is NI's binary file format for measurement data: a file holds groups, each group holds channels, and the file, each group and each channel can carry descriptive properties.[^ni-tdms][^ni-flexlogger] A TDMS file on a test stand's disk can't be searched by anyone else. A {gloss}`data lake` holds everyone's recordings in one store. [Engineering data and warehousing](engineering-data.md#warehouses-lakes-and-lakehouses) covers lakes, warehouses and lakehouses in general. For a team that works in LabVIEW, compare candidates on five tasks:
 
 1. Connecting from LabVIEW, with what you have to install first.
 2. Loading the files your equipment writes.
@@ -50,10 +50,10 @@ Each task below shows the lakehouse on the left and Nominal on the right, then a
 :gutter: 3
 
 :::{grid-item-card} General-purpose lakehouse (Databricks)
-- You work in a workspace, and find tables through Unity Catalog: a metastore, then a catalog, then a schema. A query runs on compute, such as a SQL warehouse.[^dbx-concepts]
 - Databricks provides an ODBC driver for outside tools.[^dbx-odbc]
 - LabVIEW reaches an ODBC driver through the Database Connectivity Toolkit, an add-on whose readme lists Windows as its supported operating system.[^ni-dct]
 - The other route is the Statement Execution REST API, which takes a SQL statement, a warehouse ID and an access token.[^dbx-sql-api]
+- Either route sends SQL, so a SQL warehouse to run it, and a table in a catalog and schema to write to, have to exist before the first VI runs.[^dbx-concepts][^dbx-sql-api]
 :::
 
 :::{grid-item-card} Nominal
@@ -233,6 +233,7 @@ The two also work together. Keep hardware data in Nominal, where engineers strea
 [^ni-teststand]: NI, ["What Is NI TestStand?"](https://www.ni.com/en/shop/electronic-test-instrumentation/application-software-for-electronic-test-and-instrumentation-category/what-is-teststand.html). Retrieved 2026-12-02.
 [^ni-flexlogger]: NI, ["What Is NI FlexLogger?"](https://www.ni.com/en/shop/data-acquisition-and-control/flexlogger.html). Retrieved 2026-12-02.
 [^tiobe]: TIOBE, ["TIOBE Index for November 2026"](https://www.tiobe.com/tiobe-index/). Retrieved 2026-12-02.
+[^ni-tdms]: NI, ["NI TDMS File Format"](https://www.ni.com/en/support/documentation/supplemental/06/the-ni-tdms-file-format.html), updated 2026-03-11. Retrieved 2026-12-02.
 [^lakehouse]: M. Armbrust, A. Ghodsi, R. Xin and M. Zaharia, ["Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics"](https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf), CIDR 2021, sections 1 and 2. Retrieved 2026-11-24.
 [^dbx-mfg]: Databricks, ["Manufacturing Solutions"](https://www.databricks.com/solutions/industries/manufacturing-industry-solutions). Retrieved 2026-12-02.
 [^nominal-series-c]: Nominal, ["Nominal raises $240M at a $3B valuation to build the intelligence platform for hardware engineering"](https://nominal.io/blog/series-c-news), 2026-11-09. Retrieved 2026-12-02.
