@@ -1,3 +1,10 @@
+---
+seo_title: "Test and Measurement Glossary: 150+ Terms for Engineers"
+myst:
+  html_meta:
+    description: "Plain-English definitions of test, measurement, control and data terms, with the other names you may hear for each, from accuracy to zero offset."
+---
+
 % Each entry's first paragraph is a plain-text summary that link tooltips reuse; details and links follow it.
 
 # Glossary

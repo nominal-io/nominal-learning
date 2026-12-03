@@ -1,4 +1,8 @@
 ---
+seo_title: "Telemetry Ingestion: Pipeline Steps and Batching - Nominal"
+myst:
+  html_meta:
+    description: "What happens between a data source and a data store? The four steps of a telemetry pipeline, how batching trades delay for requests, and surviving outages."
 jupytext:
   text_representation:
     format_name: myst

@@ -1,3 +1,10 @@
+---
+seo_title: "Design Testing vs Production Testing: V-Model and HiL"
+myst:
+  html_meta:
+    description: "How design testing differs from production testing, where EVT, DVT and PVT fit, and how MiL, SiL, PiL and HiL let you test before hardware exists."
+---
+
 # Test design
 
 {.lead}

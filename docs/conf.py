@@ -33,6 +33,10 @@ extensions = [
 # {gloss} terms link to reference/glossary.md, styled by gloss.css, with the popup from gloss.js.
 # Citations are MyST footnotes ([^name]); cite.js shows each one's source in a popup, styled by cite.css.
 nominal_glossary = "reference/glossary"
+# _templates/base.html: a page's `seo_title` front matter replaces its whole <title>, which is otherwise
+# "<heading> - Learning". Its description is `myst: html_meta: description:`. README.md, "Search titles and
+# descriptions", has the rules.
+templates_path = ["_templates"]
 html_static_path = ["_static"]
 html_css_files = ["gloss.css", "cite.css", "notebooks.css", "categories.css"]
 html_js_files = [("gloss.js", {"defer": "defer"}), ("cite.js", {"defer": "defer"}), "image-zoom.js"]

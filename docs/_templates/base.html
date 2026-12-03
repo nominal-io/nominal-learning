@@ -1,0 +1,9 @@
+{#- Search-result titles: a page whose front matter sets seo_title gets it as its whole <title>. #}
+{%- extends "!base.html" -%}
+{%- block htmltitle -%}
+  {%- if meta and meta.seo_title -%}
+    <title>{{ meta.seo_title|striptags|e }}</title>
+  {%- else -%}
+    {{ super() }}
+  {%- endif -%}
+{%- endblock -%}

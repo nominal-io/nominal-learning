@@ -1,3 +1,10 @@
+---
+seo_title: "Machine Safety vs Equipment Protection: E-Stops and LOTO"
+myst:
+  html_meta:
+    description: "Safety protects people; equipment protection protects machines. Learn the hierarchy of controls, fail-safe design, E-stops, interlocks and lockout/tagout."
+---
+
 # Safety
 
 {.lead}

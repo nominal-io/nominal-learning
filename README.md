@@ -27,12 +27,33 @@ docs/guides/<category>/     a category's landing page and its notebooks
 docs/guides/notebooks/      Running the notebooks, and the notebooks that fit no category
 docs/reference/sample-data/ the learning.data docs
 docs/_ext/                  the {gloss} role
+docs/_templates/            the page template that writes a page's search title
 docs/_static/thumbnails/    the category pages' card pictures, drawn by gen/guide_thumbnails.py
 src/learning/data/          the sample datasets: `from learning.data.rf import sigmf_synthetic`
 gen/                        scripts that generate datasets and thumbnails, for traceability
 tests/                      tests of learning.data
 .jupyter/                   makes JupyterLab open .md files as notebooks
 ```
+
+## Search titles and descriptions
+
+A page's `<title>` is "<heading> - Learning", and dev.nominal.io takes its description from its
+lead paragraph. A page can set both in its front matter:
+
+```yaml
+---
+seo_title: "Design Testing vs Production Testing: V-Model and HiL"
+myst:
+  html_meta:
+    description: "How design testing differs from production testing, ..."
+---
+```
+
+- `seo_title` is the whole title, so it doesn't get " - Learning". Keep it to 60 characters, with
+  the search term the page answers first.
+- The description is 140 to 155 characters, says what question the page answers, and doesn't repeat
+  the lead paragraph.
+- Both say only what the page covers.
 
 ## Notebooks
 
