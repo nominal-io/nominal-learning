@@ -189,6 +189,15 @@ flowchart TD
 
 Before running again, find out why the software crashed, and check the dyno.
 
+## Where this fits in Nominal
+
+Nominal stores the data a system records, and marks spans of it for review. An event can mark when a channel exceeds a limit, and a check creates those events automatically, on live data or after a test.[^nominal-data-model][^nominal-checks] That gives you a record of each trip to review, as [Alarms](alarms.md#alarms-in-nominal) describes. Treat it like the ordinary control software above: use it to review what happened, not as a safety function.
+
+- [Data model core concepts](https://dev.nominal.io/platform/data-model/), on datasets, assets, runs and events.
+- [Automated pass/fail checks](https://dev.nominal.io/platform/data-model/paradigms/stories/automated-checks/), on checking each test against its limits.
+- [Trigger alerts on live data](https://dev.nominal.io/python/guides/streaming/streaming-checklists/), on running a checklist against live data.
+- [nominal.io](https://nominal.io), the product site.
+
 ## Further reading
 
 - OSHA, [Machine Guarding eTool](https://www.osha.gov/etools/machine-guarding), on recognizing and controlling amputation hazards.
@@ -229,3 +238,5 @@ Before running again, find out why the software crashed, and check the dyno.
 [^eu-machinery]: European Union, ["Regulation (EU) 2023/1230 on machinery"](https://eur-lex.europa.eu/eli/reg/2023/1230/oj/eng), Annex III, section 1.2.1. Retrieved 2026-11-24.
 [^osha-laser]: OSHA, ["Laser Hazards"](https://www.osha.gov/otm/section-3-health-hazards/chapter-6), OSHA Technical Manual, Section III, Chapter 6. Retrieved 2026-11-24.
 [^csulb-laser]: California State University, Long Beach, ["Laser Safety Program"](https://www.csulb.edu/college-of-engineering/laser-safety-program). Retrieved 2026-11-24.
+[^nominal-data-model]: Nominal, ["Data model core concepts"](https://dev.nominal.io/platform/data-model/). Retrieved 2026-12-03.
+[^nominal-checks]: Nominal, ["Automated pass/fail checks"](https://dev.nominal.io/platform/data-model/paradigms/stories/automated-checks/). Retrieved 2026-12-03.

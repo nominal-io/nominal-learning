@@ -358,6 +358,16 @@ with h5py.File(folder / "run.h5") as h5:
     print(dict(h5["right_load.motor_temperature"].attrs))
 ```
 
+## Where this fits in Nominal
+
+Nominal stores time-series data with the metadata that relates it to the physical world: assets for equipment, runs for time ranges, and events for zones of interest.[^nominal-data-model] [In Nominal](#in-nominal) above covers its datasets, units and file uploads. The client libraries, connectors and SQL queries all lead to one underlying data store.[^nominal-stack]
+
+- [Platform overview](https://dev.nominal.io/platform/), on how Nominal stores data and how you reach it.
+- [Data model core concepts](https://dev.nominal.io/platform/data-model/), on datasets, assets, runs and events.
+- [The Nominal stack](https://dev.nominal.io/platform/stack/), on the client libraries, connectors and APIs.
+- [Python client quickstart](https://dev.nominal.io/python/guides/quickstart/), for a first upload.
+- [nominal.io](https://nominal.io), the product site.
+
 ## Further reading
 
 - ASAM, [ASAM MDF](https://www.asam.net/standards/detail/mdf/wiki/), a technical overview of MDF4, its blocks, conversion rules and bus logging.
@@ -399,3 +409,4 @@ with h5py.File(folder / "run.h5") as h5:
 [^nominal-csv-parquet]: Nominal, ["CSV and Parquet"](https://dev.nominal.io/file-ingestion/csv-parquet/). Retrieved 2026-11-24.
 [^nominal-channels]: Nominal, ["Channels and data types"](https://dev.nominal.io/python/guides/datasets/channels/), Python client guide. Retrieved 2026-11-24.
 [^nominal-decimate]: Nominal, ["Decimate data"](https://dev.nominal.io/python/guides/datasets/decimating-data/), Python client guide. Retrieved 2026-11-24.
+[^nominal-stack]: Nominal, ["The Nominal stack"](https://dev.nominal.io/platform/stack/). Retrieved 2026-12-03.

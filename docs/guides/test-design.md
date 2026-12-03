@@ -154,6 +154,16 @@ The design test and the production test both use that procedure, but answer diff
 
 Run the production test on a golden vessel and on a known leaky one before you trust it. Then, across every vessel tested, watch the trend of the pressure drop: a slow rise across many passing units warns of a process problem before units start to fail.
 
+## Where this fits in Nominal
+
+In Nominal, an asset represents a physical piece of equipment, such as a unit under test or a test station, and a run is a labeled time range, such as a test step or a test campaign.[^nominal-data-model] A check evaluates channels against a condition, during a test or after it, and creates an event wherever the condition holds.[^nominal-checks] To record a test's measurements, instro, Nominal's open-source Python library for test equipment, can stream them to Nominal.[^nominal-stack]
+
+- [Data model core concepts](https://dev.nominal.io/platform/data-model/), on datasets, assets, runs and events.
+- [Automated pass/fail checks](https://dev.nominal.io/platform/data-model/paradigms/stories/automated-checks/), on checking each test against its limits.
+- [instro](https://dev.nominal.io/instro/), for reading and controlling test equipment from Python.
+- [Python client quickstart](https://dev.nominal.io/python/guides/quickstart/), for a first upload.
+- [nominal.io](https://nominal.io), the product site.
+
 ## Further reading
 
 - NASA, [5.3 Product Verification](https://www.nasa.gov/reference/5-3-product-verification/), NASA Systems Engineering Handbook.
@@ -176,3 +186,6 @@ Run the production test on a golden vessel and on a known leaky one before you t
 [^mathworks-pil]: MathWorks, ["Processor-in-the-Loop Simulation"](https://www.mathworks.com/help/ecoder/processor-in-the-loop.html), Embedded Coder documentation. Retrieved 2026-11-12.
 [^mathworks-hil]: MathWorks, ["What Is Hardware-in-the-Loop (HIL)?"](https://www.mathworks.com/discovery/hardware-in-the-loop-hil.html). Retrieved 2026-11-12.
 [^nist-doe]: NIST/SEMATECH, ["What is experimental design?"](https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm), e-Handbook of Statistical Methods, section 5.1.1. Retrieved 2026-11-12.
+[^nominal-data-model]: Nominal, ["Data model core concepts"](https://dev.nominal.io/platform/data-model/). Retrieved 2026-12-03.
+[^nominal-checks]: Nominal, ["Automated pass/fail checks"](https://dev.nominal.io/platform/data-model/paradigms/stories/automated-checks/). Retrieved 2026-12-03.
+[^nominal-stack]: Nominal, ["The Nominal stack"](https://dev.nominal.io/platform/stack/). Retrieved 2026-12-03.
