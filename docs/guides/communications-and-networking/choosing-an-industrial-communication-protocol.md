@@ -10,9 +10,9 @@ Suppose a cooling-water pump comes with its own controller. A transmitter measur
 Start at the drive. The pump PLC sends it a speed command and gets feedback. With cyclic input/output (I/O), the two devices agree on which fields to exchange, then send them on a repeating schedule. On a PowerFlex 525 drive using **EtherNet/IP**, for example, one 16-bit field carries the frequency command in hundredths of a hertz. Send `3000` and you’re asking for 30.00 Hz. If the feedback field reads `2980`, the drive is reporting 29.80 Hz. To find out what happened to the water, you still need the pressure transmitter.[^drive][^enip-io]
 
 ::::{container} motor-demo
-```{image} protocol-figures/induction-motor.jpg
+```{image} protocol-figures/nema-17-stepper.jpg
 :class: motor-photo
-:alt: A three-phase induction motor with its output shaft extending to the left.
+:alt: NEMA 17 stepper motor with a shaft projecting from its square silver face and four wire leads on the left.
 ```
 
 ```{raw} html
@@ -34,7 +34,7 @@ Start at the drive. The pump PLC sends it a speed command and gets feedback. Wit
 </div>
 ```
 
-**Try a 30 Hz command.** The command word jumps to `3000`. The simulated drive ramps up its output frequency, and the shaft marker turns faster. Select 0 Hz to watch it slow down. The feedback word reports electrical frequency. For a shaft speed measurement, this motor has an encoder. [Motor photo by Snip3r](https://commons.wikimedia.org/wiki/File:AC-machine.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), resized.
+**Try a 30 Hz command.** The command word jumps to `3000`. The simulated drive ramps up its output frequency, and the shaft marker turns faster. Select 0 Hz to watch it slow down. In the PowerFlex example, the feedback word reports electrical frequency. [NEMA 17 stepper motor photo by oomlout](https://commons.wikimedia.org/wiki/File:Nema_17_Stepper_Motor.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), resized.
 ::::
 
 Suppose the EtherNet/IP connection sends an output packet every 10 ms. What happens if the PLC computes a new command just after a packet leaves? Almost the entire interval can pass before the next packet carries it to the drive. The *requested packet interval* describes that exchange. A deadline for the whole loop also includes the wait for the PLC task to run and the time the drive takes to apply its command.[^enip-io][^plc-timing]
