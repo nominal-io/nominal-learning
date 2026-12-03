@@ -341,6 +341,24 @@ def engineering_data(s: Svg) -> None:
     _frame(s)
 
 
+def matlab_data_lake(s: Svg) -> None:
+    """A matrix, with an arrow to a database."""
+    for d in ("M96 150H66V356H96", "M254 150H284V356H254"):
+        s.path(d, stroke=INK, sw=10, extra='stroke-linecap="round" stroke-linejoin="round"')
+    for row in range(3):
+        for col, color in enumerate((CYAN, AMBER, MAGENTA)):
+            s.rect(104 + col * 50, 180 + row * 54, 34, 34, color, color, 6, 0)
+    s.line(324, 253, 486, 253, INK, 7, arrow=True)
+    cx, top, w, h, ry = 630, 150, 190, 205, 32
+    for d in (
+        f"M{cx - w / 2} {top + ry}V{top + h - ry}A{w / 2} {ry} 0 0 0 {cx + w / 2} {top + h - ry}V{top + ry}",
+        f"M{cx - w / 2} {top + h / 2}A{w / 2} {ry} 0 0 0 {cx + w / 2} {top + h / 2}",
+    ):
+        s.path(d, stroke=INK, sw=12, extra='stroke-linecap="round"')
+    s.add(f'<ellipse cx="{cx}" cy="{top + ry}" rx="{w / 2}" ry="{ry}" fill="none" stroke="{INK}" stroke-width="12"/>')
+    _frame(s)
+
+
 def communications(s: Svg) -> None:
     """A PLC and a switch, with a device on each of the three industrial Ethernet protocols."""
     s.rect(36, 186, 140, 128, CYAN, "#0f2a33", 14, 6)
@@ -588,6 +606,7 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "data-provenance": (data_provenance, False, 1.0),
     "distributed-control": (distributed_control, False, 1.0),
     "engineering-data": (engineering_data, False, 1.0),
+    "matlab-data-lake": (matlab_data_lake, False, 1.0),
     "systems-engineering": (systems_engineering, False, 1.0),
     "communications": (communications, False, 1.0),
     "introduction-to-control": (introduction_to_control, False, 1.0),

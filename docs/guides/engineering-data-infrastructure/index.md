@@ -47,4 +47,14 @@ Channels, timestamps and values: lining up channels and drawing long recordings.
 
 Recording where data came from and what was done to it.
 :::
+
+:::{grid-item-card} A data lake for MATLAB users
+:link: /guides/matlab-data-lake
+:link-type: doc
+:img-top: /_static/thumbnails/matlab-data-lake.svg
+:img-alt: A matrix with an arrow to a database
+:class-card: category-card
+
+Keeping test and simulation data where MATLAB can reach it: a general-purpose lakehouse compared with Nominal, with MATLAB examples.
+:::
 ::::

@@ -190,6 +190,7 @@ guides/engineering-data
 guides/telemetry-ingestion
 guides/time-series-data
 guides/data-provenance
+guides/matlab-data-lake
 ```
 
 ```{toctree}
