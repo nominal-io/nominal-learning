@@ -13,6 +13,7 @@ its category page alike.
 from __future__ import annotations
 
 import base64
+import html
 import struct
 import zlib
 from collections.abc import Callable
@@ -365,6 +366,41 @@ def engineering_data(s: Svg) -> None:
     _frame(s)
 
 
+def matlab_data_lake(s: Svg) -> None:
+    """A matrix, with an arrow to a database."""
+    for d in ("M96 150H66V356H96", "M254 150H284V356H254"):
+        s.path(d, stroke=INK, sw=10, extra='stroke-linecap="round" stroke-linejoin="round"')
+    for row in range(3):
+        for col, color in enumerate((CYAN, AMBER, MAGENTA)):
+            s.rect(104 + col * 50, 180 + row * 54, 34, 34, color, color, 6, 0)
+    s.line(324, 253, 486, 253, INK, 7, arrow=True)
+    cx, top, w, h, ry = 630, 150, 190, 205, 32
+    for d in (
+        f"M{cx - w / 2} {top + ry}V{top + h - ry}A{w / 2} {ry} 0 0 0 {cx + w / 2} {top + h - ry}V{top + ry}",
+        f"M{cx - w / 2} {top + h / 2}A{w / 2} {ry} 0 0 0 {cx + w / 2} {top + h / 2}",
+    ):
+        s.path(d, stroke=INK, sw=12, extra='stroke-linecap="round"')
+    s.add(f'<ellipse cx="{cx}" cy="{top + ry}" rx="{w / 2}" ry="{ry}" fill="none" stroke="{INK}" stroke-width="12"/>')
+    _frame(s)
+
+
+def labview_data_lake(s: Svg) -> None:
+    """Two wired blocks of a block diagram, with an arrow to a database."""
+    s.rect(60, 150, 96, 96, CYAN, "#0f2a3a", 12, 6)
+    s.rect(196, 260, 96, 96, AMBER, "#33260a", 12, 6)
+    s.poly([156, 244, 244], [198, 198, 260], MAGENTA, 6)
+    s.poly([108, 108, 196], [246, 308, 308], GREEN, 6, dash="10 8")
+    s.line(324, 253, 486, 253, INK, 7, arrow=True)
+    cx, top, w, h, ry = 630, 150, 190, 205, 32
+    for d in (
+        f"M{cx - w / 2} {top + ry}V{top + h - ry}A{w / 2} {ry} 0 0 0 {cx + w / 2} {top + h - ry}V{top + ry}",
+        f"M{cx - w / 2} {top + h / 2}A{w / 2} {ry} 0 0 0 {cx + w / 2} {top + h / 2}",
+    ):
+        s.path(d, stroke=INK, sw=12, extra='stroke-linecap="round"')
+    s.add(f'<ellipse cx="{cx}" cy="{top + ry}" rx="{w / 2}" ry="{ry}" fill="none" stroke="{INK}" stroke-width="12"/>')
+    _frame(s)
+
+
 def communications(s: Svg) -> None:
     """A PLC and a switch, with a device on each of the three industrial Ethernet protocols."""
     s.rect(36, 186, 140, 128, CYAN, "#0f2a33", 14, 6)
@@ -428,6 +464,26 @@ def opc_ua(s: Svg) -> None:
         s.text(x + 124, y + 22, name, 50, INK, weight=500)
     for y in (330, 430):
         s.rect(262, y, 52, 52, GREEN, GREEN, 8, 0)
+
+
+def scpi_cheat_sheet(s: Svg) -> None:
+    """A SCPI exchange: commands sent to an instrument, and its answers."""
+    s.rect(60, 60, 680, 380, MUTE, "#0f1a30", 16, 2.5)
+    lines = (
+        ("→", "*IDN?", INK),
+        ("←", "ACME,PSU-30,0,1.0", GREEN),
+        ("→", "VOLT 12;:OUTP ON", INK),
+        ("→", "MEAS:VOLT?", INK),
+        ("←", "11.998", GREEN),
+        ("→", "SYST:ERR?", INK),
+        ("←", '0,"No error"', GREEN),
+    )
+    for i, (arrow, text, color) in enumerate(lines):
+        y = 122 + i * 48
+        s.add(
+            f'<text x="96" y="{y}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
+            f'font-size="34" font-weight="600" fill="{color}">{arrow} {html.escape(text)}</text>'
+        )
 
 
 # -- Spectrograms, with traces over them ------------------------------------------------------------
@@ -613,10 +669,13 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "data-provenance": (data_provenance, False, 1.0),
     "distributed-control": (distributed_control, False, 1.0),
     "engineering-data": (engineering_data, False, 1.0),
+    "matlab-data-lake": (matlab_data_lake, False, 1.0),
+    "labview-data-lake": (labview_data_lake, False, 1.0),
     "systems-engineering": (systems_engineering, False, 1.0),
     "communications": (communications, False, 1.0),
     "introduction-to-control": (introduction_to_control, False, 1.0),
     "opc-ua": (opc_ua, False, 1.0),
+    "scpi-cheat-sheet": (scpi_cheat_sheet, False, 1.0),
     "flight-sdr": (flight_sdr, False, 1.0),
     "sigmf-stream": (sigmf_stream, False, 1.0),
     "rf-radio": (rf_radio, False, 1.0),

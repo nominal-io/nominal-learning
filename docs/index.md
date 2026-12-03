@@ -23,7 +23,7 @@ Acquiring, measuring and validating real-world data from physical systems.
 
 [![Steel piping with a pressure gauge](/_static/thumbnails/leak-check.png)Production leak check](guides/test-and-measurement/leak-test.md)
 
-[![Readings along a straight line](/_static/thumbnails/measurement-quality.svg)Measurement quality](guides/measurement-quality.md)
+[![SCPI commands sent to an instrument, and its answers](/_static/thumbnails/scpi-cheat-sheet.svg)SCPI cheat sheet](guides/test-and-measurement/scpi-cheat-sheet.md)
 
 ::::
 :::::
@@ -140,6 +140,7 @@ Overview <guides/test-and-measurement/index>
 guides/introduction-to-measurement
 guides/test-and-measurement/bench-bringup
 guides/test-and-measurement/leak-test
+guides/test-and-measurement/scpi-cheat-sheet
 guides/measurement-quality
 guides/sensors-and-instrumentation
 guides/test-design
@@ -193,6 +194,8 @@ guides/engineering-data
 guides/telemetry-ingestion
 guides/time-series-data
 guides/data-provenance
+guides/matlab-data-lake
+guides/labview-data-lake
 ```
 
 ```{toctree}
