@@ -193,6 +193,7 @@ guides/statistical-analysis
 
 Overview <guides/engineering-data-infrastructure/index>
 guides/engineering-data
+guides/test-data-file-formats
 guides/telemetry-ingestion
 guides/time-series-data
 guides/data-provenance
