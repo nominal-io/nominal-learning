@@ -57,4 +57,14 @@ Recording where data came from and what was done to it.
 
 Keeping hardware engineering data where MATLAB can reach it: a general-purpose lakehouse compared with Nominal, with MATLAB examples.
 :::
+
+:::{grid-item-card} A data lake for LabVIEW users
+:link: /guides/labview-data-lake
+:link-type: doc
+:img-top: /_static/thumbnails/labview-data-lake.svg
+:img-alt: Two wired blocks with an arrow to a database
+:class-card: category-card
+
+Keeping hardware engineering data where a VI can write to it: a general-purpose lakehouse compared with Nominal, with LabVIEW block diagrams.
+:::
 ::::

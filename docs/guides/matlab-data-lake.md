@@ -3,6 +3,8 @@
 {.lead}
 Hardware engineering data comes from every stage of a machine's life: simulation, test, production and operation. It is useful to a MATLAB user only if it can be found and read from MATLAB. This page compares two places to keep it: a general-purpose lakehouse, with Databricks as the example, and Nominal. It sets the two side by side for each task, and shows the task in Nominal as MATLAB code.
 
+For the same comparison from LabVIEW, see [A data lake for LabVIEW users](labview-data-lake.md).
+
 ## Where MATLAB is used
 
 MathWorks reports 5 million MATLAB users, installations at more than 100,000 businesses, universities and government organizations, and teaching or research use at more than 6,500 colleges and universities. Its customer list names Airbus, Boeing, Lockheed Martin and NASA in aerospace and defense, BMW, General Motors, Tesla and Toyota in automotive, and ExxonMobil, Hydro-Québec, NREL and Shell in energy.[^mw-factsheet]

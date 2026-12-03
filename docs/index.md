@@ -191,6 +191,7 @@ guides/telemetry-ingestion
 guides/time-series-data
 guides/data-provenance
 guides/matlab-data-lake
+guides/labview-data-lake
 ```
 
 ```{toctree}
