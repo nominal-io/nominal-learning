@@ -195,6 +195,7 @@ Overview <guides/engineering-data-infrastructure/index>
 guides/engineering-data
 guides/test-data-file-formats
 guides/data-lake-vs-test-data-platform
+guides/replacing-a-historian
 guides/telemetry-ingestion
 guides/time-series-data
 guides/data-provenance
