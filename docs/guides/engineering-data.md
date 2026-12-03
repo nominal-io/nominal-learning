@@ -113,7 +113,8 @@ The FAIR principles, written for scientific data, set out what makes data findab
 
 - **Units.** Store each channel's {gloss}`engineering units` with it. The Mars Climate Orbiter was lost because ground software wrote thruster impulse to a file in pound-force seconds, where the file's interface specification required newton-seconds. The navigation team assumed metric units, underestimated the thrusters' effect by a factor of 4.45, and the spacecraft arrived about 170 km lower than planned.[^mco]
 - **Names.** Name each channel by where it comes from and what it measures. The dyno's software names channels by controller and quantity, such as `dut.velocity` and `left_load.motor_temperature`.
-- **Configuration and calibration.** Record which instrument filled each role, its {gloss}`calibration`, and the system's configuration, for each run. The dyno's manual says to keep each motor controller's exported configuration under version control.- **The unit and the run.** Link each run's data to the unit it tested, so you can trace from a unit to its data and back. See {gloss}`Genealogy`.
+- **Configuration and calibration.** Record which instrument filled each role, its {gloss}`calibration`, and the system's configuration, for each run. The dyno's manual says to keep each motor controller's exported configuration under version control.
+- **The unit and the run.** Link each run's data to the unit it tested, so you can trace from a unit to its data and back. See {gloss}`Genealogy`.
 
 ## In Nominal
 

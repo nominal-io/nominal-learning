@@ -59,7 +59,7 @@ A {gloss}`hazard control` is anything that reduces a hazard's risk. NIOSH ranks 
 1. **Elimination** removes the hazard, such as venting a pressure system before working on it, or testing control software against a simulation instead of the real equipment.
 2. **Substitution** replaces the hazard with a smaller one. Run at the lowest pressure, speed or power that does the job. On a fluids panel, for example, the proof and leak branch fills its vessel to about 72 psig, below the 85 psig supply.
 3. **{gloss}`Engineering controls <engineering control>`** keep people away from the hazard: E-stops, fail-safe valves, guards and interlocks, such as the interlocks on a laser's housing panels that stop or reduce the beam when a panel is opened.[^osha-laser]
-4. **{gloss}`Administrative controls <administrative control>`** change how people work: procedures, training, a safety briefing, and [lockout/tagout](../reference/glossary.md#lockouttagout-loto).
+4. **{gloss}`Administrative controls <administrative control>`** change how people work: procedures, training, a safety briefing, and {gloss}`lockout/tagout`.
 5. **{gloss}`Personal protective equipment (PPE) <personal protective equipment>`** is worn to reduce exposure, such as safety glasses. Use it with the other controls, not instead of them.
 
 Where no single control protects people enough, combine them. A control mustn't add a hazard of its own, such as hearing protection that stops someone hearing an alarm.[^osha-hpc]
