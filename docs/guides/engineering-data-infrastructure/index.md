@@ -55,6 +55,6 @@ Recording where data came from and what was done to it.
 :img-alt: A matrix with an arrow to a database
 :class-card: category-card
 
-Keeping test and simulation data where MATLAB can reach it: a general-purpose lakehouse compared with Nominal, with MATLAB examples.
+Keeping hardware engineering data where MATLAB can reach it: a general-purpose lakehouse compared with Nominal, with MATLAB examples.
 :::
 ::::

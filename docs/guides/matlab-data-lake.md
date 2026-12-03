@@ -1,7 +1,7 @@
 # A data lake for MATLAB users
 
 {.lead}
-Test and simulation data is useful to a MATLAB user only if it can be found and read from MATLAB. This page compares two places to keep it: a general-purpose lakehouse, with Databricks as the example, and Nominal. It sets the two side by side for each task, and shows the task in Nominal as MATLAB code.
+Hardware engineering data comes from every stage of a machine's life: simulation, test, production and operation. It is useful to a MATLAB user only if it can be found and read from MATLAB. This page compares two places to keep it: a general-purpose lakehouse, with Databricks as the example, and Nominal. It sets the two side by side for each task, and shows the task in Nominal as MATLAB code.
 
 ## Where MATLAB is used
 
@@ -22,14 +22,16 @@ A Databricks article on automotive test benches describes the same habit from th
 A recording on one engineer's disk can't be searched by anyone else. A {gloss}`data lake` holds everyone's recordings in one store. [Engineering data and warehousing](engineering-data.md#warehouses-lakes-and-lakehouses) covers lakes, warehouses and lakehouses in general. For a team that works in MATLAB, compare candidates on five tasks:
 
 1. Connecting from MATLAB, with what you have to install first.
-2. Loading the files your test equipment writes.
-3. Streaming values during a test, and seeing them while it runs.
-4. Finding data by the unit tested and the test, not by file name.
+2. Loading the files your equipment writes.
+3. Streaming values from a running system, and seeing them as they arrive.
+4. Finding data by the unit and the run it came from, not by file name.
 5. Keeping video on the same time axis as the measurements.
 
 ## Task by task
 
-A lakehouse stores tables in open file formats on object storage, and adds database features such as transactions over them.[^lakehouse] Databricks is built this way, for every kind of data a company has. Its manufacturing offering, for example, takes in data from historians, SCADA systems, MQTT and vision systems.[^dbx-mfg] Nominal is a data store for test data.[^nominal-data-model]
+A lakehouse stores tables in open file formats on object storage, and adds database features such as transactions over them.[^lakehouse] Databricks is built this way, for every kind of data a company has. Its manufacturing offering, for example, takes in data from historians, SCADA systems, MQTT and vision systems.[^dbx-mfg]
+
+Nominal is built for hardware engineering data. It connects hardware data with the engineering context behind it,[^nominal-series-c] and is used for engineering and testing complex hardware, such as aircraft, nuclear reactors and smart factories.[^yahoo-series-c] Its investors describe it as a continuous test stack, in which testing, monitoring and analysis run in every phase: design, launch and live operations.[^lsvp] The same data model holds simulation executions, test campaigns and end-of-line production tests,[^nominal-data-model-overview] and satellite operators run the same limit checks on a live stream as on a run from three years ago.[^nominal-fleet]
 
 Each task below shows the lakehouse on the left and Nominal on the right, then the MATLAB code for Nominal.
 
@@ -61,7 +63,7 @@ c = nominal.Client.fromProfile();
 disp(c.whoAmI())                           % prints your name once the toolbox can reach Nominal
 ```
 
-### Loading test files
+### Loading engineering files
 
 ::::{grid} 1 1 2 2
 :gutter: 3
@@ -99,7 +101,7 @@ job = c.ingest("<file>.csv", TimestampColumn="<time column>", Dataset=ds);
 job.wait();                                % raises if the ingest fails
 ```
 
-### Organizing by unit and test
+### Organizing by unit and run
 
 ::::{grid} 1 1 2 2
 :gutter: 3
@@ -110,8 +112,8 @@ job.wait();                                % raises if the ingest fails
 :::
 
 :::{grid-item-card} Nominal
-- The data model is already defined: channels of time-series data in datasets, and assets, {gloss}`runs <run>` and events that relate the data to units and tests.[^nominal-data-model]
-- A run marks the time window of a test on an asset, and shows every data source on that asset.[^nominal-matlab-data-in]
+- The data model is already defined: channels of time-series data in datasets, and assets, {gloss}`runs <run>` and events that relate the data to physical units and spans of time.[^nominal-data-model]
+- A run marks a time window on an asset, such as a test, a flight or a simulation execution, and shows every data source on that asset.[^nominal-matlab-data-in]
 - An event marks a moment or an interval.[^nominal-matlab-data-in]
 - You search runs by name, label, property and start time.[^nominal-matlab-cheatsheet]
 :::
@@ -257,19 +259,28 @@ rows = c.query("SELECT ts, channel, value FROM points_double " + ...
 rows.ts = nominal.fromNanos(rows.ts);      % timestamps come back as int64 nanoseconds
 ```
 
+## Five reasons to choose a purpose-built engineering data lake
+
+1. **The data model is already built**: channels with units, assets, runs and events exist from the first write, where a lakehouse starts from tables in a schema you design.[^nominal-data-model][^dbx-mercedes]
+2. **MATLAB connects with one install**, a single toolbox file for R2021a or newer, where the Databricks interface needs R2024b, Database Toolbox and a JDBC or ODBC driver for SQL.[^nominal-matlab-quickstart][^mw-dbx-interface]
+3. **Streaming is live without a pipeline**: a block pushed from MATLAB or Simulink shows in a live workbook, where a lakehouse stream is a micro-batch job, a message bus or a separate ingest API.[^nominal-matlab-streaming][^nominal-workbooks][^dbx-triggers][^dbx-rtm-ref][^dbx-zerobus]
+4. **Engineering files and video are understood**: Nominal parses TDMS, HDF5 and MCAP files and plays video in step with the channels, where a lakehouse needs a decoder for those formats and stores video as files.[^nominal-file-ingestion][^nominal-video][^dbx-eclipse][^dbx-volumes]
+5. **One record covers the machine's whole life**: simulation executions, test runs, production tests and data from the field share one data model, so bench and flight data overlay and take the same checks.[^nominal-data-model-overview][^nominal-fleet]
+
 ## Choosing
 
-Use Nominal when the data comes from tests and simulations, and the people who read it work in MATLAB, Simulink or the Nominal app. The setup is a toolbox and an API key, and the data model already has assets, runs and events.
+Use Nominal when the data comes from hardware, whether in simulation, test, production or operation, and the people who read it work in MATLAB, Simulink or the Nominal app. The setup is a toolbox and an API key, and the data model already has assets, runs and events.
 
-Use a lakehouse when test data is one input among many to company-wide analytics, and a data engineering team owns the schema, the decoders and the pipelines. Mercedes-Benz and Eclipse Aerospace both took this path.[^dbx-mercedes][^dbx-eclipse]
+Use a lakehouse when hardware data is one input among many to company-wide analytics, and a data engineering team owns the schema, the decoders and the pipelines. Mercedes-Benz and Eclipse Aerospace both took this path.[^dbx-mercedes][^dbx-eclipse]
 
-The two also work together. Keep test data in Nominal, where engineers stream, review and search it, and have the lakehouse read what it needs through SQL or exported files.[^nominal-stack][^nominal-matlab-data-out]
+The two also work together. Keep hardware data in Nominal, where engineers stream, review and search it, and have the lakehouse read what it needs through SQL or exported files.[^nominal-stack][^nominal-matlab-data-out]
 
 ## Further reading
 
 - Nominal, [Nominal for MATLAB](https://dev.nominal.io/matlab/), for the toolbox's guides, examples and reference.
 - Nominal, [Nominal for Simulink](https://dev.nominal.io/simulink/), for the block's parameters and timing.
 - Nominal, [Data model fundamentals](https://dev.nominal.io/platform/data-model/overview/), for ways to organize assets, datasets and runs.
+- G. Chahal, [Investing in Nominal: The Continuous Test Stack for Physical Systems](https://lsvp.com/stories/investing-in-nominal-the-continuous-test-stack-for-physical-systems/), on continuous testing from design through operations.
 - J. Hoch, [Architecture is the advantage](https://nominal.io/blog/architecture-is-the-advantage), on how Nominal stores and queries telemetry.
 - Databricks, [Revolutionizing Car Measurement Data Storage and Analysis](https://databricks.com/blog/revolutionizing-car-measurement-data-storage-and-analysis-mercedes-benzs-petabyte-scale), for a measurement data model built on a lakehouse.
 - MathWorks, [MATLAB Interface for Databricks](https://github.com/mathworks/MATLAB-Interface-for-Databricks/), for connecting MATLAB to Databricks.
@@ -300,6 +311,11 @@ The two also work together. Keep test data in Nominal, where engineers stream, r
 [^dbx-volumes]: Databricks, ["What are Unity Catalog volumes?"](https://docs.databricks.com/aws/en/volumes/), Databricks on AWS documentation. Retrieved 2026-12-02.
 [^dbx-binary]: Databricks, ["Read binary files"](https://docs.databricks.com/aws/en/query/formats/binary), Databricks on AWS documentation. Retrieved 2026-12-02.
 [^nominal-data-model]: Nominal, ["Data model core concepts"](https://dev.nominal.io/platform/data-model/). Retrieved 2026-12-02.
+[^nominal-series-c]: Nominal, ["Nominal raises $240M at a $3B valuation to build the intelligence platform for hardware engineering"](https://nominal.io/blog/series-c-news), 2026-11-09. Retrieved 2026-12-02.
+[^yahoo-series-c]: J. Bort, ["AI hardware startup Nominal triples valuation to $3B in 8 months"](https://finance.yahoo.com/technology/ai/articles/ai-hardware-startup-nominal-triples-192146394.html), *Yahoo Finance*, 2026-11-09. Retrieved 2026-12-02.
+[^lsvp]: G. Chahal, ["Investing in Nominal: The Continuous Test Stack for Physical Systems"](https://lsvp.com/stories/investing-in-nominal-the-continuous-test-stack-for-physical-systems/), Lightspeed Venture Partners, 2025-06-12. Retrieved 2026-12-02.
+[^nominal-data-model-overview]: Nominal, ["Data model fundamentals"](https://dev.nominal.io/platform/data-model/overview/), "Applying the data model". Retrieved 2026-12-02.
+[^nominal-fleet]: Nominal, ["Two engineers from SpaceX and Impulse Space on scaling a satellite fleet"](https://nominal.io/blog/satellite-fleet-operations). Retrieved 2026-12-02.
 [^nominal-matlab-quickstart]: Nominal, ["Quickstart"](https://dev.nominal.io/matlab/quickstart/), Nominal for MATLAB. Retrieved 2026-12-02.
 [^nominal-matlab-data-in]: Nominal, ["Getting data in"](https://dev.nominal.io/matlab/guides/data-in/), Nominal for MATLAB. Retrieved 2026-12-02.
 [^nominal-matlab-cheatsheet]: Nominal, ["Cheat sheet"](https://dev.nominal.io/matlab/guides/cheatsheet/), Nominal for MATLAB. Retrieved 2026-12-02.
