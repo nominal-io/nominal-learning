@@ -30,6 +30,16 @@ How a computer talks to instruments and controllers: the OSI layers, CAN, serial
 How CAN nodes share one pair of wires, and how to decode their frames into channels.
 :::
 
+:::{grid-item-card} Bus protocols
+:link: /guides/communications-and-networking/bus-protocols
+:link-type: doc
+:img-top: /_static/thumbnails/bus-protocols.svg
+:img-alt: Two drives receiving targets at different times and applying them together
+:class-card: category-card
+
+Follow a loader message, a meter reading and two drive targets from the wire to the device.
+:::
+
 :::{grid-item-card} Network performance
 :link: /guides/network-performance
 :link-type: doc

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="382" viewBox="0 0 800 382" role="img" aria-labelledby="title description">
+  <title id="title">Two output schedules for the same setpoint arrivals</title>
+  <desc id="description">In both panels drive A receives its setpoint at 0.30 milliseconds and B at 0.60 milliseconds. When applying on receipt, each drive updates at its own arrival time. With a shared target, both update at 0.80 milliseconds. Times are illustrative within a one-millisecond cycle.</desc>
+  <style>
+    text { font-family: "DejaVu Sans", sans-serif; fill: #182d38; }
+    .heading { font-size: 20px; font-weight: 700; }
+    .label { font-size: 16px; }
+    .drive { font-size: 15px; font-weight: 700; }
+    .grid { fill: none; stroke: #aab7bd; stroke-width: 1.2; stroke-dasharray: 3 5; }
+    .lane { fill: none; stroke: #aab7bd; stroke-width: 1.4; }
+    .arrival { fill: white; stroke: #087069; stroke-width: 3; }
+    .output { fill: #284b6b; stroke: #284b6b; stroke-width: 1; }
+  </style>
+  <rect width="800" height="382" fill="white"/>
+
+  <g id="on-receipt">
+    <text class="heading" x="26" y="34">Apply on receipt</text>
+    <path class="grid" d="M174 55 V134 M348 55 V134 M522 55 V134 M638 55 V134 M754 55 V134"/>
+    <path class="lane" d="M174 76 H754 M174 124 H754"/>
+    <text class="label" x="26" y="82">Setpoint arrives</text>
+    <text class="label" x="26" y="130">Output updates</text>
+    <circle class="arrival" cx="348" cy="76" r="6"/>
+    <circle class="arrival" cx="522" cy="76" r="6"/>
+    <text class="drive" x="358" y="70">A</text>
+    <text class="drive" x="532" y="70">B</text>
+    <path class="output" d="M348 117 l7 7 -7 7 -7 -7 Z M522 117 l7 7 -7 7 -7 -7 Z"/>
+    <text class="drive" x="358" y="118">A</text>
+    <text class="drive" x="532" y="118">B</text>
+  </g>
+
+  <g id="on-synchronized-clock">
+    <text class="heading" x="26" y="183">Apply at the shared target time</text>
+    <path class="grid" d="M174 204 V289 M348 204 V289 M522 204 V289 M638 204 V289 M754 204 V289"/>
+    <path class="lane" d="M174 227 H754 M174 275 H754"/>
+    <text class="label" x="26" y="233">Setpoint arrives</text>
+    <text class="label" x="26" y="281">Output updates</text>
+    <circle class="arrival" cx="348" cy="227" r="6"/>
+    <circle class="arrival" cx="522" cy="227" r="6"/>
+    <text class="drive" x="358" y="221">A</text>
+    <text class="drive" x="532" y="221">B</text>
+    <path class="output" d="M638 268 l7 7 -7 7 -7 -7 Z"/>
+    <text class="drive" x="649" y="269">A and B</text>
+  </g>
+
+  <g id="time-scale">
+    <path d="M174 303 H754 M174 303 v7 M348 303 v7 M522 303 v7 M638 303 v7 M754 303 v7" fill="none" stroke="#526a77" stroke-width="1.5"/>
+    <g class="label" text-anchor="middle">
+      <text x="174" y="330">0.00</text>
+      <text x="348" y="330">0.30</text>
+      <text x="522" y="330">0.60</text>
+      <text x="638" y="330">0.80</text>
+      <text x="754" y="330">1.00</text>
+    </g>
+    <text class="label" x="464" y="363" text-anchor="middle">Time from cycle start (ms) · illustrative 1 ms cycle</text>
+  </g>
+</svg>
