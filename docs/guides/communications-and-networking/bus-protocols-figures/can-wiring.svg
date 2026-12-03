@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" viewBox="0 0 800 300" role="img" aria-labelledby="title description">
+  <title id="title">A terminated high-speed CAN trunk</title>
+  <desc id="description">CAN_H and CAN_L run between two 120 ohm resistors. Each resistor spans the two wires at one physical end. Two transceivers tap both wires along the trunk through short stubs. A dot marks each branch connection. A crossing without a dot is insulated.</desc>
+  <style>
+    text { font-family: "DejaVu Sans", sans-serif; fill: #182d38; }
+    .heading { font-size: 22px; font-weight: 700; }
+    .label { font-size: 17px; }
+    .note { font-size: 15px; }
+    .high { fill: none; stroke: #087069; stroke-width: 3.2; }
+    .low { fill: none; stroke: #284b6b; stroke-width: 3.2; }
+    .termination { fill: white; stroke: #182d38; stroke-width: 2.5; }
+  </style>
+  <rect width="800" height="300" fill="white"/>
+  <text class="heading" x="400" y="35" text-anchor="middle">A terminated high-speed CAN trunk</text>
+
+  <g id="trunk">
+    <path class="high" d="M92 162 H708"/>
+    <path class="low" d="M92 220 H708"/>
+    <text class="label" x="400" y="152" text-anchor="middle" style="fill:#087069">CAN_H</text>
+    <text class="label" x="400" y="213" text-anchor="middle" style="fill:#284b6b">CAN_L</text>
+  </g>
+
+  <g id="end-terminations">
+    <path class="termination" d="M92 162 V178 M92 204 V220 M708 162 V178 M708 204 V220"/>
+    <rect class="termination" x="85" y="178" width="14" height="26"/>
+    <rect class="termination" x="701" y="178" width="14" height="26"/>
+    <text class="label" x="76" y="197" text-anchor="end">120 Ω</text>
+    <text class="label" x="724" y="197">120 Ω</text>
+  </g>
+
+  <g id="transceiver-a">
+    <rect x="171" y="75" width="164" height="40" rx="4" fill="#f2f6f7" stroke="#526a77" stroke-width="1.6"/>
+    <text class="label" x="253" y="101" text-anchor="middle">Transceiver A</text>
+    <path class="high" d="M239 115 V162"/>
+    <circle cx="239" cy="162" r="4.6" fill="#087069"/>
+    <path d="M267 154 V170" fill="none" stroke="white" stroke-width="11"/>
+    <path class="low" d="M267 115 V220"/>
+    <circle cx="267" cy="220" r="4.6" fill="#284b6b"/>
+  </g>
+
+  <g id="transceiver-b">
+    <rect x="465" y="75" width="164" height="40" rx="4" fill="#f2f6f7" stroke="#526a77" stroke-width="1.6"/>
+    <text class="label" x="547" y="101" text-anchor="middle">Transceiver B</text>
+    <path class="high" d="M533 115 V162"/>
+    <circle cx="533" cy="162" r="4.6" fill="#087069"/>
+    <path d="M561 154 V170" fill="none" stroke="white" stroke-width="11"/>
+    <path class="low" d="M561 115 V220"/>
+    <circle cx="561" cy="220" r="4.6" fill="#284b6b"/>
+  </g>
+
+  <text class="note" x="400" y="261" text-anchor="middle">The two conductors form one twisted pair. Each transceiver connects by a short stub.</text>
+  <text class="note" x="400" y="284" text-anchor="middle">Dots mark electrical connections.</text>
+</svg>
