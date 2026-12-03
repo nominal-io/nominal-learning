@@ -101,10 +101,16 @@ def simulate_run(fill_psig, seconds=20, rate_hz=100):
     """One leak check: a sealed vessel's pressure falling slowly, with sensor noise."""
     t = np.arange(0, seconds, 1 / rate_hz)
     pressure = fill_psig - 0.01 * t + rng.normal(scale=0.08, size=t.size)
-    return pd.Series(pressure, index=pd.Index(t, name="time_s"), name="vessel_pressure")
+    return pd.Series(
+        pressure, index=pd.Index(t, name="time_s"), name="vessel_pressure"
+    )
 
 
-runs = {"run 1": simulate_run(72.0), "run 2": simulate_run(71.6), "run 3": simulate_run(72.3)}
+runs = {
+    "run 1": simulate_run(72.0),
+    "run 2": simulate_run(71.6),
+    "run 3": simulate_run(72.3),
+}
 # Run 3 lost two seconds of data
 runs["run 3"] = runs["run 3"].drop(runs["run 3"].loc[8:10].index)
 ```
@@ -130,7 +136,9 @@ def vessel_pressure_filtered(psig):
     # A new stretch starts wherever the gap between samples is more than 1.5 steps
     stretch = (np.diff(kpa.index, prepend=kpa.index[0]) > 1.5 * step).cumsum()
     filtered = [signal.sosfiltfilt(sos, part) for _, part in kpa.groupby(stretch)]
-    return pd.Series(np.concatenate(filtered), index=kpa.index, name=DEFINITION["name"])
+    return pd.Series(
+        np.concatenate(filtered), index=kpa.index, name=DEFINITION["name"]
+    )
 
 
 derived = {name: vessel_pressure_filtered(raw) for name, raw in runs.items()}
@@ -171,7 +179,9 @@ again = {name: vessel_pressure_filtered(raw) for name, raw in runs.items()}
 matches = {name: bool(np.array_equal(derived[name], again[name])) for name in runs}
 times = derived["run 3"].index
 print(f"Same result each time: {matches}")
-print(f"Run 3 has no values between {times[times < 8][-1]:.2f} s and {times[times > 10][0]:.2f} s")
+print(
+    f"Run 3 has no values between {times[times < 8][-1]:.2f} s and {times[times > 10][0]:.2f} s"
+)
 ```
 
 Run 3's gap is still a gap in the derived channel.

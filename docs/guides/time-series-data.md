@@ -109,6 +109,13 @@ dataset.add_tabular_data("readings.csv", timestamp_column="timestamp", timestamp
 - U. Jugel et al., [M4: A Visualization-Oriented Time Series Data Aggregation](https://www.vldb.org/pvldb/vol7/p797-jugel.pdf).
 - Nominal, [Data model core concepts](https://dev.nominal.io/platform/data-model/).
 
+## Related guides
+
+- [Derived channels](derived-channels.md), on defining a calculated channel once and applying it to every run.
+- [Replacing a historian](replacing-a-historian.md), on what a deadband hides, and moving test data out of a historian.
+- [Data lake or test data platform](data-lake-vs-test-data-platform.md), on what each layer owns and how to connect them.
+- [Self-serve telemetry access](self-serve-telemetry-access.md), on letting test engineers query telemetry themselves.
+
 ## References
 
 [^nominal-glossary]: Nominal, ["Glossary"](https://dev.nominal.io/platform/reference/glossary/), Dataset entry. Retrieved 2026-11-24.

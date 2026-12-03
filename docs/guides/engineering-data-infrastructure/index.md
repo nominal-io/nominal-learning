@@ -69,4 +69,54 @@ Keeping hardware engineering data where MATLAB can reach it: a general-purpose l
 
 Keeping hardware engineering data where a VI can write to it: a general-purpose lakehouse compared with Nominal, with LabVIEW block diagrams.
 :::
+
+:::{grid-item-card} Test data file formats
+:link: /guides/test-data-file-formats
+:link-type: doc
+:img-top: /_static/thumbnails/test-data-file-formats.svg
+:img-alt: Four files, labeled CSV, TDMS, HDF5 and MCAP
+:class-card: category-card
+
+CSV, TDMS, HDF5, Parquet and MCAP compared: what each keeps, how it's written, and what you give up by choosing it.
+:::
+
+:::{grid-item-card} Data lake or test data platform
+:link: /guides/data-lake-vs-test-data-platform
+:link-type: doc
+:img-top: /_static/thumbnails/data-lake-vs-test-data-platform.svg
+:img-alt: Two layers, test data above a data lake, joined by arrows both ways
+:class-card: category-card
+
+What a data lake and a test data layer each own, where the boundary sits, and three ways to connect them.
+:::
+
+:::{grid-item-card} Replacing a historian
+:link: /guides/replacing-a-historian
+:link-type: doc
+:img-top: /_static/thumbnails/replacing-a-historian.svg
+:img-alt: A noisy trace with one spike, and the flat line a deadband stores
+:class-card: category-card
+
+Where a plant historian and engineering test data part ways, what a deadband hides, and how to move test data out.
+:::
+
+:::{grid-item-card} Derived channels
+:link: /guides/derived-channels
+:link-type: doc
+:img-top: /_static/thumbnails/derived-channels.svg
+:img-alt: A noisy channel, an arrow through a function, and the smooth channel it makes
+:class-card: category-card
+
+Defining a calculated channel once, with its units, alignment, gaps and version, and applying it to every run.
+:::
+
+:::{grid-item-card} Self-serve telemetry access
+:link: /guides/self-serve-telemetry-access
+:link-type: doc
+:img-top: /_static/thumbnails/self-serve-telemetry-access.svg
+:img-alt: A query box above the rows it returns
+:class-card: category-card
+
+Why requests for data become tickets, and what lets test engineers query raw telemetry themselves.
+:::
 ::::

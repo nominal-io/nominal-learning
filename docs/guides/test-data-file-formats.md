@@ -165,7 +165,11 @@ def read_hdf5():
         return h5["altitude"][:]
 
 
-readers = {"flight.csv": read_csv, "flight.parquet": read_parquet, "flight.h5": read_hdf5}
+readers = {
+    "flight.csv": read_csv,
+    "flight.parquet": read_parquet,
+    "flight.h5": read_hdf5,
+}
 pd.DataFrame(
     {
         "Size (MB)": {f: (folder / f).stat().st_size / 1e6 for f in readers},

@@ -655,6 +655,78 @@ def statistical_analysis(s: Svg) -> None:
     s.line(60, 40, 60, 350, INK, 2.5)
 
 
+# -- The guides on storing and reviewing data ---------------------------------------------------------
+def test_data_file_formats(s: Svg) -> None:
+    """Four files, labeled CSV, TDMS, HDF5 and MCAP."""
+    for k, (label, color) in enumerate((("CSV", EDGE), ("TDMS", AMBER), ("HDF5", CYAN), ("MCAP", GREEN))):
+        x = 44 + k * 188
+        s.path(f"M{x} 130H{x + 104}L{x + 148} 174V370H{x}Z", fill="#14243a", stroke=color, sw=5)
+        s.path(f"M{x + 104} 130V174H{x + 148}", stroke=color, sw=5)
+        s.text(x + 74, 290, label, 40, INK, "middle", 600)
+    _frame(s)
+
+
+def data_lake_vs_test_data_platform(s: Svg) -> None:
+    """Two layers: test data above a data lake, joined by arrows both ways."""
+    s.rect(120, 96, 560, 120, GREEN, "#10321c", 22, 5)
+    s.text(400, 172, "Test data", 46, INK, "middle", 500)
+    s.rect(120, 290, 560, 120, EDGE, "#14243a", 22, 5)
+    s.text(400, 366, "Data lake", 46, INK, "middle", 500)
+    s.line(330, 226, 330, 278, INK, 6, arrow=True)
+    s.line(470, 280, 470, 228, INK, 6, arrow=True)
+    _frame(s)
+
+
+def replacing_a_historian(s: Svg) -> None:
+    """A noisy raw trace with one spike, and the flat line a deadband stores."""
+    g = _rng("historian")
+    x = np.linspace(20, 780, 380)
+    raw = 300 + g.normal(0, 9, x.size)
+    raw[188:192] -= 190
+    s.poly(x, raw, CYAN, 4)
+    s.poly([20, 780], [300, 300], AMBER, 7)
+    s.line(20, 250, 780, 250, AMBER, 2, dash="10 10", op=0.6)
+    s.line(20, 350, 780, 350, AMBER, 2, dash="10 10", op=0.6)
+
+
+def derived_channels(s: Svg) -> None:
+    """A noisy channel, an arrow through a function, and the smooth channel it makes."""
+    g = _rng("derived")
+    x = np.linspace(30, 300, 140)
+    s.poly(x, 250 - 60 * np.sin((x - 30) / 86) + g.normal(0, 12, x.size), CYAN, 4)
+    s.line(322, 250, 372, 250, INK, 6, arrow=True)
+    s.rect(390, 196, 110, 108, EDGE, "#14243a", 18, 5)
+    s.text(445, 268, "f(x)", 44, INK, "middle", 500)
+    s.line(512, 250, 562, 250, INK, 6, arrow=True)
+    x2 = np.linspace(580, 770, 100)
+    s.poly(x2, 250 - 60 * np.sin((x2 - 580) / 60.5), GREEN, 6)
+    _frame(s)
+
+
+def self_serve_telemetry_access(s: Svg) -> None:
+    """A query box above the rows it returns."""
+    s.rect(70, 70, 660, 92, CYAN, "#14243a", 18, 5)
+    s.text(104, 132, "SELECT ... FROM runs", 40, INK, "start", 500)
+    for k in range(4):
+        y = 214 + k * 62
+        s.rect(70, y, 200, 40, EDGE, "#16233a", 8, 3)
+        s.rect(290, y, 200, 40, EDGE, "#16233a", 8, 3)
+        s.rect(510, y, 220, 40, GREEN if k == 0 else EDGE, "#16233a", 8, 3)
+    _frame(s)
+
+
+def live_monitoring_vs_post_test_review(s: Svg) -> None:
+    """A trace up to a "now" line, with the part already recorded shaded."""
+    g = _rng("live")
+    x = np.linspace(20, 560, 280)
+    y = 270 - 70 * np.sin(x / 70) + g.normal(0, 7, x.size)
+    s.poly([20, 560, 560, 20], [90, 90, 430, 430], "none", 0, fill="#14243a", op=0.8)
+    s.poly(x, y, CYAN, 5)
+    s.line(560, 60, 560, 450, AMBER, 5)
+    s.circle(560, float(y[-1]), 11, fill=AMBER)
+    s.text(580, 100, "now", 40, AMBER, "start", 600)
+
+
 # name: (drawing, whether the panel has its dashed grid, scale of a drawing made on a 640 x 400 panel)
 THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "introduction-to-measurement": (introduction_to_measurement, True, 1.0),
@@ -684,6 +756,12 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "safety": (safety, True, 1.25),
     "control": (control, True, 1.25),
     "statistical-analysis": (statistical_analysis, True, 1.25),
+    "test-data-file-formats": (test_data_file_formats, False, 1.0),
+    "data-lake-vs-test-data-platform": (data_lake_vs_test_data_platform, False, 1.0),
+    "replacing-a-historian": (replacing_a_historian, True, 1.0),
+    "derived-channels": (derived_channels, False, 1.0),
+    "self-serve-telemetry-access": (self_serve_telemetry_access, False, 1.0),
+    "live-monitoring-vs-post-test-review": (live_monitoring_vs_post_test_review, True, 1.0),
 }
 
 

@@ -154,6 +154,36 @@ _SEARCH = {
         "Plain-English definitions of test, measurement, control and data terms, with the other names you "
         "may hear for each, from accuracy to zero offset.",
     ),
+    "guides/test-data-file-formats": (
+        "MCAP vs HDF5 vs TDMS vs CSV for Test Data",
+        "Which file format should a hardware team use for test and telemetry data? Compares CSV, TDMS, HDF5, "
+        "Parquet and MCAP, and what you give up with each.",
+    ),
+    "guides/data-lake-vs-test-data-platform": (
+        "Data Lake vs Test Data Platform: Layer or Replace?",
+        "Can a test data platform sit on top of a data lake instead of replacing it? What each layer owns, "
+        "where the boundary sits, and three ways to connect them.",
+    ),
+    "guides/replacing-a-historian": (
+        "Replacing a Historian for Engineering Test Data",
+        "When does a plant historian stop fitting engineering test data? How deadbands decide what is "
+        "stored, what a test needs instead, and how to migrate.",
+    ),
+    "guides/derived-channels": (
+        "Derived Channels: Define a Calculation Once, Reuse It",
+        "How do teams define a filtered or unit-converted channel once and apply it to every run? Covers "
+        "units, time alignment, gaps, versions and recomputing.",
+    ),
+    "guides/self-serve-telemetry-access": (
+        "Self-Serve Telemetry Access Without a Data-Team Ticket",
+        "How can test engineers query raw telemetry without filing a ticket? Consistent names and units, "
+        "searchable runs, a query interface and permissions.",
+    ),
+    "guides/live-monitoring-vs-post-test-review": (
+        "Live Monitoring vs Post-Test Review in a Test Lab",
+        "How do live monitoring and post-test review differ? Covers delay, who acts, alarms, trips and "
+        "events, safety functions, and where AI assistance fits.",
+    ),
 }
 
 

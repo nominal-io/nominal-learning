@@ -489,6 +489,10 @@ To check the heating rate of your own motors, plot each motor's winding temperat
 - OPC Foundation, [OPC 10000-9: Alarms and Conditions](https://reference.opcfoundation.org/Core/Part9/v105/docs/), the alarm model that OPC UA servers and clients share.
 - R. Ewaschuk, [Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/), chapter 6 of Google's *Site Reliability Engineering*, on alerts in software operations.
 
+## Related guides
+
+- [Live monitoring and post-test review](live-monitoring-vs-post-test-review.md), on watching a test as it runs and reviewing it afterward.
+
 ## References
 
 [^exida-primer]: exida, ["Alarm Management Primer"](https://www.exida.com/Alarm-Management/Alarm-Management-Primer). Retrieved 2026-11-19.
