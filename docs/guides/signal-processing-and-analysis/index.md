@@ -4,6 +4,8 @@
 {.lead}
 Analyzing signals in the time and frequency domains, and extracting insight from experimental data.
 
+This section is for engineers who analyze recorded signals, from rotating machinery to radio. The guides cover spectra, windows and spectrograms, the Smith chart, and the statistics behind control charts and design of experiments. Three notebooks work through flight telemetry and radio data.
+
 ::::{grid} 1 2 4 4
 :gutter: 4
 :margin: 4 0 0 0

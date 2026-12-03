@@ -4,6 +4,8 @@
 {.lead}
 Moving data between instruments, controllers and systems reliably and at scale.
 
+This section is for engineers who connect computers to instruments and controllers. The guides cover the protocols you're likely to meet, including CAN, serial, Ethernet, Modbus, SCPI and OPC UA. They also explain how bandwidth, latency and backpressure limit what a link can carry.
+
 ::::{grid} 1 2 4 4
 :gutter: 4
 :margin: 4 0 0 0

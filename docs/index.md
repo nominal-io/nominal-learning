@@ -3,6 +3,8 @@
 {.lead}
 Learn the fundamentals of test, measurement, control and engineering data analysis. Explore practical tutorials, real-world examples and reproducible Python notebooks.
 
+These guides are for engineers and technicians who build, test and operate hardware, and for the developers who work with their data. Each guide explains one topic from the ground up, with worked examples and cited sources, and many are notebooks you can run. Pick the category closest to your work, or look up a term in the [glossary](reference/glossary.md).
+
 ::::::{div} guides-rows
 
 :::::{div} guides-row
