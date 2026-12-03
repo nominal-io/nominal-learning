@@ -199,6 +199,7 @@ guides/replacing-a-historian
 guides/telemetry-ingestion
 guides/time-series-data
 guides/data-provenance
+guides/derived-channels
 guides/matlab-data-lake
 guides/labview-data-lake
 ```
