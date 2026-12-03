@@ -124,6 +124,58 @@ function drawWaves(scene, g, phase) {
   scene.envelope.forEach((path, k) => path.setAttribute("d", join(d[3 + k])));
 }
 
+// What the reader is looking at, for each thing the buttons put on the end of the cable
+const STORIES = {
+  match: [
+    "A perfect match",
+    "The load is 50 Ω, the same as the cable, so it soaks up the whole wave. There's no echo: the middle wave is flat. The bottom wave slides steadily toward the antenna. The dot sits at the center of the chart.",
+  ],
+  antenna: [
+    "An antenna that doesn't quite match",
+    "This antenna is 20 − j10 Ω, and the cable is 50 Ω. A fifth of the power bounces back as the middle wave. The bottom wave still travels toward the antenna, but it swells and shrinks on the way. The dot sits away from the center.",
+  ],
+  short: [
+    "A short circuit",
+    "The cable's two wires are joined at the end. No power can be delivered, so the whole wave bounces back, flipped upside down. At the end of the cable the two waves cancel. The bottom wave stops traveling and only swings up and down in place. The dot is on the left edge of the chart.",
+  ],
+  open: [
+    "Nothing connected",
+    "The cable just ends. The wave has nowhere to go, so all of it bounces back, the same way up. At the end of the cable the two waves add to twice the height. The bottom wave swings up and down in place. The dot is on the right edge of the chart.",
+  ],
+};
+
+function customStory(g) {
+  const size = mag(g);
+  const back = Math.round(100 * size * size);
+  const z = impedance(g);
+  const where = size < 0.03
+    ? "The dot is at the center, so nothing bounces back."
+    : size > 0.97
+      ? "The dot is on the edge of the chart, so everything bounces back and the bottom wave stands in place."
+      : `The dot is ${Math.round(100 * size)}% of the way from the center to the edge, and ${back}% of the power bounces back.`;
+  const half = Math.abs(g.im) < 0.02
+    ? "On the horizontal line, the load is a plain resistance."
+    : g.im > 0
+      ? "In the top half, the load acts partly like a coil."
+      : "In the bottom half, the load acts partly like a capacitor.";
+  return ["Your own load", `You've put ${ohms(z)} on the end of the cable. ${where} ${half}`];
+}
+
+function matchStory(coil, cap, afterCoil, g) {
+  const size = mag(g);
+  if (size < 0.03) return ["Matched", "The dot is at the center. The cable now sees 50 Ω, so the echo is gone and all the power goes into the antenna."];
+  if (coil === 0 && cap === 0) return ["The antenna on its own", "The antenna is 20 − j10 Ω, so a fifth of the power bounces back. Add some coil first, and watch the dot climb."];
+  const onCircle = Math.abs(inv(afterCoil).re - 1) < 0.06;
+  if (cap === 0) {
+    return onCircle
+      ? ["On the dotted circle", "The coil has brought the dot onto the dotted circle. Now add the capacitor to carry it along that circle to the center."]
+      : ["Adding the coil", "The coil slides the dot along its resistance circle. Keep going until the dot reaches the dotted circle."];
+  }
+  return onCircle
+    ? ["Adding the capacitor", "The capacitor carries the dot along the dotted circle. Stop when it reaches the center."]
+    : ["Off the dotted circle", "The capacitor moves the dot along a circle that misses the center. Change the coil until the green path ends on the dotted circle, then adjust the capacitor."];
+}
+
 // -- An exhibit --------------------------------------------------------------------------------------
 let count = 0;
 
@@ -142,13 +194,14 @@ function mount(lab) {
            <button type="button" data-answer>Show the answer</button>
            <button type="button" data-reset>Reset</button>`
         : `<span>Put on the end of the cable:</span>
-           <button type="button" data-load="1,0">A perfect match</button>
-           <button type="button" data-load="0.4,-0.2">An antenna</button>
-           <button type="button" data-load="0,0">A short circuit</button>
+           <button type="button" data-load="match">A perfect match</button>
+           <button type="button" data-load="antenna">An antenna</button>
+           <button type="button" data-load="short">A short circuit</button>
            <button type="button" data-load="open">Nothing (open)</button>`
     }
       <button type="button" data-pause aria-pressed="false">Pause</button>
     </div>
+    <p class="smith-story" aria-live="polite"><b></b> <span></span></p>
     <svg class="smith-scene" role="img" aria-label="Waves in the cable between the radio and the antenna"></svg>
     <div class="smith-body">
       <div class="smith-chart-side">
@@ -161,6 +214,11 @@ function mount(lab) {
   const chart = drawChart(lab.querySelector(".smith-chart"), id);
   const scene = drawScene(lab.querySelector(".smith-scene"), matching);
   const readout = lab.querySelector(".smith-readout");
+  const story = lab.querySelector(".smith-story");
+  const tell = ([title, text]) => {
+    story.firstElementChild.textContent = `${title}.`;
+    story.lastElementChild.textContent = text;
+  };
   let trail = null;
   if (matching) {
     el("circle", { class: "smith-guide", cx: -0.5, r: 0.5 }, chart); // where conductance is 1
@@ -230,6 +288,7 @@ function mount(lab) {
       lab.querySelector('[data-out="cap"]').textContent = `${Number(cap.value).toFixed(2)} pF`;
       lab.querySelector('[data-part="coil"]').classList.toggle("smith-part-on", coil.value > 0);
       lab.querySelector('[data-part="cap"]').classList.toggle("smith-part-on", cap.value > 0);
+      tell(matchStory(Number(coil.value), Number(cap.value), afterCoil, g));
       show();
     };
     const set = (l, c) => {
@@ -243,10 +302,14 @@ function mount(lab) {
     lab.querySelector("[data-reset]").addEventListener("click", () => set(0, 0));
     update();
   } else {
-    const move = (next) => {
+    const LOADS = { match: { re: 0, im: 0 }, antenna: reflection(ANTENNA), short: { re: -1, im: 0 }, open: { re: 1, im: 0 } };
+    const buttons = lab.querySelectorAll("[data-load]");
+    // Show a load. `preset` names the button that chose it, or is null when the reader placed the dot.
+    const move = (next, preset = null) => {
       const size = mag(next);
-      const limit = 1; // the rim: everything bounces back
-      g = size > limit ? { re: (next.re / size) * limit, im: (next.im / size) * limit } : next;
+      g = size > 1 ? { re: next.re / size, im: next.im / size } : next; // the rim: everything bounces back
+      buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.load === preset)));
+      tell(preset ? STORIES[preset] : customStory(g));
       show();
     };
     const fromPointer = (event) => {
@@ -254,6 +317,7 @@ function mount(lab) {
       move({ re: at.x, im: -at.y });
     };
     chart.addEventListener("pointerdown", (event) => {
+      event.preventDefault(); // no text selection while dragging
       chart.setPointerCapture(event.pointerId);
       fromPointer(event);
     });
@@ -266,14 +330,8 @@ function mount(lab) {
       event.preventDefault();
       move({ re: g.re + step[0], im: g.im + step[1] });
     });
-    lab.querySelectorAll("[data-load]").forEach((button) =>
-      button.addEventListener("click", () => {
-        if (button.dataset.load === "open") return move({ re: 1, im: 0 });
-        const [re, im] = button.dataset.load.split(",").map(Number);
-        move(reflection({ re, im }));
-      }),
-    );
-    show();
+    buttons.forEach((button) => button.addEventListener("click", () => move(LOADS[button.dataset.load], button.dataset.load)));
+    move(LOADS.antenna, "antenna");
   }
   lab.hidden = false;
   requestAnimationFrame(frame);

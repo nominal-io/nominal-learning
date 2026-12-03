@@ -54,11 +54,20 @@ html.dark .smith-lab {
 .smith-lab input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--smith-out); }
 
 .smith-lab button:focus-visible,
-.smith-lab input:focus-visible,
-.smith-lab .smith-dot:focus-visible {
+.smith-lab input:focus-visible {
   outline: 2px solid var(--smith-out);
   outline-offset: 2px;
 }
+
+.smith-lab button[aria-pressed="true"]:not([data-pause]) { border-color: var(--smith-out); color: var(--smith-out); }
+
+/* An outline on a shape inside the chart is sized in the chart's units, where the chart's radius is 1, so it
+   would cover the page. The dot shows focus with a ring of its own instead. */
+.smith-lab .smith-dot, .smith-lab .smith-dot:focus, .smith-lab .smith-dot:focus-visible { outline: none; }
+.smith-lab .smith-dot:focus-visible { stroke: currentColor; stroke-width: .03; }
+
+.smith-lab .smith-story { margin: 0; padding: .65rem .75rem; border-bottom: 1px solid var(--sy-c-border); min-height: 4.5em; }
+.smith-lab .smith-chart, .smith-lab .smith-scene { user-select: none; -webkit-user-select: none; }
 
 .smith-lab .smith-body {
   display: flex;
