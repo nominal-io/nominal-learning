@@ -38,18 +38,9 @@ tests/                      tests of learning.data
 ## Search titles and descriptions
 
 A page's `<title>` is "<heading> - Learning", and dev.nominal.io takes its description from its
-lead paragraph. A page can set both in its front matter:
+lead paragraph. `_SEARCH` in `docs/conf.py` sets both for the pages listed there.
 
-```yaml
----
-seo_title: "Design Testing vs Production Testing: V-Model and HiL"
-myst:
-  html_meta:
-    description: "How design testing differs from production testing, ..."
----
-```
-
-- `seo_title` is the whole title, so it doesn't get " - Learning". Keep it to 60 characters, with
+- The title is the whole `<title>`, so it doesn't get " - Learning". Keep it to 60 characters, with
   the search term the page answers first.
 - The description is 140 to 155 characters, says what question the page answers, and doesn't repeat
   the lead paragraph.

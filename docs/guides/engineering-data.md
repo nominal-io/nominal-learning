@@ -1,8 +1,4 @@
 ---
-seo_title: "Engineering Data Management: Warehouses, Lakes, Historians"
-myst:
-  html_meta:
-    description: "How do you store engineering and test data so you can find and trust it later? Compares file formats, historians, time-series databases and data lakes."
 jupytext:
   text_representation:
     format_name: myst
