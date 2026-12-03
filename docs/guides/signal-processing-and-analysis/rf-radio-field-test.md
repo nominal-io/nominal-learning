@@ -735,7 +735,7 @@ Mark RadioTwo's fan failure event on every time series plot.
 
 ### Touchstone files
 
-One radio's component data, on a Smith chart and in log magnitude.
+One radio's component data, on a Smith chart and in log magnitude. [What is a Smith chart?](smith-chart.md) explains how to read the chart.
 
 +++
 

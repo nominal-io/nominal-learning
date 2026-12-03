@@ -88,6 +88,8 @@ Analyzing signals in the time and frequency domains, and extracting insight from
 ::::{div} guides-cards sp-gallery
 [![A spectrum with one strong peak](/_static/thumbnails/frequency-domain.svg)Introduction to frequency domain](guides/frequency-domain.md)
 
+[![A Smith chart with a curve through its center](/_static/thumbnails/smith-chart.svg)Smith chart](guides/signal-processing-and-analysis/smith-chart.md)
+
 [![A waterfall above a spectrum, around a signal](/_static/thumbnails/flight-sdr.svg)Plane with an SDR](guides/signal-processing-and-analysis/flight-sdr.md)
 
 [![A spectrogram with two bright bands](/_static/thumbnails/rf-radio.svg)W-band radios](guides/signal-processing-and-analysis/rf-radio-field-test.md)
@@ -175,6 +177,7 @@ guides/opc-ua
 
 Overview <guides/signal-processing-and-analysis/index>
 guides/frequency-domain
+Smith chart <guides/signal-processing-and-analysis/smith-chart>
 guides/signal-processing-and-analysis/flight-sdr
 guides/signal-processing-and-analysis/rf-radio-field-test
 guides/signal-processing-and-analysis/sigmf-stream

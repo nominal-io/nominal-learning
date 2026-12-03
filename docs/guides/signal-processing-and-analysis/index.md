@@ -18,6 +18,16 @@ Analyzing signals in the time and frequency domains, and extracting insight from
 Spectra, windows, PSDs, spectrograms and orders: what a signal's frequencies show, and the sample rate and record length you need to see them.
 :::
 
+:::{grid-item-card} Smith chart
+:link: smith-chart
+:link-type: doc
+:img-top: /_static/thumbnails/smith-chart.svg
+:img-alt: A Smith chart with a curve through its center
+:class-card: category-card
+
+What a Smith chart plots, how to read one, and how to use it to match an antenna, with interactive charts.
+:::
+
 :::{grid-item-card} Plane with an SDR
 :link: flight-sdr
 :link-type: doc

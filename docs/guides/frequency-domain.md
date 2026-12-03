@@ -398,6 +398,8 @@ A {gloss}`filter` is described by which frequencies it passes: a low-pass filter
 
 A filter can't be optimized for both domains at once: a good {gloss}`step response` means a poor frequency response, and the reverse. If the information is in the time domain, such as the shape of a step, choose a filter for its step response. If it's in the frequency domain, choose one for its frequency response.[^smith-filters] [Control](control.md#reading-a-step-response) covers reading a step response.
 
+A frequency response describes a device, where a spectrum describes a signal. At radio frequencies, a device's response is often its reflection at each frequency, drawn on a [Smith chart](signal-processing-and-analysis/smith-chart.md).
+
 ### Mains pickup
 
 Interference from mains power shows up as a peak at 50 Hz or 60 Hz, depending on the local grid, with smaller peaks at its multiples, because the mains waveform isn't a pure sine wave.[^ni-powerline][^smith-spectral] Fix it at the source where you can, with better wiring and shielding, and by breaking {gloss}`ground loops <ground loop>`. See [Kinds of error](measurement-quality.md#kinds-of-error).
