@@ -18,7 +18,10 @@
   const summary = document.createElement("span");
   const link = document.createElement("a");
   link.textContent = "glossary";
-  tip.append(summary, " (", link, ")");
+  const guide = document.createElement("a");
+  const related = document.createElement("span");
+  related.append(" · ", guide);
+  tip.append(summary, " (", link, ")", related);
   document.body.append(tip);
 
   const GAP = 6; // between the term and the popup
@@ -45,6 +48,13 @@
     current = term;
     summary.textContent = term.dataset.gloss;
     link.href = term.href;
+    // A page can identify a further-reading link with [[Guide](guide.md)]{#gloss-guide-<term anchor>}.
+    const reading = document.getElementById(`gloss-guide-${term.hash.slice(1)}`)?.querySelector("a[href]");
+    related.hidden = !reading;
+    if (reading) {
+      guide.textContent = reading.textContent;
+      guide.href = reading.href;
+    }
     term.setAttribute("aria-describedby", tip.id);
     tip.hidden = false;
     // under the term's first line, or above it when there's no room below, and inside the window
