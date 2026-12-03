@@ -92,7 +92,9 @@ Drag the dot around the chart, or choose something to put on the end of the cabl
 
 The dot's distance from the center sets the size of the echo. Its direction from the center sets where along the cable the swells sit. A short circuit and an open circuit both bounce everything back, but their swells are in different places.
 
-The grid is what makes the chart useful. Instead of marking Γ, the grid marks the impedance that produces each Γ, so you can find a load on the chart from its impedance. The impedance is first divided by the cable's Z0, which makes one chart work for any cable. The result is called the normalized impedance, and it's written in lower case, with r for its resistance part and x for its reactance part:[^caspers][^keysight-vna]
+The curves drawn on the chart are labels. Each curve is marked with a number, and the numbers tell you which load each dot stands for. With them you can find a load on the chart, or read one off it.
+
+The numbers aren't in ohms. Every impedance is first divided by the cable's impedance, Z0. On a 50 Ω cable, a 50 Ω load becomes 1 and a 25 Ω load becomes 0.5. That way one chart works for any cable. The divided value is called the normalized impedance. It's written in lower case, z, with r for its resistance part and x for its reactance part:[^caspers][^keysight-vna]
 
 ```text
 z = Z / Z0 = r + jx
@@ -100,12 +102,12 @@ z = Z / Z0 = r + jx
 z = (1 + Γ) / (1 − Γ)
 ```
 
-The grid has two families of curves:[^keysight-vna][^uiuc-sc]
+The chart has two kinds of curve:[^keysight-vna][^uiuc-sc]
 
-- **Resistance circles.** Every point with the same r lies on one circle. The circles all touch at the right edge. The numbers along the horizontal axis label them.
-- **Reactance arcs.** Every point with the same x lies on one arc. The arcs fan out from the right edge. The numbers around the rim label them. Arcs in the top half have positive x, and arcs in the bottom half have negative x.
+- **Resistance circles.** Every dot on one of these circles has the same resistance, r. The circles all touch at the right edge. Their numbers run along the horizontal line through the middle.
+- **Reactance arcs.** Every dot on one of these arcs has the same reactance, x. The arcs fan out from the right edge. Their numbers run around the outside. Arcs in the top half are positive, which is coil-like. Arcs in the bottom half are negative, which is capacitor-like.
 
-Hover anywhere on this chart to read the impedance at that point, with its reflection coefficient, VSWR and return loss:
+Hover anywhere on this chart to read the load at that spot in ohms, with the size of its echo:
 
 ```{code-cell} ipython3
 :tags: [hide-input]
@@ -198,26 +200,26 @@ A few places on the chart are worth knowing by heart:[^caspers][^mw101-smith]
 
 | Place on the chart | Impedance | What it means |
 | --- | --- | --- |
-| Center | z = 1, so Z = Z0 | A perfect match: nothing reflects |
-| Left end of the axis | z = 0 | A short circuit: Γ = −1 |
-| Right end of the axis | z = ∞ | An open circuit: Γ = +1 |
-| Horizontal axis | x = 0 | Pure resistance |
-| Top half | x > 0 | Inductive |
-| Bottom half | x < 0 | Capacitive |
-| Rim | r = 0 | Pure reactance: everything reflects |
+| Center | z = 1, so Z = Z0 | A perfect match: no echo |
+| Left end of the middle line | z = 0 | A short circuit: everything bounces back, flipped over (Γ = −1) |
+| Right end of the middle line | z = ∞ | An open circuit, with nothing connected: everything bounces back (Γ = +1) |
+| Middle line | x = 0 | A plain resistance |
+| Top half | x > 0 | Coil-like, which engineers call inductive |
+| Bottom half | x < 0 | Capacitor-like, which engineers call capacitive |
+| Outside edge | r = 0 | No resistance at all: everything bounces back |
 
 ## How to read a Smith chart
 
-To plot an impedance by hand:[^uiuc-sc]
+To place a load on the chart by hand:[^uiuc-sc]
 
-1. Divide it by Z0. With a 50 Ω reference, 25 + j50 Ω becomes z = 0.5 + j1.
-2. Find the resistance circle for r. Here that's the circle that crosses the horizontal axis at 0.5.
-3. Find the reactance arc for x. Here that's the arc that meets the rim at 1, in the top half.
-4. Mark where the circle and the arc cross.
+1. Divide it by the cable's impedance. On a 50 Ω cable, 25 + j50 Ω becomes 0.5 + j1.
+2. Find the resistance circle for the first number. Here that's the circle that crosses the middle line at 0.5.
+3. Find the reactance arc for the second number. Here that's the arc that ends at 1 on the outside edge, in the top half.
+4. Put a dot where the circle and the arc cross.
 
-To read a point, do the reverse, then multiply by Z0. The distance from the center to the point, as a fraction of the chart's radius, is |Γ|, and the angle of that line from the horizontal axis is the angle of Γ.[^caspers]
+To read a dot, go the other way: read the two numbers off its circle and its arc, then multiply by the cable's impedance. The size of the echo is how far the dot is from the center. Halfway from the center to the edge is |Γ| = 0.5.[^caspers]
 
-Drag the slider to plot five loads. Each step highlights the load's resistance circle and its reactance arc:
+Drag the slider to place five loads. Each step lights up the load's resistance circle and its reactance arc:
 
 ```{code-cell} ipython3
 :tags: [hide-input]
@@ -293,11 +295,11 @@ fig
 
 ## What a Smith chart is used for
 
-The chart has three everyday jobs: judging a match, following an impedance along a cable, and designing a matching network. Vector network analyzers also draw their measurements on it.[^caspers][^keysight-vna]
+Engineers use the chart for three everyday jobs: judging how good a match is, working out what a length of cable does, and designing a fix for a poor match. Test instruments also draw their measurements on it.[^caspers][^keysight-vna]
 
 ### Judging a match
 
-Every point at the same distance from the center has the same |Γ|, so it has the same return loss and the same VSWR. A circle around the center is called a constant-VSWR circle, and a specification such as "VSWR below 2" is a circle that the load has to stay inside.[^caspers][^mw101-smith]
+Every dot at the same distance from the center has an echo of the same size. So a rule such as "no more than 11% of the power may bounce back" is a circle around the center, and the dot has to stay inside it. Datasheets usually give that rule as a VSWR or a return loss, which are other ways of stating the echo's size. This table converts between them:[^caspers][^mw101-smith]
 
 ```{code-cell} ipython3
 vswr = np.array([1.0, 1.2, 1.5, 2.0, 3.0, 5.0, 10.0])
@@ -315,15 +317,17 @@ pd.DataFrame(
 ).set_index("VSWR")
 ```
 
-A VSWR of 2 reflects 11% of the power, and a VSWR of 1.5 reflects 4%. A perfect match has a VSWR of 1 and a return loss of infinity, which is why a higher return loss is better.
+A VSWR of 2 means 11% of the power bounces back, and a VSWR of 1.5 means 4%. A perfect match has a VSWR of 1. Return loss runs the other way: a bigger number means a smaller echo.
 
 ### Following an impedance along a cable
 
-The impedance you measure at the near end of a cable isn't the impedance of the load at the far end, unless the load is matched. Along a lossless line, |Γ| stays the same and its angle turns, so the point moves around a circle centered on the chart. Moving away from the load, toward the source, turns it clockwise. Half a wavelength of line is one full turn, which brings the impedance back to where it started.[^uiuc-sc][^mit-fields]
+Adding cable in front of a load doesn't change how big the echo is. It changes when the echo arrives. On the chart, the dot keeps its distance from the center and swings around it, clockwise as the cable gets longer. This assumes a cable that loses none of the signal along the way.[^uiuc-sc][^mit-fields]
 
-A quarter wavelength is half a turn, which lands on the opposite side of the center. The point there is 1/z, so a quarter-wave line turns a low impedance into a high one, and a capacitive load into an inductive one.[^caspers][^mit-fields]
+A wave repeats along the cable, and the distance from one repeat to the next is its wavelength. Half a wavelength of cable takes the dot once around the chart, back to where it started.[^uiuc-sc][^mit-fields]
 
-Drag the slider to add 50 Ω line in front of a 20 − j10 Ω load:
+A quarter of a wavelength takes the dot halfway around, to the opposite side of the center. That flips the load: a low impedance looks like a high one, and a capacitor-like load looks coil-like. So what you measure at your end of a cable isn't the load at the far end, unless the load is matched.[^caspers][^mit-fields]
+
+Drag the slider to add 50 Ω cable in front of a 20 − j10 Ω load:
 
 ```{code-cell} ipython3
 :tags: [hide-input]
@@ -362,20 +366,20 @@ add_slider(
 fig
 ```
 
-At 0.25 wavelengths, the input reads 100 + j50 Ω. That's 1/z for this load: 1/(0.4 − j0.2) = 2 + j1.
+At a quarter of a wavelength, 0.25 on the slider, the 20 − j10 Ω load reads as 100 + j50 Ω. In normalized numbers, that's 1 divided by the load: 1/(0.4 − j0.2) = 2 + j1.
 
 ### Designing a matching network
 
-A matching network is a few inductors and capacitors between the line and the load, chosen to move the load's point to the center of the chart. Each part moves the point along a known curve:[^caspers][^steer-smith]
+To fix a poor match, engineers add a few small parts between the cable and the load: coils, which they call inductors, and capacitors. Together the parts are called a matching network. The goal is to move the dot to the center of the chart. Each part moves the dot along a known curve:[^caspers][^steer-smith]
 
-- A part **in series** adds reactance and leaves resistance alone, so the point slides along its resistance circle. An inductor moves it clockwise, toward the top. A capacitor moves it counterclockwise, toward the bottom.
-- A part **in parallel**, also called shunt, adds susceptance and leaves conductance alone. Admittance, y = 1/z = g + jb, is what adds for parts in parallel. Its real part g is the conductance, and its imaginary part b is the susceptance. The point slides along a circle of constant conductance, which is a resistance circle turned half a turn about the center. A shunt capacitor moves it clockwise, and a shunt inductor counterclockwise.
+- A part **in line** with the signal, which is called in series, slides the dot along its resistance circle. A coil moves it clockwise, toward the top. A capacitor moves it counterclockwise, toward the bottom.
+- A part **across** the signal, from the wire to ground, is called in parallel, or shunt. It slides the dot along a second set of circles: the resistance circles, turned half a turn around the center. A capacitor moves it clockwise, and a coil counterclockwise.
 
-Two parts can match a load at one frequency. The two-part network is called an L network. It has more than one layout, and which one works depends on the load.[^steer-l][^ti-antenna]
+Two parts can match a load at one frequency. A two-part network is called an L network. It has more than one layout, and which one works depends on the load.[^steer-l][^ti-antenna]
 
-Take a 2.45 GHz antenna that measures 20 − j10 Ω, so z = 0.4 − j0.2. The plan is to slide along the r = 0.4 circle until the point reaches the conductance circle that passes through the center, g = 1, then follow that circle to the center.
+Take an antenna that measures 20 − j10 Ω at 2.45 GHz. On a 50 Ω cable, that's 0.4 − j0.2. One of the turned circles passes through the center of the chart. The plan is to slide the dot along its resistance circle with a coil until it reaches that circle, then follow that circle to the center with a capacitor.
 
-Try it by hand first. This is the same antenna, with a coil and a capacitor between it and the cable. Move the sliders to bring the dot to the center of the chart, and watch the echo shrink. The dotted circle is g = 1:
+Try it by hand first. This is the same antenna, with a coil and a capacitor between it and the cable. Move the sliders to bring the dot to the center of the chart, and watch the echo shrink. The dotted circle is the one that passes through the center:
 
 ```{raw} html
 <div class="smith-lab" data-smith-exhibit="match" hidden></div>
@@ -384,7 +388,7 @@ Try it by hand first. This is the same antenna, with a coil and a capacitor betw
 
 The coil alone can't reach the center, and neither can the capacitor. The coil has to bring the dot onto the dotted circle first, and then the capacitor carries it along that circle to the center.
 
-The values can also be calculated. A point r + jx is on the g = 1 circle when x² = r(1 − r):
+The values can also be calculated. Coils are measured in nanohenries (nH), and capacitors in picofarads (pF). Engineers call the dotted circle g = 1, and a dot at r + jx is on it when x² = r(1 − r):
 
 ```{code-cell} ipython3
 f0 = 2.45e9  # Hz
@@ -407,7 +411,7 @@ print(f"After the inductor: {ohms(z_after_series * Z0)}")
 print(f"After the capacitor: {ohms(z_matched * Z0)}")
 ```
 
-The same path, one part at a time, with the values read off the chart:
+The same path on a Plotly chart, one part at a time:
 
 ```{code-cell} ipython3
 :tags: [hide-input]
@@ -449,15 +453,17 @@ add_slider(
 fig
 ```
 
-A 2.24 nH inductor in series, then a 1.59 pF capacitor in parallel, bring the antenna to 50 Ω.
+A 2.24 nH coil in line, then a 1.59 pF capacitor to ground, bring the antenna to 50 Ω.
 
 ### Reading a frequency sweep
 
-An inductor's reactance rises with frequency, and a capacitor's falls, so a load's impedance is a different point at each frequency. The match above holds at 2.45 GHz, and gets worse on either side. A {gloss}`vector network analyzer` (VNA) measures this. It sends a sine wave into the device, compares the reflected wave with the incident one, and repeats across a {gloss}`sweep` of frequencies. For a device with one port, the result is called S11, and it's the reflection coefficient at each frequency. A VNA can draw S11 on a Smith chart, where the sweep is a curve.[^keysight-vna]
+Coils and capacitors behave differently at different frequencies. A coil pushes back harder as the frequency rises, and a capacitor pushes back less. So a load is a different dot at each frequency, and the match above only holds near 2.45 GHz.
 
-A [spectrum](../frequency-domain.md) and a Smith chart both describe frequency, but they answer different questions. A spectrum shows how much of a signal is at each frequency. A Smith chart shows how a device responds at each frequency.
+An instrument called a {gloss}`vector network analyzer` (VNA) measures this. It sends a pure tone into the device, compares the echo with what it sent, and repeats at one frequency after another. Stepping through frequencies like this is called a {gloss}`sweep`. The echoes it records are called S11: the reflection coefficient at each frequency. On a Smith chart, a sweep is a curve.[^keysight-vna]
 
-This simulates the antenna as a resistor, an inductor and a capacitor in series, chosen to give 20 − j10 Ω at 2.45 GHz, and sweeps it from 2.0 GHz to 2.9 GHz with and without the matching network:
+A [spectrum](../frequency-domain.md) and a Smith chart both have to do with frequency, but they answer different questions. A spectrum shows how much of a signal is at each frequency. A Smith chart shows how a device responds at each frequency.
+
+This simulates the antenna as a resistor, a coil and a capacitor in a row, chosen to give 20 − j10 Ω at 2.45 GHz. It sweeps from 2.0 GHz to 2.9 GHz, with and without the matching parts:
 
 ```{code-cell} ipython3
 f = np.linspace(2.0e9, 2.9e9, 181)  # Hz, in 5 MHz steps
@@ -535,13 +541,15 @@ for name, z, color in [
 fig
 ```
 
-On the Smith chart, the antenna alone follows its r = 0.4 circle, from capacitive to inductive, because only its reactance changes with frequency. It never comes near the center. With the matching network, the curve passes through the center at 2.45 GHz. On the right, the same data as return loss against frequency shows the band where the match holds: return loss stays above 10 dB from 2.29 GHz to 2.605 GHz.
+On the Smith chart, the antenna on its own stays on one resistance circle. It moves from capacitor-like to coil-like as the frequency rises, and never comes near the center. With the matching parts, the curve passes through the center at 2.45 GHz.
 
-The Smith chart has other uses in RF design. Amplifier designers plot stability circles on it, for example.[^steer-stability]
+The plot on the right shows the same sweep as return loss, where a deeper dip is a smaller echo. From 2.29 GHz to 2.605 GHz the return loss is above 10 dB, which means less than a tenth of the power bounces back.
+
+The chart has other uses too. Amplifier designers draw stability circles on it, for example.[^steer-stability]
 
 ## Plot a Smith chart in Python
 
-Plotly draws Smith charts with its `Scattersmith` trace, which takes the real and imaginary parts of the normalized impedance:[^plotly-smith]
+Plotly, a charting library for Python, draws Smith charts with its `Scattersmith` trace. Give it the two parts of each normalized impedance:[^plotly-smith]
 
 ```{code-cell} ipython3
 fig = go.Figure(
@@ -551,7 +559,7 @@ fig.update_layout(smith_bgcolor="rgba(0, 0, 0, 0)", height=400)
 fig
 ```
 
-A VNA saves a sweep as a Touchstone file, a text format for S-parameters against frequency. A one-port file ends in `.s1p`.[^touchstone] [scikit-rf](https://scikit-rf.org) reads Touchstone files into a `Network`, whose `s` attribute holds the S-parameters and `z0` the reference impedance.[^skrf-network] This writes the matched antenna's sweep to a Touchstone file, as a VNA would, and reads it back:
+A VNA saves a sweep as a Touchstone file, a text file that lists the measurement at each frequency. A file for a device with one connector ends in `.s1p`.[^touchstone] The Python library [scikit-rf](https://scikit-rf.org) reads Touchstone files into a `Network`. Its `s` holds the measurements, and its `z0` holds the impedance they were measured against.[^skrf-network] This writes the matched antenna's sweep to a Touchstone file, as a VNA would, and reads it back:
 
 ```{code-cell} ipython3
 import tempfile
@@ -640,13 +648,13 @@ copy = workbook.clone(title="Wi-Fi antenna 002 match", assets=[other])
 
 ## Common questions
 
-**Why is a Smith chart round?** It's a plot of the reflection coefficient. Every impedance with a positive resistance maps to a point inside a circle of radius 1, where |Γ| is at most 1.[^caspers]
+**Why is a Smith chart round?** It's a map of the echo. For any load with a positive resistance, the echo is never bigger than the signal that was sent, so every dot falls inside a circle.[^caspers]
 
-**Does a Smith chart only work for 50 Ω?** No. The grid is in normalized impedance, Z/Z0, so one chart serves any reference impedance. Multiply what you read by Z0 to get ohms.[^caspers][^keysight-vna]
+**Does a Smith chart only work for 50 Ω?** No. The numbers on the chart are impedance divided by the cable's impedance, so one chart serves any cable. Multiply what you read by the cable's impedance to get ohms.[^caspers][^keysight-vna]
 
-**What's the difference between an impedance and an admittance Smith chart?** They're the same chart turned half a turn. The point opposite z, across the center, is y = 1/z, so the admittance grid is the impedance grid rotated by 180°.[^caspers]
+**What's the difference between an impedance and an admittance Smith chart?** Admittance is 1 divided by impedance. The dot opposite a load, across the center, is 1 divided by that load, so an admittance chart is the same chart turned half a turn.[^caspers]
 
-**Can a point fall outside the chart?** Yes. An impedance with a negative resistance, such as an active device, falls outside it.[^caspers]
+**Can a dot fall outside the chart?** Yes. A load with a negative resistance, such as an amplifier circuit, falls outside it.[^caspers]
 
 **Who invented the Smith chart?** Phillip H. Smith, an engineer at Bell Telephone Laboratories, published it in *Electronics* in January 1939, and an improved version in January 1944. Mizuhashi Tosaku published a similar chart in Japan in December 1937.[^smith-1939][^smith-1944][^ethw-chart]
 
