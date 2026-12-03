@@ -1,7 +1,7 @@
 # A data lake for MATLAB users
 
 {.lead}
-Test and simulation data is useful to a MATLAB user only if it can be found and read from MATLAB. This page compares two places to keep it: a general-purpose lakehouse, with Databricks as the example, and Nominal. It shows each task in Nominal as MATLAB code.
+Test and simulation data is useful to a MATLAB user only if it can be found and read from MATLAB. This page compares two places to keep it: a general-purpose lakehouse, with Databricks as the example, and Nominal. It sets the two side by side for each task, and shows the task in Nominal as MATLAB code.
 
 ## Where MATLAB is used
 
@@ -27,49 +27,32 @@ A recording on one engineer's disk can't be searched by anyone else. A {gloss}`d
 4. Finding data by the unit tested and the test, not by file name.
 5. Keeping video on the same time axis as the measurements.
 
-## A general-purpose lakehouse
+## Task by task
 
-A lakehouse stores tables in open file formats on object storage, and adds database features such as transactions over them.[^lakehouse] Databricks is built this way, and it is built for every kind of data a company has. Its manufacturing offering, for example, takes in data from historians, SCADA systems, MQTT and vision systems.[^dbx-mfg] The sections below list what each of the five tasks takes.
+A lakehouse stores tables in open file formats on object storage, and adds database features such as transactions over them.[^lakehouse] Databricks is built this way, for every kind of data a company has. Its manufacturing offering, for example, takes in data from historians, SCADA systems, MQTT and vision systems.[^dbx-mfg] Nominal is a data store for test data.[^nominal-data-model]
 
-### Connecting from MATLAB
-
-Before a first query, a Databricks user works in a workspace, and finds tables through Unity Catalog: a metastore, then a catalog, then a schema. A query runs on compute, such as a SQL warehouse, and tables are Delta tables by default.[^dbx-concepts]
-
-MathWorks publishes the MATLAB Interface for Databricks for the connection. It needs MATLAB R2024b or newer. SQL queries from MATLAB need Database Toolbox and the Databricks JDBC or ODBC driver. Spark commands from MATLAB go through Databricks Connect, which needs Python 3.10, 3.11 or 3.12. Deploying MATLAB code to Spark needs MATLAB Compiler SDK.[^mw-dbx-interface]
-
-To run MATLAB on Databricks compute, an administrator enables Databricks Container Services, builds a Docker image that contains MATLAB, pushes it to a container registry, sets up the license manager, and creates a compute policy.[^mw-on-dbx]
-
-### Loading test files
-
-Databricks reads Delta, Iceberg, Parquet, ORC, JSON, CSV, XML, text, Avro and binary files.[^dbx-formats] The formats test equipment writes, such as MDF4, TDMS and HDF5, need a decoder first:
-
-- Eclipse Aerospace stores telemetry in proprietary formats, and wrote a PySpark custom data source around its Rust decoder. The same article names HDF5 and ARINC 429 as formats that PySpark can't read directly.[^dbx-eclipse]
-- AVL loads MDF4 files with a Databricks solution accelerator, which it extended for its own measurement data.[^dbx-avl]
-
-### Organizing by unit and test
-
-A lakehouse has tables, and the schema is yours to design. Mercedes-Benz published the model it designed for vehicle measurement data: five tables, with a narrow `samples` table that identifies each time series by a `container_id` and a `channel_id`, and run-length encoding of the samples. It tested the model on 64.55 TB of MDF files from 21 test vehicles.[^dbx-mercedes]
-
-Small files from frequent writes also need upkeep. Databricks recommends running `OPTIMIZE` often to compact them, and `VACUUM` to remove the old files. On Unity Catalog managed tables, predictive optimization runs both for you.[^dbx-delta]
-
-### Streaming
-
-Structured Streaming processes data in micro-batches, so latency depends on how long each micro-batch takes.[^dbx-triggers] Databricks has two faster paths:
-
-- Real-time mode became generally available in March 2026, for sub-second latency.[^dbx-rtm] It reads from and writes to message buses such as Kafka, and doesn't support Delta tables as a source or a sink.[^dbx-rtm-ref]
-- Zerobus Ingest is a push API that writes records to Delta tables, where they land within seconds.[^dbx-zerobus]
-
-### Video
-
-A Unity Catalog volume stores files of any format, video included, and you reach them by path.[^dbx-volumes] The `binaryFile` reader loads each file as one record of raw bytes and file metadata, and previews images.[^dbx-binary]
-
-## Nominal
-
-Nominal is a data store for test data. Its data model already has the parts that a lakehouse schema for test data has to define: {gloss}`channels <channel>` of time-series data in datasets, and assets, {gloss}`runs <run>` and events that relate the data to units and tests.[^nominal-data-model]
+Each task below shows the lakehouse on the left and Nominal on the right, then the MATLAB code for Nominal.
 
 ### Connecting from MATLAB
 
-Nominal for MATLAB is a toolbox, installed from one `.mltbx` file. It needs MATLAB R2021a or newer, on Windows x86-64, Apple silicon or Linux x86-64, and reads its API key from a profile.[^nominal-matlab-quickstart]
+::::{grid} 1 1 2 2
+:gutter: 3
+
+:::{grid-item-card} General-purpose lakehouse (Databricks)
+- You work in a workspace, and find tables through Unity Catalog: a metastore, then a catalog, then a schema. A query runs on compute, such as a SQL warehouse.[^dbx-concepts]
+- The MATLAB Interface for Databricks needs MATLAB R2024b or newer.[^mw-dbx-interface]
+- SQL queries need Database Toolbox and the Databricks JDBC or ODBC driver.[^mw-dbx-interface]
+- Spark commands go through Databricks Connect, which needs Python 3.10, 3.11 or 3.12.[^mw-dbx-interface]
+- To run MATLAB on Databricks compute, an administrator enables Databricks Container Services, builds and pushes a Docker image that contains MATLAB, sets up the license manager, and creates a compute policy.[^mw-on-dbx]
+:::
+
+:::{grid-item-card} Nominal
+- You install one toolbox file, `NominalForMATLAB-<version>.mltbx`.[^nominal-matlab-quickstart]
+- The toolbox needs MATLAB R2021a or newer, on Windows x86-64, Apple silicon or Linux x86-64.[^nominal-matlab-quickstart]
+- It reads your API key from a profile.[^nominal-matlab-quickstart]
+- Nominal runs in AWS GovCloud, in your own AWS, Azure or GCP account, or on your own hardware, including air-gapped networks.[^nominal-security]
+:::
+::::
 
 ```matlab
 matlab.addons.install("<folder>\NominalForMATLAB-<version>.mltbx")
@@ -78,9 +61,25 @@ c = nominal.Client.fromProfile();
 disp(c.whoAmI())                           % prints your name once the toolbox can reach Nominal
 ```
 
-### Loading data
+### Loading test files
 
-Write a matrix that is already in the workspace, one column per channel. Declare each channel's unit first, as a UCUM symbol, so its first plot is labelled.[^nominal-matlab-data-in]
+::::{grid} 1 1 2 2
+:gutter: 3
+
+:::{grid-item-card} General-purpose lakehouse (Databricks)
+- Built-in readers cover Delta, Iceberg, Parquet, ORC, JSON, CSV, XML, text, Avro and binary files.[^dbx-formats]
+- Other formats need a decoder first. Eclipse Aerospace wrote a PySpark custom data source around its Rust decoder, and names HDF5 and ARINC 429 as formats that PySpark can't read directly.[^dbx-eclipse]
+- AVL loads MDF4 files with a Databricks solution accelerator, which it extended for its own measurement data.[^dbx-avl]
+:::
+
+:::{grid-item-card} Nominal
+- From MATLAB, you write a matrix from the workspace, or pass the path of a CSV or Parquet file.[^nominal-matlab-data-in]
+- From the Nominal app, the Python client or `nomctl`, you upload HDF5, NI TDMS, MCAP and flight controller logs.[^nominal-file-ingestion]
+- For a format of your own, you register a file extractor, a container that Nominal runs on each uploaded file.[^nominal-extractors]
+:::
+::::
+
+Write a matrix that is already in the workspace, one column per channel. Declare each {gloss}`channel`'s unit first, as a UCUM symbol, so its first plot is labelled.[^nominal-matlab-data-in]
 
 ```matlab
 load("<file>.mat");                        % a datetime vector t and an N-by-3 matrix V
@@ -100,21 +99,25 @@ job = c.ingest("<file>.csv", TimestampColumn="<time column>", Dataset=ds);
 job.wait();                                % raises if the ingest fails
 ```
 
-Nominal's docs show how to upload HDF5, NI TDMS, MCAP and flight controller logs from the Nominal app, the Python client or `nomctl`.[^nominal-file-ingestion] For a format of your own, you register a file extractor, a container that Nominal runs on each uploaded file.[^nominal-extractors]
-
-Record which script produced the data as properties and labels on the dataset.[^nominal-matlab-data-in]
-
-```matlab
-ds.update(Properties=struct(script="reduce_flight.m", ...
-                            version="2.4.1", ...
-                            matlab=string(version("-release")), ...
-                            operator=c.whoAmI()), ...
-          Labels=["flight-test" "reduced"]);
-```
-
 ### Organizing by unit and test
 
-A run marks the time window of a test on an asset, and shows every data source on that asset. An event marks a moment or an interval.[^nominal-matlab-data-in]
+::::{grid} 1 1 2 2
+:gutter: 3
+
+:::{grid-item-card} General-purpose lakehouse (Databricks)
+- A lakehouse has tables, and you design the schema. Mercedes-Benz published the one it designed for vehicle measurement data: five tables, with a narrow `samples` table that identifies each time series by a `container_id` and a `channel_id`.[^dbx-mercedes]
+- Small files from frequent writes need upkeep. Databricks recommends running `OPTIMIZE` often to compact them, and `VACUUM` to remove the old files. On Unity Catalog managed tables, predictive optimization runs both for you.[^dbx-delta]
+:::
+
+:::{grid-item-card} Nominal
+- The data model is already defined: channels of time-series data in datasets, and assets, {gloss}`runs <run>` and events that relate the data to units and tests.[^nominal-data-model]
+- A run marks the time window of a test on an asset, and shows every data source on that asset.[^nominal-matlab-data-in]
+- An event marks a moment or an interval.[^nominal-matlab-data-in]
+- You search runs by name, label, property and start time.[^nominal-matlab-cheatsheet]
+:::
+::::
+
+Bracket a test as a run, and flag what happened in it as an event.[^nominal-matlab-data-in]
 
 ```matlab
 r = a.run("burn-12");                      % starts now
@@ -133,7 +136,7 @@ unitA.addDataset(ds, Tags=struct(UUT="A"));
 unitB.addDataset(ds, Tags=struct(UUT="B"));
 ```
 
-Search runs by name, label, property and start time. The result is a table.[^nominal-matlab-cheatsheet]
+A run search returns a table.[^nominal-matlab-cheatsheet]
 
 ```matlab
 t0   = datetime(2026, 1, 1, 12, 0, 0, TimeZone="UTC");
@@ -143,7 +146,24 @@ r    = c.runByRid(runs.Rid(1));
 
 ### Streaming
 
-Open a stream on a dataset and push blocks as your acquisition loop fills them. `nominal.now()` returns `int64` nanoseconds, which keeps the precision that `datetime` loses.[^nominal-matlab-streaming]
+::::{grid} 1 1 2 2
+:gutter: 3
+
+:::{grid-item-card} General-purpose lakehouse (Databricks)
+- Structured Streaming processes data in micro-batches, so latency depends on how long each micro-batch takes.[^dbx-triggers]
+- Real-time mode, generally available since March 2026, targets sub-second latency.[^dbx-rtm] It reads from and writes to message buses such as Kafka, and doesn't support Delta tables as a source or a sink.[^dbx-rtm-ref]
+- Zerobus Ingest is a push API that writes records to Delta tables, where they land within seconds.[^dbx-zerobus]
+:::
+
+:::{grid-item-card} Nominal
+- From MATLAB, you open a stream on a dataset and push blocks.[^nominal-matlab-streaming]
+- From Simulink, the **Nominal Stream Sink** block writes the signals wired into it while a model runs.[^nominal-simulink-block]
+- A workbook on the asset or run shows streamed data live, after you click **GO LIVE**.[^nominal-workbooks]
+- Nominal reports a p99 ingest latency of about 50 ms on its live path, with an end-to-end p99 goal of 500 ms,[^nominal-live] and an ingest rate of tens of millions of events per second.[^nominal-arch]
+:::
+::::
+
+Push blocks as your acquisition loop fills them. `nominal.now()` returns `int64` nanoseconds, which keeps the precision that `datetime` loses.[^nominal-matlab-streaming]
 
 ```matlab
 s     = ds.stream();
@@ -161,13 +181,40 @@ end
 delete(s);                                 % flushes and waits until the data lands
 ```
 
-A workbook on the asset or run shows streamed data live, after you click **GO LIVE**.[^nominal-workbooks] Nominal reports that the p99 ingest latency of its live path is about 50 ms, and that its end-to-end p99 goal is 500 ms.[^nominal-live] It reports that the store ingests tens of millions of events per second.[^nominal-arch]
+### Video
 
-Nominal runs in AWS GovCloud, in your own AWS, Azure or GCP account, or on your own hardware, including air-gapped networks.[^nominal-security] The MATLAB code is the same for each.
+::::{grid} 1 1 2 2
+:gutter: 3
 
-### Simulink
+:::{grid-item-card} General-purpose lakehouse (Databricks)
+- A Unity Catalog volume stores files of any format, video included, and you reach them by path.[^dbx-volumes]
+- The `binaryFile` reader loads each file as one record of raw bytes and file metadata, and previews images.[^dbx-binary]
+:::
 
-The **Nominal Stream Sink** block writes the signals wired into it to a dataset while a model runs.[^nominal-simulink-block] For a campaign, the block tags each execution and creates a run for it, and a script sets each execution's values:[^nominal-simulink]
+:::{grid-item-card} Nominal
+- A video is a channel on a dataset, and plays back in step with the other channels.[^nominal-video]
+- Nominal reads MP4, MKV, AVI and MPEG-TS files with H.264 or H.265 video.[^nominal-video]
+- You upload one from the Nominal app or the Python client, with the time its first frame was recorded.[^nominal-video]
+:::
+::::
+
+## More from MATLAB
+
+### Which script produced the data
+
+Record which script produced the data as properties and labels on the dataset.[^nominal-matlab-data-in]
+
+```matlab
+ds.update(Properties=struct(script="reduce_flight.m", ...
+                            version="2.4.1", ...
+                            matlab=string(version("-release")), ...
+                            operator=c.whoAmI()), ...
+          Labels=["flight-test" "reduced"]);
+```
+
+### A campaign of simulations
+
+For a campaign, the **Nominal Stream Sink** block tags each execution and creates a run for it, and a script sets each execution's values:[^nominal-simulink]
 
 ```matlab
 for k = 1:50
@@ -179,10 +226,6 @@ out = sim(in);
 ```
 
 Each execution starts at time zero, so the runs overlay in a workbook without shifting.[^nominal-simulink]
-
-### Video
-
-Nominal stores a video as a channel on a dataset, and plays it back in step with the other channels. It reads MP4, MKV, AVI and MPEG-TS files with H.264 or H.265 video. Upload one from the Nominal app or the Python client, with the time its first frame was recorded.[^nominal-video]
 
 ### Reading data back
 
@@ -213,16 +256,6 @@ rows = c.query("SELECT ts, channel, value FROM points_double " + ...
                "WHERE dataset_rid = '" + ds.Rid + "' ORDER BY ts LIMIT 100");
 rows.ts = nominal.fromNanos(rows.ts);      % timestamps come back as int64 nanoseconds
 ```
-
-## Side by side
-
-| Task | Databricks | Nominal |
-| --- | --- | --- |
-| Connect from MATLAB | R2024b or newer, plus Database Toolbox and a JDBC or ODBC driver for SQL[^mw-dbx-interface] | R2021a or newer, and one toolbox file[^nominal-matlab-quickstart] |
-| Load test files | Built-in readers for Parquet, CSV, Avro and other table formats, and a custom decoder for others[^dbx-formats][^dbx-eclipse] | Uploads of CSV, Parquet, HDF5, TDMS and MCAP, and a file extractor for others[^nominal-file-ingestion][^nominal-extractors] |
-| Organize by unit and test | Tables in a schema you design[^dbx-mercedes] | Assets, datasets, runs and events[^nominal-data-model] |
-| Stream | Micro-batches, real-time mode between message buses, or Zerobus Ingest[^dbx-triggers][^dbx-rtm-ref][^dbx-zerobus] | `ds.stream()` from MATLAB, or the Simulink block[^nominal-matlab-streaming][^nominal-simulink] |
-| Video | Files in a volume[^dbx-volumes] | A channel, played in step with the other channels[^nominal-video] |
 
 ## Choosing
 
