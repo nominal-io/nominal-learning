@@ -13,6 +13,7 @@ its category page alike.
 from __future__ import annotations
 
 import base64
+import html
 import struct
 import zlib
 from collections.abc import Callable
@@ -406,6 +407,26 @@ def opc_ua(s: Svg) -> None:
         s.rect(262, y, 52, 52, GREEN, GREEN, 8, 0)
 
 
+def scpi_cheat_sheet(s: Svg) -> None:
+    """A SCPI exchange: commands sent to an instrument, and its answers."""
+    s.rect(60, 60, 680, 380, MUTE, "#0f1a30", 16, 2.5)
+    lines = (
+        ("→", "*IDN?", INK),
+        ("←", "ACME,PSU-30,0,1.0", GREEN),
+        ("→", "VOLT 12;:OUTP ON", INK),
+        ("→", "MEAS:VOLT?", INK),
+        ("←", "11.998", GREEN),
+        ("→", "SYST:ERR?", INK),
+        ("←", '0,"No error"', GREEN),
+    )
+    for i, (arrow, text, color) in enumerate(lines):
+        y = 122 + i * 48
+        s.add(
+            f'<text x="96" y="{y}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
+            f'font-size="34" font-weight="600" fill="{color}">{arrow} {html.escape(text)}</text>'
+        )
+
+
 # -- Spectrograms, with traces over them ------------------------------------------------------------
 def _spectrogram(
     rows: int, cols: int, floor: float, bands: list[tuple[float, float, float, float]], name: str
@@ -592,6 +613,7 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "communications": (communications, False, 1.0),
     "introduction-to-control": (introduction_to_control, False, 1.0),
     "opc-ua": (opc_ua, False, 1.0),
+    "scpi-cheat-sheet": (scpi_cheat_sheet, False, 1.0),
     "flight-sdr": (flight_sdr, False, 1.0),
     "sigmf-stream": (sigmf_stream, False, 1.0),
     "rf-radio": (rf_radio, False, 1.0),
