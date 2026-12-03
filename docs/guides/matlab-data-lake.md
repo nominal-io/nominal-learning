@@ -261,10 +261,10 @@ rows.ts = nominal.fromNanos(rows.ts);      % timestamps come back as int64 nanos
 
 ## Five reasons to choose a purpose-built engineering data lake
 
-1. **The data model is already built**: channels with units, assets, runs and events exist from the first write, where a lakehouse starts from tables in a schema you design.[^nominal-data-model][^dbx-mercedes]
-2. **MATLAB connects with one install**, a single toolbox file for R2021a or newer, where the Databricks interface needs R2024b, Database Toolbox and a JDBC or ODBC driver for SQL.[^nominal-matlab-quickstart][^mw-dbx-interface]
+1. **The data model is already built**: channels with units, assets, runs and events exist from the first write, where a lakehouse starts from tables in a schema you design.[^nominal-data-model][^dbx-mercedes] Designing that schema takes time and carries risk: Mercedes-Benz benchmarked several table layouts on production data before choosing one, because the layout sets storage cost and query speed at petabyte scale,[^dbx-mercedes] and satellite operators describe engineers who "manually piece together tables to get a fleet-wide picture" once subsystems add different schemas to the same data lake.[^nominal-fleet]
+2. **Nominal publishes its own libraries and connectors for engineering tools**: MATLAB, Simulink, NI LabVIEW, NI TestStand, NI VeriStand, NI FlexLogger, Grafana and Jama Connect each have one, documented on one developer hub,[^nominal-stack][^nominal-jama] where the MATLAB interface for Databricks comes from MathWorks and needs R2024b, Database Toolbox and a JDBC or ODBC driver for SQL.[^mw-dbx-interface]
 3. **Streaming is live without a pipeline**: a block pushed from MATLAB or Simulink shows in a live workbook, where a lakehouse stream is a micro-batch job, a message bus or a separate ingest API.[^nominal-matlab-streaming][^nominal-workbooks][^dbx-triggers][^dbx-rtm-ref][^dbx-zerobus]
-4. **Engineering files and video are understood**: Nominal parses TDMS, HDF5 and MCAP files and plays video in step with the channels, where a lakehouse needs a decoder for those formats and stores video as files.[^nominal-file-ingestion][^nominal-video][^dbx-eclipse][^dbx-volumes]
+4. **Engineering files and video are understood**: Nominal parses NI TDMS, HDF5, MCAP with ROS 1, ROS 2 or protobuf messages, ArduPilot DataFlash, MAVLink and PX4 ULog flight logs, Chapter 10 and ROS bag files, as well as CSV, Parquet and Avro,[^nominal-file-ingestion][^nominal-arch] and plays MP4, MKV, AVI and MPEG-TS video in step with the channels,[^nominal-video] where a lakehouse needs a decoder for those formats and stores video as files.[^dbx-eclipse][^dbx-volumes]
 5. **One record covers the machine's whole life**: simulation executions, test runs, production tests and data from the field share one data model, so bench and flight data overlay and take the same checks.[^nominal-data-model-overview][^nominal-fleet]
 
 ## Choosing
@@ -330,4 +330,5 @@ The two also work together. Keep hardware data in Nominal, where engineers strea
 [^nominal-simulink]: Nominal, ["Run a campaign of simulations"](https://dev.nominal.io/simulink/guides/campaigns/), Nominal for Simulink. Retrieved 2026-12-02.
 [^nominal-video]: Nominal, ["Video"](https://dev.nominal.io/file-ingestion/video/). Retrieved 2026-12-02.
 [^nominal-stack]: Nominal, ["The Nominal stack"](https://dev.nominal.io/platform/stack/). Retrieved 2026-12-02.
+[^nominal-jama]: Nominal, ["Nominal checks from Jama"](https://dev.nominal.io/jama/). Retrieved 2026-12-02.
 [^nominal-security]: Nominal, ["Security"](https://nominal.io/security). Retrieved 2026-12-02.
