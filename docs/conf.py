@@ -4,6 +4,7 @@ import json
 import os
 import re
 import sys
+from html import escape
 from pathlib import Path
 
 from docutils import nodes
@@ -33,6 +34,8 @@ extensions = [
 # {gloss} terms link to reference/glossary.md, styled by gloss.css, with the popup from gloss.js.
 # Citations are MyST footnotes ([^name]); cite.js shows each one's source in a popup, styled by cite.css.
 nominal_glossary = "reference/glossary"
+# _templates/base.html writes the search titles in _SEARCH, below.
+templates_path = ["_templates"]
 html_static_path = ["_static"]
 html_css_files = ["gloss.css", "cite.css", "notebooks.css", "categories.css"]
 html_js_files = [("gloss.js", {"defer": "defer"}), ("cite.js", {"defer": "defer"}), "image-zoom.js"]
@@ -120,6 +123,49 @@ _PAGE_ASSETS = {
 }
 
 
+# Search titles and descriptions: page -> (title, description). The title replaces the page's whole
+# <title>, which is otherwise "<heading> - Learning". The description replaces the lead paragraph that
+# dev.nominal.io would otherwise use. They're here, not in front matter, because Jupytext drops front
+# matter it doesn't know when it formats a notebook. README.md, "Search titles and descriptions", has
+# the rules.
+_SEARCH = {
+    "guides/test-design": (
+        "Design Testing vs Production Testing: V-Model and HiL",
+        "How design testing differs from production testing, where EVT, DVT and PVT fit, and how MiL, SiL, "
+        "PiL and HiL let you test before hardware exists.",
+    ),
+    "guides/safety": (
+        "Machine Safety vs Equipment Protection: E-Stops and LOTO",
+        "Safety protects people; equipment protection protects machines. Learn the hierarchy of controls, "
+        "fail-safe design, E-stops, interlocks and lockout/tagout.",
+    ),
+    "guides/engineering-data": (
+        "Engineering Data Management: Warehouses, Lakes, Historians",
+        "How do you store engineering and test data so you can find and trust it later? Compares file "
+        "formats, historians, time-series databases and data lakes.",
+    ),
+    "guides/telemetry-ingestion": (
+        "Telemetry Ingestion: Pipeline Steps and Batching - Nominal",
+        "What happens between a data source and a data store? The four steps of a telemetry pipeline, how "
+        "batching trades delay for requests, and surviving outages.",
+    ),
+    "reference/glossary": (
+        "Test and Measurement Glossary: 150+ Terms for Engineers",
+        "Plain-English definitions of test, measurement, control and data terms, with the other names you "
+        "may hear for each, from accuracy to zero offset.",
+    ),
+}
+
+
+def _search_tags(app, pagename, _templatename, context, _doctree):
+    if pagename in _SEARCH:
+        title, description = _SEARCH[pagename]
+        context["seo_title"] = title
+        context["metatags"] = (
+            context.get("metatags", "") + f'<meta content="{escape(description)}" name="description" />\n'
+        )
+
+
 def _faq_json_ld(doctree, context) -> str:
     """The page's "Questions" section as schema.org JSON-LD: each subsection is a question and its answer.
 
@@ -160,3 +206,4 @@ def _page_assets(app, pagename, _templatename, context, doctree):
 
 def setup(app):
     app.connect("html-page-context", _page_assets)
+    app.connect("html-page-context", _search_tags)

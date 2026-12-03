@@ -17,7 +17,7 @@ Data from industrial systems is time series from many channels, and it's useful 
 
 ## What test data is made of
 
-A test produces two kinds of information: time series, and metadata that relates them to the physical world. Each {gloss}`channel` is a named set of (time, value) pairs, and separate channels can share timestamps or each have their own. The metadata describes the data in terms of physical things, such as the unit tested and the stand, and spans of time, such as runs and events.[^nominal-data-model]
+A test produces two kinds of information: time series, and metadata that relates them to the physical world. Each {gloss}`channel` is a named set of (time, value) pairs, and separate channels can share timestamps or each have their own. The metadata describes the data in terms of physical things, such as the unit tested and the stand, and spans of time, such as runs and {gloss}`events <event>`.[^nominal-data-model]
 Some context can't be read from the values at all. Take a {gloss}`dyno <dynamometer>`, where two load motors brake the motor under test, each through its own motor controller:
 
 - A motor temperature of exactly 0.0 °C, or a large negative value, means no sensor is fitted, not a cold motor.
@@ -105,7 +105,7 @@ Downsample for display, and keep the raw data. The dyno's loaded-test script log
 
 Time-series databases can delete data automatically once it reaches a set age. InfluxDB's guide suggests keeping "the high precision raw data for only a limited time", storing downsampled summaries for longer, and setting how long each is kept with a retention policy.[^influx-downsample] Ignition's historian can partition and delete old data too.[^ign-historian]
 
-Before a policy deletes raw data, check what your industry requires. US drug manufacturers, for example, must keep each batch's production and control records for at least 1 year after the batch's expiration date.[^cfr-211-180] The dyno's loaded-test script logs every run, including aborted ones, which its manual says "are usually the informative ones."
+Before a policy deletes raw data, check what your industry requires. US drug manufacturers, for example, must keep each {gloss}`batch`'s production and control records for at least 1 year after the batch's expiration date.[^cfr-211-180] The dyno's loaded-test script logs every run, including aborted ones, which its manual says "are usually the informative ones."
 
 ## Finding data later
 
@@ -121,7 +121,7 @@ A Nominal dataset stores time-series and log data, and grows as you upload or st
 
 Nominal's docs show how to upload CSV, Parquet, HDF5, NI TDMS, Avro, JSON Lines logs, MCAP, ArduPilot DataFlash, MAVLink and PX4 ULog files, and video. For another format, you can request support or write a file extractor.[^nominal-file-ingestion] A CSV or Parquet file needs one timestamp column, and every other column becomes a channel.[^nominal-csv-parquet] A TDMS channel becomes a channel named `<group>.<channel>`.[^nominal-tdms] To stream data instead, see [Network performance](network-performance.md#example-streaming-to-nominal).
 
-Units are UCUM symbols, such as `Cel` for degrees Celsius, so workbooks can convert between them. Setting a unit changes the label, not the stored values. Register a channel before its first values arrive if they could give it the wrong type, such as a setpoint that reads 0 at start-up and becomes an integer channel. `add_channel` returns an existing channel unchanged, even if its unit or description differ.[^nominal-channels]
+Units are UCUM symbols, such as `Cel` for degrees Celsius, so {gloss}`workbooks <workbook>` can convert between them. Setting a unit changes the label, not the stored values. Register a channel before its first values arrive if they could give it the wrong type, such as a setpoint that reads 0 at start-up and becomes an integer channel. `add_channel` returns an existing channel unchanged, even if its unit or description differ.[^nominal-channels]
 
 ```python
 from nominal.core import ChannelDataType, NominalClient
@@ -171,7 +171,7 @@ print(f"Three controllers: {three:,} values/s")
 print(f"12-minute soak test: {three * 12 * 60:,} values")
 ```
 
-The dyno's loaded-test script writes a CSV row 50 times a second. Suppose each row holds a timestamp and the latest of all 27 values, so the run is 36,000 rows. Suppose too that a value written to its resolution, such as `-12.3`, averages 5 characters, and that a value written with 17 significant digits, such as `-12.300000000000001`, takes 19. The run's size then depends on how each row stores its values:
+The dyno's loaded-test script writes a CSV row 50 times a second. Suppose each row holds a timestamp and the latest of all 27 values, so the run is 36,000 rows. Suppose too that a value written to its {gloss}`resolution`, such as `-12.3`, averages 5 characters, and that a value written with 17 significant digits, such as `-12.300000000000001`, takes 19. The run's size then depends on how each row stores its values:
 
 | Each row stores | Bytes per row | 12-minute run |
 | --- | ---: | ---: |
@@ -354,6 +354,16 @@ with h5py.File(folder / "run.h5") as h5:
     print(dict(h5["right_load.motor_temperature"].attrs))
 ```
 
+## Where this fits in Nominal
+
+Nominal stores time-series data with the metadata that relates it to the physical world: assets for equipment, runs for time ranges, and events for zones of interest.[^nominal-data-model] [In Nominal](#in-nominal) above covers its datasets, units and file uploads. The client libraries, connectors and SQL queries all lead to one underlying data store.[^nominal-stack]
+
+- [Platform overview](https://dev.nominal.io/platform/), on how Nominal stores data and how you reach it.
+- [Data model core concepts](https://dev.nominal.io/platform/data-model/), on datasets, assets, runs and events.
+- [The Nominal stack](https://dev.nominal.io/platform/stack/), on the client libraries, connectors and APIs.
+- [Python client quickstart](https://dev.nominal.io/python/guides/quickstart/), for a first upload.
+- [nominal.io](https://nominal.io), the product site.
+
 ## Further reading
 
 - ASAM, [ASAM MDF](https://www.asam.net/standards/detail/mdf/wiki/), a technical overview of MDF4, its blocks, conversion rules and bus logging.
@@ -362,6 +372,12 @@ with h5py.File(folder / "run.h5") as h5:
 - Apache Parquet, [documentation](https://parquet.apache.org/docs/), including the file format and its encodings.
 - M. D. Wilkinson et al., [The FAIR Guiding Principles for scientific data management and stewardship](https://www.nature.com/articles/sdata201618), the principles in full.
 - Nominal, [Direct file ingestion](https://dev.nominal.io/file-ingestion/), for uploading each format to a dataset.
+
+## Related guides
+
+- [Time-series data](time-series-data.md), on channels, timestamps and drawing long recordings.
+- [Data provenance](data-provenance.md), on recording where data came from and what was done to it.
+- [Telemetry ingestion](telemetry-ingestion.md), on moving values from their source to a store as they're measured.
 
 ## References
 
@@ -395,3 +411,4 @@ with h5py.File(folder / "run.h5") as h5:
 [^nominal-csv-parquet]: Nominal, ["CSV and Parquet"](https://dev.nominal.io/file-ingestion/csv-parquet/). Retrieved 2026-11-24.
 [^nominal-channels]: Nominal, ["Channels and data types"](https://dev.nominal.io/python/guides/datasets/channels/), Python client guide. Retrieved 2026-11-24.
 [^nominal-decimate]: Nominal, ["Decimate data"](https://dev.nominal.io/python/guides/datasets/decimating-data/), Python client guide. Retrieved 2026-11-24.
+[^nominal-stack]: Nominal, ["The Nominal stack"](https://dev.nominal.io/platform/stack/). Retrieved 2026-12-03.

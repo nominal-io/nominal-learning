@@ -4,6 +4,8 @@
 {.lead}
 Designing, implementing and operating control systems for test and production.
 
+This section is for engineers who write, tune or operate control systems. The guides start with open-loop, on/off and PID control of a simulated heater, then cover how a PLC works and how control is split between controllers. They also explain how alarms and safety functions differ from ordinary control.
+
 ::::{grid} 1 2 4 4
 :gutter: 4
 :margin: 4 0 0 0

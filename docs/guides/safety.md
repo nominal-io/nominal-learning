@@ -18,7 +18,7 @@ Each sector has its own names for the systems that serve the two goals:
 | Fusion, at ITER | Safety control systems[^iter-safety] | Interlock control systems[^iter-safety] |
 | Laser fusion, at NIF | Safety Interlock System (SIS)[^nif-safety] | Machine Safety System (MSS)[^nif-safety] |
 
-The same words can mean opposite things. "Safety of machinery", in the machinery standards, means protecting people from a machine,[^idec-12100] but NIF's Machine Safety System "handles only machine safety and does not implement any personnel safety functions".[^nif-safety] SIS stands for safety instrumented system in IEC 61511, but for Safety Interlock System at NIF. When you meet one of these terms, check what it protects.
+The same words can mean opposite things. "Safety of machinery", in the machinery standards, means protecting people from a machine,[^idec-12100] but NIF's Machine Safety System "handles only machine safety and does not implement any personnel safety functions".[^nif-safety] SIS stands for {gloss}`safety instrumented system` in IEC 61511, but for Safety Interlock System at NIF. When you meet one of these terms, check what it protects.
 
 ## Safety functions and the control system
 
@@ -31,7 +31,7 @@ So the standards give an ordinary control system little or no credit as protecti
 - IEC 61511 caps the risk reduction claimed for a BPCS that isn't built to IEC 61511 or IEC 61508 at less than a factor of 10.[^is-61511]
 - HSE counts a control system's failure as part of how a hazard starts, "rather than a risk reduction measure". A control system that claims a failure rate below 10⁻⁵ per hour "provides safety functions, and is safety related".[^hse-control]
 - In layer of protection analysis (LOPA), the failure of a control loop "is likely to be one of the main Initiating Causes".[^icheme-lopa]
-- Under ISO 13849-1, a single-channel electronic control system without testing or redundancy reaches at most PL b, and a PLC can't count as a well-tried component.[^dguv-plc]
+- Under ISO 13849-1, a single-channel electronic control system without testing or redundancy reaches at most PL b, and a {gloss}`PLC` can't count as a well-tried component.[^dguv-plc]
 
 The safety functions also have to stay independent of the control system. IEC 61511 requires a BPCS that isn't qualified to the standard to be "separate and independent to the extent that the functional integrity of the safety instrumented system is not compromised".[^is-61511] API RP 14C, for offshore production platforms, says its two levels of protection "should be independent of and in addition to the control devices used in normal process operation".[^api-14c]
 
@@ -58,13 +58,13 @@ A {gloss}`hazard control` is anything that reduces a hazard's risk. NIOSH ranks 
 
 1. **Elimination** removes the hazard, such as venting a pressure system before working on it, or testing control software against a simulation instead of the real equipment.
 2. **Substitution** replaces the hazard with a smaller one. Run at the lowest pressure, speed or power that does the job. On a fluids panel, for example, the proof and leak branch fills its vessel to about 72 psig, below the 85 psig supply.
-3. **Engineering controls** keep people away from the hazard: E-stops, fail-safe valves, guards and interlocks, such as the interlocks on a laser's housing panels that stop or reduce the beam when a panel is opened.[^osha-laser]
-4. **Administrative controls** change how people work: procedures, training, a safety briefing, and lockout/tagout.
-5. **Personal protective equipment (PPE)** is worn to reduce exposure, such as safety glasses. Use it with the other controls, not instead of them.
+3. **{gloss}`Engineering controls <engineering control>`** keep people away from the hazard: E-stops, fail-safe valves, guards and interlocks, such as the interlocks on a laser's housing panels that stop or reduce the beam when a panel is opened.[^osha-laser]
+4. **{gloss}`Administrative controls <administrative control>`** change how people work: procedures, training, a safety briefing, and [lockout/tagout](../reference/glossary.md#lockouttagout-loto).
+5. **{gloss}`Personal protective equipment (PPE) <personal protective equipment>`** is worn to reduce exposure, such as safety glasses. Use it with the other controls, not instead of them.
 
 Where no single control protects people enough, combine them. A control mustn't add a hazard of its own, such as hearing protection that stops someone hearing an alarm.[^osha-hpc]
 
-An engineering control can include programmable parts. A laser safety program based on ANSI Z136.1 lists interlocks, shutters and watchdog timers as engineering control measures.[^csulb-laser] An ordinary control system's trips are different: they get little or no credit as protection for people, as [Safety functions and the control system](#safety-functions-and-the-control-system) describes.
+An engineering control can include programmable parts. A laser safety program based on ANSI Z136.1 lists interlocks, shutters and {gloss}`watchdog` timers as engineering control measures.[^csulb-laser] An ordinary control system's trips are different: they get little or no credit as protection for people, as [Safety functions and the control system](#safety-functions-and-the-control-system) describes.
 
 ## Engineering controls
 
@@ -100,11 +100,11 @@ IEC 60204-1 defines three ways a machine can stop, and an E-stop has to use cate
 
 For safety-related control functions, IEC 60204-1 points to the requirements of ISO 13849-1 and IEC 62061,[^idec-60204] which [Safety controllers](#safety-controllers) describes.
 
-An abort button in an HMI or a control program isn't an E-stop. It's a software stop, so it works only while that software runs.
+An abort button in an {gloss}`HMI` or a control program isn't an E-stop. It's a software stop, so it works only while that software runs.
 
 ### Guards and interlocks
 
-A guard is a physical barrier between people and a hazard. OSHA requires guarding against hazards such as rotating parts, and requires that the guard isn't a hazard itself.[^osha-1910-212]
+A {gloss}`guard` is a physical barrier between people and a hazard. OSHA requires guarding against hazards such as rotating parts, and requires that the guard isn't a hazard itself.[^osha-1910-212]
 
 An {gloss}`interlock` checks a condition before it allows an action, or stops the machine when the condition changes. An interlocked guard has a switch that stops the machine when the guard opens. An interlock that protects people is a safety function, and is built and rated as one, as [Safety controllers](#safety-controllers) describes. On a laser, interlocks must be provided on housing panels meant to be opened, and the OSHA Technical Manual says that for embedded Class IIIB and Class IV lasers, they're to be fail-safe.[^osha-laser]
 
@@ -112,9 +112,9 @@ Interlocks also protect equipment. SLAC's machine protection system uses many of
 
 ### Safety controllers
 
-A safety controller is hardware built and certified to carry out safety functions, such as removing power when an E-stop is pressed or a guard opens. A safety relay does one fixed function. A safety PLC is programmable.
+A {gloss}`safety controller` is hardware built and certified to carry out safety functions, such as removing power when an E-stop is pressed or a guard opens. A safety relay does one fixed function. A safety PLC is programmable.
 
-ISO 13849-1 rates how reliably the safety-related parts of a control system perform a safety function, as a performance level (PL) from PL a, the lowest, to PL e, the highest. Each level is a band of probability of a dangerous failure per hour. A risk assessment sets the required level, PLr, that a machine's safety function has to reach. IEC 62061 rates the same thing as a safety integrity level (SIL).[^sick-pl] In process plants, IEC 61511 also rates each safety instrumented function by SIL.[^icheme-lopa]
+ISO 13849-1 rates how reliably the safety-related parts of a control system perform a safety function, as a performance level (PL) from PL a, the lowest, to PL e, the highest. Each level is a band of probability of a dangerous failure per hour. A {gloss}`risk assessment` sets the required level, PLr, that a machine's safety function has to reach. IEC 62061 rates the same thing as a safety integrity level (SIL).[^sick-pl] In process plants, IEC 61511 also rates each safety instrumented function by SIL.[^icheme-lopa]
 
 Ordinary control software, such as a Python program or a standard PLC program, has no such rating.
 
@@ -146,7 +146,7 @@ Pressing an E-stop isn't lockout. Anyone can release it.
 Control systems also protect the equipment they run. A dyno, for example, protects its hardware in four ways, three in the control software and one in the motor controllers:
 
 - **Command limits.** Each command is clamped to its channel's range before it's sent. Ask the DUT for 50 A and it gets its 35 A maximum.
-- **Trips.** Every measured channel has an allowed range, such as up to 100 °C for each motor's temperature. If a measurement leaves its range while the dyno runs, the software commands every motor to zero and turns off the power supply. It won't run again until every measurement is back in range.
+- **{gloss}`Trips <trip>`.** Every measured channel has an allowed range, such as up to 100 °C for each motor's temperature. If a measurement leaves its range while the dyno runs, the software commands every motor to zero and turns off the power supply. It won't run again until every measurement is back in range.
 - **A software interlock.** The software sends motor commands only while the dyno is running or stopping.
 - **A watchdog in the hardware.** The software resends every motor command about 16 times a second. A motor controller that hears nothing for half a second stops driving its motor, so crashed software can't leave a motor running.
 
@@ -182,6 +182,15 @@ flowchart TD
 
 Before running again, find out why the software crashed, and check the dyno.
 
+## Where this fits in Nominal
+
+Nominal stores the data a system records, and marks spans of it for review. An event can mark when a channel exceeds a limit, and a check creates those events automatically, on live data or after a test.[^nominal-data-model][^nominal-checks] That gives you a record of each trip to review, as [Alarms](alarms.md#alarms-in-nominal) describes. Treat it like the ordinary control software above: use it to review what happened, not as a safety function.
+
+- [Data model core concepts](https://dev.nominal.io/platform/data-model/), on datasets, assets, runs and events.
+- [Automated pass/fail checks](https://dev.nominal.io/platform/data-model/paradigms/stories/automated-checks/), on checking each test against its limits.
+- [Trigger alerts on live data](https://dev.nominal.io/python/guides/streaming/streaming-checklists/), on running a checklist against live data.
+- [nominal.io](https://nominal.io), the product site.
+
 ## Further reading
 
 - OSHA, [Machine Guarding eTool](https://www.osha.gov/etools/machine-guarding), on recognizing and controlling amputation hazards.
@@ -191,6 +200,12 @@ Before running again, find out why the software crashed, and check the dyno.
 - IDEC, [summaries of the machinery safety standards](https://www.idec.com/en-eu/solutions/safety/law/iso-iec/iso12100), including ISO 12100, ISO 13850 and IEC 60204-1.
 - HSE, [Functional safety](https://www.hse.gov.uk/eci/functional.htm), on safety instrumented systems and the process control system in process plants.
 - J. Wenninger, [State-of-the-art and future challenges for machine protection systems](https://proceedings.jacow.org/IPAC2014/papers/frxca01.pdf), on protecting accelerators from damage.
+
+## Related guides
+
+- [Alarms](alarms.md), on what deserves an alarm, and how an alarm differs from a trip.
+- [Distributed control](distributed-control.md), on what each controller is responsible for.
+- [What is a PLC?](control-and-automation/what-is-a-plc.md), on how a PLC reads inputs and switches outputs.
 
 ## References
 
@@ -222,3 +237,5 @@ Before running again, find out why the software crashed, and check the dyno.
 [^eu-machinery]: European Union, ["Regulation (EU) 2023/1230 on machinery"](https://eur-lex.europa.eu/eli/reg/2023/1230/oj/eng), Annex III, section 1.2.1. Retrieved 2026-11-24.
 [^osha-laser]: OSHA, ["Laser Hazards"](https://www.osha.gov/otm/section-3-health-hazards/chapter-6), OSHA Technical Manual, Section III, Chapter 6. Retrieved 2026-11-24.
 [^csulb-laser]: California State University, Long Beach, ["Laser Safety Program"](https://www.csulb.edu/college-of-engineering/laser-safety-program). Retrieved 2026-11-24.
+[^nominal-data-model]: Nominal, ["Data model core concepts"](https://dev.nominal.io/platform/data-model/). Retrieved 2026-12-03.
+[^nominal-checks]: Nominal, ["Automated pass/fail checks"](https://dev.nominal.io/platform/data-model/paradigms/stories/automated-checks/). Retrieved 2026-12-03.

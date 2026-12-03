@@ -4,6 +4,8 @@
 {.lead}
 Acquiring, measuring and validating real-world data from physical systems.
 
+This section is for test engineers and technicians, and for anyone who needs a number they can trust from a physical system. The guides cover how a measurement gets from a sensor to stored data, how to judge its accuracy, how to design a test, and how to command instruments with SCPI. The bench bring-up, leak check and SCPI guides use simulated instruments, so you can follow them without hardware.
+
 ::::{grid} 1 2 4 4
 :gutter: 4
 :margin: 4 0 0 0

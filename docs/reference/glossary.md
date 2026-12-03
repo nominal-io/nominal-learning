@@ -320,7 +320,7 @@ Also called de-energize-to-trip, or fail-safe wiring when the wiring does it. A 
 
 A review that lists each way each part of a system can fail, what happens as a result, and how the failure is detected or prevented.
 
-A [risk assessment](#risk-assessment) starts from hazards. An FMEA starts from failures. Its types include design FMEA (DFMEA) and process FMEA (PFMEA).
+A [risk assessment](#risk-assessment) starts from hazards. An FMEA starts from failures. Its types include design FMEA (DFMEA) and process FMEA (PFMEA). See [Systems engineering](../guides/systems-engineering.md#failure-mode-and-effects-analysis).
 ## Fast Fourier transform (FFT)
 
 An efficient way to compute the discrete Fourier transform, which turns a record of samples into a [spectrum](#spectrum). A record of N samples taken at a sample rate fs gives frequency bins fs/N apart, up to fs/2.

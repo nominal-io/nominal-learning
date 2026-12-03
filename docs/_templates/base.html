@@ -1,0 +1,9 @@
+{#- Search-result titles: a page in conf.py's _SEARCH gets its title there as its whole <title>. #}
+{%- extends "!base.html" -%}
+{%- block htmltitle -%}
+  {%- if seo_title -%}
+    <title>{{ seo_title|striptags|e }}</title>
+  {%- else -%}
+    {{ super() }}
+  {%- endif -%}
+{%- endblock -%}
