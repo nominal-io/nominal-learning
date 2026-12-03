@@ -116,5 +116,12 @@ def _plc_exhibits(app, pagename, _templatename, _context, _doctree):
         app.add_js_file("plc-exhibits.js", type="module")
 
 
+def _smith_exhibits(app, pagename, _templatename, _context, _doctree):
+    if pagename == "guides/signal-processing-and-analysis/smith-chart":
+        app.add_css_file("smith-exhibits.css")
+        app.add_js_file("smith-exhibits.js", type="module")
+
+
 def setup(app):
     app.connect("html-page-context", _plc_exhibits)
+    app.connect("html-page-context", _smith_exhibits)

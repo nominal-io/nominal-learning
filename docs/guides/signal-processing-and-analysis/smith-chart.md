@@ -81,6 +81,17 @@ This load reflects 38% of the power that reaches it. Working out what to add to 
 
 Γ has two parts, so you can draw it as a dot on a flat map. For any load with a positive resistance, the echo is never bigger than the signal that was sent, so |Γ| is at most 1 and the dot lands inside a circle of radius 1. That circle is the {gloss}`Smith chart`. The center is Γ = 0, no echo. The rim is |Γ| = 1, where everything bounces back.[^caspers]
 
+This shows a radio sending a signal down a cable to an antenna. The top wave is the signal going out. The middle wave is the echo bouncing back. In a real cable the two overlap, so the bottom wave shows them added together. With no echo, that wave slides smoothly toward the antenna. With an echo, it swells and shrinks in place, which is called a standing wave.[^keysight-vna]
+
+Drag the dot around the chart, or choose something to put on the end of the cable, and watch the echo change:
+
+```{raw} html
+<div class="smith-lab" data-smith-exhibit="echo" hidden></div>
+<noscript><p><em>This interactive drawing needs JavaScript.</em></p></noscript>
+```
+
+The dot's distance from the center sets the size of the echo. Its direction from the center sets where along the cable the swells sit. A short circuit and an open circuit both bounce everything back, but their swells are in different places.
+
 The grid is what makes the chart useful. Instead of marking Γ, the grid marks the impedance that produces each Γ, so you can find a load on the chart from its impedance. The impedance is first divided by the cable's Z0, which makes one chart work for any cable. The result is called the normalized impedance, and it's written in lower case, with r for its resistance part and x for its reactance part:[^caspers][^keysight-vna]
 
 ```text
@@ -362,7 +373,18 @@ A matching network is a few inductors and capacitors between the line and the lo
 
 Two parts can match a load at one frequency. The two-part network is called an L network. It has more than one layout, and which one works depends on the load.[^steer-l][^ti-antenna]
 
-Take a 2.45 GHz antenna that measures 20 − j10 Ω, so z = 0.4 − j0.2. The plan is to slide along the r = 0.4 circle until the point reaches the conductance circle that passes through the center, g = 1, then follow that circle to the center. A point r + jx is on the g = 1 circle when x² = r(1 − r):
+Take a 2.45 GHz antenna that measures 20 − j10 Ω, so z = 0.4 − j0.2. The plan is to slide along the r = 0.4 circle until the point reaches the conductance circle that passes through the center, g = 1, then follow that circle to the center.
+
+Try it by hand first. This is the same antenna, with a coil and a capacitor between it and the cable. Move the sliders to bring the dot to the center of the chart, and watch the echo shrink. The dotted circle is g = 1:
+
+```{raw} html
+<div class="smith-lab" data-smith-exhibit="match" hidden></div>
+<noscript><p><em>This interactive drawing needs JavaScript.</em></p></noscript>
+```
+
+The coil alone can't reach the center, and neither can the capacitor. The coil has to bring the dot onto the dotted circle first, and then the capacitor carries it along that circle to the center.
+
+The values can also be calculated. A point r + jx is on the g = 1 circle when x² = r(1 − r):
 
 ```{code-cell} ipython3
 f0 = 2.45e9  # Hz
@@ -385,7 +407,7 @@ print(f"After the inductor: {ohms(z_after_series * Z0)}")
 print(f"After the capacitor: {ohms(z_matched * Z0)}")
 ```
 
-Drag the slider to add the parts one at a time. The dotted circle is g = 1:
+The same path, one part at a time, with the values read off the chart:
 
 ```{code-cell} ipython3
 :tags: [hide-input]
