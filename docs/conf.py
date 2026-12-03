@@ -145,7 +145,7 @@ _SEARCH = {
         "formats, historians, time-series databases and data lakes.",
     ),
     "guides/telemetry-ingestion": (
-        "Telemetry Ingestion: Pipeline Steps and Batching - Nominal",
+        "Telemetry Ingestion: Pipeline Steps and Batching",
         "What happens between a data source and a data store? The four steps of a telemetry pipeline, how "
         "batching trades delay for requests, and surviving outages.",
     ),
