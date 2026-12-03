@@ -14,8 +14,8 @@ A test answers one question: does this design work, or was this unit built right
 
 A test can answer one of two questions:
 
-- **Does this design work?** You test a design once per version, on a few representative units, to show it meets its requirements with margin. This guide calls that **design testing**.
-- **Was this unit built right?** You test every unit you build, to catch the ones that came out wrong. This guide calls that **production testing**.
+- **Does this design work?** You test a design once per version, on a few representative units, to show it meets its requirements with margin. This guide calls that **{gloss}`design testing`**.
+- **Was this unit built right?** You test every unit you build, to catch the ones that came out wrong. This guide calls that **{gloss}`production testing`**.
 
 The same test equipment can run both, but the tests are different:
 
@@ -40,7 +40,7 @@ You'll also meet the terms verification and validation, which NASA frames as "Wa
 
 ## The golden unit
 
-A golden unit is a unit known to be good, kept as a reference. Production test teams use one to develop and debug tests, and to check that a new test script works before it judges real units.[^keysight-golden]
+A {gloss}`golden unit` is a unit known to be good, kept as a reference. Production test teams use one to develop and debug tests, and to check that a new test script works before it judges real units.[^keysight-golden]
 
 A golden unit has limits. Its performance can degrade over time, for example from contamination, and there's no clear rule for how close to perfect a unit has to be to count as golden.[^keysight-golden] Check it against its own history, and retire it when it drifts.
 
@@ -52,7 +52,7 @@ Hardware companies name the phases of a product's development after the tests in
 
 1. **Engineering validation test (EVT).** Early units, made with high-precision processes, to build confidence that the design works.
 2. **Design validation test (DVT).** Units made the way production will make them, to show the design can be manufactured at scale and passes its tests. Typically 50 to 200 units.
-3. **Production validation test (PVT).** The last phase before mass production, to show the production line meets its targets. The production jigs, fixtures and test stands have to be in place and validated.
+3. **Production validation test (PVT).** The last phase before mass production, to show the production line meets its targets. The production jigs, fixtures and {gloss}`test stands <test stand>` have to be in place and validated.
 4. **Mass production (MP).** The focus moves to yield, cost and scale.
 
 Design testing happens in EVT and DVT. The production test stands are built and proven in PVT, and production testing runs on every unit from then on.
@@ -73,7 +73,7 @@ flowchart LR
 
 ## The V-model
 
-The V-model, or Vee, lays out a project as a V. Down the left side, requirements are split into a system design, then subsystems, then components. Up the right side, the parts are built, integrated and tested, and each level on the right is tested against the specification from the same level on the left:[^fhwa-vee]
+The {gloss}`V-model`, or Vee, lays out a project as a V. Down the left side, requirements are split into a system design, then subsystems, then components. Up the right side, the parts are built, integrated and tested, and each level on the right is tested against the specification from the same level on the left:[^fhwa-vee]
 
 ```text
 Requirements ───────────────────────────── System acceptance test
@@ -98,11 +98,11 @@ A controller can be tested long before the system it controls exists, by simulat
 | Processor-in-the-loop (PiL) | Code, running on the target processor | A model | Differences from the target's compiler and arithmetic, and execution time, which PiL measures[^mathworks-pil] |
 | Hardware-in-the-loop (HiL) | The real controller hardware, with its real inputs and outputs | A model, running in real time on a test system | Timing, wiring and signal problems, and the controller's response to faults[^mathworks-hil] |
 
-In HiL, the plant model runs in real time, so the controller sees realistic timing.[^mathworks-hil] After HiL comes testing on the real system, for example on a test stand such as a {gloss}`dyno <dynamometer>`.
+In {gloss}`HiL <hardware-in-the-loop>`, the plant model runs in real time, so the controller sees realistic timing.[^mathworks-hil] After HiL comes testing on the real system, for example on a test stand such as a {gloss}`dyno <dynamometer>`.
 
 In HiL, only the controller is real, so faults that would damage the plant are safe to apply: a short that would destroy a real motor is an input to the plant model. HiL can start before the whole system exists, and it repeats edge cases and faults exactly.[^ni-hil]
 
-The dyno's own control software is tested close to SiL. Its tests run the stand's state machine against fake motor controllers and a fake power supply, on a laptop, before the software ever drives a motor. The fakes are simple stand-ins, not a full plant model.
+The dyno's own control software is tested close to {gloss}`SiL <software-in-the-loop>`. Its tests run the stand's state machine against fake motor controllers and a fake power supply, on a laptop, before the software ever drives a motor. The fakes are simple stand-ins, not a full plant model.
 
 ## Where tests come from
 
@@ -111,7 +111,7 @@ The dyno's own control software is tested close to SiL. Its tests run the stand'
 Each requirement names how it will be checked: by test, analysis, demonstration or inspection.[^nasa-verification] Each requirement checked by test needs at least one test case, and a review should ask whether every requirement traces to one.[^fhwa-vee] NASA records the results in a requirements compliance or verification matrix, which keeps the link between each requirement and its results.[^nasa-verification]
 ### Failure modes
 
-An FMEA lists how each part can fail, and how each failure is prevented or detected. Each prevention or detection measure is a claim that needs a test. A design FMEA leads to design tests that cause each failure on purpose, such as unplugging a sensor to show the system trips. A process FMEA leads to production tests that catch each build defect, such as a missing seal.
+An {gloss}`FMEA <failure mode and effects analysis>` lists how each part can fail, and how each failure is prevented or detected. Each prevention or detection measure is a claim that needs a test. A design FMEA leads to design tests that cause each failure on purpose, such as unplugging a sensor to show the system trips. A process FMEA leads to production tests that catch each build defect, such as a missing seal.
 ### Limits on what you can test
 
 Some requirements can't be tested the way they're written, or not at a cost that makes sense:
@@ -123,7 +123,7 @@ Some requirements can't be tested the way they're written, or not at a cost that
 
 ## Designing a test
 
-A test applies a {gloss}`stimulus <stimulus and response>` to the DUT and measures its response. To design one, decide:
+A test applies a {gloss}`stimulus <stimulus and response>` to the {gloss}`DUT <device under test>` and measures its response. To design one, decide:
 
 1. **The question.** Design or production, and which requirement or failure mode.
 2. **The stimulus.** What you apply, at what levels, and in what order.
@@ -133,7 +133,7 @@ A test applies a {gloss}`stimulus <stimulus and response>` to the DUT and measur
 
 ### Design of experiments
 
-When several inputs matter, plan the test points in advance. Design of experiments (DOE) is a method for choosing those test points.[^nist-doe]
+When several inputs matter, plan the test points in advance. {gloss}`Design of experiments (DOE) <design of experiments>` is a method for choosing those test points.[^nist-doe]
 
 The dyno's sequence is a simple planned experiment. It has two inputs, speed and load. It runs every combination of 5 speeds and 3 loads, 15 test points in all, which is called a full factorial. With more inputs, a full factorial grows fast, and DOE gives smaller designs that still separate each input's effect. [Statistical analysis and DOE](statistical-analysis.md#design-of-experiments) covers those designs, and how to randomize, replicate and block the dyno's test points.
 
@@ -171,6 +171,12 @@ In Nominal, an asset represents a physical piece of equipment, such as a unit un
 - US Federal Highway Administration, [Systems Engineering for ITS: Integration and System Verification](https://ops.fhwa.dot.gov/seits/sections/section3/3_3_9.html), on the V-model.
 - NI, [What Is Hardware-in-the-Loop (HIL)?](https://www.ni.com/en/solutions/transportation/hardware-in-the-loop/what-is-hardware-in-the-loop-.html), on MiL, SiL and HiL.
 - NIST/SEMATECH, [e-Handbook of Statistical Methods: Process Improvement](https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm), on design of experiments.
+
+## Related guides
+
+- [Systems engineering](systems-engineering.md), on requirements, interface control documents and FMEA.
+- [Measurement quality](measurement-quality.md), on the accuracy, resolution and noise of what a test records.
+- [Statistical analysis and DOE](statistical-analysis.md), on control charts, process capability and planning test points.
 
 ## References
 
