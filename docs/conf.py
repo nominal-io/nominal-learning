@@ -1,10 +1,12 @@
 """Sphinx config for the Nominal Learning docs."""
 
+import json
 import os
 import re
 import sys
 from pathlib import Path
 
+from docutils import nodes
 from jupyter_cache.cache.db import create_db
 from nominal_sphinx_theme import intersphinx, theme_options
 
@@ -110,11 +112,50 @@ html_theme_options = theme_options(
 )
 
 
-def _plc_exhibits(app, pagename, _templatename, _context, _doctree):
-    if pagename == "guides/control-and-automation/what-is-a-plc":
-        app.add_css_file("plc-exhibits.css")
-        app.add_js_file("plc-exhibits.js", type="module")
+# Pages with interactive parts of their own, and the stylesheet and script each one loads.
+_PAGE_ASSETS = {
+    "guides/control-and-automation/what-is-a-plc": ("plc-exhibits.css", "plc-exhibits.js"),
+    "guides/test-and-measurement/scpi-cheat-sheet": ("scpi-cheat-sheet.css", "scpi-cheat-sheet.js"),
+}
+
+
+def _faq_json_ld(doctree, context) -> str:
+    """The page's "Questions" section as schema.org JSON-LD: each subsection is a question and its answer.
+
+    Search engines and answer engines read it.
+    """
+    faq = next(s for s in doctree.findall(nodes.section) if "questions" in s["ids"])
+    questions = []
+    for section in faq.findall(nodes.section, include_self=False):
+        for reference in list(section.findall(nodes.footnote_reference)):
+            reference.parent.remove(reference)
+        answer = " ".join(p.astext().replace("\n", " ") for p in section.findall(nodes.paragraph))
+        questions.append(
+            {"@type": "Question", "name": section[0].astext(), "acceptedAnswer": {"@type": "Answer", "text": answer}}
+        )
+    page = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "TechArticle",
+                "headline": context["title"],
+                "description": context["meta"]["description"],
+                "author": {"@type": "Organization", "name": "Nominal", "url": "https://nominal.io"},
+            },
+            {"@type": "FAQPage", "mainEntity": questions},
+        ],
+    }
+    return json.dumps(page, ensure_ascii=False).replace("</", "<\\/")
+
+
+def _page_assets(app, pagename, _templatename, context, doctree):
+    if pagename in _PAGE_ASSETS:
+        css, js = _PAGE_ASSETS[pagename]
+        app.add_css_file(css)
+        app.add_js_file(js, type="module")
+    if pagename == "guides/test-and-measurement/scpi-cheat-sheet":
+        app.add_js_file(None, body=_faq_json_ld(doctree.deepcopy(), context), type="application/ld+json")
 
 
 def setup(app):
-    app.connect("html-page-context", _plc_exhibits)
+    app.connect("html-page-context", _page_assets)

@@ -38,6 +38,16 @@ Connect three simulated instruments to Nominal through instro, and use their liv
 Simulate leak checks on a batch of vessels, pass or fail each one, and catch a slow rise in pressure drop before vessels start to fail.
 :::
 
+:::{grid-item-card} SCPI cheat sheet
+:link: scpi-cheat-sheet
+:link-type: doc
+:img-top: /_static/thumbnails/scpi-cheat-sheet.svg
+:img-alt: SCPI commands sent to an instrument, and its answers
+:class-card: category-card
+
+Search SCPI commands by instrument, each with its Python line, and try them on a simulated power supply.
+:::
+
 :::{grid-item-card} Measurement quality
 :link: /guides/measurement-quality
 :link-type: doc

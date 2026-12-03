@@ -138,6 +138,7 @@ Overview <guides/test-and-measurement/index>
 guides/introduction-to-measurement
 guides/test-and-measurement/bench-bringup
 guides/test-and-measurement/leak-test
+guides/test-and-measurement/scpi-cheat-sheet
 guides/measurement-quality
 guides/sensors-and-instrumentation
 guides/test-design
