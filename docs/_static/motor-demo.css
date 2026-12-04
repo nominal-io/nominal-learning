@@ -53,7 +53,7 @@
   border: 1px solid white;
 }
 
-.motor-controls, .motor-demo > p:last-child { grid-column: 1 / -1; }
+.motor-controls, .motor-demo > .motor-controls ~ p { grid-column: 1 / -1; }
 
 .motor-controls {
   padding-top: .75rem;
@@ -81,4 +81,213 @@
 
 .motor-readings b { display: block; font-weight: 500; }
 .motor-readings span { font-family: var(--sy-f-mono); font-variant-numeric: tabular-nums; }
-.motor-demo > p:last-child { margin: 0; font-size: .85rem; }
+.motor-demo > .motor-controls ~ p { margin: 0; font-size: .85rem; }
+
+.pump-panel {
+  --pump-accent: #235f9c;
+  --pump-good: #216a4c;
+  --pump-warn: #8a550b;
+  --pump-stop: #9f4037;
+  --pump-grid: var(--sy-c-border);
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 1.25rem 0;
+  border: 1px solid var(--sy-c-border);
+  border-radius: .375rem;
+  background: var(--sy-c-background);
+  color: var(--sy-c-text);
+  font-size: .875rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+html.dark .pump-panel {
+  --pump-accent: #8bbfff;
+  --pump-good: #82d9a7;
+  --pump-warn: #f1c27a;
+  --pump-stop: #ffa79d;
+}
+
+.pump-panel[hidden], .pump-panel [hidden] { display: none; }
+
+.pump-panel > .pump-header, .pump-panel > .pump-body { margin: 0; }
+
+.pump-panel .pump-header,
+.pump-panel .pump-toolbar,
+.pump-panel .pump-actions,
+.pump-panel .pump-trend figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+}
+
+.pump-panel .pump-header {
+  justify-content: space-between;
+  padding: .55rem .85rem;
+  border-bottom: 1px solid var(--sy-c-border);
+  border-radius: .375rem .375rem 0 0;
+  background: var(--sy-c-surface);
+}
+
+.pump-panel .pump-header strong { color: var(--sy-c-heading); }
+
+.pump-panel .pump-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--sy-c-light);
+  font: 500 .75rem/1.4 var(--sy-f-mono);
+}
+
+.pump-panel .pump-status::before {
+  content: "";
+  width: .5rem;
+  height: .5rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.pump-panel :is(.pump-status, .pump-tags dd):is([data-state="running"], [data-state="good"], [data-state="ready"]) {
+  color: var(--pump-good);
+}
+
+.pump-panel :is(.pump-status, .pump-tags dd):is([data-state="ramping"], [data-state="stopping"], [data-state="waiting"], [data-state="stale"]) {
+  color: var(--pump-warn);
+}
+
+.pump-panel .pump-status:is([data-state="running"], [data-state="good"], [data-state="ready"])::before {
+  background: currentColor;
+}
+
+.pump-panel .pump-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  padding: .75rem .85rem;
+}
+
+.pump-panel .pump-toolbar label,
+.pump-panel .pump-actions label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+  max-width: 100%;
+}
+
+.pump-panel :is(button, select) {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 2.1rem;
+  padding: .25rem .6rem;
+  border: 1px solid color-mix(in srgb, var(--sy-c-light) 65%, var(--sy-c-background));
+  border-radius: .25rem;
+  background-color: var(--sy-c-background);
+  color: var(--sy-c-text);
+  font: 500 .8125rem/1.3 var(--sy-f-text);
+  cursor: pointer;
+}
+
+.pump-panel :is(button, select):hover:not(:disabled) { border-color: currentColor; }
+.pump-panel :is(button, select, input):focus-visible {
+  outline: 2px solid var(--pump-accent);
+  outline-offset: 2px;
+}
+
+.pump-panel :is(button, select):disabled { opacity: .55; cursor: default; }
+
+.pump-panel .pump-tags {
+  margin: 0;
+  border-block: 1px solid var(--sy-c-border);
+}
+
+.pump-panel .pump-tags > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  align-items: baseline;
+  gap: .5rem;
+  padding: .4rem 0;
+}
+
+.pump-panel .pump-tags > div + div { border-top: 1px solid var(--sy-c-border); }
+.pump-panel .pump-tags :is(dt, dd) { margin: 0; overflow-wrap: anywhere; }
+.pump-panel .pump-tags dt { color: var(--sy-c-text); font-weight: 500; }
+.pump-panel .pump-tags dd { color: var(--sy-c-heading); font-family: var(--sy-f-mono); text-align: right; }
+.pump-panel .pump-body > button { justify-self: start; }
+
+.pump-hmi .pump-toolbar {
+  padding-bottom: .7rem;
+  border-bottom: 1px solid var(--sy-c-border);
+  gap: .45rem;
+}
+
+.pump-hmi .pump-toolbar label { margin-inline-end: auto; }
+.pump-hmi .pump-toolbar select { font-family: var(--sy-f-mono); }
+.pump-hmi .pump-start { color: var(--pump-good); }
+.pump-hmi .pump-stop { color: var(--pump-stop); }
+
+.pump-hmi :is(.pump-start, .pump-stop)::before {
+  content: "";
+  display: inline-block;
+  margin-inline-end: .4em;
+}
+
+.pump-hmi .pump-start::before {
+  border-block: .35em solid transparent;
+  border-inline-start: .55em solid currentColor;
+}
+
+.pump-hmi .pump-stop::before { width: .55em; height: .55em; background: currentColor; }
+
+.pump-hmi .pump-trend {
+  --pump-scale-width: 3rem;
+  margin: 0;
+  padding: .6rem .75rem .45rem;
+  border: 1px solid var(--sy-c-border);
+  border-radius: .25rem;
+  background: var(--sy-c-surface);
+}
+
+.pump-hmi .pump-trend figcaption {
+  justify-content: space-between;
+  margin: 0 0 .4rem;
+  color: var(--sy-c-text);
+  font-size: .8rem;
+  text-align: start;
+}
+
+.pump-hmi .pump-trend figcaption span {
+  color: var(--pump-accent);
+  font: 600 1rem/1.2 var(--sy-f-mono);
+}
+
+.pump-hmi .pump-plot {
+  display: grid;
+  grid-template-columns: var(--pump-scale-width) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.pump-hmi .pump-scale, .pump-hmi .pump-axis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--sy-c-light);
+  font: .75rem/1.25 var(--sy-f-mono);
+}
+
+.pump-hmi .pump-scale {
+  flex-direction: column;
+  align-items: flex-end;
+  margin-block: -.25rem;
+  padding-inline-end: .45rem;
+}
+
+.pump-hmi .pump-trend svg { display: block; width: 100%; height: 6rem; }
+.pump-hmi .pump-grid, .pump-hmi .pump-line { fill: none; vector-effect: non-scaling-stroke; }
+.pump-hmi .pump-grid { stroke: var(--pump-grid); stroke-width: 1; }
+.pump-hmi .pump-line { stroke: var(--pump-accent); stroke-width: 2; stroke-linejoin: round; }
+.pump-hmi .pump-axis {
+  margin: .35rem 0 0 var(--pump-scale-width);
+  gap: .5rem;
+}

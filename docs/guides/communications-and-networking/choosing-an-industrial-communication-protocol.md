@@ -25,6 +25,7 @@ Start at the drive. The pump PLC sends it a speed command and gets feedback. Wit
     <legend>PLC frequency command</legend>
     <label><input type="radio" name="motor-command" value="0" checked>0 Hz</label>
     <label><input type="radio" name="motor-command" value="30">30 Hz</label>
+    <label><input type="radio" name="motor-command" value="45">45 Hz</label>
     <label><input type="radio" name="motor-command" value="60">60 Hz</label>
   </fieldset>
   <div class="motor-readings">
@@ -34,7 +35,9 @@ Start at the drive. The pump PLC sends it a speed command and gets feedback. Wit
 </div>
 ```
 
-**Try a 30 Hz command.** The command word jumps to `3000`. The simulated drive ramps up its output frequency, and the shaft marker turns faster. Select 0 Hz to watch it slow down. In the PowerFlex example, the feedback word reports electrical frequency. [NEMA 17 stepper motor photo by oomlout](https://commons.wikimedia.org/wiki/File:Nema_17_Stepper_Motor.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), resized.
+**Select 30 Hz to start the pump.** The command word jumps to `3000`. The drive’s output frequency rises first, then the shaft catches up. At 30 Hz this model settles at 900 RPM. All four panels share the same pump simulation, which runs in your browser without a connection to physical equipment.
+
+[NEMA 17 stepper motor photo by oomlout](https://commons.wikimedia.org/wiki/File:Nema_17_Stepper_Motor.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), resized.
 ::::
 
 Suppose the EtherNet/IP connection sends an output packet every 10 ms. What happens if the PLC computes a new command just after a packet leaves? Almost the entire interval can pass before the next packet carries it to the drive. The *requested packet interval* describes that exchange. A deadline for the whole loop also includes the wait for the PLC task to run and the time the drive takes to apply its command.[^enip-io][^plc-timing]
@@ -48,6 +51,22 @@ What if the PLC publishes the speed command every 10 ms over **MQTT**? The PLC s
 ## Process control between controllers
 
 Now move up one connection. The production line asks the pump for 3.2 bar. The line PLC can leave that target alone while the pump PLC makes dozens of small speed adjustments. The line waits for a signal called *pressure ready*. The pump PLC sets it when the measured pressure reaches the agreed operating range.
+
+**Request 3.2 bar** from the line PLC below. In this simulation the pump delivers 3.2 bar at 1,800 RPM. Watch which changes first, the pressure target or the ready signal.
+
+```{raw} html
+<section class="pump-panel pump-process" aria-labelledby="pressure-request-title" hidden>
+  <div class="pump-header"><strong id="pressure-request-title">Line PLC · pressure request</strong></div>
+  <div class="pump-body">
+    <dl class="pump-tags">
+      <div><dt>Pressure target</dt><dd data-pressure-target>—</dd></div>
+      <div><dt>Measured pressure</dt><dd data-pressure>0.0 bar</dd></div>
+      <div><dt>Pressure ready</dt><dd data-pressure-ready aria-live="polite">No request</dd></div>
+    </dl>
+    <button type="button" data-request-pressure>Request 3.2 bar</button>
+  </div>
+</section>
+```
 
 ```{figure} protocol-figures/aalborg-water-laboratory.jpg
 :width: 720px
@@ -69,6 +88,45 @@ An **OPC UA** Client/Server write is a reasonable choice for an occasional setpo
 
 Back at the operator’s human-machine interface ({gloss}`HMI`), we can finally label that box. Give the operator a *Pressure target* field to edit and a *Measured pressure* field to read. Entering 3.2 bar should leave the second field free to show 2.8 bar for as long as that’s what the transmitter measures.
 
+Select **900 RPM**. A running pump responds as soon as you change the target. If it’s stopped, press **Start**. Watch the shaft speed settle on the trend. If the line still needs 3.2 bar, check its [pressure-ready signal](#process-control-between-controllers) at this lower speed. **Stop** ramps the pump down, and **Start** uses the target still on the panel.
+
+```{raw} html
+<section class="pump-panel pump-hmi" aria-labelledby="pump-hmi-title" hidden>
+  <div class="pump-header">
+    <strong id="pump-hmi-title">Pump operator panel</strong>
+    <span class="pump-status" data-run-status aria-live="polite">Stopped</span>
+  </div>
+  <div class="pump-body">
+    <div class="pump-toolbar">
+      <label>
+        <span>Target shaft speed</span>
+        <select data-target-rpm>
+          <option value="900">900 RPM</option>
+          <option value="1350">1,350 RPM</option>
+          <option value="1800">1,800 RPM</option>
+        </select>
+      </label>
+      <button type="button" class="pump-start" data-start>Start</button>
+      <button type="button" class="pump-stop" data-stop>Stop</button>
+    </div>
+    <figure class="pump-trend">
+      <figcaption>
+        <strong>Measured shaft speed</strong>
+        <span><span data-actual-rpm>0</span> RPM</span>
+      </figcaption>
+      <div class="pump-plot">
+        <div class="pump-scale" aria-hidden="true"><span>1,800</span><span>900</span><span>0</span></div>
+        <svg viewBox="0 0 400 90" preserveAspectRatio="none" role="img" aria-label="Measured shaft speed over the last 30 seconds, from 0 to 1,800 RPM">
+          <path class="pump-grid" d="M0 2H400 M0 45H400 M0 88H400"></path>
+          <polyline class="pump-line" fill="none" points=""></polyline>
+        </svg>
+      </div>
+      <div class="pump-axis" aria-hidden="true"><span>−30 s</span><span>Now</span></div>
+    </figure>
+  </div>
+</section>
+```
+
 ```{figure} protocol-figures/simatic-operator-panel.jpg
 :width: 540px
 :align: center
@@ -86,6 +144,22 @@ An **MQTT** panel can subscribe to a topic such as `pump/1/discharge-pressure`. 
 ## SCADA integration across machines
 
 The next morning, an engineer opens the pressure trend in the plant’s supervisory control and data acquisition ({gloss}`SCADA`) system. The shift log mentions a pressure drop, but the trace sits at 3.2 bar all night. Did the pump really hold pressure that well? A graph can look just as steady when the system keeps plotting the last reading it had.
+
+The collector samples the pump’s discharge pressure once a second. Select **Disconnect telemetry** and note the source timestamp. Change the pump speed at the [operator panel](#hmi-interoperability-at-the-operator-panel), then come back to the collector. It holds its last pressure reading even as the pump changes speed. Reconnect telemetry to see the current pressure and sample time.
+
+```{raw} html
+<section class="pump-panel pump-scada" aria-labelledby="pump-scada-title" hidden>
+  <div class="pump-header"><strong id="pump-scada-title">SCADA · discharge pressure</strong></div>
+  <div class="pump-body">
+    <dl class="pump-tags">
+      <div><dt>Last pressure sample</dt><dd data-sample-pressure>0.0 bar</dd></div>
+      <div><dt>Source timestamp</dt><dd data-sample-time>—</dd></div>
+      <div><dt>Sample quality</dt><dd data-quality aria-live="polite">GOOD</dd></div>
+    </dl>
+    <button type="button" data-link>Disconnect telemetry</button>
+  </div>
+</section>
+```
 
 ```{figure} protocol-figures/eclipse-scada-trend.png
 :width: 350px
