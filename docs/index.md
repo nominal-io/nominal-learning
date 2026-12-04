@@ -158,6 +158,7 @@ guides/introduction-to-control
 guides/pid-control
 guides/distributed-control
 guides/alarms
+guides/live-monitoring-vs-post-test-review
 guides/safety
 guides/control
 guides/control-and-automation/what-is-a-plc
@@ -194,9 +195,14 @@ guides/statistical-analysis
 
 Overview <guides/engineering-data-infrastructure/index>
 guides/engineering-data
+guides/test-data-file-formats
+guides/data-lake-vs-test-data-platform
+guides/replacing-a-historian
 guides/telemetry-ingestion
 guides/time-series-data
 guides/data-provenance
+guides/derived-channels
+guides/self-serve-telemetry-access
 guides/matlab-data-lake
 guides/labview-data-lake
 ```

@@ -79,4 +79,14 @@ Setpoints, open and closed loops, PID, and how a measurement responds to a chang
 
 How a PLC reads two sensors and switches a lamp, with the same rule written three ways.
 :::
+
+:::{grid-item-card} Live monitoring and post-test review
+:link: /guides/live-monitoring-vs-post-test-review
+:link-type: doc
+:img-top: /_static/thumbnails/live-monitoring-vs-post-test-review.svg
+:img-alt: A trace up to a line marked now, with the part already recorded shaded
+:class-card: category-card
+
+Watching a test as it runs and reviewing it afterward: who acts, how fast, and where software and AI assistance help.
+:::
 ::::

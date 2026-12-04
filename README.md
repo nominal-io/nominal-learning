@@ -79,7 +79,7 @@ NODE_PATH="$deps/node_modules" node gen/highlight_structured_text.cjs "$example.
 
 ## Sample data
 
-`learning.data` holds sample datasets, grouped by domain (`aero`, `med`, `rf`). It has no
+`learning.data` holds sample datasets, grouped by domain (`aero`, `auto`, `med`, `rf`). It has no
 dependencies of its own; install the extras for the formats you read, such as
 `nominal-learning[med]`. `docs/reference/sample-data/` documents it.
 

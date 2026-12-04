@@ -1,0 +1,33 @@
+description = "Three consecutive laps of a Formula SAE car in the 2016 Michigan endurance event, at 100 Hz: 73 channels of brake, engine, suspension, wheel speed and GPS data, one CSV file for each lap"
+license = "MIT"
+source = "https://huggingface.co/datasets/nominal-io/UCONN_FSAE_2016_Endurance"
+attribution = "University of Connecticut Formula SAE, 2016 car, recorded with an AIM data logger. Published by Nominal on Hugging Face."
+version = 1
+
+[forms]
+dataframe = "csv"
+
+[unavailable]
+native = "a CSV file has no object of its own; use .df for the first lap, or read each file in .paths"
+
+[tabular]
+index = "iso_8601"
+
+[[files]]
+name = "lap_segment_3.csv"
+primary = true
+sha256 = "3e3ed9032a63fb0ad8d5c80eff390e1a1286e502a7a47e5e19f0f26a3d102ab5"
+size = 4533786
+url = "https://huggingface.co/datasets/nominal-io/UCONN_FSAE_2016_Endurance/resolve/cc3fecb3452192a6428eb8329b663837135396f4/lap_segment_3.csv"
+
+[[files]]
+name = "lap_segment_4.csv"
+sha256 = "f4b174284b30e65697c694f7e932ae1e15f02dc43a1d33aac810b75e763e9afe"
+size = 4640020
+url = "https://huggingface.co/datasets/nominal-io/UCONN_FSAE_2016_Endurance/resolve/cc3fecb3452192a6428eb8329b663837135396f4/lap_segment_4.csv"
+
+[[files]]
+name = "lap_segment_5.csv"
+sha256 = "4be641351733c22e9548b4e029653f06d1475124c27dbbd6c679aaa255a61a0d"
+size = 4655908
+url = "https://huggingface.co/datasets/nominal-io/UCONN_FSAE_2016_Endurance/resolve/cc3fecb3452192a6428eb8329b663837135396f4/lap_segment_5.csv"

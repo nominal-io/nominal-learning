@@ -13,7 +13,7 @@ from learning.data._errors import ChecksumError, UnsafeUrlError
 _CHUNK = 1 << 20
 _TOKEN_VARS = ("LEARNING_TOKEN", "GITHUB_TOKEN")
 _GITHUB_HOSTS = {"github.com", "api.github.com"}
-ALLOWED_HOSTS = frozenset(_GITHUB_HOSTS | {"iqengine.org"})
+ALLOWED_HOSTS = frozenset(_GITHUB_HOSTS | {"huggingface.co", "iqengine.org"})
 """The hosts that a dataset's files can be downloaded from. Adding a dataset on another host adds it here."""
 
 
@@ -79,7 +79,9 @@ def download(url: str, dest: Path, sha256: str) -> None:
     """
     check_url(url)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    tmp = dest.with_name(dest.name + ".part")
+    # The process ID keeps two processes that download the same file at once, such as two notebooks in a
+    # parallel docs build, from writing to one partial file.
+    tmp = dest.with_name(f"{dest.name}.{os.getpid()}.part")
     digest = hashlib.sha256()
     try:
         # The URL is checked above: HTTPS, no credentials, and an allowed host.

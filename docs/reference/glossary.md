@@ -176,7 +176,7 @@ Also called a DAQ system, an I/O system, remote I/O, or a data logger if it reco
 
 ## Data lake
 
-Low-cost storage that holds raw data as files in open formats, such as Parquet, and applies a schema when the data is read. A lakehouse adds database features over it, such as transactions and versioning.
+Low-cost storage that holds raw data as files in open formats, such as Parquet, and applies a schema when the data is read. A [lakehouse](#lakehouse) adds database features over it, such as transactions and versioning.
 
 See [Warehouses, lakes and lakehouses](../guides/engineering-data.md#warehouses-lakes-and-lakehouses).
 
@@ -486,6 +486,12 @@ The variation in latency from one message to the next.
 
 Where values are timestamped when they arrive, jitter shows up as uneven gaps between samples. See [Network performance](../guides/network-performance.md#jitter).
 
+## Lakehouse
+
+A data lake with database features added over its files, such as transactions, data versioning, auditing and query optimization.
+
+The files stay in open formats, such as Parquet, so other tools can still read them directly. See [Data lake](#data-lake), and [Data lake or test data platform](../guides/data-lake-vs-test-data-platform.md) for where a lakehouse and a test data platform meet.
+
 ## Latency
 
 The delay between something happening and its effect showing up, such as between a sensor reading and the value appearing on screen.
@@ -533,6 +539,12 @@ NIF's Machine Safety System (MSS), for example, protects only the machine. See [
 The factory software that tracks each unit through production, including what to test it against and whether it passed.
 
 In a production test, the test executive gets the unit's details from the MES, and sends the result back.
+
+## MCAP
+
+An open source container file format for timestamped messages, designed for recording data from robots and other publish-subscribe systems.
+
+An MCAP file stores whole messages in the order they were logged, in whatever encoding the system already uses, such as Protobuf, ROS or JSON. It's the default log format in ROS 2. An MCAP channel is a stream of messages on a topic, not a single measured value as a [channel](#channel) is in these guides. See [Test data file formats](../guides/test-data-file-formats.md#mcap).
 
 ## Measurement
 
@@ -644,6 +656,12 @@ A valve that opens partway, in proportion to its command, rather than only open 
 
 Compare a [solenoid valve](#solenoid-valve).
 
+## Provenance
+
+The record of where data came from and what was done to it.
+
+Also called data provenance. For a recording of a test, it covers the source of each channel, its units, the software that wrote the data, each change made afterward, and the unit that was tested. See [Data provenance](../guides/data-provenance.md).
+
 ## Ramp
 
 Changing a command gradually at a set rate, instead of in one step.
@@ -655,6 +673,12 @@ The rate is the ramp rate, such as RPM per second.
 The interval of values a sensor or channel can measure, such as 0 to 100 psig.
 
 Also called the measurement range. Its width, such as 100 psig, is the span. The top of the range is full scale (FS), and a sensor's specifications can be given as a percentage of it, such as ±0.5% FS.
+
+## Raw data
+
+Values as they were recorded, before any filtering, downsampling or compression.
+
+Also called raw values. Information removed before logging can't be recovered, so keep the raw data and reduce it only for display. A [derived channel](#derived-channel) is calculated from raw channels. In some file formats, such as ASAM MDF4, a raw value also means the number stored before a conversion rule turns it into [engineering units](#engineering-units). See [Downsampling for display](../guides/engineering-data.md#downsampling-for-display).
 
 ## Redundancy
 
@@ -874,6 +898,12 @@ An NTC thermistor's resistance falls as it heats up.
 A temperature sensor made of two different metals joined at the tip, which produces a small voltage that depends on temperature.
 
 It covers a wide range of temperatures. To read it, the DAQ also measures the temperature where the wires connect, which is called cold-junction compensation.
+
+## Time alignment
+
+Putting channels that were sampled at different times onto shared timestamps, so their values can be compared or combined.
+
+One way is to carry each channel's last value forward to each shared timestamp. In a database or in pandas, the same operation on two tables is an as-of join: it matches each row to the nearest row in time, not to an equal key. See [Aligning channels](../guides/time-series-data.md#aligning-channels) and [Derived channels](../guides/derived-channels.md#time-alignment).
 
 ## Time-series database
 
