@@ -8,7 +8,7 @@ kernelspec:
   name: python3
 ---
 
-# Distributed control
+# Central and distributed control
 
 {.lead}
 Control can live in one central controller with a lot of I/O, or be spread across many smaller devices that each run part of it. Where it lives decides how much each controller is responsible for, and how much coordination has to happen between them.

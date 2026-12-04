@@ -109,7 +109,7 @@ Running a motor across a range of speeds and loads is a characterization. An acc
 
 Control that keeps adjusting a command from a measurement of the result, so the result holds at its setpoint.
 
-Also called feedback control. Open-loop control sends a command without checking the result. A motor controller that adjusts its motor's current to hold a commanded speed runs closed loop. See [Control](../guides/control.md).
+Also called feedback control. Open-loop control sends a command without checking the result. A motor controller that adjusts its motor's current to hold a commanded speed runs closed loop. See [Control loops in practice](../guides/control.md).
 
 ## Command
 
@@ -600,7 +600,7 @@ PPE is the last level of the [hierarchy of controls](#hierarchy-of-controls). Us
 
 A closed-loop control method that sets its output from the error between the setpoint and the measurement: in proportion to the error (P), to its sum over time (I), and to its rate of change (D).
 
-Tuning a PID controller means choosing how much weight each term gets. See [Control](../guides/control.md#pid-control).
+Tuning a PID controller means choosing how much weight each term gets. See [Control loops in practice](../guides/control.md#pid-control).
 
 ## PLC
 
@@ -845,7 +845,7 @@ The changing period before it is the transient. A [dwell](#dwell) gives a measur
 
 How a measurement responds when its command changes suddenly, in one step.
 
-It's described by the rise time, the overshoot, and the settling time. See [Control](../guides/control.md#reading-a-step-response).
+It's described by the rise time, the overshoot, and the settling time. See [Control loops in practice](../guides/control.md#reading-a-step-response).
 
 ## Stimulus and response
 

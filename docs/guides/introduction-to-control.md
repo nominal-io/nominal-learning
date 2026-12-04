@@ -8,10 +8,12 @@ kernelspec:
   name: python3
 ---
 
-# Introduction to control
+# Feedback control basics
 
 {.lead}
 Control makes a measurement follow a command. This page compares three ways to hold a block at 50 °C with a heater, from no feedback to proportional feedback.
+
+Start here if feedback control is new to you. [PID control](pid-control.md) adds the integral and derivative terms to the same heater. [Control loops in practice](control.md) then covers tuning, step responses, loop rates and sequences on a real machine.
 
 {download}`Download this page as a notebook <introduction-to-control.md>` to run its code in JupyterLab. [Running the notebooks](notebooks/running.md) explains how to set it up.
 
@@ -120,7 +122,7 @@ with dataset.get_write_stream() as stream:
 
 ## Further reading
 
-- [Control](control.md), on PID tuning, step responses and loop rates, with a dynamometer as the worked example.
+- [Control loops in practice](control.md), on PID tuning, step responses and loop rates, with a dynamometer as the worked example.
 - K. J. Åström and R. M. Murray, [Feedback Systems: An Introduction for Scientists and Engineers](https://fbswiki.org/wiki/index.php/Main_Page), a free textbook.
 - NI, [The PID Controller & Theory Explained](https://www.ni.com/en/shop/labview/pid-theory-explained.html).
 

@@ -8,10 +8,12 @@ kernelspec:
   name: python3
 ---
 
-# Control
+# Control loops in practice
 
 {.lead}
 Control makes a measurement follow a command. A controller compares the measured value with the setpoint, and adjusts its output until they match.
+
+This guide is about running a control loop on a real machine: reading a step response, ramps and limits, loop rates, and sequences, with a dynamometer as the worked example. If feedback control is new to you, start with [Feedback control basics](introduction-to-control.md) and [PID control](pid-control.md).
 
 {download}`Download this page as a notebook <control.md>` to run its code in JupyterLab. [Running the notebooks](notebooks/running.md) explains how to set it up.
 

@@ -42,11 +42,13 @@ Designing, implementing and operating control systems for test and production.
 ::::
 
 ::::{div} guides-cards sp-gallery
-[![A feedback loop as a block diagram, with C(s) and G(s)](/_static/thumbnails/introduction-to-control.svg)Introduction to control](guides/introduction-to-control.md)
+[![A trace up to a line marked now, with the part already recorded shaded](/_static/thumbnails/live-monitoring-vs-post-test-review.svg)Live monitoring and post-test review](guides/live-monitoring-vs-post-test-review.md)
+
+[![A feedback loop as a block diagram, with C(s) and G(s)](/_static/thumbnails/introduction-to-control.svg)Feedback control basics](guides/introduction-to-control.md)
 
 [![Step responses for three controllers](/_static/thumbnails/pid-control.svg)PID control](guides/pid-control.md)
 
-[![A laptop connected to three controllers](/_static/thumbnails/distributed-control.svg)Distributed control](guides/distributed-control.md)
+[![A laptop connected to three controllers](/_static/thumbnails/distributed-control.svg)Central and distributed control](guides/distributed-control.md)
 
 [![A signal rising past its alarm limit, a steady signal and a digital state, with a warning icon](/_static/thumbnails/alarms.svg)Alarms and safety](guides/alarms.md)
 
@@ -113,13 +115,15 @@ Storing, organizing and analyzing engineering data at lab, fleet and manufacturi
 ::::
 
 ::::{div} guides-cards sp-gallery
-[![A database with an arrow to a bar chart](/_static/thumbnails/engineering-data.svg)Engineering data and warehousing](guides/engineering-data.md)
+[![Four files, labeled CSV, TDMS, HDF5 and MCAP](/_static/thumbnails/test-data-file-formats.svg)Test data file formats](guides/test-data-file-formats.md)
 
-[![An aircraft circling on a flight path over farmland](/_static/thumbnails/telemetry-ingestion.png)Telemetry ingestion](guides/telemetry-ingestion.md)
+[![Two layers, test data above a data lake, joined by arrows both ways](/_static/thumbnails/data-lake-vs-test-data-platform.svg)Data lake or test data platform](guides/data-lake-vs-test-data-platform.md)
 
-[![Three channels on one time axis](/_static/thumbnails/time-series-data.svg)Time-series data](guides/time-series-data.md)
+[![A noisy trace with one spike, and the flat line a deadband stores](/_static/thumbnails/replacing-a-historian.svg)Replacing a historian](guides/replacing-a-historian.md)
 
-[![A dataset box with an arrow to a result box](/_static/thumbnails/data-provenance.svg)Data provenance](guides/data-provenance.md)
+[![A noisy channel, an arrow through a function, and the smooth channel it makes](/_static/thumbnails/derived-channels.svg)Derived channels](guides/derived-channels.md)
+
+[![A query box above the rows it returns](/_static/thumbnails/self-serve-telemetry-access.svg)Self-serve telemetry access](guides/self-serve-telemetry-access.md)
 
 ::::
 :::::
@@ -154,14 +158,14 @@ guides/systems-engineering
 :caption: Control & Automation
 
 Overview <guides/control-and-automation/index>
+guides/live-monitoring-vs-post-test-review
 guides/introduction-to-control
 guides/pid-control
-guides/distributed-control
-guides/alarms
-guides/live-monitoring-vs-post-test-review
-guides/safety
 guides/control
+guides/distributed-control
 guides/control-and-automation/what-is-a-plc
+guides/alarms
+guides/safety
 ```
 
 ```{toctree}
