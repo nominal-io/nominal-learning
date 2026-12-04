@@ -11,9 +11,9 @@ kernelspec:
 # Control loops in practice
 
 {.lead}
-Control makes a measurement follow a command. A controller compares the measured value with the setpoint, and adjusts its output until they match.
+A control loop on a real machine has limits to respect, a rate to run at, and a sequence above it that decides its setpoints. This guide covers how to read a step response, ramps and output limits, loop rates, and sequences, with a dynamometer as the worked example.
 
-This guide is about running a control loop on a real machine: reading a step response, ramps and limits, loop rates, and sequences, with a dynamometer as the worked example. If feedback control is new to you, start with [Feedback control basics](introduction-to-control.md) and [PID control](pid-control.md).
+If feedback control is new to you, start with [Feedback control basics](introduction-to-control.md) and [PID control](pid-control.md).
 
 {download}`Download this page as a notebook <control.md>` to run its code in JupyterLab. [Running the notebooks](notebooks/running.md) explains how to set it up.
 
@@ -27,11 +27,9 @@ Control theory names three quantities:[^ni-pid]
 
 On a {gloss}`dyno <dynamometer>`, two load motors brake the motor under test. When the dyno's sequence asks for 1,000 RPM, that's the setpoint. The DUT's measured speed is the process variable, and the gap between them is the error.
 
-## Open loop and closed loop
+## Closed loops on a real machine
 
-An open-loop system sends a command and doesn't check the result. Take a fluids panel, which runs compressed air through valves and measures it with pressure transducers and a flow meter. If you command its proportional valve, `v_2`, and read the flow on `fm_1`, nothing adjusts `v_2` to hold a flow. If the supply pressure changes, the flow changes with it.
-
-A {gloss}`closed loop <closed loop>` measures the process variable, compares it with the setpoint, and adjusts its output, over and over at a fixed rate.[^ni-pid] The dyno's DUT runs closed loop: its motor controller measures the speed and adjusts the motor current to hold the setpoint as the load changes:
+A {gloss}`closed loop <closed loop>` measures the process variable, compares it with the setpoint, and adjusts its output, over and over at a fixed rate.[^ni-pid] [Feedback control basics](introduction-to-control.md#open-loop-vs-closed-loop-control) compares it with open-loop control. The dyno's DUT runs closed loop: its motor controller measures the speed and adjusts the motor current to hold the setpoint as the load changes:
 
 ```mermaid
 flowchart LR
@@ -41,21 +39,11 @@ flowchart LR
     DUT -- "measured speed<br>(process variable)" --> MC
 ```
 
-Loops can also run inside instruments, where they can be fast. The fluids panel's electronic pressure regulator, `pr_2`, holds its own outlet pressure at whatever setpoint it's commanded. The dyno's motor controllers hold speed themselves. Each system's control software then works one level up, setting the setpoints those inner loops follow.
+Loops can also run inside instruments, where they can be fast. On a fluids panel, which runs compressed air through valves, an electronic pressure regulator holds its own outlet pressure at whatever setpoint it's commanded. The dyno's motor controllers hold speed themselves. Each system's control software then works one level up, setting the setpoints those inner loops follow.
 
-## PID control
+## Output limits and integral windup
 
-"Proportional-integral-derivative (PID) control is by far the most common way of using feedback in engineering systems."[^fbs-pid] A PID controller sets its output from the error, as the sum of three terms:
-
-```text
-output = Kp × error + Ki × (sum of error over time) + Kd × (rate of change of error)
-```
-
-- **Proportional.** Depends only on the present error. Raising its gain speeds up the response, but too much gain makes the process variable oscillate.[^ni-pid]
-- **Integral.** Sums the error over time, so it keeps pushing until no error is left. It removes steady-state error, but increases overshoot.[^ni-pid]
-- **Derivative.** Pushes back when the process variable is changing fast, which reduces overshoot. It's very sensitive to noise in the measurement, so most real systems use only a little of it.[^ni-pid]
-
-Tuning a PID controller means choosing the three gains. Classic methods such as Ziegler–Nichols tuning give starting values from a simple test of the process.[^ni-pid][^fbs-pid]
+A PID controller sets its output from the error, as the sum of a proportional, an integral and a derivative term. [PID control](pid-control.md) shows what each term does, and how to tune them. On a real machine, the controller's output also has a limit, and the integral term has to respect it.
 
 Integral windup happens when the controller's output hits a limit, such as a motor controller's current limit. The loop is then effectively open: the output stays at the limit whatever the process variable does. The error persists, so the integral term keeps growing. When the error finally changes sign, the oversized integral holds the output at its limit for a while longer, and the process variable overshoots. Anti-windup prevents this by keeping the controller's output close to the limit, so it changes as soon as the error does.[^fbs-pid] Controllers such as LabVIEW's PID VI include it.[^ni-pid]
 
@@ -93,7 +81,7 @@ class PID:
         return np.clip(output, -self.limit, self.limit)
 ```
 
-## Reading a step response
+## How to read a step response
 
 The step response is how the process variable responds when the setpoint jumps to a new value. It's described by four numbers:[^fbs-linear]
 
@@ -194,7 +182,7 @@ flowchart LR
     H -- next test point --> R
 ```
 
-As a state machine, the sequence moves the setpoint, checks the speed and changes state once a cycle. This one runs 10 times a second, as the dyno's sequence does (see [Loop rates](#loop-rates)). It drives the simulated motor from [Reading a step response](#reading-a-step-response) through a motor controller that runs 100 times a second:
+As a state machine, the sequence moves the setpoint, checks the speed and changes state once a cycle. This one runs 10 times a second, as the dyno's sequence does (see [How fast should a control loop run?](#how-fast-should-a-control-loop-run)). It drives the simulated motor from [Reading a step response](#how-to-read-a-step-response) through a motor controller that runs 100 times a second:
 
 ```{code-cell} ipython3
 RAMP_RATE = 200.0  # DUT Speed Ramp Rate, RPM/s
@@ -242,7 +230,7 @@ pi_run[pi_run.state != pi_run.state.shift()].round(1)
 
 The ramp from 0 to 500 RPM takes 2.5 s. The ramp from 500 to 750 RPM ends 1.3 s after it starts: 1.25 s at 200 RPM/s, rounded up to the sequence's next cycle.
 
-With P control alone, the motor controller leaves the same steady-state error as in [Reading a step response](#reading-a-step-response): 71 RPM at 500 RPM. That's outside the 50 RPM band, so the sequence aborts 15 s after the ramp ends:
+With P control alone, the motor controller leaves the same steady-state error as in [Reading a step response](#how-to-read-a-step-response): 71 RPM at 500 RPM. That's outside the 50 RPM band, so the sequence aborts 15 s after the ramp ends:
 
 ```{code-cell} ipython3
 p_run = run_sequence([500, 750, 1000], PID(kp=0.06, dt=0.01, limit=35.0))
@@ -300,11 +288,11 @@ ax_current.legend();
 
 At the end of the warm-up, the sequence measures the ratio between the DUT's speed and the load motors' speed, and projects the load motors' speed at the fastest test point of the plan. If that projection is above the load motors' overspeed limit, the sequence aborts before the sweep starts, instead of finding out at full speed.
 
-## Loop rates
+## How fast should a control loop run?
 
-A loop can't correct faster than it measures. If a loop runs too slowly for the process it controls, it reacts late, and a late correction overshoots or oscillates.
+Fast enough that the process changes little between one cycle and the next. A loop can't correct faster than it measures. If a loop runs too slowly for the process it controls, it reacts late, and a late correction overshoots or oscillates.
 
-To see it, run the PI loop from [Reading a step response](#reading-a-step-response) 10 times a second instead of 100, with the same gains:
+To see it, run the PI loop from [Reading a step response](#how-to-read-a-step-response) 10 times a second instead of 100, with the same gains:
 
 ```{code-cell} ipython3
 rates = {
@@ -357,6 +345,24 @@ The dyno's software has these states:
 | DISARMING | Turning off the power supply and disconnecting, then back to OFF. |
 
 The states are a form of protection in themselves: the software sends motor commands only in RUNNING, STOPPING and TRIP_STOPPING. See [Safety](safety.md).
+
+## Common questions
+
+### What is overshoot in a step response?
+
+Overshoot is how far the process variable goes past its final value, as a percentage of that value.[^fbs-linear] In this guide's speed loop, adding the integral term removes the steady-state error and adds 4% overshoot. See [How to read a step response](#how-to-read-a-step-response).
+
+### What is integral windup?
+
+Integral windup happens when a controller's output is held at a limit while the error persists, so the integral term keeps growing. When the error changes sign, the oversized integral holds the output at its limit for a while longer, and the process variable overshoots.[^fbs-pid] See [Output limits and integral windup](#output-limits-and-integral-windup).
+
+### Why ramp a setpoint instead of stepping it?
+
+A ramp asks less of the loop than a jump does. On the simulated motor, a step from 0 to 2,000 RPM holds the current at its 35 A limit for 0.27 s, and the same change as a ramp needs at most 21 A. See [Ramps, limits and settling](#ramps-limits-and-settling-the-dynos-sequence).
+
+### What happens if a control loop runs too slowly?
+
+It reacts late, and a late correction overshoots or oscillates. The same PI loop that settles cleanly at 100 Hz goes 27% past its setpoint at 10 Hz. See [How fast should a control loop run?](#how-fast-should-a-control-loop-run)
 
 ## Further reading
 

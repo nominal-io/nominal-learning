@@ -111,7 +111,7 @@ On this heater:
 - **PI** reaches the setpoint, including after the room cools. It overshoots it on the way up, as the table's peak shows.
 - **PID** barely changes the response, but its output is much noisier. The derivative term differentiates the noise in the measurement, as well as the signal.
 
-The derivative term is meant to reduce overshoot,[^ni-pid] but on this process it has little overshoot to reduce. [Control loops in practice](control.md) covers step responses, integral windup and loop rates.
+The derivative term is meant to reduce overshoot,[^ni-pid] but on this process it has little overshoot to reduce. [Control loops in practice](control.md#output-limits-and-integral-windup) covers integral windup, step responses and loop rates.
 
 ## Tuning
 
