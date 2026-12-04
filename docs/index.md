@@ -9,71 +9,25 @@ These guides are for engineers and technicians who build, test and operate hardw
 
 :::::{div} guides-row
 ::::{div} guides-head
-{octicon}`pulse;1.1em` [Test & Measurement](guides/test-and-measurement/index.md)
+{octicon}`database;1.1em` [Engineering Data Infrastructure](guides/engineering-data-infrastructure/index.md)
 
-[View all →](guides/test-and-measurement/index.md)
+[View all →](guides/engineering-data-infrastructure/index.md)
 ::::
 
 ::::{div} guides-desc
-Acquiring, measuring and validating real-world data from physical systems.
+Storing, organizing and analyzing engineering data at lab, fleet and manufacturing scale.
 ::::
 
 ::::{div} guides-cards sp-gallery
-[![A yellow sine wave on a grid](/_static/thumbnails/introduction-to-measurement.svg)Introduction to measurement](guides/introduction-to-measurement.md)
+[![Four files, labeled CSV, TDMS, HDF5 and MCAP](/_static/thumbnails/test-data-file-formats.svg)Test data file formats](guides/test-data-file-formats.md)
 
-[![An oscilloscope showing a sine wave, with probe leads](/_static/thumbnails/bench-bringup.png)Bench bring-up](guides/test-and-measurement/bench-bringup.md)
+[![Two layers, test data above a data lake, joined by arrows both ways](/_static/thumbnails/data-lake-vs-test-data-platform.svg)Data lake or test data platform](guides/data-lake-vs-test-data-platform.md)
 
-[![Steel piping with a pressure gauge](/_static/thumbnails/leak-check.png)Production leak check](guides/test-and-measurement/leak-test.md)
+[![A noisy trace with one spike, and the flat line a deadband stores](/_static/thumbnails/replacing-a-historian.svg)Replacing a historian](guides/replacing-a-historian.md)
 
-[![SCPI commands sent to an instrument, and its answers](/_static/thumbnails/scpi-cheat-sheet.svg)SCPI cheat sheet](guides/test-and-measurement/scpi-cheat-sheet.md)
+[![A noisy channel, an arrow through a function, and the smooth channel it makes](/_static/thumbnails/derived-channels.svg)Derived channels](guides/derived-channels.md)
 
-::::
-:::::
-
-:::::{div} guides-row
-::::{div} guides-head
-{octicon}`workflow;1.1em` [Control & Automation](guides/control-and-automation/index.md)
-
-[View all →](guides/control-and-automation/index.md)
-::::
-
-::::{div} guides-desc
-Designing, implementing and operating control systems for test and production.
-::::
-
-::::{div} guides-cards sp-gallery
-[![A trace up to a line marked now, with the part already recorded shaded](/_static/thumbnails/live-monitoring-vs-post-test-review.svg)Live monitoring and post-test review](guides/live-monitoring-vs-post-test-review.md)
-
-[![A feedback loop as a block diagram, with C(s) and G(s)](/_static/thumbnails/introduction-to-control.svg)Feedback control basics](guides/introduction-to-control.md)
-
-[![Step responses for three controllers](/_static/thumbnails/pid-control.svg)PID control](guides/pid-control.md)
-
-[![A laptop connected to three controllers](/_static/thumbnails/distributed-control.svg)Central and distributed control](guides/distributed-control.md)
-
-[![A signal rising past its alarm limit, a steady signal and a digital state, with a warning icon](/_static/thumbnails/alarms.svg)Alarms and safety](guides/alarms.md)
-
-::::
-:::::
-
-:::::{div} guides-row
-::::{div} guides-head
-{octicon}`stack;1.1em` [Communications & Networking](guides/communications-and-networking/index.md)
-
-[View all →](guides/communications-and-networking/index.md)
-::::
-
-::::{div} guides-desc
-Moving data between instruments, controllers and systems reliably and at scale.
-::::
-
-::::{div} guides-cards sp-gallery
-[![The Modbus TCP, EtherNet/IP and PROFINET protocols](/_static/thumbnails/communications.svg)Industrial communications](guides/communications.md)
-
-[![A green digital square wave on a grid](/_static/thumbnails/can-bus.svg)CAN bus](guides/can-bus.md)
-
-[![A noisy throughput trace](/_static/thumbnails/network-performance.svg)Network performance](guides/network-performance.md)
-
-[![An OPC UA tree of folders and variables](/_static/thumbnails/opc-ua.svg)OPC UA](guides/opc-ua.md)
+[![A query box above the rows it returns](/_static/thumbnails/self-serve-telemetry-access.svg)Self-serve telemetry access](guides/self-serve-telemetry-access.md)
 
 ::::
 :::::
@@ -105,25 +59,71 @@ Analyzing signals in the time and frequency domains, and extracting insight from
 
 :::::{div} guides-row
 ::::{div} guides-head
-{octicon}`database;1.1em` [Engineering Data Infrastructure](guides/engineering-data-infrastructure/index.md)
+{octicon}`pulse;1.1em` [Test & Measurement](guides/test-and-measurement/index.md)
 
-[View all →](guides/engineering-data-infrastructure/index.md)
+[View all →](guides/test-and-measurement/index.md)
 ::::
 
 ::::{div} guides-desc
-Storing, organizing and analyzing engineering data at lab, fleet and manufacturing scale.
+Acquiring, measuring and validating real-world data from physical systems.
 ::::
 
 ::::{div} guides-cards sp-gallery
-[![Four files, labeled CSV, TDMS, HDF5 and MCAP](/_static/thumbnails/test-data-file-formats.svg)Test data file formats](guides/test-data-file-formats.md)
+[![A yellow sine wave on a grid](/_static/thumbnails/introduction-to-measurement.svg)Introduction to measurement](guides/introduction-to-measurement.md)
 
-[![Two layers, test data above a data lake, joined by arrows both ways](/_static/thumbnails/data-lake-vs-test-data-platform.svg)Data lake or test data platform](guides/data-lake-vs-test-data-platform.md)
+[![An oscilloscope showing a sine wave, with probe leads](/_static/thumbnails/bench-bringup.png)Bench bring-up](guides/test-and-measurement/bench-bringup.md)
 
-[![A noisy trace with one spike, and the flat line a deadband stores](/_static/thumbnails/replacing-a-historian.svg)Replacing a historian](guides/replacing-a-historian.md)
+[![Steel piping with a pressure gauge](/_static/thumbnails/leak-check.png)Production leak check](guides/test-and-measurement/leak-test.md)
 
-[![A noisy channel, an arrow through a function, and the smooth channel it makes](/_static/thumbnails/derived-channels.svg)Derived channels](guides/derived-channels.md)
+[![SCPI commands sent to an instrument, and its answers](/_static/thumbnails/scpi-cheat-sheet.svg)SCPI cheat sheet](guides/test-and-measurement/scpi-cheat-sheet.md)
 
-[![A query box above the rows it returns](/_static/thumbnails/self-serve-telemetry-access.svg)Self-serve telemetry access](guides/self-serve-telemetry-access.md)
+::::
+:::::
+
+:::::{div} guides-row
+::::{div} guides-head
+{octicon}`stack;1.1em` [Communications & Networking](guides/communications-and-networking/index.md)
+
+[View all →](guides/communications-and-networking/index.md)
+::::
+
+::::{div} guides-desc
+Moving data between instruments, controllers and systems reliably and at scale.
+::::
+
+::::{div} guides-cards sp-gallery
+[![The Modbus TCP, EtherNet/IP and PROFINET protocols](/_static/thumbnails/communications.svg)Industrial communications](guides/communications.md)
+
+[![A green digital square wave on a grid](/_static/thumbnails/can-bus.svg)CAN bus](guides/can-bus.md)
+
+[![A noisy throughput trace](/_static/thumbnails/network-performance.svg)Network performance](guides/network-performance.md)
+
+[![An OPC UA tree of folders and variables](/_static/thumbnails/opc-ua.svg)OPC UA](guides/opc-ua.md)
+
+::::
+:::::
+
+:::::{div} guides-row
+::::{div} guides-head
+{octicon}`workflow;1.1em` [Control & Automation](guides/control-and-automation/index.md)
+
+[View all →](guides/control-and-automation/index.md)
+::::
+
+::::{div} guides-desc
+Designing, implementing and operating control systems for test and production.
+::::
+
+::::{div} guides-cards sp-gallery
+[![A trace up to a line marked now, with the part already recorded shaded](/_static/thumbnails/live-monitoring-vs-post-test-review.svg)Live monitoring and post-test review](guides/live-monitoring-vs-post-test-review.md)
+
+[![A feedback loop as a block diagram, with C(s) and G(s)](/_static/thumbnails/introduction-to-control.svg)Feedback control basics](guides/introduction-to-control.md)
+
+[![Step responses for three controllers](/_static/thumbnails/pid-control.svg)PID control](guides/pid-control.md)
+
+[![A laptop connected to three controllers](/_static/thumbnails/distributed-control.svg)Central and distributed control](guides/distributed-control.md)
+
+[![A signal rising past its alarm limit, a steady signal and a digital state, with a warning icon](/_static/thumbnails/alarms.svg)Alarms and safety](guides/alarms.md)
 
 ::::
 :::::
@@ -136,6 +136,37 @@ Storing, organizing and analyzing engineering data at lab, fleet and manufacturi
 
 guides/notebooks/running
 guides/notebooks/notebook-display
+```
+
+```{toctree}
+:hidden:
+:caption: Engineering Data Infrastructure
+
+Overview <guides/engineering-data-infrastructure/index>
+guides/engineering-data
+guides/test-data-file-formats
+guides/data-lake-vs-test-data-platform
+guides/replacing-a-historian
+guides/telemetry-ingestion
+guides/time-series-data
+guides/data-provenance
+guides/derived-channels
+guides/self-serve-telemetry-access
+guides/matlab-data-lake
+guides/labview-data-lake
+```
+
+```{toctree}
+:hidden:
+:caption: Signal Processing & Analysis
+
+Overview <guides/signal-processing-and-analysis/index>
+guides/frequency-domain
+Smith chart <guides/signal-processing-and-analysis/smith-chart>
+guides/signal-processing-and-analysis/flight-sdr
+guides/signal-processing-and-analysis/rf-radio-field-test
+guides/signal-processing-and-analysis/sigmf-stream
+guides/statistical-analysis
 ```
 
 ```{toctree}
@@ -155,21 +186,6 @@ guides/systems-engineering
 
 ```{toctree}
 :hidden:
-:caption: Control & Automation
-
-Overview <guides/control-and-automation/index>
-guides/live-monitoring-vs-post-test-review
-guides/introduction-to-control
-guides/pid-control
-guides/control
-guides/distributed-control
-guides/control-and-automation/what-is-a-plc
-guides/alarms
-guides/safety
-```
-
-```{toctree}
-:hidden:
 :caption: Communications & Networking
 
 Overview <guides/communications-and-networking/index>
@@ -182,33 +198,17 @@ guides/opc-ua
 
 ```{toctree}
 :hidden:
-:caption: Signal Processing & Analysis
+:caption: Control & Automation
 
-Overview <guides/signal-processing-and-analysis/index>
-guides/frequency-domain
-Smith chart <guides/signal-processing-and-analysis/smith-chart>
-guides/signal-processing-and-analysis/flight-sdr
-guides/signal-processing-and-analysis/rf-radio-field-test
-guides/signal-processing-and-analysis/sigmf-stream
-guides/statistical-analysis
-```
-
-```{toctree}
-:hidden:
-:caption: Engineering Data Infrastructure
-
-Overview <guides/engineering-data-infrastructure/index>
-guides/engineering-data
-guides/test-data-file-formats
-guides/data-lake-vs-test-data-platform
-guides/replacing-a-historian
-guides/telemetry-ingestion
-guides/time-series-data
-guides/data-provenance
-guides/derived-channels
-guides/self-serve-telemetry-access
-guides/matlab-data-lake
-guides/labview-data-lake
+Overview <guides/control-and-automation/index>
+guides/live-monitoring-vs-post-test-review
+guides/introduction-to-control
+guides/pid-control
+guides/control
+guides/distributed-control
+guides/control-and-automation/what-is-a-plc
+guides/alarms
+guides/safety
 ```
 
 ```{toctree}
