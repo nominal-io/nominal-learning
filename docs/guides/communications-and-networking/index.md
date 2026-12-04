@@ -50,6 +50,16 @@ How devices take turns on a shared bus, exchange readings each cycle, and synchr
 Bandwidth, latency and backpressure: how much data a link carries, how long it takes, and what happens when a receiver falls behind.
 :::
 
+:::{grid-item-card} Reading and controlling a PLC with OPC UA
+:link: /guides/communications-and-networking/opc-ua-plc-first-steps
+:link-type: doc
+:img-top: /_static/thumbnails/plc-panel.svg
+:img-alt: A lab panel reading 4.98 V with the run label calibration
+:class-card: category-card
+
+Read the supply voltage and change a run label on a simulated panel.
+:::
+
 :::{grid-item-card} OPC UA
 :link: /guides/opc-ua
 :link-type: doc
