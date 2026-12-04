@@ -5,6 +5,7 @@
 
 Suppose a cooling-water pump, P-101, comes with its own controller. A transmitter measures the water pressure in the outlet pipe. The controller compares that measurement with the requested pressure and adjusts the drive for motor M-101. An operator has a screen with a box labeled *Pressure*. Is that the pressure the operator wants or the pressure in the pipe? Those two numbers travel in opposite directions.
 
+(protocol-guide-drive)=
 ## Cyclic I/O between a controller and a drive
 
 Start at the drive. The pump PLC sends it a speed command and gets feedback. With cyclic input/output (I/O), the two devices agree on which fields to exchange, then send them on a repeating schedule. On a PowerFlex 525 drive using **EtherNet/IP**, for example, one 16-bit field carries the frequency command in hundredths of a hertz. Send `3000` and you’re asking for 30.00 Hz. If the feedback field reads `2980`, the drive is reporting 29.80 Hz. To find out what happened to the water, you still need the pressure transmitter.[^drive][^enip-io]
@@ -98,7 +99,7 @@ An **OPC UA** Client/Server write is a reasonable choice for an occasional setpo
 
 The operator’s human-machine interface ({gloss}`HMI`) shows where the pressure reading comes from. Follow the water on the piping and instrumentation diagram (P&ID). It enters pump P-101 from the left and exits through the discharge pipe. The circle marked *PT* and labeled *PT-101* is the pressure transmitter connected to that pipe. Motor M-101 drives the pump shaft.
 
-Select **900 RPM**. If the motor is stopped, press **Start**. In this model, discharge pressure rises with the square of actual shaft speed. When the shaft settles at 900 RPM, PT-101 reads 0.80 bar. The [drive](#cyclic-i-o-between-a-controller-and-a-drive) shows the same speed setpoint. If you requested 3.2 bar at the [PLC](#process-control-between-controllers), check what happens to *Pressure ready* at this speed. Press **Stop**. When the modeled water flow stops, press **Start** and see which speed the pump returns to.
+Select **900 RPM**. If the motor is stopped, press **Start**. In this model, discharge pressure rises with the square of actual shaft speed. When the shaft settles at 900 RPM, PT-101 reads 0.80 bar. The {ref}`drive <protocol-guide-drive>` shows the same speed setpoint. If you requested 3.2 bar at the [PLC](#process-control-between-controllers), check what happens to *Pressure ready* at this speed. Press **Stop**. When the modeled water flow stops, press **Start** and see which speed the pump returns to.
 
 ```{raw} html
 <section class="pump-panel pump-hmi" aria-labelledby="pump-hmi-title" data-flowing="false" hidden>
@@ -144,12 +145,12 @@ Select **900 RPM**. If the motor is stopped, press **Start**. In this model, dis
           <text x="222" y="59">PT</text>
         </g>
         <g class="pump-pid-label">
-          <text x="101" y="46" text-anchor="end">M-101</text>
+          <text x="101" y="42" text-anchor="end">M-101</text>
           <text x="101" y="70" text-anchor="end">Motor</text>
           <text x="129" y="163" text-anchor="middle">Pump P-101</text>
-          <text x="220" y="23" text-anchor="middle">PT-101</text>
-          <text x="255" y="27">Pressure</text>
-          <text x="255" y="51">transmitter</text>
+          <text x="215" y="23" text-anchor="middle">PT-101</text>
+          <text x="255" y="22">Pressure</text>
+          <text x="255" y="49">transmitter</text>
           <text x="10" y="143">Inlet</text>
           <text x="346" y="112" text-anchor="end">Discharge</text>
         </g>
