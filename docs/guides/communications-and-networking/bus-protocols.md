@@ -1,4 +1,5 @@
-# Bus protocols
+(bus-protocols)=
+# Fieldbus protocols
 
 {.lead}
 Two digital thermometers share one data wire back to a computer. If the computer asks for the temperature and both thermometers answer at once, whose reading does it get?

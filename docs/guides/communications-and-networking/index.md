@@ -30,7 +30,7 @@ How a computer talks to instruments and controllers: the OSI layers, CAN, serial
 How CAN nodes share one pair of wires, and how to decode their frames into channels.
 :::
 
-:::{grid-item-card} Bus protocols
+:::{grid-item-card} Fieldbus protocols
 :link: /guides/communications-and-networking/bus-protocols
 :link-type: doc
 :img-top: /_static/thumbnails/bus-protocols.svg
