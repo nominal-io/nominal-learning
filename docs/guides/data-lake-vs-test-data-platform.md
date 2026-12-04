@@ -11,16 +11,16 @@ A data lake is low-cost storage with a file interface, holding data in open form
 
 - **Any data, at low cost.** A lake applies a schema when data is read, which gives "the agility of storing any data at low cost".[^lakehouse]
 - **Open formats.** Other engines, such as machine learning systems, can read the files directly.[^lakehouse]
-- **Database features, in a lakehouse.** A lakehouse adds management features over the same storage: "ACID transactions, data versioning, auditing, indexing, caching, and query optimization". Its metadata layer is also a natural place for access control and audit logging.[^lakehouse]
+- **Database features, in a lakehouse.** A {gloss}`lakehouse` adds management features over the same storage: "ACID transactions, data versioning, auditing, indexing, caching, and query optimization". Its metadata layer is also a natural place for access control and audit logging.[^lakehouse]
 
 ## What hardware test data needs on top
 
 A lake stores tables and files. It leaves their meaning to whoever writes them: the same paper notes that the first data lakes "punted the problem of data quality and governance downstream".[^lakehouse] For time series from a physical system, that meaning has four parts:
 
-- **Time alignment.** {gloss}`Channels <channel>` don't share timestamps, so comparing two of them means matching each value to the nearest one in time, not to an equal key. [Time-series data](time-series-data.md#aligning-channels) shows how. In pandas, that's `merge_asof`, which matches "on nearest key rather than equal keys".[^pandas-asof]
+- **{gloss}`Time alignment`.** {gloss}`Channels <channel>` don't share timestamps, so comparing two of them means matching each value to the nearest one in time, not to an equal key. [Time-series data](time-series-data.md#aligning-channels) shows how. In pandas, that's `merge_asof`, which matches "on nearest key rather than equal keys".[^pandas-asof]
 - **Units.** A value needs its {gloss}`engineering units` stored with it. Parquet, for example, has no field for units, so a team has to agree where they go. See [File formats](engineering-data.md#rows-and-columns).
 - **The run and the unit.** A recording has to say which {gloss}`run` it belongs to, and which unit was tested, so results can be compared across runs and traced to hardware.
-- **Provenance.** The FAIR principles ask that data be "associated with detailed provenance".[^fair] [Data provenance](data-provenance.md) covers what to record.
+- **{gloss}`Provenance`.** The FAIR principles ask that data be "associated with detailed provenance".[^fair] [Data provenance](data-provenance.md) covers what to record.
 
 None of this is beyond a lake. A team can add columns for run and serial number, a table of units, and a library of alignment queries. The question is who builds and maintains that layer, and whether every tool that reads the data uses it.
 

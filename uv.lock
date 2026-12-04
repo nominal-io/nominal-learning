@@ -2572,6 +2572,9 @@ all = [
     { name = "pandas" },
     { name = "wfdb" },
 ]
+auto = [
+    { name = "pandas" },
+]
 med = [
     { name = "pandas" },
     { name = "wfdb" },
@@ -2633,9 +2636,10 @@ notebooks = [
 
 [package.metadata]
 requires-dist = [
-    { name = "nominal-learning", extras = ["med", "rf", "aero"], marker = "extra == 'all'" },
+    { name = "nominal-learning", extras = ["med", "rf", "aero", "auto"], marker = "extra == 'all'" },
     { name = "nominal-learning", extras = ["numpy"], marker = "extra == 'rf'" },
     { name = "nominal-learning", extras = ["pandas"], marker = "extra == 'aero'" },
+    { name = "nominal-learning", extras = ["pandas"], marker = "extra == 'auto'" },
     { name = "nominal-learning", extras = ["pandas", "wfdb"], marker = "extra == 'med'" },
     { name = "numpy", marker = "extra == 'numpy'", specifier = ">=1.26" },
     { name = "pandas", marker = "extra == 'pandas'", specifier = ">=2.0" },
@@ -2643,7 +2647,7 @@ requires-dist = [
     { name = "plotly", marker = "extra == 'plotly'", specifier = ">=6.0" },
     { name = "wfdb", marker = "extra == 'wfdb'", specifier = ">=4.1" },
 ]
-provides-extras = ["pandas", "wfdb", "numpy", "plotly", "med", "rf", "aero", "all"]
+provides-extras = ["pandas", "wfdb", "numpy", "plotly", "med", "rf", "aero", "auto", "all"]
 
 [package.metadata.requires-dev]
 dev = [

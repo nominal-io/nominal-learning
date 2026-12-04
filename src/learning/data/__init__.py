@@ -1,7 +1,7 @@
 """Sample datasets for Nominal's open-source projects.
 
-Datasets are grouped by domain: :py:mod:`~learning.data.aero`, :py:mod:`~learning.data.med` and
-:py:mod:`~learning.data.rf`.
+Datasets are grouped by domain: :py:mod:`~learning.data.aero`, :py:mod:`~learning.data.auto`,
+:py:mod:`~learning.data.med` and :py:mod:`~learning.data.rf`.
 Import one from its domain; each has a path, and where it makes sense a native object and a DataFrame::
 
     from learning.data.med import ecg_mitbih_119
@@ -13,7 +13,7 @@ Import one from its domain; each has a path, and where it makes sense a native o
 
 from __future__ import annotations
 
-from learning.data import _domain, aero, med, rf
+from learning.data import _domain, aero, auto, med, rf
 from learning.data._dataset import Dataset, FileSpec
 from learning.data._errors import (
     ChecksumError,
@@ -35,6 +35,7 @@ __all__ = [
     "SamplesError",
     "UnsafeUrlError",
     "aero",
+    "auto",
     "cache_dir",
     "catalog",
     "domains",

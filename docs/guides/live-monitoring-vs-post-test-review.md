@@ -1,9 +1,21 @@
+---
+jupytext:
+  text_representation:
+    format_name: myst
+kernelspec:
+  display_name: Python 3 (ipykernel)
+  language: python
+  name: python3
+---
+
 # Live monitoring and post-test review
 
 {.lead}
 Live monitoring watches a test while it runs, so someone can act before it ends. Post-test review studies the recording afterward, to decide what the test showed. This guide covers how the two differ, what each needs from its data, and where software and AI assistance can help.
 
 This guide is for test engineers and operators who watch tests from a console, and for the engineers who review the data afterward. It builds on [Alarms](alarms.md) and [Safety](safety.md).
+
+{download}`Download this page as a notebook <live-monitoring-vs-post-test-review.md>` to run its code in JupyterLab. [Running the notebooks](notebooks/running.md) explains how to set it up.
 
 ## Two jobs, one stream of data
 
@@ -54,7 +66,7 @@ The same holds for any software in the monitoring path. Ordinary control softwar
 
 Review has time, so it trades speed for completeness:
 
-- **The whole recording, raw.** Review often looks for something nobody thought to watch live. [Downsampling for display](engineering-data.md#downsampling-for-display) explains why to keep raw values and reduce them only for charts.
+- **The whole recording, as {gloss}`raw data`.** Review often looks for something nobody thought to watch live. [Downsampling for display](engineering-data.md#downsampling-for-display) explains why to keep raw values and reduce them only for charts.
 - **The context.** Which unit, which configuration, which {gloss}`run`. [Data provenance](data-provenance.md) lists what to record.
 - **The events from the test.** Each alarm, trip and operator note is a place to start looking.
 - **Other runs to compare with.** A result means more beside the last ten.
@@ -62,6 +74,81 @@ Review has time, so it trades speed for completeness:
 ### Checks that run on both sides
 
 A limit can serve both jobs. Checked live, it's a candidate for an alarm. Checked afterward, it's a pass or fail criterion, or an event that marks where to look. Writing the limit once and applying it both ways keeps the two from disagreeing about what "out of range" means.
+
+## Worked example: one limit, checked both ways
+
+This example uses `auto.fsae_endurance_laps`, from this site's [sample data](../reference/sample-data/index.md): three consecutive laps of a Formula SAE car in an endurance event, recorded by the car's data logger at 100 Hz.[^fsae-data] The limit is on engine coolant temperature. Its value, 158 °F, is chosen for the example and isn't the car's real limit.
+
+Write the limit once:
+
+```{code-cell} ipython3
+import pandas as pd
+
+from learning.data.auto import fsae_endurance_laps
+
+LIMIT_F = 158.0  # chosen for this example
+
+
+def over_limit(coolant_f):
+    """The one definition of out of range, for a value or a whole column."""
+    return coolant_f > LIMIT_F
+
+
+# One file for each lap; the files download on first use
+laps = {
+    f"lap {path.stem.rpartition('_')[2]}": pd.read_csv(path, index_col="Lap_Time_s")
+    for path in fsae_endurance_laps.paths.values()
+}
+```
+
+Checked live, the limit sees one value at a time, in the order a console receives them. It raises an alarm each time the temperature goes over:
+
+```{code-cell} ipython3
+def monitor_live(samples):
+    """Return the lap time of each alarm: each time the value goes over the limit."""
+    alarms, active = [], False
+    for time, value in samples.items():  # one sample at a time
+        now = bool(over_limit(value))
+        if now and not active:
+            alarms.append(time)
+        active = now
+    return alarms
+
+
+live = {name: monitor_live(lap["F88_ECT1_°F"]) for name, lap in laps.items()}
+pd.DataFrame(
+    {
+        "Alarms": {name: len(alarms) for name, alarms in live.items()},
+        "First alarm (s)": {
+            name: alarms[0] if alarms else None for name, alarms in live.items()
+        },
+    }
+)
+```
+
+Checked afterward, the same function runs on each whole recording, and each stretch over the limit becomes an event:
+
+```{code-cell} ipython3
+rows = []
+for name, lap in laps.items():
+    coolant = lap["F88_ECT1_°F"]
+    over = over_limit(coolant)
+    starts = over & ~over.shift(fill_value=False)  # the first sample of each stretch
+    rows.append(
+        {
+            "Run": name,
+            "Events": int(starts.sum()),
+            "Time over limit (s)": over.sum() / 100,  # 100 samples a second
+            "Peak (°F)": coolant.max(),
+            "Same as live": int(starts.sum()) == len(live[name]),
+        }
+    )
+pd.DataFrame(rows).set_index("Run").round(1)
+```
+
+Lap 3 never reaches the limit. Lap 4 crosses it once, in the last second of the lap. On lap 5 the temperature sits near the limit, over it for 50.6 s in all, and crosses it 27 times.
+
+Live, that's 27 alarms in one lap for one condition, the chattering that [Fixing nuisance alarms](alarms.md#fixing-nuisance-alarms) covers. Afterward, the same 27 crossings are events, and a reviewer can read them as one finding: the coolant ran near 158 °F for most of lap 5. The two views agree on every crossing because they share one definition.
 
 ## Where software and AI assistance help
 
@@ -109,3 +196,4 @@ In Nominal, a workbook can show data live while it streams into an asset or run.
 [^nominal-workbooks]: Nominal, ["Workbooks"](https://dev.nominal.io/platform/workbooks/), "Live workbooks". Retrieved 2026-12-03.
 [^nominal-checks]: Nominal, ["Automated pass/fail checks"](https://dev.nominal.io/platform/data-model/paradigms/stories/automated-checks/). Retrieved 2026-12-03.
 [^nominal-streaming-checklists]: Nominal, ["Trigger alerts on live data"](https://dev.nominal.io/python/guides/streaming/streaming-checklists/). Retrieved 2026-12-03.
+[^fsae-data]: Nominal, ["UCONN_FSAE_2016_Endurance"](https://huggingface.co/datasets/nominal-io/UCONN_FSAE_2016_Endurance), Hugging Face dataset. Data from the University of Connecticut's 2016 Formula SAE car at FSAE Michigan, recorded on an AIM data logger. MIT license. Retrieved 2026-12-04.

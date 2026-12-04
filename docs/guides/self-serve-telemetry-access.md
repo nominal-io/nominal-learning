@@ -41,7 +41,7 @@ Names have to mean the same thing across units and tests. If `chamber_pressure` 
 
 Engineers think in tests, not in files. Mark each test as a {gloss}`run`, and give it properties, such as the unit's serial number, the campaign and the configuration. FAIR asks that data and metadata be "registered or indexed in a searchable resource", and that each have a "globally unique and persistent identifier".[^fair]
 
-With that, "last Tuesday's hot fire on engine 4" is a search, not a question for a colleague. [Data provenance](data-provenance.md) covers what else to record with a run.
+With that, "last Tuesday's hot fire on engine 4" is a search, not a question for a colleague. [Data provenance](data-provenance.md) covers the rest of a run's {gloss}`provenance`.
 
 One caution about the word tag. In SCADA and historian software, a tag is a channel. In Nominal, a {gloss}`tag` is a key-value pair on data points. Say which you mean when you write a naming convention.
 
@@ -77,48 +77,48 @@ Each no is where a ticket comes from.
 
 ## Worked example: a query with no ticket
 
-This example uses `aero.flight_dc`, a simulated two-minute flight from this site's [sample data](../reference/sample-data/index.md). It loads the flight into SQLite, an SQL database in Python's standard library, as three tables: the values, a description of each channel, and the runs.
+This example uses `auto.fsae_endurance_laps`, from this site's [sample data](../reference/sample-data/index.md): three consecutive laps of a Formula SAE car in an endurance event, recorded by the car's data logger at 100 Hz.[^fsae-data] It loads four of the channels into SQLite, an SQL database in Python's standard library, as three tables: the values, a description of each channel, and the runs.
 
-The runs are made up for the example: the flight is split into three 40 s segments, each with a name and a made-up campaign property.
+Each lap is a run. The units come from the logger's column names, such as `GPS_Speed_mph`. The descriptions are this guide's reading of those names.
 
 ```{code-cell} ipython3
 import sqlite3
 
 import pandas as pd
 
-from learning.data.aero import flight_dc
-
-flight = flight_dc.df[["altitude", "airspeed", "engine_rpm", "bus_voltage"]]
-start = flight.index[0]
-
-# One row for each value: when, which channel, and the value
-telemetry = (
-    flight.rename_axis("time")
-    .reset_index()
-    .melt(id_vars="time", var_name="channel", value_name="value")
-)
-telemetry["seconds"] = (telemetry["time"] - start).dt.total_seconds()
+from learning.data.auto import fsae_endurance_laps
 
 channels = pd.DataFrame(
     [
-        ("altitude", "m", "Altitude"),
-        ("airspeed", "m/s", "Speed through the air"),
-        ("engine_rpm", "RPM", "Engine speed"),
-        ("bus_voltage", "V", "Electrical bus voltage"),
+        ("GPS_Speed", "mph", "Speed, from GPS"),
+        ("Front_brake", "psi", "Front brake pressure"),
+        ("F88_RPM", "rpm", "Engine speed"),
+        ("F88_ECT1", "°F", "Engine coolant temperature"),
     ],
     columns=["channel", "unit", "description"],
 )
-runs = pd.DataFrame(
-    [
-        ("segment 1", "demo", 0, 40),
-        ("segment 2", "demo", 40, 80),
-        ("segment 3", "demo", 80, 120),
-    ],
-    columns=["run", "campaign", "start_s", "end_s"],
-)
+columns = {f"{c.channel}_{c.unit}": c.channel for c in channels.itertuples()}
+
+telemetry, runs = [], []
+for path in fsae_endurance_laps.paths.values():  # one file for each lap
+    lap = pd.read_csv(path, usecols=["iso_8601", *columns]).rename(columns=columns)
+    runs.append(
+        {
+            "run": f"lap {path.stem.rpartition('_')[2]}",
+            "event": "2016 Michigan endurance",
+            "start": lap["iso_8601"].iloc[0],
+            "end": lap["iso_8601"].iloc[-1],
+        }
+    )
+    # One row for each value: when, which channel, and the value
+    telemetry.append(
+        lap.melt(id_vars="iso_8601", var_name="channel", value_name="value")
+    )
+telemetry = pd.concat(telemetry).rename(columns={"iso_8601": "time"})
+runs = pd.DataFrame(runs)
 
 db = sqlite3.connect(":memory:")
-telemetry[["seconds", "channel", "value"]].to_sql("telemetry", db, index=False)
+telemetry.to_sql("telemetry", db, index=False)
 channels.to_sql("channels", db, index=False)
 runs.to_sql("runs", db, index=False)
 print(f"{len(telemetry):,} values, {len(channels)} channels, {len(runs)} runs")
@@ -127,10 +127,14 @@ print(f"{len(telemetry):,} values, {len(channels)} channels, {len(runs)} runs")
 An engineer who has never seen this data can start by asking what's in it:
 
 ```{code-cell} ipython3
-pd.read_sql("SELECT channel, unit, description FROM channels", db)
+pd.read_sql("SELECT * FROM runs", db)
 ```
 
-Then one query answers a question about every run in a campaign: the highest and the mean altitude and airspeed of each. The runs table supplies the time ranges, and the channels table supplies the units, so the query names no file and assumes no unit:
+```{code-cell} ipython3
+pd.read_sql("SELECT * FROM channels", db)
+```
+
+Then one query answers a question about every run in an event: the highest and the mean speed and coolant temperature of each lap. The runs table supplies the time ranges, and the channels table supplies the units, so the query names no file and assumes no unit:
 
 ```{code-cell} ipython3
 query = """
@@ -138,9 +142,10 @@ SELECT r.run, t.channel, c.unit,
        ROUND(MAX(t.value), 1) AS highest,
        ROUND(AVG(t.value), 1) AS mean
 FROM runs AS r
-JOIN telemetry AS t ON t.seconds >= r.start_s AND t.seconds < r.end_s
+JOIN telemetry AS t ON t.time BETWEEN r.start AND r."end"
 JOIN channels AS c ON c.channel = t.channel
-WHERE r.campaign = 'demo' AND t.channel IN ('altitude', 'airspeed')
+WHERE r.event = '2016 Michigan endurance'
+  AND t.channel IN ('GPS_Speed', 'F88_ECT1')
 GROUP BY r.run, t.channel
 ORDER BY t.channel, r.run
 """
@@ -177,3 +182,4 @@ In Nominal, each channel has a data type, and can have a unit and a description,
 [^nominal-data-model]: Nominal, ["Data model core concepts"](https://dev.nominal.io/platform/data-model/). Retrieved 2026-12-03.
 [^nominal-search-runs]: Nominal, ["Finding runs by label or property"](https://dev.nominal.io/quickstart/quick/quick-search-runs/). Retrieved 2026-12-03.
 [^nominal-sql]: Nominal, ["SQL interface"](https://dev.nominal.io/sql-guides/). Retrieved 2026-12-03.
+[^fsae-data]: Nominal, ["UCONN_FSAE_2016_Endurance"](https://huggingface.co/datasets/nominal-io/UCONN_FSAE_2016_Endurance), Hugging Face dataset. Data from the University of Connecticut's 2016 Formula SAE car at FSAE Michigan, recorded on an AIM data logger. MIT license. Retrieved 2026-12-04.

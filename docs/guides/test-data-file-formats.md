@@ -63,7 +63,7 @@ That layout makes Parquet a good archive and analysis format. [Rows and columns]
 
 ## MCAP
 
-MCAP is "an open source container file format for multimodal log data", designed for pub/sub and robotics applications.[^mcap-home] Where the formats above store channels of numbers, MCAP stores timestamped messages, in whatever encoding the system already uses, such as Protobuf, DDS (CDR), ROS or JSON.[^mcap-home]
+{gloss}`MCAP` is "an open source container file format for multimodal log data", designed for pub/sub and robotics applications.[^mcap-home] Where the formats above store channels of numbers, MCAP stores timestamped messages, in whatever encoding the system already uses, such as Protobuf, DDS (CDR), ROS or JSON.[^mcap-home]
 
 ### What's in an MCAP file
 
@@ -111,11 +111,11 @@ The table is a starting point. The reasons matter more than the choices:
 
 Two formats are often better than one. Record in the format that suits the recorder, then convert to the format that suits the analysis, and keep the original.
 
-## Worked example: one flight, three files
+## Worked example: three laps, three files
 
 The Python environment for these guides includes libraries for CSV, Parquet and HDF5, so the example compares those three. It doesn't write TDMS or MCAP files.
 
-The dataset is `aero.flight_dc`, a simulated two-minute flight from this site's [sample data](../reference/sample-data/index.md): 15 channels at 10 Hz. Two minutes is too short to time, so the code repeats the flight 50 times, end to end, to make a recording of 100 minutes.
+The dataset is `auto.fsae_endurance_laps`, from this site's [sample data](../reference/sample-data/index.md): three consecutive laps of a Formula SAE car in an endurance event, recorded by the car's data logger at 100 Hz.[^fsae-data] Each lap is a CSV file of 73 channels, with the unit at the end of each column name, as in `Front_brake_psi`.
 
 ```{code-cell} ipython3
 import tempfile
@@ -126,49 +126,54 @@ import h5py
 import pandas as pd
 import pyarrow.parquet as pq
 
-from learning.data.aero import flight_dc
+from learning.data.auto import fsae_endurance_laps
 
-flight = flight_dc.df
-step = flight.index[1] - flight.index[0]
-length = flight.index[-1] - flight.index[0] + step
-# 50 copies of the flight, each starting where the last one ended
-df = pd.concat([flight.set_axis(flight.index + i * length) for i in range(50)])
-print(f"{df.shape[0]:,} rows, {df.shape[1]} channels")
+# The three files download on first use. Join the laps into one recording
+df = pd.concat(
+    pd.read_csv(path, index_col="iso_8601", parse_dates=True)
+    for path in fsae_endurance_laps.paths.values()
+)
+print(f"{df.shape[0]:,} rows, {df.shape[1]} channels, {df.index[-1] - df.index[0]}")
 ```
 
-Write the same table three ways. The HDF5 file gets one dataset per channel, and a dataset of timestamps:
+Write the same table three ways. The HDF5 file gets a dataset of timestamps and one dataset per channel, with the channel's unit as an attribute:
 
 ```{code-cell} ipython3
 folder = Path(tempfile.mkdtemp())  # not in the working folder
 
-df.to_csv(folder / "flight.csv")
-df.to_parquet(folder / "flight.parquet")
-with h5py.File(folder / "flight.h5", "w") as h5:
-    h5["time"] = df.index.asi8  # nanoseconds since 1970-01-01T00:00:00Z
-    for name in df:
-        h5[name] = df[name].to_numpy()
+df.to_csv(folder / "laps.csv")
+df.to_parquet(folder / "laps.parquet")
+with h5py.File(folder / "laps.h5", "w") as h5:
+    h5["timestamp"] = df.index.asi8  # nanoseconds since 1970-01-01T00:00:00Z
+    for column in df:
+        name, _, unit = column.rpartition(
+            "_"
+        )  # "Front_brake_psi" is Front_brake, in psi
+        h5[name] = df[column].to_numpy()
+        h5[name].attrs["units"] = unit
+    print(f"Front_brake is in {h5['Front_brake'].attrs['units']}")
 ```
 
 Then read one channel back from each file, and time it. Each time is the fastest of 20 reads:
 
 ```{code-cell} ipython3
 def read_csv():
-    return pd.read_csv(folder / "flight.csv", usecols=["altitude"])
+    return pd.read_csv(folder / "laps.csv", usecols=["Front_brake_psi"])
 
 
 def read_parquet():
-    return pq.read_table(folder / "flight.parquet", columns=["altitude"])
+    return pq.read_table(folder / "laps.parquet", columns=["Front_brake_psi"])
 
 
 def read_hdf5():
-    with h5py.File(folder / "flight.h5") as h5:
-        return h5["altitude"][:]
+    with h5py.File(folder / "laps.h5") as h5:
+        return h5["Front_brake"][:]
 
 
 readers = {
-    "flight.csv": read_csv,
-    "flight.parquet": read_parquet,
-    "flight.h5": read_hdf5,
+    "laps.csv": read_csv,
+    "laps.parquet": read_parquet,
+    "laps.h5": read_hdf5,
 }
 pd.DataFrame(
     {
@@ -183,7 +188,7 @@ pd.DataFrame(
 
 The CSV reader has to parse every line to find one column. The Parquet and HDF5 readers go to that channel's values.
 
-What the numbers show is the direction of each difference, on one small table. They don't show how the formats behave at scale: this table is 60,000 rows of repeated values, and a real recording can be far longer and less regular. The Parquet file is small partly because the 50 copies repeat the same values, which its encodings compress well. The times also depend on the computer, the library versions and the options used. This HDF5 file is uncompressed, for example, and Parquet compresses by default. Measure with your own data before you choose on speed.
+What the numbers show is the direction of each difference, on one recording of about four minutes. They don't show how the formats behave at scale, where a recording can be hours long and far wider. The times also depend on the computer, the library versions and the options used. This HDF5 file is uncompressed, for example, and Parquet compresses by default. Measure with your own data before you choose on speed.
 
 ## Where this fits in Nominal
 
@@ -222,3 +227,4 @@ Nominal's docs show how to upload CSV, Parquet, HDF5, NI TDMS and MCAP files to 
 [^nominal-mcap]: Nominal, ["MCAP"](https://dev.nominal.io/file-ingestion/mcap/). Retrieved 2026-12-03.
 [^nominal-hdf5]: Nominal, ["HDF5"](https://dev.nominal.io/file-ingestion/hdf5/). Retrieved 2026-12-03.
 [^nominal-tdms]: Nominal, ["TDMS"](https://dev.nominal.io/file-ingestion/tdms/). Retrieved 2026-12-03.
+[^fsae-data]: Nominal, ["UCONN_FSAE_2016_Endurance"](https://huggingface.co/datasets/nominal-io/UCONN_FSAE_2016_Endurance), Hugging Face dataset. Data from the University of Connecticut's 2016 Formula SAE car at FSAE Michigan, recorded on an AIM data logger. MIT license. Retrieved 2026-12-04.

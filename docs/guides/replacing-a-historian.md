@@ -49,27 +49,27 @@ A process runs for months near one operating point. A test runs for minutes or h
 | Organized by | Tag and time | The {gloss}`run`, and the unit tested |
 | Read by | Operators, looking back | Engineers, comparing runs |
 
-Raw retention is the sharpest difference. A dyno's loaded-test script, for example, logs raw, unfiltered values, because "a filter can always be applied to logged data afterward, but information removed by filtering before logging cannot be recovered". [Downsampling for display](engineering-data.md#downsampling-for-display) covers how to chart long recordings without discarding data.
+Keeping {gloss}`raw data` is the sharpest difference. A dyno's loaded-test script, for example, logs raw, unfiltered values, because "a filter can always be applied to logged data afterward, but information removed by filtering before logging cannot be recovered". [Downsampling for display](engineering-data.md#downsampling-for-display) covers how to chart long recordings without discarding data.
 
 Organization is the other. A historian can tell you what a pressure did last Tuesday. A test engineer asks what it did during run 12 on unit 4, and how that compares with run 11. That question needs the run and the unit stored with the data. See [Finding data later](engineering-data.md#finding-data-later).
 
-## Worked example: a spike a deadband hides
+## Worked example: what a deadband does to a brake trace
 
-This code simulates one minute of a pressure at 100 Hz: a slow drift, some {gloss}`noise`, and one spike of 1.5 psig that lasts 30 ms. It then applies a Discrete-style deadband: a value is stored only when it differs from the last stored value by at least the deadband.
+This example uses `auto.fsae_endurance_laps`, from this site's [sample data](../reference/sample-data/index.md): three consecutive laps of a Formula SAE car in an endurance event, recorded by the car's data logger at 100 Hz.[^fsae-data] It takes the front brake pressure from the first lap, and applies a Discrete-style deadband: a value is stored only when it differs from the last stored value by at least the deadband.
 
 ```{code-cell} ipython3
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from learning.data.auto import fsae_endurance_laps
 from learning.style import set_matplotlib_style
 
 set_matplotlib_style()  # plots that suit the page in its light and dark themes
 
-rng = np.random.default_rng(4)
-t = np.arange(0, 60, 0.01)  # one minute at 100 Hz
-pressure = 70 + 0.005 * t + rng.normal(scale=0.05, size=t.size)  # psig
-pressure[3000:3003] += 1.5  # a 30 ms spike, half a minute in
+lap = fsae_endurance_laps.df  # the first lap; the file downloads on first use
+t = lap["Lap_Time_s"].to_numpy()
+pressure = lap["Front_brake_psi"].to_numpy()
 
 
 def stored_with_deadband(values, deadband):
@@ -79,40 +79,49 @@ def stored_with_deadband(values, deadband):
         if abs(values[i] - values[kept[-1]]) >= deadband:
             kept.append(i)
     return np.array(kept)
+
+
+def brake_applications(values, threshold=50):
+    """Count the times the pressure rises through the threshold, in psi."""
+    above = values > threshold
+    return int((above[1:] & ~above[:-1]).sum())
 ```
 
-Count what each deadband stores, and whether the spike's peak survives:
+A reader of the historian sees each stored value held until the next one. Count what each deadband stores, the highest pressure it keeps, and how many brake applications that held trace shows:
 
 ```{code-cell} ipython3
-spike = set(range(3000, 3003))
 rows = []
-for deadband in (0.0, 0.2, 1.0, 2.0):
+for deadband in (0, 5, 25, 100):
     kept = stored_with_deadband(pressure, deadband)
+    # The stored value in force at each raw sample
+    held = pressure[kept][
+        np.searchsorted(kept, np.arange(len(pressure)), side="right") - 1
+    ]
     rows.append(
         {
-            "Deadband (psig)": deadband,
+            "Deadband (psi)": deadband,
             "Values stored": len(kept),
             "Stored (%)": 100 * len(kept) / len(pressure),
-            "Highest stored value (psig)": pressure[kept].max(),
-            "Spike stored": bool(spike & set(kept)),
+            "Highest stored value (psi)": pressure[kept].max(),
+            "Brake applications seen": brake_applications(held),
         }
     )
-pd.DataFrame(rows).round(2)
+pd.DataFrame(rows).round(1)
 ```
 
-Deadbands of 0.2 and 1.0 psig store a small fraction of the values and still catch the spike, because the spike is larger than the deadband. A deadband of 2.0 psig is larger than the spike, so the spike never reaches storage. Plot the raw values against what the largest deadband kept:
+The count treats each rise through 50 psi as one brake application. A 5 psi deadband stores 16% of the values, and its held trace shows 20 of the lap's 22 brake applications. A 25 psi deadband stores 4% and shows 17. Both keep the lap's highest pressure. A 100 psi deadband stores under 1% of the values. It shows 9 brake applications, and its highest stored value is 70 psi below the real peak. Plot the raw values against what that deadband kept:
 
 ```{code-cell} ipython3
-kept = stored_with_deadband(pressure, 2.0)
+kept = stored_with_deadband(pressure, 100)
 fig, ax = plt.subplots()
 ax.plot(t, pressure, linewidth=0.8, label="Raw, 100 Hz")
-ax.step(t[kept], pressure[kept], where="post", label="Stored, 2.0 psig deadband")
-ax.set(xlabel="Time (s)", ylabel="Pressure (psig)")
+ax.step(t[kept], pressure[kept], where="post", label="Stored, 100 psi deadband")
+ax.set(xlabel="Lap time (s)", ylabel="Front brake pressure (psi)")
 ax.legend()
 plt.show()
 ```
 
-The stored trace is a flat line. Nothing in it shows that the spike happened. If that spike is what the test was looking for, the deadband has to be below it, and you have to know its size before you see it.
+Nothing in the stored trace shows what was dropped. If the test is about the events a deadband removes, the deadband has to be smaller than the smallest one that matters, and you have to know that size before you record.
 
 The same word means something else in alarm software, where a deadband stops an alarm from chattering. See [Fixing nuisance alarms](alarms.md#fixing-nuisance-alarms).
 
@@ -164,3 +173,4 @@ A Nominal dataset takes time-series data streamed from the system as it runs, or
 [^ign-historian]: Inductive Automation, ["Tag Historian"](https://docs.inductiveautomation.com/docs/8.1/ignition-modules/tag-historian), Ignition 8.1 documentation, updated 2024-05-23. Retrieved 2026-12-03.
 [^nominal-data-model]: Nominal, ["Data model core concepts"](https://dev.nominal.io/platform/data-model/). Retrieved 2026-12-03.
 [^nominal-decimate]: Nominal, ["Decimate data"](https://dev.nominal.io/python/guides/datasets/decimating-data/), Python client guide. Retrieved 2026-12-03.
+[^fsae-data]: Nominal, ["UCONN_FSAE_2016_Endurance"](https://huggingface.co/datasets/nominal-io/UCONN_FSAE_2016_Endurance), Hugging Face dataset. Data from the University of Connecticut's 2016 Formula SAE car at FSAE Michigan, recorded on an AIM data logger. MIT license. Retrieved 2026-12-04.

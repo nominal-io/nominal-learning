@@ -25,7 +25,7 @@ A {gloss}`derived channel` is a {gloss}`channel` calculated from other channels 
 - **A {gloss}`filter`** on one channel, such as a low-pass filter that removes {gloss}`noise`.
 - **A combination** of several channels, such as power from voltage and current.
 
-The raw channels are the record of the test. A derived channel is an opinion about them: which factor, which filter, which inputs. Keep the raw data, and store the definition of each derived channel beside it.
+The {gloss}`raw data` is the record of the test. A derived channel is an opinion about them: which factor, which filter, which inputs. Keep the raw data, and store the definition of each derived channel beside it.
 
 ## Why per-engineer scripts drift
 
@@ -47,7 +47,7 @@ A definition names the unit of each input and of its output. For a conversion, t
 
 ### Time alignment
 
-Channels don't share timestamps, so a definition with two inputs has to say how their values pair up. [Aligning channels](time-series-data.md#aligning-channels) shows one way: put both on one list of timestamps, and carry each channel's last value forward.
+Channels don't share timestamps, so a definition with two inputs has to say how their values pair up. That's {gloss}`time alignment`. [Aligning channels](time-series-data.md#aligning-channels) shows one way: put both on one list of timestamps, and carry each channel's last value forward.
 
 In pandas, `merge_asof` does this, matching "on nearest key rather than equal keys". Its `tolerance` sets how far apart two matched timestamps may be.[^pandas-asof] Without a limit, a value can be paired with one from long before.
 
@@ -85,54 +85,46 @@ There are two ways to handle it:
 
 Whichever you choose, the raw channels and the definition are the source. A stored result is a copy.
 
-## Worked example: one definition, three runs
+## Worked example: one definition, three laps
 
-A fluids panel's proof and leak branch fills a vessel to about 72 psig, seals it, and watches the pressure. This example simulates three runs of it at 100 Hz, then derives a filtered pressure in kPa from each.
+This example uses `auto.fsae_endurance_laps`, from this site's [sample data](../reference/sample-data/index.md): three consecutive laps of a Formula SAE car in an endurance event, recorded by the car's data logger at 100 Hz.[^fsae-data] Each lap stands in for a {gloss}`run`. The derived channel is the front brake pressure, converted from psi to kPa and low-pass filtered.
 
 ```{code-cell} ipython3
 import numpy as np
 import pandas as pd
 from scipy import signal
 
-rng = np.random.default_rng(11)
+from learning.data.auto import fsae_endurance_laps
 
+# One file for each lap; the files download on first use
+runs = {}
+for path in fsae_endurance_laps.paths.values():
+    lap = pd.read_csv(path)
+    name = f"lap {path.stem.rpartition('_')[2]}"
+    runs[name] = lap.set_index("Lap_Time_s")["Front_brake_psi"]
 
-def simulate_run(fill_psig, seconds=20, rate_hz=100):
-    """One leak check: a sealed vessel's pressure falling slowly, with sensor noise."""
-    t = np.arange(0, seconds, 1 / rate_hz)
-    pressure = fill_psig - 0.01 * t + rng.normal(scale=0.08, size=t.size)
-    return pd.Series(
-        pressure, index=pd.Index(t, name="time_s"), name="vessel_pressure"
-    )
-
-
-runs = {
-    "run 1": simulate_run(72.0),
-    "run 2": simulate_run(71.6),
-    "run 3": simulate_run(72.3),
-}
-# Run 3 lost two seconds of data
-runs["run 3"] = runs["run 3"].drop(runs["run 3"].loc[8:10].index)
+# The recording has no gaps, so remove two seconds from one lap to stand in for a dropout
+runs["lap 5"] = runs["lap 5"].drop(runs["lap 5"].loc[30:32].index)
 ```
 
 The definition is one function, with its name, version, units and filter written down. It converts with NIST's factor, and filters each unbroken stretch on its own, so the filter never runs across a gap:
 
 ```{code-cell} ipython3
 DEFINITION = {
-    "name": "vessel_pressure_filtered",
+    "name": "front_brake_filtered",
     "version": 1,
-    "input": "vessel_pressure, psig",
+    "input": "Front_brake, psi",
     "output unit": "kPa",
-    "filter": "Butterworth low-pass, 4th order, 2 Hz, forward-backward",
+    "filter": "Butterworth low-pass, 4th order, 10 Hz, forward-backward",
 }
 KPA_PER_PSI = 6.894757
 
 
-def vessel_pressure_filtered(psig):
+def front_brake_filtered(psi):
     """Apply version 1 of the definition to one run's raw pressure."""
-    step = np.median(np.diff(psig.index))  # the run's own sample interval
-    sos = signal.butter(4, 2, "lowpass", fs=1 / step, output="sos")
-    kpa = psig * KPA_PER_PSI
+    step = np.median(np.diff(psi.index))  # the run's own sample interval
+    sos = signal.butter(4, 10, "lowpass", fs=1 / step, output="sos")
+    kpa = psi * KPA_PER_PSI
     # A new stretch starts wherever the gap between samples is more than 1.5 steps
     stretch = (np.diff(kpa.index, prepend=kpa.index[0]) > 1.5 * step).cumsum()
     filtered = [signal.sosfiltfilt(sos, part) for _, part in kpa.groupby(stretch)]
@@ -141,50 +133,51 @@ def vessel_pressure_filtered(psig):
     )
 
 
-derived = {name: vessel_pressure_filtered(raw) for name, raw in runs.items()}
+derived = {name: front_brake_filtered(raw) for name, raw in runs.items()}
 ```
 
-Compare it with two scripts that each make a reasonable, different choice. Script A rounds the factor to 6.895 and uses a 0.5 s moving average. Script B uses the same factor as the definition, with a forward-only filter:
+Compare it with two scripts that each make a reasonable, different choice. Script A rounds the factor to 6.895 and uses a 0.5 s moving average. Script B uses the same factor and filter as the definition, but runs the filter forward only:
 
 ```{code-cell} ipython3
-def script_a(psig):
-    return (psig * 6.895).rolling(50, min_periods=1).mean()
+def script_a(psi):
+    return (psi * 6.895).rolling(50, min_periods=1).mean()
 
 
-def script_b(psig):
-    sos = signal.butter(4, 2, "lowpass", fs=100, output="sos")
-    return pd.Series(signal.sosfilt(sos, psig * KPA_PER_PSI), index=psig.index)
+def script_b(psi):
+    sos = signal.butter(4, 10, "lowpass", fs=100, output="sos")
+    return pd.Series(signal.sosfilt(sos, psi * KPA_PER_PSI), index=psi.index)
 
 
 rows = []
 for name, raw in runs.items():
-    at_5_s = derived[name].index.get_indexer([5.0], method="nearest")[0]
-    rows.append(
-        {
-            "Run": name,
-            "Definition v1 (kPa)": derived[name].iloc[at_5_s],
-            "Script A (kPa)": script_a(raw).iloc[at_5_s],
-            "Script B (kPa)": script_b(raw).iloc[at_5_s],
-        }
-    )
-pd.DataFrame(rows).set_index("Run").round(3)
+    results = {
+        "Definition v1": derived[name],
+        "Script A": script_a(raw),
+        "Script B": script_b(raw),
+    }
+    row = {"Run": name}
+    for label, result in results.items():
+        row[f"{label}: peak (kPa)"] = result.max()
+        row[f"{label}: at (s)"] = result.idxmax()
+    rows.append(row)
+pd.DataFrame(rows).set_index("Run").round(2)
 ```
 
-Each column is the filtered pressure 5 s into the run. On run 3, the methods differ by 0.16 kPa, about what this vessel loses in two seconds. None of the scripts is wrong. They're three definitions that share a name.
+Each pair of columns is the highest filtered pressure in the lap, and the lap time it occurs at. Script A's moving average reports peaks 6% to 21% below the definition's, and on laps 3 and 5 it picks a different stop as the hardest one. Script B's forward-only filter puts each peak 10 to 40 ms later, and on lap 5 reports about 30 kPa more. None of the scripts is wrong. They're three definitions that share a name.
 
 Applied twice, the definition gives the same values, so anyone who runs version 1 on a run gets the same derived channel:
 
 ```{code-cell} ipython3
-again = {name: vessel_pressure_filtered(raw) for name, raw in runs.items()}
+again = {name: front_brake_filtered(raw) for name, raw in runs.items()}
 matches = {name: bool(np.array_equal(derived[name], again[name])) for name in runs}
-times = derived["run 3"].index
+times = derived["lap 5"].index
 print(f"Same result each time: {matches}")
 print(
-    f"Run 3 has no values between {times[times < 8][-1]:.2f} s and {times[times > 10][0]:.2f} s"
+    f"Lap 5 has no values between {times[times < 30][-1]:.2f} s and {times[times > 32][0]:.2f} s"
 )
 ```
 
-Run 3's gap is still a gap in the derived channel.
+Lap 5's gap is still a gap in the derived channel.
 
 ## Where this fits in Nominal
 
@@ -215,3 +208,4 @@ In a Nominal workbook, a chart plots variables, each a channel plus any transfor
 [^scipy-sosfiltfilt]: SciPy, [`scipy.signal.sosfiltfilt`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.sosfiltfilt.html), SciPy 1.18.0 manual. Retrieved 2026-12-03.
 [^nominal-on-console]: Nominal, ["Live monitoring during a test"](https://dev.nominal.io/platform/data-model/paradigms/stories/on-console/), "How does analysis work in Nominal?". Retrieved 2026-12-03.
 [^nominal-template]: Nominal, ["Using workbook templates"](https://dev.nominal.io/quickstart/quick/quick-template/). Retrieved 2026-12-03.
+[^fsae-data]: Nominal, ["UCONN_FSAE_2016_Endurance"](https://huggingface.co/datasets/nominal-io/UCONN_FSAE_2016_Endurance), Hugging Face dataset. Data from the University of Connecticut's 2016 Formula SAE car at FSAE Michigan, recorded on an AIM data logger. MIT license. Retrieved 2026-12-04.
