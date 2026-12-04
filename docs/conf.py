@@ -134,6 +134,21 @@ _SEARCH = {
         "How design testing differs from production testing, where EVT, DVT and PVT fit, and how MiL, SiL, "
         "PiL and HiL let you test before hardware exists.",
     ),
+    "guides/introduction-to-control": (
+        "Feedback Control Basics: Open Loop, On/Off, Proportional",
+        "What is feedback control, and why close the loop? Compares open-loop, on/off and proportional "
+        "control of one simulated heater, with runnable Python.",
+    ),
+    "guides/control": (
+        "Control Loops in Practice: Step Response and Loop Rate",
+        "How do you run a control loop on a real machine? Covers reading a step response, ramps and "
+        "limits, loop rates, and sequences, on a dynamometer.",
+    ),
+    "guides/distributed-control": (
+        "Central vs Distributed Control: Where Control Lives",
+        "Should one controller run everything, or several share the work? Compares central and "
+        "distributed control, and how separate controllers coordinate.",
+    ),
     "guides/safety": (
         "Machine Safety vs Equipment Protection: E-Stops and LOTO",
         "Safety protects people; equipment protection protects machines. Learn the hierarchy of controls, "
