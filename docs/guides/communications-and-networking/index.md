@@ -30,6 +30,16 @@ How a computer talks to instruments and controllers: the OSI layers, CAN, serial
 How CAN nodes share one pair of wires, and how to decode their frames into channels.
 :::
 
+:::{grid-item-card} Fieldbus protocols
+:link: /guides/communications-and-networking/bus-protocols
+:link-type: doc
+:img-top: /_static/thumbnails/bus-protocols.svg
+:img-alt: Two cameras taking one picture per second, with camera B half a second behind camera A
+:class-card: category-card
+
+How devices take turns on a shared bus, exchange readings each cycle, and synchronize when they sample.
+:::
+
 :::{grid-item-card} Network performance
 :link: /guides/network-performance
 :link-type: doc

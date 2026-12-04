@@ -170,6 +170,7 @@ guides/control-and-automation/what-is-a-plc
 Overview <guides/communications-and-networking/index>
 guides/communications
 guides/can-bus
+guides/communications-and-networking/bus-protocols
 guides/network-performance
 guides/opc-ua
 ```
