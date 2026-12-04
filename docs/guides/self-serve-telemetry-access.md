@@ -79,7 +79,7 @@ Each no is where a ticket comes from.
 
 This example uses `auto.fsae_endurance_laps`, from this site's [sample data](../reference/sample-data/index.md): three consecutive laps of a Formula SAE car in an endurance event, recorded by the car's data logger at 100 Hz.[^fsae-data] It loads four of the channels into SQLite, an SQL database in Python's standard library, as three tables: the values, a description of each channel, and the runs.
 
-Each lap is a run. The units come from the logger's column names, such as `GPS_Speed_mph`. The descriptions are this guide's reading of those names.
+Each lap is a run. The logger's column names end with the unit, as in `GPS_Speed_mph` and `F88_ECT1_°F`, so each column gives a channel name and its unit. The descriptions are this guide's reading of those names.
 
 ```{code-cell} ipython3
 import sqlite3

@@ -77,7 +77,7 @@ A limit can serve both jobs. Checked live, it's a candidate for an alarm. Checke
 
 ## Worked example: one limit, checked both ways
 
-This example uses `auto.fsae_endurance_laps`, from this site's [sample data](../reference/sample-data/index.md): three consecutive laps of a Formula SAE car in an endurance event, recorded by the car's data logger at 100 Hz.[^fsae-data] The limit is on engine coolant temperature. Its value, 158 °F, is chosen for the example and isn't the car's real limit.
+This example uses `auto.fsae_endurance_laps`, from this site's [sample data](../reference/sample-data/index.md): three consecutive laps of a Formula SAE car in an endurance event, recorded by the car's data logger at 100 Hz.[^fsae-data] The limit is on engine coolant temperature. Its value, 158 °F, is chosen for the example and isn't the car's real limit. The logger's column for the channel is `F88_ECT1_°F`: the channel's name, `F88_ECT1`, then its unit.
 
 Write the limit once:
 
@@ -86,12 +86,13 @@ import pandas as pd
 
 from learning.data.auto import fsae_endurance_laps
 
-LIMIT_F = 158.0  # chosen for this example
+# Illustrative limit for this example, not a real spec.
+EXAMPLE_LIMIT_F = 158.0
 
 
 def over_limit(coolant_f):
     """The one definition of out of range, for a value or a whole column."""
-    return coolant_f > LIMIT_F
+    return coolant_f > EXAMPLE_LIMIT_F
 
 
 # One file for each lap; the files download on first use
@@ -120,7 +121,8 @@ pd.DataFrame(
     {
         "Alarms": {name: len(alarms) for name, alarms in live.items()},
         "First alarm (s)": {
-            name: alarms[0] if alarms else None for name, alarms in live.items()
+            name: f"{alarms[0]:.2f}" if alarms else "none"
+            for name, alarms in live.items()
         },
     }
 )

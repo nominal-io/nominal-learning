@@ -106,7 +106,8 @@ for deadband in (0, 5, 25, 100):
             "Brake applications seen": brake_applications(held),
         }
     )
-pd.DataFrame(rows).round(1)
+# No index column: each row is identified by its deadband
+pd.DataFrame(rows).style.hide(axis="index").format(precision=1)
 ```
 
 The count treats each rise through 50 psi as one brake application. A 5 psi deadband stores 16% of the values, and its held trace shows 20 of the lap's 22 brake applications. A 25 psi deadband stores 4% and shows 17. Both keep the lap's highest pressure. A 100 psi deadband stores under 1% of the values. It shows 9 brake applications, and its highest stored value is 70 psi below the real peak. Plot the raw values against what that deadband kept:
