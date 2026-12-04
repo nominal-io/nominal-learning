@@ -117,6 +117,10 @@ html_theme_options = theme_options(
 
 # Pages with interactive parts of their own, and the stylesheet and script each one loads.
 _PAGE_ASSETS = {
+    "guides/communications-and-networking/choosing-an-industrial-communication-protocol": (
+        "motor-demo.css",
+        "motor-demo.js",
+    ),
     "guides/control-and-automation/what-is-a-plc": ("plc-exhibits.css", "plc-exhibits.js"),
     "guides/test-and-measurement/scpi-cheat-sheet": ("scpi-cheat-sheet.css", "scpi-cheat-sheet.js"),
     "guides/signal-processing-and-analysis/smith-chart": ("smith-exhibits.css", "smith-exhibits.js"),

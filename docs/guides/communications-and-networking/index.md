@@ -20,6 +20,16 @@ This section is for engineers who connect computers to instruments and controlle
 How a computer talks to instruments and controllers: the OSI layers, CAN, serial, Ethernet, Modbus and SCPI.
 :::
 
+:::{grid-item-card} Choosing an industrial communication protocol
+:link: /guides/communications-and-networking/choosing-an-industrial-communication-protocol
+:link-type: doc
+:img-top: /_static/thumbnails/distributed-control.svg
+:img-alt: A laptop connected to three controllers
+:class-card: category-card
+
+Follow a pump’s speed command and pressure reading to see where EtherNet/IP, PROFINET, ADS, OPC UA and MQTT fit.
+:::
+
 :::{grid-item-card} CAN bus
 :link: /guides/can-bus
 :link-type: doc
