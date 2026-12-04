@@ -4,7 +4,7 @@
 {.lead}
 Storing, organizing and analyzing engineering data at lab, fleet and manufacturing scale.
 
-This section is for engineers and developers who store data from tests and operations, and need to find it again. The guides cover file formats, historians, time-series databases and data lakes, how telemetry gets from its source to a store, and how to record where data came from. Two guides compare a general-purpose lakehouse with Nominal, for MATLAB and LabVIEW users.
+This section is for engineers and developers who store data from tests and operations, and need to find it again. The guides cover file formats, historians, time-series databases and data lakes, how telemetry gets from its source to a store, and how to record where data came from. Some guides compare general-purpose data systems with a store built for test data, such as [Data lake or test data platform](../data-lake-vs-test-data-platform.md) and [Replacing a historian](../replacing-a-historian.md). Others work through a lakehouse and Nominal task by task, for MATLAB and LabVIEW users.
 
 ::::{grid} 1 2 4 4
 :gutter: 4
