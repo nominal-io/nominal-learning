@@ -1,205 +1,200 @@
-// All four instruments read the same pump. The historian keeps its own last received sample.
-function startPumpDemo(drive, processPanel, hmi, scada) {
+// In this example the full-speed operating point is 1,800 RPM at 3.2 bar.
+const ratedRpm = 1800;
+const ratedPressure = 3.2;
+const rpmPerHz = ratedRpm / 60;
+const historySeconds = 30;
+const sampleSeconds = 0.1;
+
+function approach(value, target, step) {
+  return value + Math.sign(target - value) * Math.min(Math.abs(target - value), step);
+}
+
+class SimulatedPump {
+  running = false;
+  speedSetting = 900;
+  pressureRequest = null;
+  outputHz = 0;
+  actualRpm = 0;
+  shaftTurns = 0;
+  elapsed = 0;
+  history = [{ time: 0, rpm: 0 }];
+
+  get commandHz() {
+    return this.running ? this.speedSetting / rpmPerHz : 0;
+  }
+
+  get pressure() {
+    return ratedPressure * (this.actualRpm / ratedRpm) ** 2;
+  }
+
+  get status() {
+    if (!this.running) return this.actualRpm === 0 ? "Stopped" : "Stopping";
+    return this.actualRpm === this.speedSetting ? "Running" : "Ramping";
+  }
+
+  get pressureReady() {
+    if (this.pressureRequest === null) return "No request";
+    return Math.abs(this.pressure - this.pressureRequest) <= 0.03 ? "Ready" : "Waiting";
+  }
+
+  advance(seconds) {
+    // Browsers suspend timers in background tabs. Rebuild the visible trace
+    // on the same clock, skipping settled motion older than the plot window.
+    while (seconds > 2 * sampleSeconds) {
+      const settled = this.outputHz === this.commandHz && this.actualRpm === this.commandHz * rpmPerHz;
+      const step = settled ? Math.max(sampleSeconds, seconds - historySeconds) : sampleSeconds;
+      this.step(step);
+      seconds -= step;
+    }
+
+    this.step(seconds);
+  }
+
+  step(seconds) {
+    const previousRpm = this.actualRpm;
+    this.outputHz = approach(this.outputHz, this.commandHz, 20 * seconds);
+    this.actualRpm = approach(previousRpm, this.outputHz * rpmPerHz, 450 * seconds);
+
+    // Slow-motion end view: one displayed revolution per second at rated speed.
+    this.shaftTurns += (previousRpm + this.actualRpm) / (2 * ratedRpm) * seconds;
+    this.elapsed += seconds;
+    this.history.push({ time: this.elapsed, rpm: this.actualRpm });
+    while (this.history[0].time < this.elapsed - historySeconds) this.history.shift();
+  }
+}
+
+function driveWord(hz) {
+  const word = Math.round(hz * 100);
+  return `${word} · ${(word / 100).toFixed(2)} Hz`;
+}
+
+const rpmFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+
+function writeText(element, text) {
+  if (element.textContent !== text) element.textContent = text;
+}
+
+function startPumpDemo(drive, plc, hmi) {
+  const pump = new SimulatedPump();
+  const panels = [drive, plc, hmi];
+  const readouts = selector => panels.flatMap(panel => [...panel.querySelectorAll(selector)]);
+  const actualSpeeds = readouts("[data-actual-rpm]");
+  const speedSettings = readouts("[data-speed-setting]");
+  const runStates = readouts("[data-run-status]");
+  const pressures = readouts("[data-pressure]");
+
   const controls = drive.querySelector(".motor-controls");
+  const radios = [...controls.querySelectorAll("input[name='motor-command']")];
   const motion = drive.querySelector(".motor-motion");
-  const driveInputs = [...controls.querySelectorAll("input[name='motor-command']")];
+  const shaft = motion.querySelector(".motor-spindle");
   const commandWord = controls.querySelector("[data-command]");
   const feedbackWord = controls.querySelector("[data-feedback]");
 
-  const request = processPanel.querySelector("[data-request-pressure]");
-  const targetPressure = processPanel.querySelector("[data-pressure-target]");
-  const measuredPressure = processPanel.querySelector("[data-pressure]");
-  const readyFlag = processPanel.querySelector("[data-pressure-ready]");
+  const request = plc.querySelector("[data-request-pressure]");
+  const requestedPressure = plc.querySelector("[data-pressure-target]");
+  const readyFlag = plc.querySelector("[data-pressure-ready]");
 
   const targetSelect = hmi.querySelector("[data-target-rpm]");
   const start = hmi.querySelector("[data-start]");
   const stop = hmi.querySelector("[data-stop]");
-  const runStatus = hmi.querySelector("[data-run-status]");
-  const speed = hmi.querySelector("[data-actual-rpm]");
+  const flow = hmi.querySelector("[data-flow-status]");
   const trace = hmi.querySelector(".pump-line");
+  const chart = trace.ownerSVGElement;
 
-  const link = scada.querySelector("[data-link]");
-  const lastPressure = scada.querySelector("[data-sample-pressure]");
-  const lastTime = scada.querySelector("[data-sample-time]");
-  const quality = scada.querySelector("[data-quality]");
+  function render() {
+    const speed = `${rpmFormat.format(pump.actualRpm)} RPM`;
+    const setting = `${rpmFormat.format(pump.speedSetting)} RPM`;
+    const pressure = `${pump.pressure.toFixed(2)} bar`;
+    const status = pump.status;
 
-  // Calibration and slew rates belong to this simulated pump.
-  const ratedRpm = 1800;
-  const ratedPressure = 3.2;
-  const rpmPerHz = ratedRpm / 60;
-  const historySeconds = 30;
-  const pump = {
-    running: false,
-    targetRpm: Number(targetSelect.value),
-    outputHz: 0,
-    actualRpm: 0,
-    pressureTarget: null,
-  };
-  const historian = { connected: true, pressure: 0, time: new Date() };
-  const history = [{ time: 0, rpm: 0 }];
-  let elapsed = 0;
+    for (const field of actualSpeeds) writeText(field, speed);
+    for (const field of speedSettings) writeText(field, setting);
+    for (const field of pressures) writeText(field, pressure);
+    for (const field of runStates) {
+      writeText(field, status);
+      field.dataset.state = status.toLowerCase();
+    }
+
+    for (const radio of radios) radio.checked = Number(radio.value) === pump.commandHz;
+    writeText(commandWord, driveWord(pump.commandHz));
+    writeText(feedbackWord, driveWord(pump.outputHz));
+    shaft.style.transform = `rotate(${pump.shaftTurns}turn)`;
+
+    writeText(requestedPressure, pump.pressureRequest === null ? "—" : `${pump.pressureRequest.toFixed(2)} bar`);
+    writeText(readyFlag, pump.pressureReady);
+    readyFlag.dataset.state = pump.pressureReady.toLowerCase();
+
+    if (Number(targetSelect.value) !== pump.speedSetting) targetSelect.value = String(pump.speedSetting);
+    start.disabled = pump.running;
+    stop.disabled = !pump.running;
+    const flowing = pump.actualRpm > 0;
+    hmi.dataset.flowing = String(flowing);
+    writeText(flow, flowing ? "Flow" : "No flow");
+
+    let minimum = pump.actualRpm;
+    let maximum = pump.actualRpm;
+    const points = pump.history.map(({ time, rpm }) => {
+      minimum = Math.min(minimum, rpm);
+      maximum = Math.max(maximum, rpm);
+      const x = 400 * (1 - (pump.elapsed - time) / historySeconds);
+      const y = 85 - 80 * rpm / ratedRpm;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    });
+
+    trace.setAttribute("points", points.join(" "));
+    const range = `${rpmFormat.format(minimum)} to ${rpmFormat.format(maximum)} RPM`;
+    chart.setAttribute("aria-label", `Actual shaft speed over the last 30 seconds. Range ${range}. Now ${speed}.`);
+  }
+
   let lastTick = performance.now();
-  let lastSample = 0;
   let timer;
-
-  function commandHz() {
-    return pump.running ? pump.targetRpm / rpmPerHz : 0;
-  }
-
-  function pressure() {
-    return ratedPressure * (pump.actualRpm / ratedRpm) ** 2;
-  }
-
-  function sampleHistorian() {
-    historian.pressure = pressure();
-    historian.time = new Date();
-    lastSample = elapsed;
-  }
-
-  function moveToward(current, target, maxChange) {
-    return current + Math.sign(target - current) * Math.min(Math.abs(target - current), maxChange);
-  }
 
   function advance() {
     const now = performance.now();
-    const seconds = (now - lastTick) / 1000;
+    pump.advance((now - lastTick) / 1000);
     lastTick = now;
-    elapsed += seconds;
-    pump.outputHz = moveToward(pump.outputHz, commandHz(), 20 * seconds);
-    pump.actualRpm = moveToward(pump.actualRpm, pump.outputHz * rpmPerHz, 450 * seconds);
-    if (historian.connected && elapsed - lastSample >= 1) sampleHistorian();
   }
 
-  function recordTrend() {
-    history.push({ time: elapsed, rpm: pump.actualRpm });
-    while (history[0].time < elapsed - historySeconds) history.shift();
-    const points = history.map(({ time, rpm }) => {
-      const x = 400 * (1 - (elapsed - time) / historySeconds);
-      const y = 88 - 86 * rpm / ratedRpm;
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    });
-    trace.setAttribute("points", points.join(" "));
-  }
-
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const rotation = motion.querySelector(".motor-spindle").animate(
-    [{ transform: "rotate(0turn)" }, { transform: "rotate(1turn)" }],
-    { duration: 1000, iterations: Infinity },
-  );
-  rotation.pause();
-
-  function reading(hz) {
-    const word = Math.round(hz * 100);
-    return `${word} · ${(word / 100).toFixed(2)} Hz`;
-  }
-
-  function write(element, value) {
-    if (element.textContent !== value) element.textContent = value;
-  }
-
-  function renderDrive() {
-    const hz = commandHz();
-    const activeInput = driveInputs.find(input => Number(input.value) === hz);
-    if (!activeInput.checked) activeInput.checked = true;
-    write(commandWord, reading(hz));
-    write(feedbackWord, reading(pump.outputHz));
-
-    if (reducedMotion.matches || pump.actualRpm === 0) {
-      if (rotation.playState !== "paused") rotation.pause();
-    } else {
-      const rate = pump.actualRpm / ratedRpm;
-      if (rotation.playbackRate !== rate) rotation.updatePlaybackRate(rate);
-      if (rotation.playState !== "running") rotation.play();
-    }
-  }
-
-  function renderProcess() {
-    const target = pump.pressureTarget;
-    const measured = pressure();
-    write(targetPressure, target === null ? "—" : `${target.toFixed(2)} bar`);
-    write(measuredPressure, `${measured.toFixed(2)} bar`);
-    const ready = target !== null && Math.abs(measured - target) <= 0.03;
-    const status = target === null ? "No request" : (ready ? "Ready" : "Waiting");
-    write(readyFlag, status);
-    readyFlag.dataset.state = status.toLowerCase().replace(" ", "-");
-  }
-
-  function renderHmi() {
-    if (Number(targetSelect.value) !== pump.targetRpm) targetSelect.value = String(pump.targetRpm);
-    start.disabled = pump.running;
-    stop.disabled = !pump.running;
-    const target = pump.running ? pump.targetRpm : 0;
-    let status = pump.running ? "Running" : "Stopped";
-    if (pump.actualRpm !== target) status = pump.running ? "Ramping" : "Stopping";
-    write(runStatus, status);
-    runStatus.dataset.state = status.toLowerCase();
-    write(speed, Math.round(pump.actualRpm).toLocaleString("en-US"));
-  }
-
-  function renderHistorian() {
-    write(lastPressure, `${historian.pressure.toFixed(2)} bar`);
-    const iso = historian.time.toISOString();
-    write(lastTime, `${iso.slice(11, 19)} UTC`);
-    write(quality, historian.connected ? "GOOD" : "STALE");
-    quality.dataset.state = historian.connected ? "good" : "stale";
-    write(link, historian.connected ? "Disconnect telemetry" : "Reconnect telemetry");
-  }
-
-  function render() {
-    renderDrive();
-    renderProcess();
-    renderHmi();
-    renderHistorian();
-  }
-
-  function configure(rpm, running) {
+  function command(changes) {
     advance();
-    pump.targetRpm = rpm;
-    pump.running = running;
+    Object.assign(pump, changes);
     render();
   }
 
   controls.addEventListener("change", event => {
     const hz = Number(event.target.value);
-    configure(hz === 0 ? pump.targetRpm : hz * rpmPerHz, hz !== 0);
+    if (hz === 0) command({ running: false });
+    else command({ running: true, speedSetting: hz * rpmPerHz });
   });
+
   request.addEventListener("click", () => {
-    pump.pressureTarget = ratedPressure;
-    configure(ratedRpm, true);
+    command({ pressureRequest: ratedPressure, speedSetting: ratedRpm, running: true });
   });
-  targetSelect.addEventListener("change", () => configure(Number(targetSelect.value), pump.running));
-  start.addEventListener("click", () => configure(pump.targetRpm, true));
-  stop.addEventListener("click", () => configure(pump.targetRpm, false));
-  link.addEventListener("click", () => {
-    advance();
-    historian.connected = !historian.connected;
-    if (historian.connected) sampleHistorian();
-    render();
-  });
-  reducedMotion.addEventListener("change", renderDrive);
+
+  targetSelect.addEventListener("change", () => command({ speedSetting: Number(targetSelect.value) }));
+  start.addEventListener("click", () => command({ running: true }));
+  stop.addEventListener("click", () => command({ running: false }));
 
   function tick() {
     advance();
-    recordTrend();
     render();
   }
 
   function syncClock() {
     clearInterval(timer);
     if (!document.hidden) {
-      lastTick = performance.now();
-      timer = setInterval(tick, 125);
+      tick();
+      timer = setInterval(tick, sampleSeconds * 1000);
     }
   }
 
   document.addEventListener("visibilitychange", syncClock);
-  for (const panel of [controls, motion, processPanel, hmi, scada]) panel.hidden = false;
+  for (const element of [controls, motion, plc, hmi]) element.hidden = false;
   render();
   syncClock();
 }
 
 const drive = document.querySelector(".motor-demo");
-const processPanel = document.querySelector(".pump-process");
+const plcPanel = document.querySelector(".pump-process");
 const hmi = document.querySelector(".pump-hmi");
-const scada = document.querySelector(".pump-scada");
-if (drive && processPanel && hmi && scada) startPumpDemo(drive, processPanel, hmi, scada);
+if (drive && plcPanel && hmi) startPumpDemo(drive, plcPanel, hmi);

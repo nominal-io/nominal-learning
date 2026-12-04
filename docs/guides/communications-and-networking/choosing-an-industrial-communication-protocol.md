@@ -3,7 +3,7 @@
 {.lead}
 “Can we get the pump pressure over Ethernet?” My first question would be who needs the reading. A programmable logic controller ({gloss}`PLC`) adjusting the pump speed has a different deadline from the engineer investigating a pressure drop the next morning.
 
-Suppose a cooling-water pump comes with its own controller. A transmitter measures the water pressure in the outlet pipe. The controller compares that measurement with the requested pressure and adjusts the motor drive. An operator has a screen with a box labeled *Pressure*. Is that the pressure the operator wants or the pressure in the pipe? Those two numbers travel in opposite directions.
+Suppose a cooling-water pump, P-101, comes with its own controller. A transmitter measures the water pressure in the outlet pipe. The controller compares that measurement with the requested pressure and adjusts the drive for motor M-101. An operator has a screen with a box labeled *Pressure*. Is that the pressure the operator wants or the pressure in the pipe? Those two numbers travel in opposite directions.
 
 ## Cyclic I/O between a controller and a drive
 
@@ -22,7 +22,7 @@ Start at the drive. The pump PLC sends it a speed command and gets feedback. Wit
 </div>
 <div class="motor-controls" hidden>
   <fieldset>
-    <legend>PLC frequency command</legend>
+    <legend>M-101 drive · PLC frequency command</legend>
     <label><input type="radio" name="motor-command" value="0" checked>0 Hz</label>
     <label><input type="radio" name="motor-command" value="30">30 Hz</label>
     <label><input type="radio" name="motor-command" value="45">45 Hz</label>
@@ -32,10 +32,15 @@ Start at the drive. The pump PLC sends it a speed command and gets feedback. Wit
     <div><b>Command word · PLC to drive</b><span data-command>0 · 0.00 Hz</span></div>
     <div><b>Feedback word · drive to PLC</b><span data-feedback>0 · 0.00 Hz</span></div>
   </div>
+  <dl class="pump-readbacks">
+    <div><dt>Run state</dt><dd data-run-status>Stopped</dd></div>
+    <div><dt>Actual shaft speed</dt><dd data-actual-rpm>0 RPM</dd></div>
+    <div><dt>Retained speed setpoint</dt><dd data-speed-setting>900 RPM</dd></div>
+  </dl>
 </div>
 ```
 
-**Select 30 Hz to start the pump.** The command word jumps to `3000`. The drive’s output frequency rises first, then the shaft catches up. At 30 Hz this model settles at 900 RPM. All four panels share the same pump simulation, which runs in your browser without a connection to physical equipment.
+**Select 45 Hz to start the pump.** The command word jumps to `4500`. The drive’s output frequency rises first, then the shaft catches up. Look for the same run state, actual shaft speed and retained speed setpoint at the [PLC](#process-control-between-controllers) and [operator panel](#hmi-interoperability-at-the-operator-panel). All three views share one pump simulation in your browser.
 
 [NEMA 17 stepper motor photo by oomlout](https://commons.wikimedia.org/wiki/File:Nema_17_Stepper_Motor.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), resized.
 ::::
@@ -52,15 +57,20 @@ What if the PLC publishes the speed command every 10 ms over **MQTT**? The PLC s
 
 Now move up one connection. The production line asks the pump for 3.2 bar. The line PLC can leave that target alone while the pump PLC makes dozens of small speed adjustments. The line waits for a signal called *pressure ready*. The pump PLC sets it when the measured pressure reaches the agreed operating range.
 
-**Request 3.2 bar** from the line PLC below. In this simulation the pump delivers 3.2 bar at 1,800 RPM. Watch which changes first, the pressure target or the ready signal.
+Select **Request 3.2 bar** to send a target from the line PLC. The simulated pump PLC uses one calibrated speed for that request, 1,800 RPM. It reads M-101’s shaft speed and checks P-101’s discharge pressure to decide when to signal *Ready*. If the operator lowers the speed, the line still requests 3.2 bar and the PLC goes back to *Waiting*.
 
 ```{raw} html
 <section class="pump-panel pump-process" aria-labelledby="pressure-request-title" hidden>
-  <div class="pump-header"><strong id="pressure-request-title">Line PLC · pressure request</strong></div>
+  <div class="pump-header"><strong id="pressure-request-title">Pump PLC · P-101 / M-101</strong></div>
   <div class="pump-body">
+    <dl class="pump-readbacks">
+      <div><dt>Run state</dt><dd data-run-status>Stopped</dd></div>
+      <div><dt>Actual shaft speed</dt><dd data-actual-rpm>0 RPM</dd></div>
+      <div><dt>Retained speed setpoint</dt><dd data-speed-setting>900 RPM</dd></div>
+    </dl>
     <dl class="pump-tags">
-      <div><dt>Pressure target</dt><dd data-pressure-target>—</dd></div>
-      <div><dt>Measured pressure</dt><dd data-pressure>0.0 bar</dd></div>
+      <div><dt>Pressure requested by line PLC</dt><dd data-pressure-target>—</dd></div>
+      <div><dt>Modeled discharge pressure</dt><dd data-pressure>0.00 bar</dd></div>
       <div><dt>Pressure ready</dt><dd data-pressure-ready aria-live="polite">No request</dd></div>
     </dl>
     <button type="button" data-request-pressure>Request 3.2 bar</button>
@@ -86,14 +96,14 @@ An **OPC UA** Client/Server write is a reasonable choice for an occasional setpo
 
 ## HMI interoperability at the operator panel
 
-Back at the operator’s human-machine interface ({gloss}`HMI`), we can finally label that box. Give the operator a *Pressure target* field to edit and a *Measured pressure* field to read. Entering 3.2 bar should leave the second field free to show 2.8 bar for as long as that’s what the transmitter measures.
+The operator’s human-machine interface ({gloss}`HMI`) shows where the pressure reading comes from. Follow the water on the piping and instrumentation diagram (P&ID). It enters pump P-101 from the left and exits through the discharge pipe. The circle marked *PT* and labeled *PT-101* is the pressure transmitter connected to that pipe. Motor M-101 drives the pump shaft.
 
-Select **900 RPM**. A running pump responds as soon as you change the target. If it’s stopped, press **Start**. Watch the shaft speed settle on the trend. If the line still needs 3.2 bar, check its [pressure-ready signal](#process-control-between-controllers) at this lower speed. **Stop** ramps the pump down, and **Start** uses the target still on the panel.
+Select **900 RPM**. If the motor is stopped, press **Start**. In this model, discharge pressure rises with the square of actual shaft speed. When the shaft settles at 900 RPM, PT-101 reads 0.80 bar. The [drive](#cyclic-i-o-between-a-controller-and-a-drive) shows the same speed setpoint. If you requested 3.2 bar at the [PLC](#process-control-between-controllers), check what happens to *Pressure ready* at this speed. Press **Stop**. When the modeled water flow stops, press **Start** and see which speed the pump returns to.
 
 ```{raw} html
-<section class="pump-panel pump-hmi" aria-labelledby="pump-hmi-title" hidden>
+<section class="pump-panel pump-hmi" aria-labelledby="pump-hmi-title" data-flowing="false" hidden>
   <div class="pump-header">
-    <strong id="pump-hmi-title">Pump operator panel</strong>
+    <strong id="pump-hmi-title">Cooling-water pump · P-101</strong>
     <span class="pump-status" data-run-status aria-live="polite">Stopped</span>
   </div>
   <div class="pump-body">
@@ -107,18 +117,58 @@ Select **900 RPM**. A running pump responds as soon as you change the target. If
         </select>
       </label>
       <button type="button" class="pump-start" data-start>Start</button>
-      <button type="button" class="pump-stop" data-stop>Stop</button>
+      <button type="button" class="pump-stop" data-stop disabled>Stop</button>
     </div>
+
+    <figure class="pump-schematic">
+      <figcaption>Piping and instrumentation diagram</figcaption>
+      <svg viewBox="0 0 360 174" role="img" aria-labelledby="pump-pid-title pump-pid-desc">
+        <title id="pump-pid-title">Motor M-101, pump P-101 and pressure transmitter PT-101</title>
+        <desc id="pump-pid-desc">The motor shaft drives the pump. Water enters from the left and leaves through the discharge pipe on the right. PT-101 measures pressure at the tap in the discharge pipe.</desc>
+        <g class="pump-piping">
+          <path d="M10 117H106 M147 102V85H346"/>
+          <path class="pump-tap" d="M222 85V70"/>
+        </g>
+        <circle class="pump-junction" cx="222" cy="85" r="3.5"/>
+        <path class="pump-flow-arrow" d="m62 111 11 6-11 6z M334 78l13 7-13 7z"/>
+
+        <g class="pump-equipment">
+          <path class="pump-shaft" d="M126 69V94 M132 69V94"/>
+          <circle cx="129" cy="50" r="19"/>
+          <circle cx="129" cy="117" r="23"/>
+          <path class="pump-impeller" d="M129 117q-8-1-10-10 M129 117q5-7 14-6 M129 117q4 8-3 15"/>
+          <circle cx="222" cy="53" r="17"/>
+        </g>
+        <g class="pump-symbol-text" text-anchor="middle">
+          <text x="129" y="56">M</text>
+          <text x="222" y="59">PT</text>
+        </g>
+        <g class="pump-pid-label">
+          <text x="101" y="46" text-anchor="end">M-101</text>
+          <text x="101" y="70" text-anchor="end">Motor</text>
+          <text x="129" y="163" text-anchor="middle">Pump P-101</text>
+          <text x="220" y="23" text-anchor="middle">PT-101</text>
+          <text x="255" y="27">Pressure</text>
+          <text x="255" y="51">transmitter</text>
+          <text x="10" y="143">Inlet</text>
+          <text x="346" y="112" text-anchor="end">Discharge</text>
+        </g>
+        <text class="pump-pid-reading" x="255" y="76" data-pressure>0.00 bar</text>
+      </svg>
+      <dl class="pump-readbacks">
+        <div><dt>Retained speed setpoint</dt><dd data-speed-setting>900 RPM</dd></div>
+        <div><dt>Water flow</dt><dd data-flow-status>No flow</dd></div>
+        <div><dt>Discharge pressure</dt><dd data-pressure>0.00 bar</dd></div>
+      </dl>
+    </figure>
+
     <figure class="pump-trend">
-      <figcaption>
-        <strong>Measured shaft speed</strong>
-        <span><span data-actual-rpm>0</span> RPM</span>
-      </figcaption>
+      <figcaption><strong>Actual shaft speed</strong><span data-actual-rpm>0 RPM</span></figcaption>
       <div class="pump-plot">
         <div class="pump-scale" aria-hidden="true"><span>1,800</span><span>900</span><span>0</span></div>
         <svg viewBox="0 0 400 90" preserveAspectRatio="none" role="img" aria-label="Measured shaft speed over the last 30 seconds, from 0 to 1,800 RPM">
-          <path class="pump-grid" d="M0 2H400 M0 45H400 M0 88H400"></path>
-          <polyline class="pump-line" fill="none" points=""></polyline>
+          <path class="pump-grid" d="M0 5H400 M0 45H400 M0 85H400"/>
+          <polyline class="pump-line" points=""/>
         </svg>
       </div>
       <div class="pump-axis" aria-hidden="true"><span>−30 s</span><span>Now</span></div>
@@ -144,22 +194,6 @@ An **MQTT** panel can subscribe to a topic such as `pump/1/discharge-pressure`. 
 ## SCADA integration across machines
 
 The next morning, an engineer opens the pressure trend in the plant’s supervisory control and data acquisition ({gloss}`SCADA`) system. The shift log mentions a pressure drop, but the trace sits at 3.2 bar all night. Did the pump really hold pressure that well? A graph can look just as steady when the system keeps plotting the last reading it had.
-
-The collector samples the pump’s discharge pressure once a second. Select **Disconnect telemetry** and note the source timestamp. Change the pump speed at the [operator panel](#hmi-interoperability-at-the-operator-panel), then come back to the collector. It holds its last pressure reading even as the pump changes speed. Reconnect telemetry to see the current pressure and sample time.
-
-```{raw} html
-<section class="pump-panel pump-scada" aria-labelledby="pump-scada-title" hidden>
-  <div class="pump-header"><strong id="pump-scada-title">SCADA · discharge pressure</strong></div>
-  <div class="pump-body">
-    <dl class="pump-tags">
-      <div><dt>Last pressure sample</dt><dd data-sample-pressure>0.0 bar</dd></div>
-      <div><dt>Source timestamp</dt><dd data-sample-time>—</dd></div>
-      <div><dt>Sample quality</dt><dd data-quality aria-live="polite">GOOD</dd></div>
-    </dl>
-    <button type="button" data-link>Disconnect telemetry</button>
-  </div>
-</section>
-```
 
 ```{figure} protocol-figures/eclipse-scada-trend.png
 :width: 350px
