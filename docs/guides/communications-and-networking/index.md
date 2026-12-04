@@ -34,10 +34,10 @@ How CAN nodes share one pair of wires, and how to decode their frames into chann
 :link: /guides/communications-and-networking/bus-protocols
 :link-type: doc
 :img-top: /_static/thumbnails/bus-protocols.svg
-:img-alt: Two drives receiving targets at different times and applying them together
+:img-alt: Two cameras taking one picture per second, with camera B half a second behind camera A
 :class-card: category-card
 
-Follow a loader message, a meter reading and two drive targets from the wire to the device.
+How devices take turns on a shared bus, exchange readings each cycle, and synchronize when they sample.
 :::
 
 :::{grid-item-card} Network performance

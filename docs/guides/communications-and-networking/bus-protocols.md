@@ -1,127 +1,88 @@
 # Bus protocols
 
 {.lead}
-On a fabric cutter described by Robotic Systems Integration (RSI), two servomotors move opposite ends of a crossbeam. Its EtherCAT controller runs a motion cycle every millisecond. What makes the drives apply their next commands together if one drive gets its command first?[^cutter]
+Two digital thermometers share one data wire back to a computer. If the computer asks for the temperature and both thermometers answer at once, whose reading does it get?
 
-Take one cycle and give it some illustrative times. Drive A receives its command at 0.30 ms and B at 0.60 ms. If each drive applies its command on receipt, A starts using its command 0.30 ms earlier. Now give each drive a synchronized clock and have it hold the command until 0.80 ms. A waits half a millisecond, B waits a fifth, and the two commands take effect together.[^etg]
+That shared communication path is a *bus*. Running one data wire per thermometer would give each reading its own way back to the computer. Sharing a data wire saves a connection. If the thermometers reply together, the computer sees a single sequence of high and low voltages. It can’t separate that sequence into two readings. It needs a way to select one thermometer.[^thermometers]
 
-![Drive A receives a command at 0.30 ms and B at 0.60 ms. With a shared target time, each buffers its command and applies it at 0.80 ms.](../../_static/thumbnails/bus-protocols.svg)
+The DS18B20 thermometer solves this with a serial number. Suppose you put one sensor inside a fridge and another in the kitchen. The computer sends the fridge sensor’s serial number, then asks for its reading. Both sensors share the data wire and a ground connection, so both hear the selection. Only the fridge sensor answers the read request. To find out how warm the kitchen is, the computer selects the other sensor and asks again.[^thermometers]
 
-The *cycle time* is the interval between successive runs of a job. The *skew* here is the time between the two drive updates. On a shared cable, one message may have to wait for another to finish. Once the message arrives, the device still needs a rule for when to use it. On a machine run by a [programmable logic controller (PLC)](../control-and-automation/what-is-a-plc.md), the controller’s program has its own cycle to fit into that sequence.[^can-cc][^dp-sync]
+Those rules make up a *protocol*. They tell the devices what a request looks like, who may answer and how to interpret the reply. A wire can carry the signals for a conversation. It takes an agreement like this to get two temperatures out of it.[^thermometers]
 
-## How a loader shares two wires
+## Who gets to talk?
 
-On Norcar’s a7750 compact loader, the operator needs to know when the engine’s particulate filter needs regeneration and decide when to allow it. The Kubota engine already spoke SAE J1939 over CAN (Controller Area Network). The engineers connected the engine controller, vehicle controller and cab display to the same bus. The harness could carry filter status, engine readings and machine-specific display messages on the same two signal wires.[^loader]
+### Modbus calls on one instrument
 
-Those wires are CAN_H and CAN_L. A high-speed CAN receiver reads the voltage difference between them. Twisting the wires together helps them pick up similar interference, so much of that interference cancels in the difference. The drawing separates them so you can see the connections. Each 120 Ω resistor bridges the pair at a physical end of the trunk. The resistors match the cable impedance and limit reflections. The branches to the devices, called *stubs*, stay short. A reflection from a long stub can arrive just as a receiver is deciding which bit it saw.[^can-wire]
+A building’s ventilation system might need both temperature and humidity from the same instrument. Now the computer has two things to specify. Which instrument should answer? Which reading does it want?[^vaisala]
 
-![CAN_H and CAN_L form a trunk with two short device branches. One 120 ohm resistor bridges the pair at each end.](bus-protocols-figures/can-wiring.svg)
+In Modbus, a *register* is a numbered slot that holds 16 bits of data. One measurement can occupy several slots. Consider a Vaisala HMD65 duct sensor configured as device 7. In plain English, one request would be “Device 7, read two registers starting at address 2.” The sensor’s manual tells you to interpret those two registers together as a temperature in °C. Start at address 0 instead and the same size reply gives you relative humidity. Another manufacturer can put temperature somewhere else, so the register map belongs beside the wiring diagram when you connect a new instrument.[^vaisala][^modbus]
 
-What happens if two controllers start talking at once? Imagine they are sending standard 11-bit CAN data frames with message identifiers `0x120` and `0x128`. Both send the identifier most significant bit first and listen as they send. At the first bit where they differ, the sender of `0x120` sends a *dominant* zero. The sender of `0x128` sends a *recessive* one, reads back a zero, and yields. The winner finishes its frame uninterrupted. Every node on the cable can hear it and filter on the identifier.[^can-cc]
+The HMD65 uses **Modbus RTU over RS-485**. On this sensor, RS-485 lets several instruments share a pair of data wires. Modbus RTU tells them how to recognize a complete message in the stream of bits on that pair. One computer initiates a request, waits for the reply or a timeout, then moves on. Repeating those requests is called *polling*. It works well for a room temperature display. A brief excursion between polls, though, can disappear before the computer ever reads it.[^vaisala][^serial]
 
-Because every node hears the frame, the controller and display can receive the same engine reading in one transmission. The arbitration rule tells you where latency comes from. Even the highest-priority message must wait for a frame already in progress. A low-priority message can lose several more times after that. To work out whether a message will meet its deadline, you need to know what else can be waiting, how often those messages appear and how long each takes to send.[^can-cc][^loader]
+On equipment with **Modbus TCP**, the same register operations travel over a TCP connection, often on Ethernet. The register map is still necessary. The rule about taking turns on a shared serial line belongs to the RTU example. You can keep the question “which register?” even when you change how the question gets there.[^modbus]
 
-The CAN identifier settles priority. A higher-layer protocol tells the display what a payload means. J1939 supplies vehicle message definitions. CANopen has different rules. For example, a CANopen drive can send process data on an event or in response to a SYNC message. A client can read a configuration parameter separately via a service data object. A spare CAN connector on a machine tells you where you can listen. You still need the right message definitions to make sense of the trace.[^loader][^canopen]
+### On CAN, a device can speak up
 
-Classical CAN carries up to eight payload bytes per frame. CAN FD raises that limit to 64 and can switch to a faster bit rate for the data phase. Arbitration still runs at the nominal rate. The most distant nodes must be able to hear the winning bit before they finish sampling it, which limits the combination of bit rate and trunk length.[^can-wire] If you want to use FD frames on an existing harness, the faster data phase has to work with the cable and transceivers, and every active node must tolerate the new frame format. A classical controller that sees a format error can interrupt the FD frame with an error flag.[^can-fd][^fd-migration]
+A car’s transmission computer needs to know how fast the engine is turning. Mitsubishi’s service manual lists the engine computer as a sender of engine speed and the transmission computer as a receiver. Its wiring diagram puts both computers on a shared drivetrain CAN segment. On CAN (Controller Area Network), the engine computer can publish a message when the bus is free. Any device on that segment can listen. The engine computer labels the message with an *identifier*. The transmission computer recognizes that identifier as the one carrying engine speed. The same sender can use a different identifier for a different reading. The vehicle’s message definitions specify how to [decode the data](../can-bus.md) into revolutions per minute.[^mitsubishi][^can]
 
-## How a meter gets its turn
+Suppose both computers start sending messages with different identifiers at the same instant. Each sends the bits of its identifier and listens to the bus as it goes. Where the bits match, both keep going. At the first place one sends a 0 and the other a 1, the electrical signal for 0 wins. The sender of the 1 reads back a 0, stops transmitting and lets the other finish. This is *arbitration*. The winning message gets through intact. The other sender can try again when the bus is free. The identifier determines which message has priority, so nobody has to poll the computers to find out who should go next. It also means low-priority traffic can wait on a busy bus.[^can]
 
-Suppose you need phase current from a Schneider Electric iEM3150 already wired into a cabinet. EpiSensor documents how its gateway reads that meter over RS-485. Schneider’s manual gives you two numbers that are easy to confuse. The first register is **3000** in the manual, and its address in the Modbus request is **2999** (`0x0BB7`). Request two registers starting there. The reply contains the two halves of one 32-bit floating-point current in amperes.[^meter][^episensor][^modbus-app]
+![Two devices tap the same two CAN signal wires. A 120-ohm resistor bridges the wires at each end of the main cable.](bus-protocols-figures/can-wiring.svg)
 
-On a two-wire, half-duplex RS-485 trunk, one device transmits at a time. **Modbus RTU** assigns the turns. The client sends the station address, the function (03, read holding registers), the starting address, the count and a checksum. Only the addressed meter replies. The client can poll its devices in a loop, with an occasional parameter read inserted when needed. A silent meter costs the rest of the loop time while the client waits for a reply or a timeout.[^modbus-serial][^modbus-app]
+On high-speed CAN, the electronics at each device read the voltage *difference* between two signal wires twisted together. Electrical noise that shifts both voltages alike has little effect on that difference. In the wiring shown above, one main cable has short branches to the devices. A 120-ohm resistor across the pair at each end keeps signals from reflecting back along the cable. A long branch adds another place for a signal to reflect. That matters when two senders need to see the same bit before they send the next one.[^can-wire]
 
-How much time does the current reading take? At 9,600 bit/s with eight data bits, even parity and one stop bit, each byte takes 11 bit times including the start bit. The request is eight bytes and the reply is nine. At this rate, RTU requires at least 3.5 character times of silence between frames.[^modbus-serial][^modbus-app]
+## How does a controller exchange a whole round of inputs and outputs?
 
-| From the start of this request to the start of the next | Character times |
-| --- | ---: |
-| Send the request | 8.0 |
-| Silence before the reply | 3.5 |
-| Receive the reply | 9.0 |
-| Silence before the next request | 3.5 |
-| **Minimum total** | **24.0** |
+Think of two stations, A and B, each with a pushbutton and a lamp. The computer running the machine is its *controller*, often a [programmable logic controller (PLC)](../control-and-automation/what-is-a-plc.md). A button state is an *input* the controller reads. A lamp setting is an *output* it writes. Each round, it needs to send two lamp settings and collect two button states. Repeating that exchange is called *cyclic I/O*. The interesting difference between PROFIBUS DP and EtherCAT is what has to travel along the cable to finish one round.[^panel][^dp][^ethercat]
 
-That is 264 bit times, or **27.5 ms** between request starts. Two such meters polled in turn would take at least 55 ms for one pass. Extra turnaround time, retries and timeouts extend it. That calculation bounds how often the client can *read* the registers. You need the meter’s sampling or update specification to know how fresh those readings are.[^modbus-serial][^modbus-app]
+**PROFIBUS DP** gives each configured station a turn. The controller sends station A its lamp setting. A replies with its button state. The controller then does the same with B and starts the round again. That’s how a Siemens PP7 pushbutton panel can give a machine program a set of keys to read and lights to control. The controller’s configuration specifies which bits belong to which keys and lights. Their positions stay the same from one round to the next, even as someone presses and releases a button. Adding another station adds another exchange. A one-off request for information about a device can be handled separately on equipment that supports it. That kind of request is called *acyclic*.[^dp][^panel]
 
-**Modbus TCP** carries the same function, address and register count over a TCP connection. Its header includes a transaction ID, so a capable server can handle multiple outstanding requests and the client can match each reply. If the TCP endpoint is a gateway to the original serial meters, a unit ID selects the meter behind it. Ethernet gets the request across the plant to the cabinet. The gateway still has to wait for a turn on the RS-485 pair.[^modbus-tcp]
+**EtherCAT** can do the same job with one message that passes through both stations. Use two EtherCAT I/O devices for the buttons and lamps. The controller prepares a *frame* (one Ethernet message) with room for both stations’ data and sends it down a chain of links. A reads the part containing its lamp setting and fills in the part reserved for its button. B does the same with its own parts. The last station sends the frame back along the same chain. It reaches the controller carrying both button states. If the program decides to turn on B’s lamp because A’s button is down, that new setting goes out in a later frame.[^ethercat]
 
-## How two drives meet one deadline
+One passing frame can carry many small updates. The trade is that each station needs hardware that can read and write its part while the frame passes. At the Font dels Colors fountain in Andorra, for example, distributed EtherCAT modules connect the control computer to equipment around the installation. Separate lighting links let the same computer coordinate the lights with the water jets.[^ethercat][^fountain]
 
-Return to the cutter. Each control cycle needs fresh positions from both sides and new commands for both drives. Reading a serial number or changing a parameter is a separate, *acyclic* job that can happen on demand. PROFIBUS DP, EtherCAT and PROFINET can all exchange cyclic inputs and outputs (I/O) alongside acyclic data. The timing question is where each one places the command before the drive needs it.[^dp][^etg][^profinet]
+To *sample* a button, a station records whether it is down at a particular instant. Hold the button down and the next sample will show it. Press and release it entirely between two samples and both can say “up.” Either bus can deliver those readings faithfully. Even when two stations’ readings arrive in the same frame, when did each station take its sample?[^dp][^sampling]
 
-### PROFIBUS DP visits each station
+## Do two cameras taking one picture a second catch the same moment?
 
-On a copper PROFIBUS DP segment, the drives share a terminated, shielded RS-485 line. The controller, called a class 1 master, sends drive A its outputs and receives A’s inputs in the reply. It does the same with B. If several active masters share the line, a token passes the right to transmit between them. The basic DP-V0 service repeats the configured station exchanges. DP-V1 adds acyclic parameter access, so an engineering tool can read a drive setting while cyclic I/O continues.[^dp]
+Point two cameras at a bouncing ball. Suppose camera A takes pictures at 0, 1 and 2 seconds, and camera B at 0.5, 1.5 and 2.5 seconds. Both deliver one picture per second. Pair their first pictures and the ball has had half a second to move.[^cameras]
 
-Consider the encoders. Both replies may reach the controller within one bus cycle, yet A could have captured its position earlier than B. **DP-V2 isochronous operation** gives compatible devices a fixed-period bus cycle as a common time reference. In Siemens’ implementation, input modules capture their values at a configured offset before a cycle boundary. Output modules apply their values at a configured offset after a boundary. The controller schedules its program around those points. Now the two replies can travel in sequence while carrying positions captured at the same phase. Achieving that timing requires support and configuration in the controller and the participating devices.[^dp][^dp-sync]
+![Camera A exposes at 0, 1 and 2 seconds. Camera B exposes half a second after each of those times.](../../_static/thumbnails/bus-protocols.svg)
 
-### EtherCAT passes one frame through both drives
+One way to line up the pictures is to give the cameras a shared sense of time **and** tell them when to start each exposure. For example, Basler’s Synchronous Free Run mode on supported cameras uses IEEE 1588 Precision Time Protocol (PTP) to align their clocks. The camera settings determine when acquisitions begin and how often they repeat. Even with aligned clocks, you can deliberately set one camera to start later.[^cameras][^ptp]
 
-On an EtherCAT line, the controller (the MainDevice) can place both commands in one Ethernet frame. As the frame passes, each drive’s EtherCAT hardware reads its assigned output bytes and inserts its available input bytes. The last port returns the frame to the controller over the full-duplex links. One traversal can serve many drives, and a cycle can use more than one frame. An acyclic mailbox transfer carries a job such as reading a drive parameter.[^etg]
+EtherCAT has its own mechanism called *Distributed Clocks*. The devices that support it keep their local clocks aligned to a reference clock on the network, accounting for the time a signal takes to reach each one. An input device can then use its local clock to sample at a configured instant. The frame that picks up the result can arrive afterward. PROFIBUS DP also has an optional synchronized mode, called *isochronous* operation in DP-V2. On equipment configured for it, several stations can capture inputs at the same point in the cycle even though the controller collects their replies one at a time.[^ethercat][^sampling][^isochronous]
 
-**Distributed Clocks** let each drive choose a local instant to apply the command. The controller measures propagation delays and aligns the participating clocks to a reference, typically the first clock-capable device on the path. It corrects drift as the machine runs. In the opening example, drive B has 0.20 ms between arrival and the local update. If its command arrives 0.10 ms later than expected, the drive can still apply it at 0.80 ms. If it arrives 0.25 ms later, the clock event has already passed. Synchronization buys tolerance to variation in delivery, up to that deadline.[^etg][^beckhoff-dc]
-
-You can see the same choice on an input. Beckhoff’s EP1518 counter module can capture a count when the EtherCAT frame comes through or on a local clock pulse. In clock-triggered mode, the pulse can capture the count before the frame arrives to collect it. That matters when you estimate speed by subtracting successive positions and dividing by the sample interval. The clock sets that interval even if the frames come a little earlier or later.[^counter][^etg]
-
-### PROFINET schedules the path through the switches
-
-On **PROFINET RT**, the controller sends cyclic outputs and the I/O devices send cyclic inputs in Ethernet frames that bypass TCP/IP. Those frames travel through switches, which can be built into the devices. Acyclic services can read records such as device parameters. This arrangement suits a valve island whose outputs need regular updates and can switch independently.[^profinet]
-
-For synchronized motion, **Isochronous Real Time (IRT)** reserves a portion of each cycle for scheduled frames. Participating devices and switches share a clock, and the schedule accounts for the configured path of each frame. Other traffic can use the remaining bandwidth. For the gantry, that means engineering the path so both commands arrive before the drives’ local update event. The devices and switches along that path have to support IRT.[^irt][^ptcp][^siemens-iso]
-
-On Heidelberg’s ICS 670/850 carton presses, that timing has a visible consequence. A camera captures the printed registration marks together as the material moves past. The camera connects over PROFINET IRT to the motion controller, which uses the measured offsets to calculate speed corrections that keep the print aligned. A snapshot taken at a known point in the machine cycle gives the controller a position error it can act on.[^printing]
-
-**Where does PTP fit?** IEEE 1588 Precision Time Protocol synchronizes clocks on a packet network. A shared clock answers “when is 0.80 ms?” The network still has to deliver the command, and the drive has to use that clock to trigger an update. EtherCAT uses Distributed Clocks. Isochronous PROFIBUS DP uses its bus cycle. Classic PROFINET IRT uses Precision Transparent Clock Protocol (PTCP) and schedules the frame transmissions. Beckhoff’s EL6688 terminal bridges two of those clock systems, with IEEE 1588 on its external Ethernet port and Distributed Clocks on its EtherCAT side.[^ieee][^dp-sync][^ptcp][^bridge]
-
-## How a pressure reading reaches the PLC
-
-A pressure transmitter on a tank has different constraints. Along a process line, a **PROFIBUS PA** segment can carry both data and power for several instruments on one twisted pair. Its Manchester-coded, bus-powered link runs at 31.25 kbit/s and supports a trunk with spurs. A DP/PA coupler or link joins it to the DP side. The controller can read pressure and quality status cyclically and request parameters on demand. Sharing the supply saves cable runs. It also means budgeting the total current and checking that every transmitter still sees enough voltage after losses in the cable.[^dp-pa]
-
-Put that measurement on a compact machine with an I/O block nearby. Wired **IO-Link** connects one sensor to one port on an IO-Link master, up to 20 m away. A three-conductor cable can carry supply, return and bidirectional data. The master initiates the exchanges. With an ifm PN-series pressure sensor, for example, it can receive pressure cyclically and set a switching threshold with a separate parameter write. A multiport master can then forward the pressure values from its ports to the PLC over PROFINET.[^iol][^pressure]
-
-On PA, adding a transmitter draws on a shared segment’s power and communication time. On IO-Link, adding one takes another port and cable. In both cases, the time the PLC reads the pressure is downstream of the measurement. To line up two short pressure spikes, find out when each sensor samples and how its reading travels through the master or coupler to the PLC.[^dp-pa][^iol]
-
-## Which part of the gantry moved late?
-
-If one end of the crossbeam lags, start with the event you can measure. A network trace timestamps a frame at the capture point. If the drives expose a test output tied to the event that applies a command, toggle one output on each drive and compare the edges on the same oscilloscope. Their separation gives the skew at the pins. Account for each output path’s delay when inferring when the drive used its command.[^etg][^dp-sync]
-
-Even two perfectly aligned edges leave a question open. Which command did each drive use? If B missed the 0.80 ms deadline, its clock could still fire on time with the previous command in its buffer. Where the drive exposes the active command or its cycle number, compare it with what the controller sent.[^etg]
-
-Finally, compare encoder readings taken at the same instant. RSI’s gantry controller can use a separate encoder on each side. Once you know which commands the drives used and when they applied them, the difference between those positions tells you how closely the two ends of the beam actually followed one another.[^gantry]
-
-## Further reading
-
-- [Communications](../communications.md) walks through the layers and decodes a motor controller’s message.
-- [CAN bus](../can-bus.md) turns frames into signals using a DBC file.
-- [Network performance](../network-performance.md) works through bus load, round trips and jitter.
+The fridge thermometers make that distinction visible with a single wire. The computer can broadcast one command for both DS18B20s to start measuring. Once they’ve finished, it reads the fridge result, then the kitchen result. The first reply through the wire tells you which thermometer the computer *read* first. It doesn’t tell you which one *started measuring* first.[^thermometers]
 
 ## References
 
-[^cutter]: Robotic Systems Integration, [“Automatic Cutting Machine”](https://www.roboticsys.com/case-studies/automatic-cutting-machine), the gantry configuration and its 1 kHz motion loop.
-[^etg]: EtherCAT Technology Group, [*EtherCAT — The Ethernet Fieldbus*](https://www.ethercat.org/download/documents/ETG_Brochure_EN.pdf), pp. 11–17 and 30. Frame traversal, topology, Distributed Clocks and mailbox services.
-[^loader]: Simon Byholm, TK Engineering, [“CAN-based control system for compact loaders”](https://www.can-cia.org/fileadmin/cia/documents/publications/cnlm/march_2026/cnlm_26-1_p30_can-based_control_system_for_compact_loaders_simon_byholm_tke.pdf), *CAN Newsletter* 1/2026, pp. 30–32.
-[^can-wire]: Steve Corrigan, Texas Instruments, [*Controller Area Network Physical Layer Requirements*](https://www.ti.com/lit/pdf/slla270), §§4.1–4.2, 4.5 and 4.8.
-[^can-cc]: CAN in Automation, [“CAN CC”](https://www.can-cia.org/can-knowledge/can-cc), especially “Network arbitration.”
-[^canopen]: CAN in Automation, [“Process data object (PDO)”](https://www.can-cia.org/can-knowledge/pdo-protocol) and [“Service data object (SDO)”](https://www.can-cia.org/can-knowledge/sdo-protocol).
-[^can-fd]: CAN in Automation, [“CAN FD”](https://www.can-cia.org/can-knowledge/can-fd-the-basic-idea), frame formats, bit rates and payload lengths.
-[^fd-migration]: Cindy Weissmueller, CAN in Automation, [“Migration to CANopen FD”](https://www.can-cia.org/fileadmin/cia/documents/publications/cnlm/june_2018/18-2_p26_migration_to_canopen_fd_or_no_advantage_without_disadvantage_cindy_weissmueller_cia.pdf), *CAN Newsletter* 2/2018, p. 26.
-[^meter]: Schneider Electric, [*iEM3100 / iEM3200 / iEM3300 series user manual*](https://www.se.com/us/en/download/document/DOCA0005EN/), Modbus register list, “Current, voltage, power, power factor and frequency.”
-[^episensor]: EpiSensor, [“Schneider Electric iEM3xxx via Modbus”](https://episensor.com/devices/schneider-electric-iem3xxx-modbus), iEM3150 model and gateway integration.
-[^modbus-app]: Modbus Organization, [*Modbus Application Protocol Specification* V1.1b3](https://modbus.org/file/secure/modbusprotocolspecification.pdf), §§4.4 and 6.3.
-[^modbus-serial]: Modbus Organization, [*Modbus over Serial Line Specification and Implementation Guide* V1.02](https://www.modbus.org/file/secure/modbusoverserial.pdf), §§2.1, 2.4, 2.5.1 and 3.4.
-[^modbus-tcp]: Modbus Organization, [*Modbus Messaging on TCP/IP Implementation Guide* V1.0b](https://www.modbus.org/file/secure/messagingimplementationguide.pdf), §§3.1.2–3.1.3 and 4.4.1.2.
-[^dp]: PROFIBUS & PROFINET International, [*PROFIBUS System Description*](https://www.profibus.com/fileadmin/media/downloadsection/PROFIBUS_Systembeschreibung_ENG_web.pdf#page=16), §§2.1 and 3.1–3.4. Copper DP, cyclic exchange, access and performance levels.
-[^dp-sync]: Siemens, [*Isochrone Mode*](https://support.industry.siemens.com/cs/attachments/14040505/TS_en.pdf), the PROFIBUS DP cycle and the Ti and To timing diagrams.
-[^beckhoff-dc]: Beckhoff, [“Distributed Clocks”](https://infosys.beckhoff.com/content/1033/tc3_io_intro/1446575627.html), reference-clock selection and device capabilities.
-[^counter]: Beckhoff, [“Distributed Clocks (DC)” for the EP1518-0002](https://infosys.beckhoff.com/content/1033/ep1518/3997042315.html), SM-synchronous and DC-synchronous counter capture.
-[^profinet]: PROFIBUS & PROFINET International, [“PROFINET Technology Description”](https://www.profinet.com/profinet-explained/technology-description), network topology, communication channels and cyclic inputs and outputs.
-[^irt]: PI North America, [“PROFINET IRT — Isochronous Real Time”](https://us.profinet.com/profinet-irt-isochronous-real-time/), synchronization, bandwidth reservation and scheduling.
-[^ptcp]: Texas Instruments, [*Certified PROFINET IRT V2.3 Device with 1-GHz ARM Application Processor*](https://www.ti.com/lit/pdf/tiduak0), pp. 2 and 5, the protected communication phase and PTCP.
-[^siemens-iso]: Siemens, [*S7-1500/ET 200 Isochronous Mode*](https://support.industry.siemens.com/cs/mdm/109755401?c=115973487499&dl=en), configuring isochronous operation with distributed I/O.
-[^ieee]: IEEE, [IEEE 1588-2019](https://standards.ieee.org/ieee/1588/6825/), scope of the Precision Time Protocol.
-[^bridge]: Beckhoff, [EL6688 IEEE 1588 communication terminal](https://www.beckhoff.com/en-en/products/i-o/ethercat-terminals/el-ed6xxx-communication/el6688.html), synchronizing an external PTP network and an EtherCAT system.
-[^dp-pa]: PROFIBUS & PROFINET International, [*PROFIBUS System Description*](https://www.profibus.com/fileadmin/media/downloadsection/PROFIBUS_Systembeschreibung_ENG_web.pdf#page=11), §§2.2, 2.5–2.6, 2.9 and 4.2. Bus-powered cabling, installation and PA device profiles.
-[^iol]: IO-Link Community, [*IO-Link System Description*](https://io-link.com/fileadmin/user_upload/Downloads/About_IO-Link/IO-Link_System_Description_eng_2018.pdf), §§2.1–2.3 and 3.2.
-[^pressure]: ifm, [“Programming the PN series pressure sensors”](https://www.ifm.com/us/en/us/learn-more/pressure/pn/programming), IO-Link configuration and switching setpoints.
-[^printing]: Siemens, [“Perfecting the art of inline converting”](https://assets.new.siemens.com/siemens/assets/api/uuid:9f23ff405a5e5f7981d06d986913aedf574e2873/spectrumprinting16-en-heidelberg-web-carton-converting.pdf), *Spectrum Printing* (2016), pp. 10–11.
-[^gantry]: Robotic Systems Integration, [“Gantry”](https://support.roboticsys.com/rmp/gantry.html), two-motor control and encoder feedback.
+[^thermometers]: Analog Devices, [DS18B20 digital thermometer data sheet](https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf), “1-Wire Bus System,” “Match ROM” and “Skip ROM.”
+
+[^vaisala]: Vaisala, [HMD65 measurement data registers](https://docs.vaisala.com/r/M212243EN-C/en-US/GUID-BD253180-F696-448F-906C-0528DA9AED31/GUID-3A122B29-E8C5-4EA7-9A15-BDDD2102A3D8?contentId=dV1a5lZnydjgMOubZcqPHg) and [RS-485 interface and device address settings](https://docs.vaisala.com/r/M212243EN-C/en-US/GUID-4A519D5D-2B89-4149-9039-C1B2A3CB1FD4).
+
+[^modbus]: Modbus Organization, [Modbus Application Protocol](https://modbus.org/file/secure/modbusprotocolspecification.pdf), §§4.1–4.4, and [Modbus Messaging on TCP/IP](https://modbus.org/file/secure/messagingimplementationguide.pdf), §3.
+
+[^serial]: Modbus Organization, [Modbus over Serial Line](https://modbus.org/file/secure/modbusoverserial.pdf), §§2.1–2.5 and 3.3.
+
+[^mitsubishi]: Mitsubishi Motors, [CAN system wiring diagram](https://mitsubishitechinfo.com/data/DG/img/14/CF100C1IAA00USA.png), “Drivetrain CAN communication 2 circuit,” and [CAN communication signal chart](https://mitsubishitechinfo.com/data/DG/2022/14/HTML/N5140300T0000300USA.htm), “Engine speed signal.”
+
+[^can]: CAN in Automation, [Classical CAN](https://www.can-cia.org/can-knowledge/can-cc), “Principles of data exchange” and “Real-time data transmission.”
+
+[^can-wire]: Texas Instruments, [Controller Area Network Physical Layer Requirements](https://www.ti.com/lit/pdf/slla270), §§4.2, 4.5 and 4.8. See also Mitsubishi’s [description of the CAN signal pair](https://mitsubishitechinfo.com/data/DG/2022/14/HTML/N5140304B0000800USA.htm).
+
+[^panel]: Siemens, [PP7 and PP17 pushbutton panel manual](https://cache.industry.siemens.com/dl/files/916/1142916/att_32208/v1/Pp717_e.pdf), §§2.2.2, 2.3.2 and 3.
+
+[^dp]: PROFIBUS & PROFINET International, [PROFIBUS System Description](https://www.profibus.com/fileadmin/media/downloadsection/PROFIBUS_Systembeschreibung_ENG_web.pdf), §§3.1–3.4.
+
+[^ethercat]: EtherCAT Technology Group, [EtherCAT technology overview](https://www.ethercat.org/en/technology.html), §§1.1–1.2 and 1.5.
+
+[^fountain]: Beckhoff, [Font dels Colors fountain control system](https://www.beckhoff.com/en-us/company/applications-and-references/water-light-and-audio-coordinated-with-outstanding-precision.html), “Precise synchronization a must.”
+
+[^sampling]: Beckhoff, [EL1202/EL1252 digital input sampling](https://infosys.beckhoff.com/content/1033/el1202_el1252/1627194379.html).
+
+[^cameras]: Basler, [Synchronous Free Run](https://docs.baslerweb.com/synchronous-free-run), “How It Works” and “Using Synchronous Free Run.”
+
+[^ptp]: IEEE, [IEEE 1588-2019](https://standards.ieee.org/ieee/1588/6825/).
+
+[^isochronous]: Siemens, [Isochronous Mode](https://cache.industry.siemens.com/dl/files/401/109755401/att_965576/v1/s71500_isochronous_mode_function_manual_en-US_en-US.pdf#page=19), §4.1, figure 4-1, and PI’s [PROFIBUS System Description](https://www.profibus.com/fileadmin/media/downloadsection/PROFIBUS_Systembeschreibung_ENG_web.pdf), §3.1.
