@@ -191,7 +191,14 @@ html:has(.guides-rows) .sy-container {
   }
 }
 
-/* A numbered series' cards (software-defined radio, Kalman filters): no arrow after the title. */
+/* On a light page, the picture's backing (seen while it loads) is light too. The pictures
+   themselves swap to their light files in thumbnails-light.css, which gen/guide_thumbnails.py writes. */
+html.light .yue .category-card .sd-card-img-top,
+html.light .yue .guides-cards img {
+  background: #eef2f9;
+}
+
+/* A numbered series' cards (software-defined radio, Kalman filters, instrument control): no arrow after the title. */
 .yue .series-card .sd-card-title::after {
   content: none;
 }

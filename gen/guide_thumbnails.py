@@ -5,14 +5,21 @@ at any size. Spectrograms are rendered at 1600 x 1000 pixels (twice a card's wid
 screen) and embedded in their SVG, with their axes and traces drawn over them as vectors. The data
 is made up and seeded, so rerunning the script reproduces the files. Only NumPy is needed.
 
+Two thumbnails are SVGs drawn by hand and kept as they are: bus-protocols and what-is-a-plc.
 Three thumbnails are photographs, not drawings, and are PNG files kept as they are: bench-bringup,
 leak-check and telemetry-ingestion. Each article has one thumbnail, used by the guides page and by
 its category page alike.
+
+Each thumbnail has a light-theme version, ``<name>-light.svg`` or ``<name>-light.png``. A drawing is
+made in the dark palette, then its colors are remapped for a light page (see ``light_color``), and
+its spectrograms use a light colormap. A photograph is lightened (see ``light_photo``). The script also
+writes ``docs/_static/thumbnails-light.css``, which shows the light file on a light page.
 """
 
 from __future__ import annotations
 
 import base64
+import colorsys
 import html
 import re
 import struct
@@ -23,6 +30,9 @@ from pathlib import Path
 import numpy as np
 
 OUT = Path(__file__).parent.parent / "docs" / "_static" / "thumbnails"
+LIGHT_CSS = OUT.parent / "thumbnails-light.css"
+HAND_DRAWN = ("bus-protocols", "what-is-a-plc")  # SVGs drawn by hand, not by this script; it only lightens them
+PHOTOS = ("bench-bringup", "leak-check", "telemetry-ingestion")
 W, H = 800, 500  # 16:10
 
 INK = "#f2f5fb"
@@ -47,24 +57,15 @@ JET = [
 ]
 
 
-# Dark-theme colors -> their light-theme counterparts. Every thumbnail is drawn once, on the dark panel,
-# and its light variant is the same drawing with these colors swapped, so a new drawing needs nothing extra.
-LIGHT = {
-    "#0e1626": "#f6f8fc",  # panel gradient, start
-    "#070b14": "#e6ebf5",  # panel gradient, end
-    "#1c2740": "#c9d2e3",  # frame edge
-    "#fff": "#16203a",  # grid lines
-    INK: "#16203a",
-    MUTE: "#5b6786",
-    EDGE: "#46526f",
-    CYAN: "#0a8fb0",
-    YELLOW: "#b58900",
-    AMBER: "#c47f00",
-    GREEN: "#1f9d2f",
-    MAGENTA: "#a43bd6",
-    RED: "#d12a1d",
-    BLUE: "#1479b8",
-}
+# The spectrogram colormap on a light page: the floor is near white instead of navy.
+LIGHT_JET = [
+    (0, (236, 241, 249)),
+    (0.3, (150, 185, 235)),
+    (0.5, (40, 130, 225)),
+    (0.66, (20, 190, 180)),
+    (0.8, (250, 190, 20)),
+    (1, (225, 40, 20)),
+]
 
 
 def _rng(name: str) -> np.random.Generator:
@@ -94,19 +95,49 @@ def indexed_png_uri(index: np.ndarray, palette: np.ndarray) -> str:
     return "data:image/png;base64," + base64.b64encode(png).decode()
 
 
-def jet_palette() -> np.ndarray:
-    """Return a 256-entry RGB palette that follows the classic jet colormap."""
-    pos = [p for p, _ in JET]
-    cols = np.array([c for _, c in JET], dtype=float)
+def jet_palette(light: bool = False) -> np.ndarray:
+    """Return a 256-entry RGB palette that follows the classic jet colormap, or its light version."""
+    stops = LIGHT_JET if light else JET
+    pos = [p for p, _ in stops]
+    cols = np.array([c for _, c in stops], dtype=float)
     v = np.linspace(0, 1, 256)
     return np.stack([np.interp(v, pos, cols[:, k]) for k in range(3)], axis=-1)
+
+
+def light_color(hex_color: str) -> str:
+    """Remap a color of the dark panels for a light panel.
+
+    A dark color (a panel, its edge) becomes a light one, and a light neutral (text, lines) becomes
+    dark. A bright color keeps its hue but gets darker, so it holds against white.
+    """
+    h = hex_color.lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    r, g, b = (int(h[i : i + 2], 16) / 255 for i in (0, 2, 4))
+    hue, lum, sat = colorsys.rgb_to_hls(r, g, b)
+    vivid = colorsys.rgb_to_hsv(r, g, b)[1]  # HLS saturation is high for near-white, so ask HSV
+    if lum < 0.3:
+        lum, sat = 1 - 0.9 * lum, sat * 0.6
+    elif vivid < 0.35:
+        lum = 1 - lum
+    else:
+        lum = min(0.42, max(0.3, lum - 0.22))
+    r, g, b = colorsys.hls_to_rgb(hue, lum, sat)
+    return f"#{round(r * 255):02x}{round(g * 255):02x}{round(b * 255):02x}"
+
+
+def lighten_svg(svg: str) -> str:
+    """Remap every color in an SVG's markup with ``light_color``."""
+    # embedded spectrograms are base64, which has no "#", so only colors match
+    return re.sub(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b", lambda m: light_color(m.group()), svg)
 
 
 class Svg:
     """A small SVG builder: a dark panel with a faint dashed grid, and helpers for drawing on it."""
 
-    def __init__(self, grid: bool = True, scale: float = 1.0) -> None:
+    def __init__(self, grid: bool = True, scale: float = 1.0, light: bool = False) -> None:
         self.scale = scale
+        self.light = light
         self.defs: list[str] = []
         self.body: list[str] = []
         self.back: list[str] = []
@@ -184,7 +215,7 @@ class Svg:
         """Embed a picture of palette indices (see jet_palette), drawn into a box of w x h."""
         self.add(
             f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="none" '
-            f'href="{indexed_png_uri(index, jet_palette())}"/>'
+            f'href="{indexed_png_uri(index, jet_palette(self.light))}"/>'
         )
 
     def vgrad(self, top: str, bottom: str) -> str:
@@ -196,8 +227,8 @@ class Svg:
         )
         return f"url(#{i})"
 
-    def render(self, light: bool = False) -> str:
-        """Return the SVG, on the dark panel, or with the light theme's colors if ``light``."""
+    def render(self) -> str:
+        """Draw or emit a render element."""
         sc = f' transform="scale({self.scale})"' if self.scale != 1 else ""
         svg = (
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><defs>'
@@ -208,8 +239,8 @@ class Svg:
             f'{"".join(self.defs)}</defs><rect width="{W}" height="{H}" fill="url(#bg)"/>'
             f"<g{sc}>{''.join(self.back)}{''.join(self.body)}</g></svg>\n"
         )
-        if light:
-            svg = re.sub(r"#[0-9a-fA-F]{3,6}\b", lambda m: LIGHT.get(m.group(0).lower(), m.group(0)), svg)
+        if self.light:
+            svg = lighten_svg(svg)
         return svg
 
 
@@ -572,6 +603,21 @@ def sigmf_stream(s: Svg) -> None:
     s.raster(_spectrogram(470, 1600, 0.14, bands, "sig"), 0, 258, W, 242)
 
 
+def rf_radio(s: Svg) -> None:
+    """A spectrogram of two radios' bands, with a burst across the middle."""
+    g = _rng("rfburst")
+    bands = [
+        (0.27, 0.016, 0.8, 0.9),
+        (0.27, 0.05, 0.3, 0.8),
+        (0.495, 0.012, 0.95, 0.25),
+        (0.495, 0.04, 0.25, 0.35),
+        (0.69, 0.012, 0.16, 0.5),
+    ]
+    idx = _spectrogram(1000, 1600, 0.28, bands, "rf").astype(float)
+    burst = np.exp(-(((np.arange(1000) - 540) / 22) ** 2))[:, None] * (0.4 + 0.2 * g.random(1600))[None, :] * 255 * 0.22
+    s.raster(np.clip(idx + burst, 0, 255).astype(np.uint8), 0, 0, W, H)
+
+
 def sdr_overview(s: Svg) -> None:
     """An antenna feeding a receiver chain, and the IQ constellation it hands to software."""
     g = _rng("sdr")
@@ -613,21 +659,6 @@ def sdr_overview(s: Svg) -> None:
     xs = np.linspace(40, W - 40, 300)
     s.poly(xs, 448 + 28 * np.sin(xs / 20), CYAN, 4)
     s.poly(xs, 448 + 28 * np.cos(xs / 20), AMBER, 4)
-
-
-def rf_radio(s: Svg) -> None:
-    """A spectrogram of two radios' bands, with a burst across the middle."""
-    g = _rng("rfburst")
-    bands = [
-        (0.27, 0.016, 0.8, 0.9),
-        (0.27, 0.05, 0.3, 0.8),
-        (0.495, 0.012, 0.95, 0.25),
-        (0.495, 0.04, 0.25, 0.35),
-        (0.69, 0.012, 0.16, 0.5),
-    ]
-    idx = _spectrogram(1000, 1600, 0.28, bands, "rf").astype(float)
-    burst = np.exp(-(((np.arange(1000) - 540) / 22) ** 2))[:, None] * (0.4 + 0.2 * g.random(1600))[None, :] * 255 * 0.22
-    s.raster(np.clip(idx + burst, 0, 255).astype(np.uint8), 0, 0, W, H)
 
 
 # -- Series: software-defined radio, Kalman filters ----------------------------------------
@@ -1113,6 +1144,17 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "flight-sdr": (flight_sdr, False, 1.0),
     "sigmf-stream": (sigmf_stream, False, 1.0),
     "rf-radio": (rf_radio, False, 1.0),
+    "sensors-and-instrumentation": (sensors_and_instrumentation, True, 1.25),
+    "test-design": (test_design, True, 1.25),
+    "safety": (safety, True, 1.25),
+    "control": (control, True, 1.25),
+    "statistical-analysis": (statistical_analysis, True, 1.25),
+    "test-data-file-formats": (test_data_file_formats, False, 1.0),
+    "data-lake-vs-test-data-platform": (data_lake_vs_test_data_platform, False, 1.0),
+    "replacing-a-historian": (replacing_a_historian, True, 1.0),
+    "derived-channels": (derived_channels, False, 1.0),
+    "self-serve-telemetry-access": (self_serve_telemetry_access, False, 1.0),
+    "live-monitoring-vs-post-test-review": (live_monitoring_vs_post_test_review, True, 1.0),
     "sdr-overview": (sdr_overview, True, 1.0),
     "iq-files-and-sigmf": (iq_files_and_sigmf, False, 1.0),
     "filtering-and-decimation": (filtering_and_decimation, False, 1.0),
@@ -1126,34 +1168,49 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "nonlinear-filters": (nonlinear_filters, False, 1.0),
     "particle-filters": (particle_filters, False, 1.0),
     "smoothing": (smoothing, False, 1.0),
-    "sensors-and-instrumentation": (sensors_and_instrumentation, True, 1.25),
-    "test-design": (test_design, True, 1.25),
-    "safety": (safety, True, 1.25),
-    "control": (control, True, 1.25),
-    "statistical-analysis": (statistical_analysis, True, 1.25),
-    "test-data-file-formats": (test_data_file_formats, False, 1.0),
-    "data-lake-vs-test-data-platform": (data_lake_vs_test_data_platform, False, 1.0),
-    "replacing-a-historian": (replacing_a_historian, True, 1.0),
-    "derived-channels": (derived_channels, False, 1.0),
-    "self-serve-telemetry-access": (self_serve_telemetry_access, False, 1.0),
-    "live-monitoring-vs-post-test-review": (live_monitoring_vs_post_test_review, True, 1.0),
 }
 
 
-def main() -> None:
-    """Draw every thumbnail in its dark and light variants, and the stylesheet that swaps them."""
-    OUT.mkdir(parents=True, exist_ok=True)
-    rules = []
-    for name, (draw, grid, scale) in THUMBNAILS.items():
-        svg = Svg(grid=grid, scale=scale)
-        draw(svg)
-        (OUT / f"{name}.svg").write_text(svg.render(), encoding="utf-8")
-        (OUT / f"{name}-light.svg").write_text(svg.render(light=True), encoding="utf-8")
-        rules.append(f'html:not(.dark) img[src$="/{name}.svg"] {{ content: url("thumbnails/{name}-light.svg"); }}')
-    header = (
-        "/* Generated by gen/guide_thumbnails.py. In the light theme, a card shows its thumbnail's light variant. */\n"
+def light_photo(name: str) -> None:
+    """Write ``<name>-light.png``: the photograph with its shadows lifted toward white."""
+    import matplotlib.image as mpimg  # only needed here; matplotlib is in the gen group
+
+    img = mpimg.imread(OUT / f"{name}.png")[..., :3].astype(float)
+    # a gamma below 1 brightens the shadows most, and a blend with white softens the contrast
+    lit = 0.78 * img**0.6 + 0.22
+    mpimg.imsave(OUT / f"{name}-light.png", np.clip(lit, 0, 1))
+
+
+def light_css() -> str:
+    """CSS that swaps each thumbnail for its light file when the theme is light."""
+    names = [(n, "svg") for n in (*THUMBNAILS, *HAND_DRAWN)] + [(n, "png") for n in PHOTOS]
+    head = (
+        "/* Generated by gen/guide_thumbnails.py; do not edit. On a light page (Shibuya sets html.light,\n"
+        "   also when the system setting is light), each thumbnail shows its -light file. Sphinx copies\n"
+        "   the pictures to _images/, so the rules match on the file name. */\n"
     )
-    (OUT.parent / "thumbnails-light.css").write_text(header + "\n".join(rules) + "\n", encoding="utf-8")
+    rules = [
+        f'html.light img[src$="/{n}.{ext}"] {{\n  content: url("thumbnails/{n}-light.{ext}");\n}}\n'
+        for n, ext in sorted(names)
+    ]
+    return head + "".join(rules)
+
+
+def main() -> None:
+    """Draw every thumbnail, in its dark and light versions."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, (draw, grid, scale) in THUMBNAILS.items():
+        for light in (False, True):
+            svg = Svg(grid=grid, scale=scale, light=light)
+            draw(svg)
+            suffix = "-light" if light else ""
+            (OUT / f"{name}{suffix}.svg").write_text(svg.render(), encoding="utf-8")
+    for name in HAND_DRAWN:
+        dark = (OUT / f"{name}.svg").read_text(encoding="utf-8")
+        (OUT / f"{name}-light.svg").write_text(lighten_svg(dark), encoding="utf-8")
+    for name in PHOTOS:
+        light_photo(name)
+    LIGHT_CSS.write_text(light_css(), encoding="utf-8")
 
 
 if __name__ == "__main__":

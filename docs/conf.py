@@ -10,6 +10,7 @@ from pathlib import Path
 from docutils import nodes
 from jupyter_cache.cache.db import create_db
 from nominal_sphinx_theme import intersphinx, theme_options
+from sphinx import addnodes
 
 HERE = Path(__file__).resolve().parent
 
@@ -39,7 +40,7 @@ myst_enable_extensions = ["attrs_block", "attrs_inline", "colon_fence", "deflist
 # _templates/base.html writes the search titles in _SEARCH, below.
 templates_path = ["_templates"]
 html_static_path = ["_static"]
-html_css_files = ["gloss.css", "cite.css", "notebooks.css", "categories.css", "thumbnails-light.css"]
+html_css_files = ["gloss.css", "cite.css", "notebooks.css", "categories.css", "breadcrumbs.css", "thumbnails-light.css"]
 html_js_files = [("gloss.js", {"defer": "defer"}), ("cite.js", {"defer": "defer"}), "image-zoom.js"]
 
 exclude_patterns = ["_build", "**/.ipynb_checkpoints", "**/rf_radio_data"]
@@ -312,6 +313,95 @@ def _page_assets(app, pagename, _templatename, context, doctree):
         app.add_js_file(None, body=_faq_json_ld(doctree.deepcopy(), context), type="application/ld+json")
 
 
+# -- Breadcrumbs and series navigation, from the toctrees -----------------------------------------
+# A page's trail is home > category > series > page, from the toctrees' parents. Which toctree is a
+# page's parent, when it's in several? The first one that lists it, in a depth-first walk from the
+# home page that reads each toctree top to bottom. So a page's primary trail is the one its first
+# listing gives. In the home page's captioned toctrees, a first entry that is an index page, such as
+# "Overview <guides/<category>/index>", is the category: the group's other pages sit under it.
+# A page's own toctree, such as a series' index.md listing its notebooks, makes it their parent.
+# A page whose parent is a series, not home or a category, gets previous and next links to its
+# siblings in the series.
+
+
+def _toctree_entries(env, docname):
+    """The captioned toctrees in a page, each as (caption, [docname, ...]), without external links."""
+    groups = []
+    for node in env.get_doctree(docname).findall(addnodes.toctree):
+        groups.append((node.get("caption"), [ref for _title, ref in node["entries"] if ref in env.found_docs]))
+    return groups
+
+
+def _build_tree(env):
+    """Map each page to its primary parent, and each parent to its children in toctree order."""
+    root = env.config.root_doc
+    parent, children = {}, {}
+
+    def adopt(owner, docname):
+        if docname != root and docname not in parent:
+            parent[docname] = owner
+            children.setdefault(owner, []).append(docname)
+            return True
+        return False
+
+    def walk(docname, seen):
+        seen.add(docname)
+        for caption, refs in _toctree_entries(env, docname) if docname in env.toctree_includes else []:
+            owner = docname
+            if docname == root and caption and refs and refs[0].rsplit("/", 1)[-1] == "index":
+                adopt(root, refs[0])
+                owner, refs = refs[0], refs[1:]
+            for ref in refs:
+                adopt(owner, ref)
+        # descend after the whole toctree is assigned, so a listing here beats one deeper down
+        for child in children.get(docname, []):
+            if child not in seen:
+                walk(child, seen)
+
+    walk(root, set())
+    return parent, children
+
+
+def _trail_and_series(app, pagename, _templatename, context, _doctree):
+    env = app.env
+    root = app.config.root_doc
+    if pagename == root or pagename not in env.titles:
+        return
+    tree = getattr(env, "_nominal_tree", None)
+    if tree is None or tree[0] != env.toctree_includes:
+        tree = env._nominal_tree = (dict(env.toctree_includes), *_build_tree(env))
+    _, parent, children = tree
+    ancestors = []
+    docname = parent.get(pagename)
+    while docname and docname != root:
+        ancestors.insert(0, docname)
+        docname = parent.get(docname)
+    pathto = context["pathto"]
+    title = lambda doc: escape(env.titles[doc].astext())  # noqa: E731
+    crumbs = [(escape(app.config.project), pathto(root)), *((title(d), pathto(d)) for d in ancestors)]
+    # Shibuya's own bar, shown on narrow screens, reads `parents`
+    context["parents"] = [{"link": pathto(doc), "title": env.titles[doc].astext()} for doc in ancestors]
+    items = "".join(f'<li><a href="{escape(link)}">{name}</a></li>' for name, link in crumbs)
+    current = f'<li aria-current="page">{title(pagename)}</li>'
+    trail = f'<nav class="nominal-trail" aria-label="Breadcrumb"><ol>{items}{current}</ol></nav>'
+    context["body"] = trail + context["body"]
+    series = parent.get(pagename)
+    if series and series != root and parent.get(series) not in (None, root):
+        siblings = children[series]
+        i = siblings.index(pagename)
+        links = []
+        if i > 0:
+            links.append(("prev", "Previous", siblings[i - 1]))
+        if i < len(siblings) - 1:
+            links.append(("next", "Next", siblings[i + 1]))
+        items = "".join(
+            f'<a class="nominal-series-{rel}" rel="{rel}" href="{escape(pathto(d))}"><span>{label}</span>{title(d)}</a>'
+            for rel, label, d in links
+        )
+        context["body"] += f'<nav class="nominal-series" aria-label="{title(series)}">{items}</nav>'
+
+
 def setup(app):
+    app.connect("html-page-context", _trail_and_series)
     app.connect("html-page-context", _page_assets)
     app.connect("html-page-context", _search_tags)
