@@ -33,7 +33,7 @@ from pathlib import Path
 import yaml
 from docutils import nodes
 from docutils.parsers.rst import Directive
-from page_graph_svg import render_view, slug
+from page_graph_svg import destinations, render_view, slug
 from sphinx import addnodes
 from sphinx.util import logging
 
@@ -236,6 +236,43 @@ def _graph(app):
     return app._page_graph
 
 
+def _add_to_toc(app, env):
+    """Put each map's destinations in its page's table of contents, which the theme shows beside the page.
+
+    The destinations aren't known until every page is read, so they're added to the table of contents then,
+    after the headings (for screen readers) that the writer puts in the page.
+    """
+    graph_docs = [d for d in _graph_docs(env) if d in env.tocs]
+    if not graph_docs:
+        return []
+    data = _graph(app)
+    names = _names(app, data)
+    views = _views(env, graph_docs)
+    for docname in graph_docs:
+        entry = env.tocs[docname].next_node(nodes.list_item)
+        for old in [n for n in entry.children if isinstance(n, nodes.bullet_list) and n.get("page_graph")]:
+            entry.remove(old)
+        items = nodes.bullet_list(page_graph=True)
+        for ident, title in destinations(data, views[docname], names):
+            ref = nodes.reference("", "", internal=True, refuri=docname, anchorname=f"#{ident}")
+            ref += nodes.Text(title)
+            paragraph = addnodes.compact_paragraph("", "")
+            paragraph += ref
+            items += nodes.list_item("", paragraph)
+        entry += items
+        env.toc_num_entries[docname] = 1 + len(items)  # the theme shows the table of contents when this is above 1
+    return []
+
+
+def _views(env, graph_docs):
+    """The view each graph page shows, read from its directive's argument in the source."""
+    out = {}
+    for docname in graph_docs:
+        text = (Path(env.srcdir) / env.doc2path(docname, base=False)).read_text(encoding="utf-8")
+        out[docname] = re.search(r"^```\{page-graph\} (.+)$", text, re.M).group(1).strip()
+    return out
+
+
 def _fill(app, doctree, docname):
     placeholders = list(doctree.findall(page_graph))
     if not placeholders:
@@ -265,7 +302,6 @@ def _write_json(app, exception):
 
 _PAGE = """---
 orphan: true
-layout: simple
 ---
 
 # {title}
@@ -314,6 +350,7 @@ def setup(app):
     app.add_directive("page-graph", PageGraphDirective)
     app.connect("builder-inited", _generate)
     app.connect("env-get-outdated", _outdated)
+    app.connect("env-updated", _add_to_toc)
     app.connect("doctree-resolved", _fill)
     app.connect("build-finished", _write_json)
     return {"parallel_read_safe": True, "parallel_write_safe": True}

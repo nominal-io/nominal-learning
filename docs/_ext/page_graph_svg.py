@@ -16,7 +16,7 @@ category to the hub, and the hub to the guides page. Guides that don't exist yet
 The layout is computed here, at build time, and is deterministic, with no force simulation: the tree is laid
 out in rows, each shape centred over its children, and shapes that still touch are pushed apart. The SVG has
 no colors or font of its own: _static/page-graph.css colors it with the theme's variables, so it follows the
-light and dark toggle, and the text takes the brand's monospace label font.
+light and dark toggle, and the text takes the brand's monospace label font in small tracked capitals.
 """
 
 import math
@@ -24,10 +24,10 @@ from html import escape
 
 from docutils import nodes as docutils_nodes
 
-SIZE, LINE_H = 16, 19  # type size and line height of a shape's title, in the SVG's units
-ROOT_SIZE = 22
-CHAR = 0.6  # width of a character of the monospace font, in ems
-DOC_W = 164  # widest line of a document, in units: 17 characters
+SIZE, LINE_H = 13, 17  # type size and line height of a shape's title, in the SVG's units
+ROOT_SIZE = 18
+CHAR = 0.66  # width of a character in ems: the monospace font's 0.6, and 0.06 of letter-spacing
+DOC_W = 148  # widest line of a document, in units: 17 characters
 GAP = 26  # least space between two ellipses on a row
 ROW = 112  # distance between rows of a tree
 ROOT_CAP, CAP = 3, 2  # most children of the root, and of any other ellipse
@@ -88,7 +88,7 @@ class Shape:
         self.ident, self.label, self.href, self.planned = ident, label, href, planned
         self.up = up  # the name of the map above, for a title ellipse that links up
         self.size, self.bold, self.ellipse = size, bold, ellipse
-        self.lines = wrap(label, size, width, bold, lines)
+        self.lines = wrap(label.upper(), size, width, bold, lines)  # small tracked capitals, as on nominal.io
         half_h = len(self.lines) * size * 1.2 / 2
         half_w = max(text_width(line, size, bold) for line in self.lines) / 2
         if ellipse:
@@ -182,7 +182,7 @@ def _render(ells, lines, label, extra=()):
     width, height = max(right - left, MIN_W), max(bottom - top, MIN_H)
     left -= (width - (right - left)) / 2
     top -= (height - (bottom - top)) / 2
-    out = [f'<rect class="pg-bg" x="{left:.1f}" y="{top:.1f}" width="{width:.1f}" height="{height:.1f}" rx="10"/>']
+    out = [f'<rect class="pg-bg" x="{left:.1f}" y="{top:.1f}" width="{width:.1f}" height="{height:.1f}" rx="4"/>']
     for a, b, kind in lines:
         cls = {"planned": "pg-line pg-dash", "cross": "pg-line pg-cross"}.get(kind, "pg-line")
         (x1, y1), (x2, y2) = a.edge(b.x, b.y), b.edge(a.x, a.y)
@@ -196,6 +196,11 @@ def _render(ells, lines, label, extra=()):
     )
 
 
+def shape_id(e):
+    """The id of a shape in the page, which the page's table of contents links to."""
+    return f"pg-{slug(e.ident)}"
+
+
 def _shape(e):
     cls = "pg-ell" + (" pg-root" if e.root else "") + (" pg-planned" if e.planned else "")
     if e.ellipse:
@@ -203,7 +208,7 @@ def _shape(e):
     else:
         shape = (
             f'<rect class="pg-shape" x="{e.x - e.rx:.1f}" y="{e.y - e.ry:.1f}" width="{e.rx * 2:.1f}" '
-            f'height="{e.ry * 2:.1f}" rx="4"/>'
+            f'height="{e.ry * 2:.1f}" rx="3"/>'
         )
     first = e.y - (len(e.lines) - 1) * LINE_H / 2 * (e.size / SIZE) + e.size * 0.33
     step = LINE_H * e.size / SIZE
@@ -213,10 +218,11 @@ def _shape(e):
     )
     title = f"<title>{escape(('Up to ' + e.up) if e.up else e.label)}{' (planned)' if e.planned else ''}</title>"
     body = f'<g class="{cls}">{title}{shape}{text}</g>'
+    ident = f' id="{shape_id(e)}"' if not e.root else ""
     if e.href:
         label = f"Up to {e.up}" if e.up else e.label
-        return f'<a href="{escape(e.href)}" aria-label="{escape(label)}">{body}</a>'
-    return f'<g role="group" aria-label="{escape(e.label)}, planned">{body}</g>'
+        return f'<a{ident} href="{escape(e.href)}" aria-label="{escape(label)}">{body}</a>'
+    return f'<g{ident} role="group" aria-label="{escape(e.label)}, planned">{body}</g>'
 
 
 class Maps:
@@ -242,7 +248,7 @@ class Maps:
             "root",
             "Learning",
             self.uri(self.names["home"]),
-            size=32,
+            size=24,
             bold=True,
             width=400,
             lines=2,
@@ -257,12 +263,13 @@ class Maps:
         for i, cat in enumerate(self.cats):
             angle = math.radians(-90 + 360 * i / count + (7 if i % 2 else -5))
             scale = 1.0 if i % 2 == 0 else 0.86
-            e = Shape(slug(cat), cat, self.uri(self.names["category"][cat]), size=18, width=200, lines=3, ellipse=True)
+            e = Shape(slug(cat), cat, self.uri(self.names["category"][cat]), size=14, width=200, lines=3, ellipse=True)
             e.x = root.x + radius_x * scale * math.cos(angle)
             e.y = root.y + radius_y * scale * math.sin(angle)
             ells.append(e)
             lines.append((root, e, "tree"))
         _separate(ells[1:], 12)
+        self.dests = ells[1:]
         return _render(ells, lines, "Categories of guides: pick one")
 
     # ---- a category ----
@@ -337,6 +344,7 @@ class Maps:
         _separate(all_ells)
         lines = [(everyone[parent[i]], everyone[i], "planned" if ells[i].planned else "tree") for i in order]
         lines += self._cross(everyone, parent, affinity, order)
+        self.dests = list(ells.values())
         return _render(all_ells, lines, f"Map of {cat}")
 
     def _cross(self, everyone, parent, affinity, order):
@@ -396,11 +404,11 @@ class Maps:
             lines.append((previous, e, "planned" if e.planned else "tree"))
             previous = e
         _separate(ells[1:])
+        self.dests = ells[1:]
         return _render(ells, lines, f"Parts of {name}, in order")
 
 
-def render_view(data, view, uri, names):
-    """The HTML of one view: "hub", "cat:<category>" or "series:<name>"."""
+def _build(data, view, uri, names):
     maps = Maps(data, uri, names)
     if view == "hub":
         svg = maps.hub()
@@ -408,4 +416,24 @@ def render_view(data, view, uri, names):
         svg = maps.category(view[4:])
     else:
         svg = maps.series(view[7:])
-    return f'<div class="page-graph">{svg}</div>'
+    return maps.dests, svg
+
+
+def destinations(data, view, names):
+    """The (id, title) of each shape a view leads to, in map order, for the page's table of contents."""
+    data = {**data, "nodes": [{"url": "", **n} for n in data["nodes"]]}
+    dests, _svg = _build(data, view, lambda _doc: "", names)
+    return [(shape_id(e), e.label + (" (planned)" if e.planned else "")) for e in dests]
+
+
+def render_view(data, view, uri, names):
+    """The HTML of one view: "hub", "cat:<category>" or "series:<name>".
+
+    Each destination also has a heading that only screen readers see, so the page has a heading per destination.
+    """
+    dests, svg = _build(data, view, uri, names)
+    headings = "".join(
+        f'<h2 class="pg-sr">{f"""<a href="{escape(e.href)}">{escape(e.label)}</a>""" if e.href else escape(e.label) + " (planned)"}</h2>'
+        for e in dests
+    )
+    return f'<div class="page-graph">{headings}{svg}</div>'

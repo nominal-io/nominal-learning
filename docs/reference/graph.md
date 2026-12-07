@@ -1,7 +1,3 @@
----
-layout: simple
----
-
 # Guide map
 
 {.lead}
