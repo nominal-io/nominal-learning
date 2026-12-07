@@ -75,6 +75,11 @@ Acknowledging an alarm says that someone saw it, not that the problem is fixed. 
 ISA-18.2's first edition draws every state an alarm can be in, and what moves it from one to the next:[^iconics-isa][^nasby]
 
 ```mermaid
+---
+# ELK draws the many crossing transitions more cleanly than dagre, the theme's default
+config:
+  layout: elk
+---
 stateDiagram-v2
     state "States A to F" as alarm {
         A: A. Normal
