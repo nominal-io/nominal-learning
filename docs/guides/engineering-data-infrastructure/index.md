@@ -80,6 +80,16 @@ Keeping hardware engineering data where a VI can write to it: a general-purpose 
 CSV, TDMS, HDF5, Parquet and MCAP compared: what each keeps, how it's written, and what you give up by choosing it.
 :::
 
+:::{grid-item-card} A scalable data lake for MCAP video
+:link: /guides/mcap-video-data-lake
+:link-type: doc
+:img-top: /_static/thumbnails/mcap-video-data-lake.svg
+:img-alt: A video frame with a play button, above a trace on the same time axis
+:class-card: category-card
+
+What MCAP is, how it replaced ROS bags, and one clip from MCAP file to labeled video in Nominal, with OpenCV.
+:::
+
 :::{grid-item-card} Data lake or test data platform
 :link: /guides/data-lake-vs-test-data-platform
 :link-type: doc

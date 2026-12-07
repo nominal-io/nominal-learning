@@ -174,6 +174,11 @@ _SEARCH = {
         "Which file format should a hardware team use for test and telemetry data? Compares CSV, TDMS, HDF5, "
         "Parquet and MCAP, and what you give up with each.",
     ),
+    "guides/mcap-video-data-lake": (
+        "MCAP Video Data Lake: Store, Sync and Label Robot Video",
+        "What is MCAP, and how did it replace ROS bags? Build an MCAP video file, upload it to Nominal, "
+        "process it with OpenCV and label it with events.",
+    ),
     "guides/data-lake-vs-test-data-platform": (
         "Data Lake vs Test Data Platform: Layer or Replace?",
         "Can a test data platform sit on top of a data lake instead of replacing it? What each layer owns, "
@@ -211,6 +216,11 @@ def _search_tags(app, pagename, _templatename, context, _doctree):
         )
 
 
+# Pages with a "Questions" section, which is also written into the page as FAQ markup. A page here has
+# a `description` in its front matter, or an entry in _SEARCH.
+_FAQ_PAGES = {"guides/test-and-measurement/scpi-cheat-sheet", "guides/mcap-video-data-lake"}
+
+
 def _faq_json_ld(doctree, context) -> str:
     """The page's "Questions" section as schema.org JSON-LD: each subsection is a question and its answer.
 
@@ -231,7 +241,7 @@ def _faq_json_ld(doctree, context) -> str:
             {
                 "@type": "TechArticle",
                 "headline": context["title"],
-                "description": context["meta"]["description"],
+                "description": (context.get("meta") or {}).get("description") or _SEARCH[context["pagename"]][1],
                 "author": {"@type": "Organization", "name": "Nominal", "url": "https://nominal.io"},
             },
             {"@type": "FAQPage", "mainEntity": questions},
@@ -245,7 +255,7 @@ def _page_assets(app, pagename, _templatename, context, doctree):
         css, js = _PAGE_ASSETS[pagename]
         app.add_css_file(css)
         app.add_js_file(js, type="module")
-    if pagename == "guides/test-and-measurement/scpi-cheat-sheet":
+    if pagename in _FAQ_PAGES:
         app.add_js_file(None, body=_faq_json_ld(doctree.deepcopy(), context), type="application/ld+json")
 
 

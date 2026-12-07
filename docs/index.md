@@ -154,6 +154,7 @@ guides/derived-channels
 guides/self-serve-telemetry-access
 guides/matlab-data-lake
 guides/labview-data-lake
+guides/mcap-video-data-lake
 ```
 
 ```{toctree}
