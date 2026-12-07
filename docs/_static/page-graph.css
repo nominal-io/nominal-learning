@@ -1,5 +1,5 @@
 /* The guide maps (docs/_ext/page_graph_svg.py): mind maps of ellipses joined by thin lines, in the theme's
-   colors and the page's font. The SVG has neither of its own, so it follows the light and dark toggle.
+   colors and the brand's label font. The SVG has neither of its own, so it follows the light and dark toggle.
    Every pairing of text and fill below is 4.5:1 or better in both themes. */
 .pg-svg {
   --pg-bg: var(--sy-c-surface);
@@ -20,26 +20,26 @@ html.dark .pg-svg {
   display: block;
   width: 100%;
   height: auto; /* the whole map fits the page's width */
-  font-family: inherit;
+  font-family: var(--nominal-f-label, ui-monospace, monospace); /* the brand's label font, which the theme loads */
 }
 .pg-svg .pg-bg { fill: var(--pg-bg); stroke: var(--sy-c-border); }
 .pg-svg .pg-line { stroke: var(--pg-line); stroke-width: 1.3; fill: none; }
 .pg-svg .pg-line.pg-dash { stroke-dasharray: 5 4; }
 .pg-svg .pg-line.pg-cross { stroke-opacity: 0.55; }
-.pg-svg .pg-ell ellipse { fill: var(--pg-fill); stroke: var(--pg-line); stroke-width: 1.3; }
-.pg-svg .pg-ell text { fill: var(--pg-ink); font-family: inherit; }
-.pg-svg .pg-root ellipse { fill: var(--pg-root); stroke: var(--pg-root); }
+.pg-svg .pg-ell .pg-shape { fill: var(--pg-fill); stroke: var(--pg-line); stroke-width: 1.3; }
+.pg-svg .pg-ell text { fill: var(--pg-ink); }
+.pg-svg .pg-root .pg-shape { fill: var(--pg-root); stroke: var(--pg-root); }
 .pg-svg .pg-root text { fill: var(--pg-root-ink); font-weight: 700; }
-.pg-svg .pg-planned ellipse { fill: var(--pg-bg); stroke-dasharray: 5 4; } /* the panel's color: no fill, but no line shows through */
+.pg-svg .pg-planned .pg-shape { fill: var(--pg-bg); stroke-dasharray: 5 4; } /* the panel's color: no fill, but no line shows through */
 .pg-svg .pg-planned text { fill: var(--sy-c-light); }
 
-/* a hovered or focused ellipse lights up, and its text is underlined */
+/* a hovered or focused shape (an ellipse leads to a map, a rectangle to a page) lights up, and its text is underlined */
 .page-graph a { cursor: pointer; text-decoration: none; }
-.page-graph a:hover .pg-ell ellipse,
-.page-graph a:focus-visible .pg-ell ellipse { fill: var(--pg-hover); }
-.page-graph a:hover .pg-root ellipse,
-.page-graph a:focus-visible .pg-root ellipse { fill: var(--pg-root-hover); }
+.page-graph a:hover .pg-ell .pg-shape,
+.page-graph a:focus-visible .pg-ell .pg-shape { fill: var(--pg-hover); }
+.page-graph a:hover .pg-root .pg-shape,
+.page-graph a:focus-visible .pg-root .pg-shape { fill: var(--pg-root-hover); }
 .page-graph a:hover .pg-ell text,
 .page-graph a:focus-visible .pg-ell text { text-decoration: underline; }
 .page-graph a:focus-visible { outline: none; }
-.page-graph a:focus-visible .pg-ell ellipse { stroke: var(--sy-c-bold); stroke-width: 3.5; }
+.page-graph a:focus-visible .pg-ell .pg-shape { stroke: var(--sy-c-bold); stroke-width: 3.5; }

@@ -1,20 +1,22 @@
 """Draws the guide maps of page_graph.py as SVG mind maps, in the manner of the HyperPhysics concept maps.
 
-Every concept is an ellipse with its title, and thin straight lines join an ellipse to its children. There
-are three kinds of view, each a page of its own:
+Every concept is a shape with its title, and thin straight lines join a shape to its children. A shape that
+leads to another map is an ellipse, and one that leads to a document (a guide or a glossary page) is a
+rectangle. There are three kinds of view, each a page of its own:
 
 - the hub: "Learning" in the middle, with one ellipse for each category around it;
-- a category's map: the category at the top, its guides as a tree below it;
+- a category's map: the category at the top, its guides as a tree of rectangles below it, and an ellipse for
+  each series;
 - a series' map: the series at the top, its parts in order along a winding path.
 
 The big ellipse at the top of a map links one level up, as in HyperPhysics: a series to its category, a
 category to the hub, and the hub to the guides page. Guides that don't exist yet (placeholders from
-`_data/graph-stubs.yml`) are dashed ellipses with muted text, and aren't linked.
+`_data/graph-stubs.yml`) are dashed rectangles with muted text, and aren't linked.
 
 The layout is computed here, at build time, and is deterministic, with no force simulation: the tree is laid
-out in rows, each ellipse centred over its children, and ellipses that still touch are pushed apart. The SVG
-has no colors or font of its own: _static/page-graph.css colors it with the theme's variables, so it follows
-the light and dark toggle, and the text takes the page's font.
+out in rows, each shape centred over its children, and shapes that still touch are pushed apart. The SVG has
+no colors or font of its own: _static/page-graph.css colors it with the theme's variables, so it follows the
+light and dark toggle, and the text takes the brand's monospace label font.
 """
 
 import math
@@ -22,30 +24,20 @@ from html import escape
 
 from docutils import nodes as docutils_nodes
 
-SIZE, LINE_H = 17, 20  # type size and line height of an ellipse's title, in the SVG's units
-ROOT_SIZE = 26
+SIZE, LINE_H = 16, 19  # type size and line height of a shape's title, in the SVG's units
+ROOT_SIZE = 22
+CHAR = 0.6  # width of a character of the monospace font, in ems
+DOC_W = 164  # widest line of a document, in units: 17 characters
 GAP = 26  # least space between two ellipses on a row
 ROW = 112  # distance between rows of a tree
 ROOT_CAP, CAP = 3, 2  # most children of the root, and of any other ellipse
 MARGIN = 30
 MIN_W, MIN_H = 900, 460
-_NARROW = set("iljtfI.,:;'|! ()[]/-")
-_WIDE = set("mwMW")
 
 
 def text_width(text, size, bold=False):
-    """A close upper estimate of a text's width in px, for fitting labels without measuring a font."""
-    total = 0.0
-    for ch in text:
-        if ch in _NARROW:
-            total += 0.32
-        elif ch in _WIDE:
-            total += 0.90
-        elif ch.isupper():
-            total += 0.70
-        else:
-            total += 0.59
-    return total * size * (1.07 if bold else 1.0) + 1
+    """A text's width in px in the monospace label font, whose characters are about 0.6 em wide. Bold is no wider."""
+    return len(text) * size * CHAR + 1
 
 
 def wrap(text, size, width, bold=False, lines=2):
@@ -74,28 +66,69 @@ def slug(name):
     return docutils_nodes.make_id(name)
 
 
-class Ellipse:
-    """One concept: its lines of text, size and place, and where it links (nothing, for a placeholder)."""
+class Shape:
+    """One concept: an ellipse if it leads to another map, a rectangle if it leads to a document.
 
-    def __init__(self, ident, label, href=None, planned=False, size=SIZE, bold=False, width=190, lines=3, up=None):
+    `rx` and `ry` are half the width and height of the shape's bounds.
+    """
+
+    def __init__(
+        self,
+        ident,
+        label,
+        href=None,
+        planned=False,
+        size=SIZE,
+        bold=False,
+        width=DOC_W,
+        lines=4,
+        up=None,
+        ellipse=False,
+    ):
         self.ident, self.label, self.href, self.planned = ident, label, href, planned
         self.up = up  # the name of the map above, for a title ellipse that links up
-        self.size, self.bold = size, bold
+        self.size, self.bold, self.ellipse = size, bold, ellipse
         self.lines = wrap(label, size, width, bold, lines)
-        half_h = len(self.lines) * size * 1.18 / 2
+        half_h = len(self.lines) * size * 1.2 / 2
         half_w = max(text_width(line, size, bold) for line in self.lines) / 2
-        self.ry = half_h + size * 0.85
-        self.rx = half_w / math.sqrt(1 - (half_h / self.ry) ** 2) + 10
+        if ellipse:
+            self.ry = half_h + size * 0.9
+            self.rx = half_w / math.sqrt(1 - (half_h / self.ry) ** 2) + 10
+        else:
+            self.ry = half_h + size * 0.6
+            self.rx = half_w + size * 0.9
         self.x = self.y = 0.0
         self.root = False
 
     def overlaps(self, other, gap):
-        dx = (self.x - other.x) / (self.rx + other.rx + gap)
-        dy = (self.y - other.y) / (self.ry + other.ry + gap)
-        return dx * dx + dy * dy < 1
+        if self.ellipse and other.ellipse:
+            dx = (self.x - other.x) / (self.rx + other.rx + gap)
+            dy = (self.y - other.y) / (self.ry + other.ry + gap)
+            return dx * dx + dy * dy < 1
+        return abs(self.x - other.x) < self.rx + other.rx + gap and abs(self.y - other.y) < self.ry + other.ry + gap
+
+    def clearance(self, other, gap):
+        """How far below `self` the centre of `other` must be for the two not to touch."""
+        if self.ellipse and other.ellipse:
+            dx = (other.x - self.x) / (self.rx + other.rx + gap)
+            return math.sqrt(max(0.0, 1 - dx * dx)) * (self.ry + other.ry + gap)
+        return self.ry + other.ry + gap
 
     def hits(self, x, y, margin=4):
-        return ((x - self.x) / (self.rx + margin)) ** 2 + ((y - self.y) / (self.ry + margin)) ** 2 < 1
+        if self.ellipse:
+            return ((x - self.x) / (self.rx + margin)) ** 2 + ((y - self.y) / (self.ry + margin)) ** 2 < 1
+        return abs(x - self.x) < self.rx + margin and abs(y - self.y) < self.ry + margin
+
+    def edge(self, x, y):
+        """Where the line from this shape's centre towards (x, y) crosses the shape's outline."""
+        dx, dy = x - self.x, y - self.y
+        if not dx and not dy:
+            return self.x, self.y
+        if self.ellipse:
+            t = 1 / math.sqrt((dx / self.rx) ** 2 + (dy / self.ry) ** 2)
+        else:
+            t = 1 / max(abs(dx) / self.rx, abs(dy) / self.ry)
+        return self.x + dx * t, self.y + dy * t
 
 
 def _tidy(root, children):
@@ -134,9 +167,7 @@ def _separate(ells, gap=8):
             for b in ells[i + 1 :]:
                 if a.overlaps(b, gap):
                     upper, lower = (a, b) if a.y <= b.y else (b, a)
-                    dx = (lower.x - upper.x) / (upper.rx + lower.rx + gap)
-                    need = math.sqrt(max(0.0, 1 - dx * dx)) * (upper.ry + lower.ry + gap)
-                    lower.y = upper.y + need + 1
+                    lower.y = upper.y + upper.clearance(lower, gap) + 1
                     moved = True
         if not moved:
             break
@@ -154,9 +185,10 @@ def _render(ells, lines, label, extra=()):
     out = [f'<rect class="pg-bg" x="{left:.1f}" y="{top:.1f}" width="{width:.1f}" height="{height:.1f}" rx="10"/>']
     for a, b, kind in lines:
         cls = {"planned": "pg-line pg-dash", "cross": "pg-line pg-cross"}.get(kind, "pg-line")
-        out.append(f'<line class="{cls}" x1="{a.x:.1f}" y1="{a.y:.1f}" x2="{b.x:.1f}" y2="{b.y:.1f}"/>')
+        (x1, y1), (x2, y2) = a.edge(b.x, b.y), b.edge(a.x, a.y)
+        out.append(f'<line class="{cls}" x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}"/>')
     for e in ells:
-        out.append(_ellipse(e))
+        out.append(_shape(e))
     out.extend(extra)
     return (
         f'<svg class="pg-svg" xmlns="http://www.w3.org/2000/svg" viewBox="{left:.1f} {top:.1f} {width:.1f} {height:.1f}" '
@@ -164,10 +196,16 @@ def _render(ells, lines, label, extra=()):
     )
 
 
-def _ellipse(e):
+def _shape(e):
     cls = "pg-ell" + (" pg-root" if e.root else "") + (" pg-planned" if e.planned else "")
-    shape = f'<ellipse cx="{e.x:.1f}" cy="{e.y:.1f}" rx="{e.rx:.1f}" ry="{e.ry:.1f}"/>'
-    first = e.y - (len(e.lines) - 1) * LINE_H / 2 * (e.size / SIZE) + e.size * 0.34
+    if e.ellipse:
+        shape = f'<ellipse class="pg-shape" cx="{e.x:.1f}" cy="{e.y:.1f}" rx="{e.rx:.1f}" ry="{e.ry:.1f}"/>'
+    else:
+        shape = (
+            f'<rect class="pg-shape" x="{e.x - e.rx:.1f}" y="{e.y - e.ry:.1f}" width="{e.rx * 2:.1f}" '
+            f'height="{e.ry * 2:.1f}" rx="4"/>'
+        )
+    first = e.y - (len(e.lines) - 1) * LINE_H / 2 * (e.size / SIZE) + e.size * 0.33
     step = LINE_H * e.size / SIZE
     text = "".join(
         f'<text x="{e.x:.1f}" y="{first + i * step:.1f}" font-size="{e.size}" text-anchor="middle">{escape(line)}</text>'
@@ -200,13 +238,15 @@ class Maps:
     # ---- the hub ----
 
     def hub(self):
-        root = Ellipse(
+        root = Shape(
             "root",
             "Learning",
             self.uri(self.names["home"]),
-            size=36,
+            size=32,
             bold=True,
             width=400,
+            lines=2,
+            ellipse=True,
             up=self.byid[self.names["home"]]["title"],
         )
         root.root = True
@@ -217,7 +257,7 @@ class Maps:
         for i, cat in enumerate(self.cats):
             angle = math.radians(-90 + 360 * i / count + (7 if i % 2 else -5))
             scale = 1.0 if i % 2 == 0 else 0.86
-            e = Ellipse(slug(cat), cat, self.uri(self.names["category"][cat]), size=21, width=205, lines=3)
+            e = Shape(slug(cat), cat, self.uri(self.names["category"][cat]), size=18, width=200, lines=3, ellipse=True)
             e.x = root.x + radius_x * scale * math.cos(angle)
             e.y = root.y + radius_y * scale * math.sin(angle)
             ells.append(e)
@@ -232,8 +272,16 @@ class Maps:
         return sorted(nodes, key=lambda n: n["order"])
 
     def category(self, cat):
-        root = Ellipse(
-            "root", cat, self.uri(self.names["hub"]), size=ROOT_SIZE, bold=True, width=300, lines=2, up="Learning"
+        root = Shape(
+            "root",
+            cat,
+            self.uri(self.names["hub"]),
+            size=ROOT_SIZE,
+            bold=True,
+            width=300,
+            lines=2,
+            up="Learning",
+            ellipse=True,
         )
         root.root = True
         members = self._members(cat)
@@ -248,16 +296,18 @@ class Maps:
                 sid = series_of[n["id"]]
                 if sid not in ells:
                     name = n["series"]
-                    ells[sid] = Ellipse(sid, name, self.uri(self.names["series"][name]), planned=True, width=168)
+                    ells[sid] = Shape(
+                        sid, name, self.uri(self.names["series"][name]), planned=True, width=190, lines=3, ellipse=True
+                    )
                     affinity[sid] = set()
                 for other in self.links.get(n["id"], ()):
                     if other not in series_of:
                         affinity[sid].add(other)
             elif n["kind"] == "stub":
-                ells[n["id"]] = Ellipse(n["id"], n["title"], planned=True)
+                ells[n["id"]] = Shape(n["id"], n["title"], planned=True)
                 affinity[n["id"]] = set(self.links.get(n["id"], ()))
             else:
-                ells[n["id"]] = Ellipse(n["id"], n["title"], n["url"])
+                ells[n["id"]] = Shape(n["id"], n["title"], n["url"])
                 affinity[n["id"]] = set(self.links.get(n["id"], ()))
         order = list(ells)
 
@@ -319,8 +369,16 @@ class Maps:
     def series(self, name):
         parts = sorted((n for n in self.data["nodes"] if n.get("series") == name), key=lambda n: n["order"])
         cat = parts[0]["category"]
-        root = Ellipse(
-            "root", name, self.uri(self.names["category"][cat]), size=ROOT_SIZE, bold=True, width=300, lines=2, up=cat
+        root = Shape(
+            "root",
+            name,
+            self.uri(self.names["category"][cat]),
+            size=ROOT_SIZE,
+            bold=True,
+            width=300,
+            lines=2,
+            up=cat,
+            ellipse=True,
         )
         root.root = True
         root.x, root.y = 450, root.ry + 20
@@ -328,7 +386,7 @@ class Maps:
         per_row, xs = 3, [170, 450, 730]
         previous = root
         for i, n in enumerate(parts):
-            e = Ellipse(n["id"], f"{i + 1}. {n['title']}", n.get("url"), planned=n["kind"] == "stub", width=190)
+            e = Shape(n["id"], f"{i + 1}. {n['title']}", n.get("url"), planned=n["kind"] == "stub", width=DOC_W + 24)
             row, col = divmod(i, per_row)
             if row % 2:
                 col = per_row - 1 - col
