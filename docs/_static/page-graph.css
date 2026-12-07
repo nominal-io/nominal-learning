@@ -1,0 +1,108 @@
+/* The guide graph (reference/graph.md, page-graph.js). Neutral colors come from the theme's variables, so
+   the graph follows light and dark mode; each category has a color and the terms are squares, so color
+   isn't the only cue. */
+.page-graph {
+  --pg-l: 38%;
+  --pg-s: 60%;
+}
+html.dark .page-graph {
+  --pg-l: 68%;
+}
+.page-graph .pg-c0 { --pg-c: hsl(210 var(--pg-s) var(--pg-l)); }
+.page-graph .pg-c1 { --pg-c: hsl(25 var(--pg-s) var(--pg-l)); }
+.page-graph .pg-c2 { --pg-c: hsl(150 var(--pg-s) var(--pg-l)); }
+.page-graph .pg-c3 { --pg-c: hsl(290 var(--pg-s) var(--pg-l)); }
+.page-graph .pg-c4 { --pg-c: hsl(50 70% var(--pg-l)); }
+.page-graph .pg-c5 { --pg-c: hsl(340 var(--pg-s) var(--pg-l)); }
+.page-graph .pg-c6 { --pg-c: hsl(180 var(--pg-s) var(--pg-l)); }
+.page-graph .pg-c7 { --pg-c: hsl(0 0% var(--pg-l)); }
+.page-graph .pg-c8 { --pg-c: hsl(100 var(--pg-s) var(--pg-l)); }
+.page-graph .pg-c9 { --pg-c: hsl(250 var(--pg-s) var(--pg-l)); }
+.page-graph .pg-cterm { --pg-c: var(--sy-c-text); }
+
+.page-graph .pg-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.page-graph input[type="text"],
+.page-graph select {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--sy-c-border);
+  border-radius: 0.35rem;
+  background: var(--sy-c-background);
+  color: var(--sy-c-text);
+}
+.page-graph input[type="text"] { min-width: 16rem; }
+.page-graph .pg-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+}
+.page-graph .pg-filters legend { font-size: 0.85em; color: var(--sy-c-text-weak, var(--sy-c-text)); }
+.page-graph .pg-swatch {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background: var(--pg-c);
+}
+.page-graph .pg-status { margin: 0 0 0.5rem; font-size: 0.9em; }
+
+.page-graph .pg-body {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(14rem, 2fr);
+  gap: 1rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .page-graph .pg-body { grid-template-columns: minmax(0, 1fr); }
+}
+.page-graph .pg-svg {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--sy-c-border);
+  border-radius: 0.5rem;
+  background: var(--sy-c-background);
+}
+.page-graph .pg-edge { stroke: var(--sy-c-border); stroke-width: 1; }
+.page-graph .pg-edge.pg-near { stroke: var(--sy-c-text); stroke-opacity: 0.55; }
+.page-graph .pg-edge.pg-gloss { stroke-dasharray: 4 3; }
+.page-graph .pg-node { cursor: pointer; outline: none; }
+.page-graph .pg-node circle,
+.page-graph .pg-node rect { fill: var(--pg-c); stroke: var(--sy-c-background); stroke-width: 1.5; }
+.page-graph .pg-node text {
+  fill: var(--sy-c-text);
+  font-size: 11px;
+  paint-order: stroke;
+  stroke: var(--sy-c-background);
+  stroke-width: 3px;
+}
+.page-graph .pg-center text { font-size: 13px; font-weight: 600; }
+.page-graph .pg-node:hover text { text-decoration: underline; }
+.page-graph .pg-node:focus-visible circle,
+.page-graph .pg-node:focus-visible rect { stroke: var(--sy-c-text); stroke-width: 3; }
+
+.page-graph .pg-side h2 { margin-top: 0; font-size: 1.15em; }
+.page-graph .pg-side h3 { margin: 1rem 0 0.25rem; font-size: 0.95em; }
+.page-graph .pg-side ul { margin: 0; padding-left: 1.1rem; }
+.page-graph .pg-meta { font-size: 0.85em; color: var(--sy-c-text-weak, var(--sy-c-text)); opacity: 0.85; }
+.page-graph .pg-go {
+  padding: 0 0.4rem;
+  border: 1px solid var(--sy-c-border);
+  border-radius: 0.3rem;
+  background: none;
+  color: var(--sy-c-link);
+  font-size: 0.8em;
+  cursor: pointer;
+}
+.page-graph .pg-go:hover { border-color: var(--sy-c-link); }
+@media (prefers-reduced-motion: no-preference) {
+  .page-graph .pg-node circle,
+  .page-graph .pg-node rect { transition: stroke-width 0.1s; }
+}

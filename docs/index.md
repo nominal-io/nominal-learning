@@ -216,6 +216,7 @@ guides/safety
 :caption: Reference
 
 reference/glossary
+reference/graph
 ```
 
 ```{toctree}

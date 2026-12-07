@@ -13,7 +13,7 @@ from nominal_sphinx_theme import intersphinx, theme_options
 
 HERE = Path(__file__).resolve().parent
 
-# _ext holds link_titles, copied from the docs hub's projects/_ext/ for its {gloss} role
+# _ext holds link_titles, copied from the docs hub's projects/_ext/ for its {gloss} role, and page_graph
 sys.path.insert(0, str(HERE / "_ext"))
 
 project = "Learning"
@@ -29,6 +29,7 @@ extensions = [
     "sphinx_copybutton",
     "nominal_sphinx_theme",
     "link_titles",
+    "page_graph",
 ]
 
 # {gloss} terms link to reference/glossary.md, styled by gloss.css, with the popup from gloss.js.
@@ -120,6 +121,7 @@ _PAGE_ASSETS = {
     "guides/control-and-automation/what-is-a-plc": ("plc-exhibits.css", "plc-exhibits.js"),
     "guides/test-and-measurement/scpi-cheat-sheet": ("scpi-cheat-sheet.css", "scpi-cheat-sheet.js"),
     "guides/signal-processing-and-analysis/smith-chart": ("smith-exhibits.css", "smith-exhibits.js"),
+    "reference/graph": ("page-graph.css", "page-graph.js"),
 }
 
 
