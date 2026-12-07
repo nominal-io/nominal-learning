@@ -1,4 +1,4 @@
-"""A graph of the guides and the glossary, built from the links already in the pages.
+"""A concept map of the guides and the glossary, built from the links already in the pages.
 
 The nodes are the pages and the glossary's terms. The edges are the links between them, read from the
 build environment, so no list is kept by hand:
@@ -6,15 +6,19 @@ build environment, so no list is kept by hand:
 - `link`: a page links to another page, or a glossary entry links to a page or another term.
 - `gloss`: a page uses a term with {gloss}.
 - `listing`: a category's landing page or the guides page links to a page. Those pages link to every
-  guide in their category, so the graph page hides these edges until a reader asks for them.
+  guide in their category, so the maps leave these edges out.
 
 A page's category is the caption of the toctree in the root page that lists it, such as "Control &
-Automation". Pages no toctree lists, such as the reference, get the category of their top folder.
+Automation", and its order is its place in that toctree. Pages no toctree lists get "Guides".
 
-The `{page-graph}` directive puts the graph on a page: the data as JSON in the page, and the picture drawn
-from it by _static/page-graph.js. The same data is written to `_static/graph.json` for anything else
-that wants it. Pages are read in parallel, so the graph is built after reading, when the writer
-resolves the page that has the directive; that page is rebuilt on every build, so it never goes stale.
+Placeholders for guides that don't exist yet come from `_data/graph-stubs.yml` (`page_graph_data`): they
+are nodes of kind `stub`, with `planned` edges to the pages and terms they connect to and `series` edges
+that chain a series in order.
+
+The `{page-graph}` directive puts the maps on a page, as SVG written at build time by page_graph_svg.py, so
+they work without JavaScript. The same data is written to `_static/graph.json` for anything else that
+wants it. Pages are read in parallel, so the graph is built after reading, when the writer resolves the page
+that has the directive; that page is rebuilt on every build, so it never goes stale.
 """
 
 import json
@@ -22,8 +26,10 @@ import posixpath
 import re
 from pathlib import Path
 
+import yaml
 from docutils import nodes
 from docutils.parsers.rst import Directive
+from page_graph_svg import render_maps
 from sphinx import addnodes
 from sphinx.util import logging
 
@@ -31,15 +37,16 @@ logger = logging.getLogger(__name__)
 
 _GLOSS = "nominal-gloss"  # the reftype link_titles.py gives {gloss} cross-references
 _SUFFIX = re.compile(r"\.(md|rst|ipynb)$")
-_PAGE_FOLDERS = {"reference": "Reference"}
 
 
 class page_graph(nodes.General, nodes.Element):
-    """Placeholder that the writer replaces with the graph."""
+    """Placeholder that the writer replaces with the maps."""
 
 
 class PageGraphDirective(Directive):
     def run(self):
+        env = self.state.document.settings.env
+        env.note_dependency(str(Path(env.srcdir) / env.config.page_graph_data))
         return [page_graph()]
 
 
@@ -58,18 +65,20 @@ def _docname(env, refdoc, target):
 
 
 def _categories(env):
-    """Docname -> category, from the captions of the root page's toctrees."""
+    """Docname -> (category, order), from the captions of the root page's toctrees, and the captions."""
     categories = {}
+    captions = []
     for toctree in env.get_doctree(env.config.root_doc).findall(addnodes.toctree):
         caption = toctree.get("caption")
         if caption:
+            captions.append(caption)
             for _title, docname in toctree["entries"]:
-                categories.setdefault(docname, caption)
-    return categories
+                categories.setdefault(docname, (caption, len(categories)))
+    return categories, captions
 
 
 def _owner(node):
-    """The glossary term whose entry holds a node, or None."""
+    """The id of the glossary term whose entry holds a node, or None."""
     while node is not None:
         parent = node.parent
         if isinstance(node, nodes.section) and isinstance(parent, nodes.section) and node["ids"]:
@@ -78,11 +87,46 @@ def _owner(node):
     return None
 
 
+def _stubs(app, graph_nodes, edges, captions):
+    """Add the placeholders in the data file as nodes, with edges. Returns the short names and quiet categories."""
+    path = Path(app.srcdir) / app.config.page_graph_data
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    terms = {n["title"].lower(): n["id"] for n in graph_nodes.values() if n["kind"] == "term"}
+    previous = {}  # series -> the last stub added to it
+    for i, stub in enumerate(data["stubs"]):
+        if stub["category"] not in captions:
+            logger.warning("%s: unknown category %r in a stub", path.name, stub["category"])
+            continue
+        sid = f"stub-{nodes.make_id(stub['title'])}"
+        graph_nodes[sid] = {
+            "id": sid,
+            "title": stub["title"],
+            "kind": "stub",
+            "category": stub["category"],
+            "order": 1000 + i,
+            "series": stub.get("series"),
+        }
+        for target in stub.get("connects", []):
+            found = target if target in graph_nodes else terms.get(target.lower())
+            if found is None:
+                logger.warning(
+                    "%s: %r connects to %r, which is neither a page nor a term", path.name, stub["title"], target
+                )
+            else:
+                edges[(sid, found)] = "planned"
+        series = stub.get("series")
+        if series:
+            if series in previous:
+                edges[(previous[series], sid)] = "series"
+            previous[series] = sid
+    return data["categories"], data.get("quiet", [])
+
+
 def build_graph(app, skip=()):
-    """The graph as a dict: `nodes` (id, title, kind, category, url) and `edges` (source, target, kind)."""
+    """The graph as a dict: `categories`, `nodes` and `edges`, where a node has an id, title, kind, category."""
     env = app.env
     glossary = env.config.nominal_glossary
-    categories = _categories(env)
+    categories, captions = _categories(env)
     root = env.config.root_doc
 
     def is_listing(docname):
@@ -90,15 +134,15 @@ def build_graph(app, skip=()):
 
     graph_nodes = {}
     for docname in sorted(env.found_docs):
-        if docname in skip or docname == glossary:
+        if docname in skip:
             continue
-        top = docname.split("/", 1)[0]
-        category = categories.get(docname) or _PAGE_FOLDERS.get(top, "Guides")
+        category, order = categories.get(docname, ("Guides", 0))
         graph_nodes[docname] = {
             "id": docname,
             "title": env.titles[docname].astext(),
             "kind": "listing" if is_listing(docname) else "page",
             "category": category,
+            "order": order,
         }
 
     edges = {}
@@ -108,8 +152,7 @@ def build_graph(app, skip=()):
             edges.setdefault((source, target), kind)
 
     # the glossary's terms: each "##" section of the glossary page
-    glossary_tree = env.get_doctree(glossary)
-    for section in glossary_tree.findall(nodes.section):
+    for section in env.get_doctree(glossary).findall(nodes.section):
         if isinstance(section.parent, nodes.section) and section["ids"]:
             term = section["ids"][0]
             graph_nodes[term] = {
@@ -141,14 +184,16 @@ def build_graph(app, skip=()):
                 if in_glossary:
                     add(source, target[1:], "link")
                 continue
-            if "#" in target and _docname(env, xref.get("refdoc", docname), target) == glossary:
-                add(source, target.split("#", 1)[1], "link")
-                continue
             linked = _docname(env, xref.get("refdoc", docname), target)
-            if linked and linked != glossary:
+            if linked == glossary and "#" in target:  # a link to one entry
+                add(source, target.split("#", 1)[1], "link")
+            elif linked:
                 add(source, linked, "listing" if is_listing(docname) and not in_glossary else "link")
 
+    short, quiet = _stubs(app, graph_nodes, edges, captions)
     return {
+        "categories": [{"name": c, "short": short.get(c, c)} for c in captions],
+        "quiet": quiet,
         "nodes": list(graph_nodes.values()),
         "edges": [{"source": s, "target": t, "kind": k} for (s, t), k in sorted(edges.items())],
     }
@@ -169,15 +214,9 @@ def _fill(app, doctree, docname):
     for node in data["nodes"]:
         if node["kind"] == "term":
             node["url"] = app.builder.get_relative_uri(docname, glossary) + "#" + node.pop("anchor")
-        else:
+        elif node["kind"] != "stub":
             node["url"] = app.builder.get_relative_uri(docname, node["id"])
-    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    guides = app.builder.get_relative_uri(docname, app.env.config.root_doc)
-    html = (
-        f'<div class="page-graph"><script type="application/json" class="page-graph-data">{payload}</script>'
-        f'<p class="page-graph-nojs">The graph needs JavaScript. The <a href="{guides}">guides page</a> lists '
-        "every guide by category.</p></div>"
-    )
+    html = render_maps(data, app.builder.get_relative_uri(docname, app.env.config.root_doc))
     for placeholder in placeholders:
         placeholder.replace_self(nodes.raw("", html, format="html"))
 
@@ -185,14 +224,14 @@ def _fill(app, doctree, docname):
 def _write_json(app, exception):
     if exception or app.builder.format != "html":
         return
-    data = build_graph(app)
     out = Path(app.outdir) / "_static" / "graph.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    out.write_text(json.dumps(build_graph(app), ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def setup(app):
     app.add_config_value("page_graph_doc", "reference/graph", "env")
+    app.add_config_value("page_graph_data", "_data/graph-stubs.yml", "env")
     app.add_node(page_graph)
     app.add_directive("page-graph", PageGraphDirective)
     app.connect("env-get-outdated", _outdated)

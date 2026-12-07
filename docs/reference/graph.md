@@ -1,11 +1,11 @@
-# Guide graph
+# Guide map
 
 {.lead}
-See how the guides and glossary terms link to each other. Pick a topic, see what it connects to, and click a connection to follow it.
+A map of the guides by category, with the links between them and the glossary terms they use.
 
-The graph is built from the links already in the pages, so it stays current as guides are added. Each
-circle is a guide and each square is a [glossary](glossary.md) term. A solid line is a link between two pages or
-entries, and a dashed line is a page that uses a term. Colors are the guides' categories.
+Pick a category to see its guides as boxes, joined by the links between them. Each box opens its page. Pills under a box are glossary terms that two or more pages use, and the tab above a box leads to another category it links to. Dashed boxes tagged **planned** are placeholders for guides that don't exist yet. Hover or focus a box to highlight its links.
+
+The map is built from the links already in the pages. The placeholders come from [graph-stubs.yml](https://github.com/nominal-io/nominal-learning/blob/main/docs/_data/graph-stubs.yml).
 
 ```{page-graph}
 ```

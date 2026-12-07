@@ -99,6 +99,8 @@ ignore = ["D100", "D104", "D107"]
 [tool.ruff.lint.per-file-ignores]
 # Docstring rules apply to the learning package. The docs extensions and the tests keep their own style.
 "docs/**" = ["D"]
+# SVG markup in f-strings is clearer on one line each
+"docs/_ext/page_graph_svg.py" = ["E501"]
 "tests/**" = ["D", "B018"]  # tests touch lazy properties to trigger them
 
 [tool.ruff.lint.pydocstyle]
