@@ -11,7 +11,7 @@ kernelspec:
 
 # 2. One-dimensional Kalman filter
 {.lead}
-A one-dimensional [Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) estimates a single quantity, such as a temperature or an altitude, by combining a prediction from a model with a noisy measurement. Both are represented as Gaussian distributions, so the estimate is a mean and a variance, and each step of the filter is a short formula.
+A one-dimensional [Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) estimates a single quantity by combining a model's prediction with a noisy measurement, both represented as Gaussian distributions.
 
 {download}`This page as a notebook <kalman-filter-1d.md>` runs in JupyterLab; see [Running the notebooks](../../notebooks/running.md). Its code uses simulated data and requires no sensor.
 

@@ -2,7 +2,7 @@
 # Kalman filters
 
 {.lead}
-State estimation from noisy measurements: the Bayes filter, the Kalman filter and its nonlinear variants, particle filters and smoothers. Read in order; each page takes about ten minutes. Condensed from the open book Kalman and Bayesian Filters in Python.
+State estimation from noisy measurements, from the Bayes filter to Kalman, nonlinear and particle filters and smoothers, condensed from the open book Kalman and Bayesian Filters in Python.
 
 ::::{grid} 1 2 4 4
 :gutter: 4

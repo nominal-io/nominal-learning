@@ -11,7 +11,7 @@ kernelspec:
 
 # 3. Filtering and decimation
 {.lead}
-A filter passes some frequencies of a signal and blocks others. In a software-defined radio (SDR), a low-pass filter isolates one signal in the captured band, and decimation then lowers the sample rate to match the narrower band.
+A filter passes some frequencies of a signal and blocks others; in a software-defined radio, filtering isolates one signal before decimation lowers the sample rate.
 
 {download}`This page as a notebook <filtering-and-decimation.md>` runs in JupyterLab; see [Running the notebooks](../../notebooks/running.md). Its code uses simulated signals and requires no radio.
 

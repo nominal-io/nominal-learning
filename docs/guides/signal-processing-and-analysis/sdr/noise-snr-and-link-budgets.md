@@ -11,7 +11,7 @@ kernelspec:
 
 # 4. Noise, SNR and link budgets
 {.lead}
-Every radio receiver adds {gloss}`noise` to the signal it receives, and whether a link works depends on the ratio of signal power to noise power at the receiver, the signal-to-noise ratio (SNR). A link budget is the accounting of gains and losses that predicts the received signal power, and the noise power it is compared with.
+Whether a radio link works depends on the signal-to-noise ratio (SNR) at the receiver, and a link budget accounts for the gains and losses that determine it.
 
 {download}`This page as a notebook <noise-snr-and-link-budgets.md>` runs in JupyterLab; see [Running the notebooks](../../notebooks/running.md). Its code uses simulated signals and requires no radio.
 

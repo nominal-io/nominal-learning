@@ -11,7 +11,7 @@ kernelspec:
 
 # 7. Smoothing
 {.lead}
-A smoother estimates the state of a system at a past time using measurements taken after that time as well as before it. Because it uses future data, a smoother is more accurate than a Kalman filter at the same time step, and it applies to recorded data or to a live signal that is allowed to lag.
+A smoother estimates a system's state at a past time using the measurements taken after that time as well as before it.
 
 {download}`This page as a notebook <smoothing.md>` runs in JupyterLab; see [Running the notebooks](../../notebooks/running.md). Its code uses a simulated position log and requires no hardware.
 

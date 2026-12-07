@@ -11,7 +11,7 @@ kernelspec:
 
 # 1. What is a software-defined radio?
 {.lead}
-A software-defined radio (SDR) is a radio in which filtering, demodulation and other signal processing are done in software, on digitized samples of the received signal. The samples are IQ samples: complex numbers that represent the signal's amplitude and phase.
+A software-defined radio (SDR) performs a radio's filtering, demodulation and other signal processing in software, on digitized samples of the received signal.
 
 {download}`This page as a notebook <sdr-overview.md>` runs in JupyterLab; see [Running the notebooks](../../notebooks/running.md). Its code uses simulated signals and requires no radio.
 

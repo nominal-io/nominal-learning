@@ -2,7 +2,7 @@
 # Software-defined radio
 
 {.lead}
-How a software-defined radio delivers samples, and how they are stored, filtered, demodulated and synchronized in Python. Read in order; each page takes about ten minutes. Condensed from the open textbook PySDR.
+How a software-defined radio's samples are stored, filtered, demodulated and synchronized, condensed from the open textbook PySDR.
 
 ::::{grid} 1 2 4 4
 :gutter: 4

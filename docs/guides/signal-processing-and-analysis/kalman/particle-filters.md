@@ -11,7 +11,7 @@ kernelspec:
 
 # 6. Particle filters
 {.lead}
-A particle filter estimates the state of a system by representing its probability distribution with a set of weighted samples, called particles. Each particle is a candidate state; the filter moves the particles with the system model, reweights them by how well they match each measurement, and resamples them when a few particles carry most of the weight. It handles nonlinear models and non-Gaussian, multimodal distributions.
+A particle filter estimates a system's state with a set of weighted samples, called particles, and handles nonlinear models and non-Gaussian, multimodal distributions.
 
 {download}`This page as a notebook <particle-filters.md>` runs in JupyterLab; see [Running the notebooks](../../notebooks/running.md). Its code uses a simulated vehicle and requires no hardware.
 

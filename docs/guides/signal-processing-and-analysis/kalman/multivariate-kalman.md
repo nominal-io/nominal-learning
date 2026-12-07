@@ -11,7 +11,7 @@ kernelspec:
 
 # 3. Multivariate Kalman filter
 {.lead}
-A multivariate Kalman filter estimates a vector of related quantities, such as a vehicle's position and velocity, from noisy measurements of some of them. It represents its uncertainty as a covariance matrix, whose off-diagonal terms let a measurement of one quantity correct the estimate of another.
+A multivariate Kalman filter estimates a vector of related quantities, such as position and velocity, from noisy measurements of some of them, using a covariance matrix to carry the uncertainty.
 
 {download}`This page as a notebook <multivariate-kalman.md>` runs in JupyterLab; see [Running the notebooks](../../notebooks/running.md). Its code uses a simulated vehicle and requires no hardware.
 
