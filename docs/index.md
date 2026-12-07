@@ -48,6 +48,10 @@ Analyzing signals in the time and frequency domains, and extracting insight from
 
 [![A Smith chart with a curve through its center](/_static/thumbnails/smith-chart.svg)Smith chart](guides/signal-processing-and-analysis/smith-chart.md)
 
+[![An antenna, a receiver chain, and an IQ constellation](/_static/thumbnails/sdr-overview.svg)Software-defined radio](guides/signal-processing-and-analysis/sdr/index.md)
+
+[![Noisy measurements with a smooth Kalman filter estimate and its uncertainty band](/_static/thumbnails/kalman-filter-1d.svg)Kalman filters](guides/signal-processing-and-analysis/kalman/index.md)
+
 [![A waterfall above a spectrum, around a signal](/_static/thumbnails/flight-sdr.svg)Plane with an SDR](guides/signal-processing-and-analysis/flight-sdr.md)
 
 [![A spectrogram with two bright bands](/_static/thumbnails/rf-radio.svg)W-band radios](guides/signal-processing-and-analysis/rf-radio-field-test.md)
@@ -74,6 +78,8 @@ Acquiring, measuring and validating real-world data from physical systems.
 [![An oscilloscope showing a sine wave, with probe leads](/_static/thumbnails/bench-bringup.png)Bench bring-up](guides/test-and-measurement/bench-bringup.md)
 
 [![Steel piping with a pressure gauge](/_static/thumbnails/leak-check.png)Production leak check](guides/test-and-measurement/leak-test.md)
+
+[![A stack of eight labeled layers, from instrument at the bottom to data platform at the top, with the projects that occupy each layer.](/_static/thumbnails/instrument-control-landscape.svg)Instrument control in Python](guides/test-and-measurement/instrument-control/index.md)
 
 [![SCPI commands sent to an instrument, and its answers](/_static/thumbnails/scpi-cheat-sheet.svg)SCPI cheat sheet](guides/test-and-measurement/scpi-cheat-sheet.md)
 
@@ -166,6 +172,8 @@ Smith chart <guides/signal-processing-and-analysis/smith-chart>
 guides/signal-processing-and-analysis/flight-sdr
 guides/signal-processing-and-analysis/rf-radio-field-test
 guides/signal-processing-and-analysis/sigmf-stream
+Software-defined radio <guides/signal-processing-and-analysis/sdr/index>
+Kalman filters <guides/signal-processing-and-analysis/kalman/index>
 guides/statistical-analysis
 ```
 
@@ -178,6 +186,7 @@ guides/introduction-to-measurement
 guides/test-and-measurement/bench-bringup
 guides/test-and-measurement/leak-test
 guides/test-and-measurement/scpi-cheat-sheet
+Instrument control in Python <guides/test-and-measurement/instrument-control/index>
 guides/measurement-quality
 guides/sensors-and-instrumentation
 guides/test-design

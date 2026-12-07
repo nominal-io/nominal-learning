@@ -30,6 +30,16 @@ From a physical quantity to stored data, and what the sampling rate and resoluti
 Connect three simulated instruments to Nominal through instro, and use their live data to find a wiring mistake.
 :::
 
+:::{grid-item-card} Instrument control in Python
+:link: instrument-control/index
+:link-type: doc
+:img-top: /_static/thumbnails/instrument-control-landscape.svg
+:img-alt: A stack of eight labeled layers, from instrument at the bottom to data platform at the top, with the projects that occupy each layer.
+:class-card: category-card
+
+The Python libraries for talking to instruments, from serial ports and VISA to drivers, experiments, test sequencing and instro, in short notebooks that run on simulated instruments.
+:::
+
 :::{grid-item-card} Production leak check
 :link: leak-test
 :link-type: doc

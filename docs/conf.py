@@ -35,6 +35,8 @@ extensions = [
 # {gloss} terms link to reference/glossary.md, styled by gloss.css, with the popup from gloss.js.
 # Citations are MyST footnotes ([^name]); cite.js shows each one's source in a popup, styled by cite.css.
 nominal_glossary = "reference/glossary"
+# The theme's extensions, and dollarmath: $...$ and $$...$$ are math, drawn by MathJax
+myst_enable_extensions = ["attrs_block", "attrs_inline", "colon_fence", "deflist", "dollarmath", "fieldlist"]
 # _templates/base.html writes the search titles in _SEARCH, below.
 templates_path = ["_templates"]
 html_static_path = ["_static"]
@@ -50,6 +52,7 @@ nb_execution_cache_path = str(HERE / "_build" / ".jupyter_cache")
 nb_execution_raise_on_error = True
 nb_execution_show_tb = True  # print a failing cell's traceback, not only the log file's path
 nb_execution_timeout = 600  # per cell; uploads wait for Nominal to ingest the data
+nb_render_image_options = {"align": "center"}  # images that code cells output are centered, like figures
 # Create the cache's database here, once, before a parallel build's workers start: each worker
 # creates it if it's missing, and on a fresh checkout two of them can try at the same moment.
 Path(nb_execution_cache_path).mkdir(parents=True, exist_ok=True)
@@ -130,6 +133,101 @@ _PAGE_ASSETS = {
 # matter it doesn't know when it formats a notebook. README.md, "Search titles and descriptions", has
 # the rules.
 _SEARCH = {
+    "guides/test-and-measurement/instrument-control/instrument-control-landscape": (
+        "The Python instrument control ecosystem",
+        "Layers from instrument to data platform, and where pySerial, PyVISA, PyMeasure, QCoDeS, OpenHTF and "
+        "instro fit, with licenses and simulation options.",
+    ),
+    "guides/test-and-measurement/instrument-control/serial-ports-pyserial": (
+        "Serial ports and pySerial: UART, timeouts, loopback",
+        "How a UART serial link frames bytes (8N1, baud rate, RS-232), and how pySerial opens a port, sets "
+        "timeouts and reads replies, with a no-hardware loopback.",
+    ),
+    "guides/test-and-measurement/instrument-control/visa-and-pyvisa": (
+        "VISA, SCPI and PyVISA",
+        "VISA resource names, PyVISA's write, read and query, termination characters, timeouts, ASCII and "
+        "binary arrays, GPIB, and the pyvisa-sim backend.",
+    ),
+    "guides/test-and-measurement/instrument-control/instrument-drivers": (
+        "Instrument drivers: PyMeasure and QCoDeS",
+        "How PyMeasure properties and adapters and QCoDeS parameters and stations model an instrument driver,"
+        " with one simulated voltmeter written in both.",
+    ),
+    "guides/test-and-measurement/instrument-control/experiments-and-datasets": (
+        "Procedures, sweeps and datasets",
+        "PyMeasure procedures and CSV results versus QCoDeS stations, dond sweeps and SQLite runs, with a "
+        "simulated I-V sweep, plus what each record holds.",
+    ),
+    "guides/test-and-measurement/instrument-control/test-sequencing-openhtf": (
+        "Test sequencing with OpenHTF",
+        "A test sequencer runs fixed steps on every unit, judges each measurement against its limits and "
+        "keeps a record. Run OpenHTF offline on a simulated bench.",
+    ),
+    "guides/test-and-measurement/instrument-control/instro-overview": (
+        "instro: one library to rule them all",
+        "instro's category interfaces over vendor drivers, virtual instruments, publishers, and how it "
+        "relates to PyVISA, pySerial, PyMeasure, QCoDeS and OpenHTF.",
+    ),
+    "guides/signal-processing-and-analysis/sdr/iq-files-and-sigmf": (
+        "IQ files and SigMF: storing radio recordings",
+        "How IQ samples are stored in binary files, with data types, interleaving and endianness, read in "
+        "NumPy, and described by SigMF metadata and a spectrogram.",
+    ),
+    "guides/signal-processing-and-analysis/sdr/filtering-and-decimation": (
+        "Filtering and decimation",
+        "How FIR filters pass or block frequencies, how to design a low-pass filter with SciPy, and why a "
+        "filter must precede decimation to avoid aliasing.",
+    ),
+    "guides/signal-processing-and-analysis/sdr/noise-snr-and-link-budgets": (
+        "Noise, SNR and link budgets: thermal noise, NF and path loss",
+        "Thermal noise kTB, dBm arithmetic, SNR from a spectrum, noise figure and the Friis cascade, and a "
+        "link budget with free-space path loss and link margin.",
+    ),
+    "guides/signal-processing-and-analysis/sdr/digital-modulation": (
+        "Digital modulation: constellations and pulse shaping",
+        "How ASK, PSK, FSK and QAM map bits to symbols on the IQ plane, and how raised-cosine pulse shaping "
+        "limits bandwidth and intersymbol interference.",
+    ),
+    "guides/signal-processing-and-analysis/sdr/synchronization": (
+        "Synchronization: timing, frequency and phase recovery",
+        "How an SDR receiver recovers symbol timing and carrier frequency and phase: fourth-power coarse "
+        "correction, Mueller and Muller timing, and a Costas loop.",
+    ),
+    "guides/signal-processing-and-analysis/kalman/discrete-bayes": (
+        "Discrete Bayes filter: belief, predict and update",
+        "How a discrete Bayes filter tracks a state with a histogram belief: multiply by the measurement "
+        "likelihood, convolve to predict, repeat.",
+    ),
+    "guides/signal-processing-and-analysis/kalman/kalman-filter-1d": (
+        "One-dimensional Kalman filter",
+        "How a one-dimensional Kalman filter fuses a prediction and a noisy measurement as Gaussians, with "
+        "the Kalman gain and a simulated sensor run.",
+    ),
+    "guides/signal-processing-and-analysis/kalman/multivariate-kalman": (
+        "Multivariate Kalman filter: state, covariance, predict, update",
+        "How a multivariate Kalman filter estimates a vehicle's position and velocity from noisy position "
+        "data, with the covariance matrix, the predict and update equations, and a Python run.",
+    ),
+    "guides/signal-processing-and-analysis/kalman/tuning-kalman-filters": (
+        "Designing and Tuning Kalman Filters: Q, R and NIS",
+        "How to pick a Kalman filter's state, process noise Q and measurement noise R, set the initial "
+        "covariance, and tune with innovations and the NIS test.",
+    ),
+    "guides/signal-processing-and-analysis/kalman/nonlinear-filters": (
+        "Nonlinear filtering: extended and unscented Kalman filters",
+        "The extended Kalman filter linearizes a nonlinear model with a Jacobian; the unscented filter passes"
+        " sigma points through it. Range-bearing tracking example.",
+    ),
+    "guides/signal-processing-and-analysis/kalman/particle-filters": (
+        "Particle filters: weighted samples for nonlinear state estimation",
+        "Particle filters track a state with weighted samples: the predict and update steps, resampling, "
+        "effective sample size, and a range-based localization example.",
+    ),
+    "guides/signal-processing-and-analysis/kalman/smoothing": (
+        "Smoothing: Kalman filter vs RTS smoother",
+        "Filtering versus smoothing, the fixed-interval, fixed-lag and fixed-point smoothers, and the RTS "
+        "smoother compared with a Kalman filter in NumPy.",
+    ),
     "guides/test-design": (
         "Design Testing vs Production Testing: V-Model and HiL",
         "How design testing differs from production testing, where EVT, DVT and PVT fit, and how MiL, SiL, "

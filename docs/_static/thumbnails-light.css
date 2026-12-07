@@ -28,11 +28,23 @@ html.light img[src$="/data-provenance.svg"] {
 html.light img[src$="/derived-channels.svg"] {
   content: url("thumbnails/derived-channels-light.svg");
 }
+html.light img[src$="/digital-modulation.svg"] {
+  content: url("thumbnails/digital-modulation-light.svg");
+}
+html.light img[src$="/discrete-bayes.svg"] {
+  content: url("thumbnails/discrete-bayes-light.svg");
+}
 html.light img[src$="/distributed-control.svg"] {
   content: url("thumbnails/distributed-control-light.svg");
 }
 html.light img[src$="/engineering-data.svg"] {
   content: url("thumbnails/engineering-data-light.svg");
+}
+html.light img[src$="/experiments-and-datasets.svg"] {
+  content: url("thumbnails/experiments-and-datasets-light.svg");
+}
+html.light img[src$="/filtering-and-decimation.svg"] {
+  content: url("thumbnails/filtering-and-decimation-light.svg");
 }
 html.light img[src$="/flight-sdr.svg"] {
   content: url("thumbnails/flight-sdr-light.svg");
@@ -40,11 +52,26 @@ html.light img[src$="/flight-sdr.svg"] {
 html.light img[src$="/frequency-domain.svg"] {
   content: url("thumbnails/frequency-domain-light.svg");
 }
+html.light img[src$="/instro-overview.svg"] {
+  content: url("thumbnails/instro-overview-light.svg");
+}
+html.light img[src$="/instrument-control-landscape.svg"] {
+  content: url("thumbnails/instrument-control-landscape-light.svg");
+}
+html.light img[src$="/instrument-drivers.svg"] {
+  content: url("thumbnails/instrument-drivers-light.svg");
+}
 html.light img[src$="/introduction-to-control.svg"] {
   content: url("thumbnails/introduction-to-control-light.svg");
 }
 html.light img[src$="/introduction-to-measurement.svg"] {
   content: url("thumbnails/introduction-to-measurement-light.svg");
+}
+html.light img[src$="/iq-files-and-sigmf.svg"] {
+  content: url("thumbnails/iq-files-and-sigmf-light.svg");
+}
+html.light img[src$="/kalman-filter-1d.svg"] {
+  content: url("thumbnails/kalman-filter-1d-light.svg");
 }
 html.light img[src$="/labview-data-lake.svg"] {
   content: url("thumbnails/labview-data-lake-light.svg");
@@ -61,11 +88,23 @@ html.light img[src$="/matlab-data-lake.svg"] {
 html.light img[src$="/measurement-quality.svg"] {
   content: url("thumbnails/measurement-quality-light.svg");
 }
+html.light img[src$="/multivariate-kalman.svg"] {
+  content: url("thumbnails/multivariate-kalman-light.svg");
+}
 html.light img[src$="/network-performance.svg"] {
   content: url("thumbnails/network-performance-light.svg");
 }
+html.light img[src$="/noise-snr-and-link-budgets.svg"] {
+  content: url("thumbnails/noise-snr-and-link-budgets-light.svg");
+}
+html.light img[src$="/nonlinear-filters.svg"] {
+  content: url("thumbnails/nonlinear-filters-light.svg");
+}
 html.light img[src$="/opc-ua.svg"] {
   content: url("thumbnails/opc-ua-light.svg");
+}
+html.light img[src$="/particle-filters.svg"] {
+  content: url("thumbnails/particle-filters-light.svg");
 }
 html.light img[src$="/pid-control.svg"] {
   content: url("thumbnails/pid-control-light.svg");
@@ -82,11 +121,17 @@ html.light img[src$="/safety.svg"] {
 html.light img[src$="/scpi-cheat-sheet.svg"] {
   content: url("thumbnails/scpi-cheat-sheet-light.svg");
 }
+html.light img[src$="/sdr-overview.svg"] {
+  content: url("thumbnails/sdr-overview-light.svg");
+}
 html.light img[src$="/self-serve-telemetry-access.svg"] {
   content: url("thumbnails/self-serve-telemetry-access-light.svg");
 }
 html.light img[src$="/sensors-and-instrumentation.svg"] {
   content: url("thumbnails/sensors-and-instrumentation-light.svg");
+}
+html.light img[src$="/serial-ports-pyserial.svg"] {
+  content: url("thumbnails/serial-ports-pyserial-light.svg");
 }
 html.light img[src$="/sigmf-stream.svg"] {
   content: url("thumbnails/sigmf-stream-light.svg");
@@ -94,8 +139,14 @@ html.light img[src$="/sigmf-stream.svg"] {
 html.light img[src$="/smith-chart.svg"] {
   content: url("thumbnails/smith-chart-light.svg");
 }
+html.light img[src$="/smoothing.svg"] {
+  content: url("thumbnails/smoothing-light.svg");
+}
 html.light img[src$="/statistical-analysis.svg"] {
   content: url("thumbnails/statistical-analysis-light.svg");
+}
+html.light img[src$="/synchronization.svg"] {
+  content: url("thumbnails/synchronization-light.svg");
 }
 html.light img[src$="/systems-engineering.svg"] {
   content: url("thumbnails/systems-engineering-light.svg");
@@ -109,8 +160,17 @@ html.light img[src$="/test-data-file-formats.svg"] {
 html.light img[src$="/test-design.svg"] {
   content: url("thumbnails/test-design-light.svg");
 }
+html.light img[src$="/test-sequencing-openhtf.svg"] {
+  content: url("thumbnails/test-sequencing-openhtf-light.svg");
+}
 html.light img[src$="/time-series-data.svg"] {
   content: url("thumbnails/time-series-data-light.svg");
+}
+html.light img[src$="/tuning-kalman-filters.svg"] {
+  content: url("thumbnails/tuning-kalman-filters-light.svg");
+}
+html.light img[src$="/visa-and-pyvisa.svg"] {
+  content: url("thumbnails/visa-and-pyvisa-light.svg");
 }
 html.light img[src$="/what-is-a-plc.svg"] {
   content: url("thumbnails/what-is-a-plc-light.svg");

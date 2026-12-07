@@ -73,6 +73,18 @@ A quantity of material made together, in one run of a process with a distinct st
 
 Batch manufacturing is one of three manufacturing types, with [discrete manufacturing](#discrete-manufacturing) and [continuous processes](#continuous-process). Food manufacturing is a typical example. A batch is tested through samples taken from it.
 
+## Bayesian filter
+
+A recursive estimator that alternates a prediction from a process model with an update from a measurement, both expressed as probability distributions.
+
+The discrete Bayes filter, the Kalman filter and the particle filter are Bayesian filters. They differ in how the belief is represented: an array, a Gaussian or a set of samples.
+
+## Belief
+
+A probability distribution over the possible values of a state, given everything measured so far.
+
+In a discrete Bayes filter the belief is an array with one probability per state, summing to 1. The prior is the belief before a measurement and the posterior is the belief after it. See [Discrete Bayes filter](../guides/signal-processing-and-analysis/kalman/discrete-bayes.md).
+
 ## CAN bus
 
 A [communications bus](#communications-bus) that connects the controllers in a vehicle or machine, so they can exchange commands and measurements over one pair of wires.
@@ -84,6 +96,12 @@ Short for controller area network. See [Communications](../guides/communications
 Comparing a sensor or instrument with a known reference, and recording the difference so its readings can be corrected.
 
 Calibration doesn't change the sensor. Changing it so it reads correctly, such as by zeroing it, is a separate step called adjustment. Calibration is repeated on a schedule, because sensors [drift](#drift). Traceable calibration links a result to a reference, such as a national standard, through an unbroken chain of calibrations, each adding to the uncertainty.
+
+## Carrier frequency offset
+
+Summary: The difference between the frequency of a received carrier and the frequency of the receiver's local oscillator, caused by oscillator inaccuracy and Doppler shift.
+
+Detail: A carrier offset appears in baseband IQ samples as a rotation of the constellation at a constant rate. Oscillator accuracy is specified in parts per million of the carrier frequency, so the offset grows with the center frequency.
 
 ## Channel
 
@@ -131,11 +149,18 @@ A range, computed from a sample, that contains the true value, such as a populat
 
 Also called confidence limits. See [Confidence intervals](../guides/statistical-analysis.md#confidence-intervals).
 
+## Constellation
+
+The set of points on the IQ plane that a modulation scheme can send.
+
+Each point is one symbol, with an amplitude and a phase. BPSK has 2 points, QPSK 4 and 16-QAM 16. At a fixed average power, more points sit closer together, so a higher-order constellation carries more bits per symbol and tolerates less noise. FSK cannot be drawn as a constellation, because its symbols differ in frequency.
+
 ## Continuous process
 
 A process that runs without breaks between units of product, such as a refinery, or a rolling mill making aluminum sheet.
 
 Its product has no natural identity, so it's identified by a window of time or quantity, or by the coil or reel it's wound onto.
+
 ## Control chart
 
 A plot of a measured characteristic against time or sample number, with a center line at the in-control mean and limits three standard deviations either side. A point outside the limits, or a pattern inside them, means the process has changed.
@@ -161,6 +186,18 @@ Software that reads a system's channels, decides what each actuator should do, a
 Also called control logic, control code, or on a PLC a PLC program or ladder logic.
 
 Control software works with channels, not with hardware. [Drivers](#driver) connect channels to hardware.
+
+## Costas loop
+
+Summary: A phase-locked loop that recovers the carrier frequency and phase of a BPSK or QPSK signal from the received symbols.
+
+Detail: Its phase error, formed from the in-phase and quadrature components of the corrected samples, is zero when the constellation points lie on their ideal positions. It has a 90-degree phase ambiguity for QPSK, which differential coding resolves.
+
+## Covariance matrix
+
+A square matrix that holds the variance of each variable on its diagonal and the covariance of each pair of variables off it.
+
+A covariance matrix is symmetric and positive semi-definite. Dividing a covariance by the product of the two standard deviations gives the correlation coefficient, from -1 to 1. A Kalman filter keeps its uncertainty as a covariance matrix, and the off-diagonal terms let a measurement of one variable correct another. See [Multivariate Kalman filter](../guides/signal-processing-and-analysis/kalman/multivariate-kalman.md).
 
 ## Current loop
 
@@ -197,6 +234,18 @@ Also called a dead zone. It's used in several places:
 - **Historians:** a [historian](#historian) stores a new value only when it differs from the last stored value by at least the deadband.
 - **Metrology:** an instrument's insensitivity: the largest change in the measured quantity, in either direction, that doesn't change its reading.
 
+## Decibel (dB)
+
+Ten times the base-10 logarithm of a power ratio, which turns multiplying ratios into adding decibels.
+
+dBm is a power relative to 1 mW and dBW one relative to 1 W. Twenty times the logarithm is used for voltage or current amplitude ratios.
+
+## Decimation
+
+Keeping every Mth sample of a signal, which divides the sample rate by M.
+
+A low-pass filter must come first. Without it, energy outside the new span folds into it as aliasing. See [Filtering and decimation](../guides/signal-processing-and-analysis/sdr/filtering-and-decimation.md#decimation).
+
 ## Derating
 
 Lowering a device's allowed output, such as its current, when conditions such as temperature make full output unsafe.
@@ -232,6 +281,7 @@ Also called a unit under test (UUT), a test article, equipment under test (EUT),
 Making separate units that each keep their own identity, such as a serial number.
 
 Assembling electronic and mechanical parts, and machining parts, are discrete.
+
 ## Downsampling
 
 Reducing data to fewer values, such as the minimum and maximum of each time bucket, so a chart can show a long recording. Downsample for display, and keep the raw data.
@@ -274,11 +324,23 @@ An emergency stop button that removes power from a machine's actuators, and keep
 
 Also called an emergency stop, an emergency off (EMO), or a kill switch. An E-stop backs up [guards](#guard) and other controls, and doesn't replace them. It has to stop the machine in [stop category](#stop-category) 0 or 1. See [Safety](../guides/safety.md#emergency-stop).
 
+## Effective sample size
+
+An estimate of how many particles in a weighted set contribute to a particle filter's estimate, $1/\sum_i w_i^2$.
+
+It equals the number of particles $N$ when all weights are equal and 1 when one particle holds all the weight. A filter commonly resamples when it falls below a threshold such as $N/2$. See [Particle filters](../guides/signal-processing-and-analysis/kalman/particle-filters.md#degeneracy-and-resampling).
+
 ## Encoder
 
 A sensor on a shaft that reports its position or speed as a stream of pulses.
 
 A tachometer measures speed only.
+
+## Endianness
+
+The order in which a multi-byte number's bytes are stored: big-endian stores the most significant byte first, little-endian the least significant.
+
+A binary file does not record its byte order, so a reader must know it. SigMF data types end in `_le` or `_be`. Most current computers are little-endian. See [IQ files and SigMF](../guides/signal-processing-and-analysis/sdr/iq-files-and-sigmf.md).
 
 ## Engineering control
 
@@ -310,6 +372,17 @@ Power that a DAQ supplies to a sensor so it can work, such as a voltage across a
 
 In vibration and acoustics testing, excitation also means the [stimulus](#stimulus-and-response) applied to the DUT.
 
+## Extended Kalman filter (EKF)
+
+- Summary: A Kalman filter for nonlinear models that linearizes the process and measurement functions at the current estimate.
+- Detail: The EKF replaces the matrices F and H of the linear filter with the Jacobians of the nonlinear functions, evaluated at the latest state estimate. The state is still propagated through the nonlinear function itself. It requires derivatives and is not optimal. See [Nonlinear filtering: EKF and UKF](../guides/signal-processing-and-analysis/kalman/nonlinear-filters.md).
+
+## Eye diagram
+
+A display that overlays many short segments of a received digital signal, each aligned to the symbol timing.
+
+The pattern resembles an eye. The height of the opening is the margin against noise, and the width is the margin against timing error. Noise, intersymbol interference and timing error close the eye. A complex signal has one eye for I and one for Q.
+
 ## Fail-safe
 
 A design where a failure, such as a power loss or a broken wire, leaves the system in a safe state.
@@ -321,6 +394,7 @@ Also called de-energize-to-trip, or fail-safe wiring when the wiring does it. A 
 A review that lists each way each part of a system can fail, what happens as a result, and how the failure is detected or prevented.
 
 A [risk assessment](#risk-assessment) starts from hazards. An FMEA starts from failures. Its types include design FMEA (DFMEA) and process FMEA (PFMEA). See [Systems engineering](../guides/systems-engineering.md#failure-mode-and-effects-analysis).
+
 ## Fast Fourier transform (FFT)
 
 An efficient way to compute the discrete Fourier transform, which turns a record of samples into a [spectrum](#spectrum). A record of N samples taken at a sample rate fs gives frequency bins fs/N apart, up to fs/2.
@@ -332,6 +406,12 @@ See [From samples to a spectrum](../guides/frequency-domain.md#from-samples-to-a
 Processing that removes unwanted parts of a signal, such as a low-pass filter, which removes fast noise and keeps slow changes.
 
 A filter can be hardware, before the ADC, or software, after it. Filtering delays a signal slightly, which matters for [closed-loop](#closed-loop) control. See [Filters in the frequency domain](../guides/frequency-domain.md#filters-in-the-frequency-domain).
+
+## FIR filter (finite impulse response)
+
+A filter whose output is a weighted sum of the latest input samples, with the weights called taps.
+
+Its impulse response is the list of taps and has finite length. Filtering is the convolution of the signal with the taps. See [Filtering and decimation](../guides/signal-processing-and-analysis/sdr/filtering-and-decimation.md#filter-taps-and-convolution).
 
 ## Fixture
 
@@ -363,16 +443,41 @@ A study that measures the same items repeatedly, to split a measurement's variat
 
 Sources define reproducibility differently. [NIST's statistics handbook](https://www.itl.nist.gov/div898/handbook/mpc/section4/mpc44.htm) includes day-to-day changes at one site. The [International Vocabulary of Metrology](https://www.bipm.org/en/doi/10.59161/jcgm200-2012) calls those intermediate precision, and keeps reproducibility for a change of site, operator or instrument. See [Measurement system analysis](../guides/statistical-analysis.md#measurement-system-analysis).
 
+## Gaussian distribution
+
+A bell-shaped probability distribution, described by its mean and variance. Also called a normal distribution.
+
+About 68% of values fall within one standard deviation of the mean, 95% within two and 99.7% within three. The product and the sum of Gaussians are Gaussians, which is why a Kalman filter can carry a belief as two numbers. See [A Gaussian as a belief](../guides/signal-processing-and-analysis/kalman/kalman-filter-1d.md#a-gaussian-as-a-belief).
+
 ## Genealogy
 
 The record of what went into each product, and what each material and machine went into.
 
 Also called material traceability. A backward trace goes from a product to its materials, and to the equipment that made and tested it. A forward trace goes from a material [lot](#lot) or a machine to every product it touched.
+
 ## Golden unit
 
 A unit known to be good, kept as a reference to develop and check production tests.
 
 Also called a golden sample or reference unit. A golden unit can degrade over time, so check it against its own history. See [Test design](../guides/test-design.md#the-golden-unit).
+
+## GPIB
+
+General Purpose Interface Bus: a parallel instrument bus, standardized as IEEE 488, in which a controller addresses up to 15 devices.
+
+Each device has a primary address from 0 to 30, and a controller addresses one device as the talker and others as listeners. See [VISA, SCPI and PyVISA](../guides/test-and-measurement/instrument-control/visa-and-pyvisa.md).
+
+## GPIB (IEEE-488)
+
+A short-range, eight-bit parallel bus, developed by Hewlett-Packard and standardized as IEEE 488.1, that connects test instruments to a computer.
+
+Also called the General Purpose Interface Bus or HP-IB. Test equipment still uses it. See [The Python instrument control ecosystem](../guides/test-and-measurement/instrument-control/instrument-control-landscape.md).
+
+## Gray code
+
+An ordering of binary numbers in which neighboring values differ in one bit.
+
+Constellations are labeled with a Gray code, so that a noise-induced decision error between neighboring points causes one bit error, not several.
 
 ## Ground loop
 
@@ -452,6 +557,12 @@ Adding parts between a source and a load, such as inductors and capacitors, so t
 
 See [Designing a matching network](../guides/signal-processing-and-analysis/smith-chart.md#designing-a-matching-network).
 
+## Innovation (residual)
+
+The difference between a measurement and the filter's prediction of it, $\mathbf y = \mathbf z - \mathbf H\bar{\mathbf x}$.
+
+For a filter whose model and noise covariances are correct, the innovations are zero-mean white noise with covariance $\mathbf S = \mathbf H\bar{\mathbf P}\mathbf H^\mathsf T + \mathbf R$. Testing them against this, with the normalized innovation squared, checks the filter without the true state. See [Designing and tuning Kalman filters](../guides/signal-processing-and-analysis/kalman/tuning-kalman-filters.md).
+
 ## Instrument
 
 A self-contained device with its own transducers and electronics built in, and any actuators it needs, which a computer controls over a communications bus and a person through its front panel.
@@ -469,22 +580,53 @@ See [Why one factor at a time misses interactions](../guides/statistical-analysi
 A document that defines an interface between two parts of a system, so both sides build to the same definition.
 
 An ICD covers the physical, electrical, data and behavioral details of the interface, and who owns each side.
+
 ## Interlock
 
 A condition that must be true before a machine allows an action, or that stops the machine if it changes, such as a switch on a guard or a test cell's door.
 
 An interlock that protects people is a [safety function](#safety-function), built and rated as one, such as a switch wired [fail-safe](#fail-safe) or logic in a [safety controller](#safety-controller). An interlock can also protect equipment, such as control software that sends motor commands only while a machine is running. See [Guards and interlocks](../guides/safety.md#guards-and-interlocks).
 
+## Intersymbol interference (ISI)
+
+Distortion in which a symbol affects the samples of the symbols after it.
+
+Filtering lengthens each pulse in time, so neighboring pulses overlap. The overlap does not matter at the sampling instants if the pulse shape is zero at every nonzero multiple of the symbol period, as a raised-cosine pulse is. A filter that is too narrow, or a receiver that samples at the wrong time, leaves ISI.
+
+## IQ samples
+
+Complex numbers, each holding the amplitude and phase of a radio signal at one instant: I, the in-phase part, is the real part, and Q, the quadrature part, is the imaginary part.
+
+A software-defined radio produces them at its [sample rate](#sample-rate). See [What is a software-defined radio?](../guides/signal-processing-and-analysis/sdr/sdr-overview.md#iq-samples).
+
 ## ISA-95
 
 The standard for connecting a factory's control systems to its business systems, published internationally as IEC 62264.
 
 It splits a factory's systems into five levels, from the physical process at level 0 to business planning at level 4, and defines common models for equipment, physical assets, materials and tests. The [MES](#manufacturing-execution-system-mes) is level 3.
+
+## Jacobian
+
+- Summary: The matrix of first-order partial derivatives of a vector function, which gives its best linear approximation near a point.
+- Detail: Row i, column j holds the derivative of output i with respect to input j. The extended Kalman filter evaluates the Jacobians of its process and measurement functions at the current estimate.
+
 ## Jitter
 
 The variation in latency from one message to the next.
 
 Where values are timestamped when they arrive, jitter shows up as uneven gaps between samples. See [Network performance](../guides/network-performance.md#jitter).
+
+## Kalman filter
+
+A recursive estimator that combines a model's prediction with each new measurement, weighting them by their uncertainties.
+
+The filter carries an estimate and its variance. Each cycle predicts the next state from a model, which raises the variance, then corrects the prediction with the measurement, which lowers it. The weight given to the measurement is the Kalman gain. See [One-dimensional Kalman filter](../guides/signal-processing-and-analysis/kalman/kalman-filter-1d.md).
+
+## Kalman gain
+
+The weight, between 0 and 1, that a Kalman filter gives to a measurement against its prediction.
+
+In one dimension, K = P / (P + R), where P is the variance of the prediction and R the variance of the measurement. A noisy sensor gives a small gain and an uncertain prediction gives a large one. See [The Kalman gain](../guides/signal-processing-and-analysis/kalman/kalman-filter-1d.md#the-kalman-gain).
 
 ## Lakehouse
 
@@ -504,11 +646,23 @@ A test that fills a vessel with pressure, seals it, and measures how fast the pr
 
 Also called a leak test or a pressure decay test. The test passes if the pressure drops more slowly than an allowed rate.
 
+## Likelihood
+
+The probability of a measurement for each possible value of the state.
+
+The likelihood is not a distribution over the state and does not sum to 1. A Bayesian update multiplies the prior by the likelihood and normalizes the product to get the posterior.
+
 ## Limit
 
 A value a measurement must stay above or below. A test limit decides pass or fail. An alarm limit causes an [alarm](#alarm), which asks an operator to act. A protection limit causes a [trip](#trip), which protects the equipment.
 
 Also called a threshold or a bound, or in rocket engine testing a redline. Upper and lower limits together make an allowed range.
+
+## Link budget
+
+An accounting of the gains and losses between a transmitter and a receiver, which gives the received signal power.
+
+Compared with the receiver's noise power, it gives the {gloss}`SNR <signal-to-noise ratio>` and the link margin. See [Noise, SNR and link budgets](../guides/signal-processing-and-analysis/sdr/noise-snr-and-link-budgets.md).
 
 ## Load cell
 
@@ -564,6 +718,18 @@ Random variation in a measurement that doesn't come from the quantity being meas
 
 Signal-to-noise ratio (SNR) compares the size of the real signal with the noise. [Filters](#filter), shielded cables and electrical isolation reduce noise.
 
+## Noise figure (NF)
+
+How much a device degrades the signal-to-noise ratio, in decibels.
+
+It is the input SNR divided by the output SNR, referred to a standard 290 K source. In an amplifier chain, the first stage sets most of it (the Friis formula). See [Noise, SNR and link budgets](../guides/signal-processing-and-analysis/sdr/noise-snr-and-link-budgets.md#noise-figure-and-the-friis-cascade).
+
+## Normalized innovation squared (NIS)
+
+The statistic $\mathbf y^\mathsf T\mathbf S^{-1}\mathbf y$, which follows a chi-squared distribution when a Kalman filter is consistent.
+
+Its degrees of freedom equal the number of measurement components, and its time average should be near that number. A mean well above it indicates a $\mathbf Q$ or model that is too small, and one below it indicates noise covariances that are too large. See [Designing and tuning Kalman filters](../guides/signal-processing-and-analysis/kalman/tuning-kalman-filters.md).
+
 ## Normally open (NO)
 
 A valve that's open when it has no power, so losing power lets fluid through.
@@ -584,17 +750,35 @@ A frequency expressed as the number of times something happens per revolution of
 
 See [Rotating machinery and orders](../guides/frequency-domain.md#rotating-machinery-and-orders).
 
+## Particle filter
+
+A state estimator that represents the probability distribution of a system's state with many weighted random samples, called particles.
+
+Each particle is a candidate state. The filter moves the particles with the system model, weights them by how well they match each measurement, and resamples them when a few particles hold most of the weight. Also called sequential Monte Carlo. It handles nonlinear models and multimodal or non-Gaussian distributions, at a cost that grows with the number of particles and, exponentially, with the dimension of the state. See [Particle filters](../guides/signal-processing-and-analysis/kalman/particle-filters.md).
+
 ## Pass/fail criteria
 
 The conditions a test result must meet for the DUT to pass, such as a maximum leak rate.
 
 Also called acceptance criteria. They come from the DUT's specification.
 
+## Passband
+
+The range of frequencies a filter lets through; the stopband is the range it blocks.
+
+The transition band lies between them. See [Filtering and decimation](../guides/signal-processing-and-analysis/sdr/filtering-and-decimation.md#what-a-filter-does).
+
 ## Personal protective equipment (PPE)
 
 Equipment people wear to reduce their exposure to a hazard, such as safety glasses, gloves, or hearing protection.
 
 PPE is the last level of the [hierarchy of controls](#hierarchy-of-controls). Use it with the other controls, not instead of them.
+
+## Phase-locked loop (PLL)
+
+Summary: A feedback circuit or algorithm that makes the phase of its oscillator follow the phase of an input signal.
+
+Detail: A phase detector compares the oscillator's phase with the input's, a loop filter smooths the error, and the error adjusts the oscillator's frequency. Receivers use PLLs to recover carrier phase and symbol timing. See [Synchronization](../guides/signal-processing-and-analysis/sdr/synchronization.md).
 
 ## PID control
 
@@ -632,6 +816,12 @@ How well an in-control process fits inside its specification limits. Cp compares
 
 See [Process capability](../guides/statistical-analysis.md#process-capability).
 
+## Process noise (Q)
+
+The covariance matrix $\mathbf Q$ in a Kalman filter that represents the motion the model does not describe.
+
+Process noise is added to the predicted state covariance at each step. A $\mathbf Q$ that is too small makes the estimate lag changes in the true state, and one that is too large passes measurement noise into the estimate. In the discrete white noise acceleration model, $\mathbf Q = \sigma_a^2\,\boldsymbol\Gamma\boldsymbol\Gamma^\mathsf T$ for a noise gain vector $\boldsymbol\Gamma$. See [Designing and tuning Kalman filters](../guides/signal-processing-and-analysis/kalman/tuning-kalman-filters.md).
+
 ## Processor-in-the-loop (PiL)
 
 Testing a controller's code on its target processor against a model of the system it controls, to check it gives the same results as on a desktop computer.
@@ -662,6 +852,12 @@ The record of where data came from and what was done to it.
 
 Also called data provenance. For a recording of a test, it covers the source of each channel, its units, the software that wrote the data, each change made afterward, and the unit that was tested. See [Data provenance](../guides/data-provenance.md).
 
+## Pulse shaping
+
+Filtering a symbol stream with a low-pass filter so that its spectrum occupies a limited band.
+
+A rectangular pulse has a sinc spectrum with large sidelobes. A raised-cosine pulse, usually split into a root raised-cosine filter at the transmitter and another at the receiver, confines the signal to about the symbol rate times one plus the roll-off factor, with no intersymbol interference at the sampling instants.
+
 ## Ramp
 
 Changing a command gradually at a set rate, instead of in one step.
@@ -673,6 +869,12 @@ The rate is the ramp rate, such as RPM per second.
 The interval of values a sensor or channel can measure, such as 0 to 100 psig.
 
 Also called the measurement range. Its width, such as 100 psig, is the span. The top of the range is full scale (FS), and a sensor's specifications can be given as a percentage of it, such as ±0.5% FS.
+
+## Rauch-Tung-Striebel (RTS) smoother
+
+Summary: A fixed-interval smoother that runs a Kalman filter forward over a recording, then a backward pass that corrects each estimate with the smoothed estimate of the next step.
+
+Detail: Also called the RTS smoother. Each estimate then uses all measurements, past and future, under the filter's model. It costs about twice a filter pass. See [Smoothing](../guides/signal-processing-and-analysis/kalman/smoothing.md).
 
 ## Raw data
 
@@ -701,6 +903,7 @@ Short for regenerative braking: a motor braking by working as a generator, which
 A statement of what a system has to do or be, written with "shall", that can be checked.
 
 A good requirement says one thing, states what is needed rather than how, and can be verified by test, analysis, demonstration or inspection.
+
 ## Resolution
 
 The smallest change a measurement can show.
@@ -761,11 +964,23 @@ How often a channel's value is read, in samples per second or hertz (Hz).
 
 Also called a sampling rate, a scan rate, or an acquisition rate. Sampling too slowly causes [aliasing](#aliasing).
 
+## Saturation
+
+The clipping of a signal that exceeds the full-scale range of an ADC, which truncates its peaks to the maximum sample value.
+
+Clipping flattens the waveform and adds spectral components that are not in the signal. Also called clipping. See [IQ files and SigMF](../guides/signal-processing-and-analysis/sdr/iq-files-and-sigmf.md).
+
 ## SCADA
 
 Short for supervisory control and data acquisition: software that monitors and controls equipment spread across a site from one place.
 
 It shows [HMI](#hmi) screens, records data in a [historian](#historian), and names each value a [tag](#tag).
+
+## SCPI
+
+Standard Commands for Programmable Instruments: a common syntax, command structure and data format for controlling programmable test instruments.
+
+SCPI does not define the physical link. It runs over GPIB, RS-232, USB and Ethernet, among others. See [SCPI commands cheat sheet](../guides/test-and-measurement/scpi-cheat-sheet.md).
 
 ## Sensor
 
@@ -793,17 +1008,46 @@ Hiding an alarm from operators for a limited time, such as while someone works o
 
 Shelving hides an alarm without fixing it, so alarm software such as Ignition limits how long an alarm stays shelved. See [Alarms](../guides/alarms.md#fixing-nuisance-alarms).
 
+## Sigma points
+
+- Summary: A small set of weighted points chosen to have a given mean and covariance, used by the unscented transform.
+- Detail: For an n-dimensional Gaussian, the scaled scheme uses 2n + 1 points: the mean and a pair along each column of a matrix square root of the covariance. The points depend on the mean and covariance only, not on the function applied to them.
+
+## SigMF
+
+The Signal Metadata Format, an open standard that describes a recording of digital samples, usually IQ samples, with a JSON metadata file beside the raw data file.
+
+A SigMF recording is a `.sigmf-meta` file, with the data type, sample rate, center frequency and annotations, and a `.sigmf-data` file of samples with no header. Collections group recordings, and Archives bundle files as a tar. See [IQ files and SigMF](../guides/signal-processing-and-analysis/sdr/iq-files-and-sigmf.md).
+
+## Signal-to-noise ratio (SNR)
+
+The ratio of signal power to noise power, usually in decibels.
+
+0 dB means equal powers. It can be estimated from a spectrum, as the signal's power above the noise floor divided by the noise power in the same band.
+
 ## Smith chart
 
 A circular graph of the complex [reflection coefficient](#reflection-coefficient), with a grid of circles and arcs that reads as normalized impedance. The center is a matched load.
 
 Used to judge and design [impedance matching](#impedance-matching), and to show what a [vector network analyzer](#vector-network-analyzer-vna) measures. See [What is a Smith chart?](../guides/signal-processing-and-analysis/smith-chart.md).
 
+## Smoother
+
+Summary: An estimator that computes the state at a past time from measurements taken before and after that time.
+
+Detail: A Kalman filter is causal and uses only past data, so it can run live. A smoother adds later measurements, which lowers the error at the cost of a delay (fixed-lag) or of waiting for the whole recording (fixed-interval). See [Smoothing](../guides/signal-processing-and-analysis/kalman/smoothing.md).
+
 ## Software-in-the-loop (SiL)
 
 Testing a controller's code on a desktop computer against a model of the system it controls, with no real hardware.
 
 SiL checks that the code behaves like the controller's model. It comes between [MiL](#model-in-the-loop-mil) and [PiL](#processor-in-the-loop-pil). See [Test design](../guides/test-design.md#testing-before-the-hardware-is-ready-mil-sil-pil-and-hil).
+
+## Software-defined radio (SDR)
+
+Radio signal processing done in software. Also, a device that digitizes a radio signal and sends its samples to a computer.
+
+The samples are [IQ samples](#iq-samples). See [What is a software-defined radio?](../guides/signal-processing-and-analysis/sdr/sdr-overview.md).
 
 ## Solenoid valve
 
@@ -835,6 +1079,12 @@ A measure of how far a set of values spreads around its mean. For a sample, it's
 
 See [Describing a set of results](../guides/statistical-analysis.md#describing-a-set-of-results).
 
+## State estimation
+
+Computing the values of quantities that cannot be measured directly, such as velocity, from noisy measurements of related quantities and a model of how they evolve.
+
+The state is the vector of quantities estimated. A Kalman filter is a state estimator that alternates a prediction from the model with an update from each measurement. See [Multivariate Kalman filter](../guides/signal-processing-and-analysis/kalman/multivariate-kalman.md).
+
 ## Steady state
 
 When a system's measurements have stopped changing after a change in its commands.
@@ -863,6 +1113,24 @@ An E-stop has to be category 0 or 1.
 
 Running a test across a range of one input, such as speed, in steps or continuously, and recording the response at each point.
 
+## Symbol
+
+One of the waveform states a digital modulation sends in each interval.
+
+A scheme with $M$ states carries $\log_2 M$ bits per symbol. A point of the constellation represents each state.
+
+## Symbol rate
+
+The number of symbols sent per second, in baud.
+
+The bit rate is the symbol rate times the bits per symbol. A radio's sample rate divided by the symbol rate is the number of samples per symbol.
+
+## Symbol timing recovery
+
+Summary: Estimating, from the received samples, the instants at which to sample each symbol, usually at the pulse peaks.
+
+Detail: Also called clock recovery. The Mueller and Muller detector is a common feedback method. Timing recovery outputs one sample per symbol.
+
 ## Tag
 
 In Nominal, a key-value pair on data points, such as `motor_id: 1`, that lets you filter part of a dataset. In SCADA, PLC and historian software, a tag is what Nominal calls a channel.
@@ -880,6 +1148,12 @@ Also called a test sequencer. NI TestStand is one. Nominal's [TestStand steps](h
 A document that says what to test on a DUT, how, and the [pass/fail criteria](#passfail-criteria).
 
 A test plan is carried out as one or more [sequences](#sequence). Each scenario in it is a test case.
+
+## Test record
+
+The result of one test run on one unit: its identifier, start and end times, each step's measurements and outcome, and the overall pass or fail.
+
+A test sequencer such as OpenHTF writes one record per unit, for example as a JSON file. See [Test sequencing with OpenHTF](../guides/test-and-measurement/instrument-control/test-sequencing-openhtf.md).
 
 ## Test stand
 
@@ -945,6 +1219,12 @@ Also called an automatic abort or an interlock trip. An abort that an operator s
 
 A trip in an ordinary control system is [equipment protection](#equipment-protection), and gets little or no credit as protection for people. A trip that protects people is a [safety function](#safety-function), carried out by a rated system such as a [safety controller](#safety-controller).
 
+## UART
+
+A universal asynchronous receiver-transmitter (UART) converts bytes to a stream of framed bits for a serial link, and back.
+
+A UART sends each byte as a start bit, 5 to 8 data bits, an optional parity bit and one or two stop bits, at a baud rate that both ends set in advance. It needs no shared clock line. RS-232, RS-485 and TTL-level links use UARTs, and USB-to-serial adapters contain one. See [Serial ports and pySerial](../guides/test-and-measurement/instrument-control/serial-ports-pyserial.md).
+
 ## Uncertainty
 
 How far the true value may be from a measurement, given as a range and a probability, such as ±0.7 psig at about 95%.
@@ -957,17 +1237,34 @@ Another name for a device under test (DUT): the device or system a test stand te
 
 See [Device under test (DUT)](#device-under-test-dut).
 
+## Unscented Kalman filter (UKF)
+
+- Summary: A Kalman filter for nonlinear models that propagates sigma points through the process and measurement functions and recomputes the mean and covariance.
+- Detail: The UKF needs the functions but not their derivatives. It applies the unscented transform in the predict step and in the update step, and obtains the gain from the cross covariance of the state and measurement points.
+
 ## V-model
 
 A layout of a project as a V: requirements split into designs down the left side, and parts built, integrated and tested up the right, each level against its matching specification.
 
 Also called the Vee. See [Test design](../guides/test-design.md#the-v-model).
 
+## Variance
+
+The expected squared deviation of a quantity from its mean, in the square of the quantity's unit. Its square root is the [standard deviation](#standard-deviation).
+
+Variances of independent quantities add, which is why a prediction step widens a Kalman filter's belief.
+
 ## Vector network analyzer (VNA)
 
 An instrument that sends a sine wave into a device and measures the waves that reflect from it and pass through it, in magnitude and phase, across a [sweep](#sweep) of frequencies.
 
 Its results are S-parameters, often saved as a Touchstone file. See [Reading a frequency sweep](../guides/signal-processing-and-analysis/smith-chart.md#reading-a-frequency-sweep).
+
+## VISA
+
+Virtual Instrument Software Architecture: an industry-standard API for communicating with instruments over GPIB, serial, USB, Ethernet and other interfaces.
+
+Several vendors implement it, and PyVISA is a Python front end to such implementations. See [The Python instrument control ecosystem](../guides/test-and-measurement/instrument-control/instrument-control-landscape.md).
 
 ## Voltage standing wave ratio (VSWR)
 
