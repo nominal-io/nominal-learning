@@ -28,7 +28,7 @@ docs/guides/notebooks/      Running the notebooks, and the notebooks that fit no
 docs/reference/sample-data/ the learning.data docs
 docs/_ext/                  the {gloss} role
 docs/_templates/            the page template that writes a page's search title
-docs/_static/thumbnails/    the category pages' card pictures, drawn by gen/guide_thumbnails.py
+docs/_static/thumbnails/    the card pictures, each with a -light version; gen/guide_thumbnails.py draws them
 src/learning/data/          the sample datasets: `from learning.data.rf import sigmf_synthetic`
 gen/                        scripts that generate datasets and thumbnails, for traceability
 tests/                      tests of learning.data
@@ -54,6 +54,7 @@ work through what the prose explains, plotting with `learning.style.set_matplotl
 that isn't a guide goes in its category's folder under `docs/guides/`. Add a new page to the category's
 toctree in `docs/index.md`, and add a card for it to the category's `index.md`. A card's picture is a
 screenshot from the notebook, or a thumbnail that `gen/guide_thumbnails.py` draws (`just gen-thumbnails`).
+The script also writes each picture's `-light` version, and `docs/_static/thumbnails-light.css`, which shows it on a light page. Add a hand-drawn SVG to `HAND_DRAWN` there so it gets one too.
 Add its dependencies with `uv add --group notebooks <package>`.
 
 `just build` runs every notebook, so the published pages show their outputs. The exception is a

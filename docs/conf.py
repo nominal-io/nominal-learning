@@ -38,7 +38,7 @@ nominal_glossary = "reference/glossary"
 # _templates/base.html writes the search titles in _SEARCH, below.
 templates_path = ["_templates"]
 html_static_path = ["_static"]
-html_css_files = ["gloss.css", "cite.css", "notebooks.css", "categories.css", "breadcrumbs.css"]
+html_css_files = ["gloss.css", "cite.css", "notebooks.css", "categories.css", "breadcrumbs.css", "thumbnails-light.css"]
 html_js_files = [("gloss.js", {"defer": "defer"}), ("cite.js", {"defer": "defer"}), "image-zoom.js"]
 
 exclude_patterns = ["_build", "**/.ipynb_checkpoints", "**/rf_radio_data"]
