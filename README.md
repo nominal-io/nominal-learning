@@ -56,6 +56,12 @@ toctree in `docs/index.md`, and add a card for it to the category's `index.md`. 
 screenshot from the notebook, or a thumbnail that `gen/guide_thumbnails.py` draws (`just gen-thumbnails`).
 Add its dependencies with `uv add --group notebooks <package>`.
 
+The built pages fold every code cell behind a "Show code cell source" toggle, so a reader sees the
+prose and outputs first. The `.md` files stay unfolded in JupyterLab. `docs/_ext/fold_code_cells.py`
+does the folding. The notebooks that connect to Nominal stay expanded, since they teach the client's code. To keep
+another page expanded, add its docname to `fold_code_cells_exclude` in `docs/conf.py`; to keep one cell
+expanded, tag it `show-input`.
+
 `just build` runs every notebook, so the published pages show their outputs. The exception is a
 notebook whose code cells connect to Nominal with a profile: it creates resources in that profile's
 workspace, so the build runs it only when `LEARNING_RUN_NOTEBOOKS=1` is set, and otherwise renders it
