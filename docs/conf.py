@@ -19,6 +19,7 @@ sys.path.insert(0, str(HERE / "_ext"))
 project = "Learning"
 copyright = "Nominal, Inc."
 
+# fold_code_cells folds the code cells on notebook pages.
 # link_titles makes {gloss} terms, and shows Markdown link titles and card image alt text on hover
 extensions = [
     "myst_nb",
@@ -29,6 +30,7 @@ extensions = [
     "sphinx_copybutton",
     "nominal_sphinx_theme",
     "link_titles",
+    "fold_code_cells",
 ]
 
 # {gloss} terms link to reference/glossary.md, styled by gloss.css, with the popup from gloss.js.
@@ -60,6 +62,14 @@ def _connects_to_nominal(path: Path) -> bool:
     cells = re.findall(r"^```\{code-cell\}[^\n]*\n(.*?)^```", path.read_text(encoding="utf-8"), re.M | re.S)
     return any("from_profile(" in cell for cell in cells)
 
+
+# Pages whose code cells connect to Nominal teach that code, so fold_code_cells leaves them expanded.
+# Add a docname here to keep another page expanded, or tag a single cell `show-input`.
+fold_code_cells_exclude = [
+    path.relative_to(HERE).with_suffix("").as_posix()
+    for path in HERE.rglob("*.md")
+    if "_build" not in path.parts and _connects_to_nominal(path)
+]
 
 # Notebooks that connect to Nominal create resources in the workspace of the "default" profile, so a
 # build runs them only when asked: set LEARNING_RUN_NOTEBOOKS=1. Otherwise they render with their code
