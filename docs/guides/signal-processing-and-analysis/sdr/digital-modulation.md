@@ -11,7 +11,7 @@ kernelspec:
 
 # 5. Digital modulation
 {.lead}
-Digital modulation maps bits onto symbols, each a point on the IQ plane, and a pulse-shaping filter turns the symbol stream into a band-limited waveform. The constellation of the symbols sets the bits carried per symbol and the margin against noise. The pulse shape sets the bandwidth and whether neighboring symbols interfere.
+Digital modulation maps bits onto symbols, points on the IQ plane, and pulse shaping turns the symbol stream into a band-limited waveform.
 
 {download}`This page as a notebook <digital-modulation.md>` runs in JupyterLab; see [Running the notebooks](../../notebooks/running.md). Its code uses simulated signals and requires no radio.
 

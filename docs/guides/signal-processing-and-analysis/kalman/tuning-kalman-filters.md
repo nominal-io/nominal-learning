@@ -11,7 +11,7 @@ kernelspec:
 
 # 4. Designing and tuning Kalman filters
 {.lead}
-Designing a [Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) means choosing a state vector and a physical model, discretizing the model into the transition matrix $\mathbf F$ and the process noise $\mathbf Q$, taking the measurement noise $\mathbf R$ from the sensor, and setting an initial state and covariance. Tuning means checking, with the filter's residuals, that these choices agree with the data.
+Designing a [Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) means choosing its state, model and noise covariances, and tuning means checking with its residuals that these choices agree with the data.
 
 {download}`This page as a notebook <tuning-kalman-filters.md>` runs in JupyterLab; see [Running the notebooks](../../notebooks/running.md). Its code uses simulated data and requires no hardware.
 

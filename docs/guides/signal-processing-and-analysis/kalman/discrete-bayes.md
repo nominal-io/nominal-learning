@@ -11,7 +11,7 @@ kernelspec:
 
 # 1. Discrete Bayes filter
 {.lead}
-A discrete Bayes filter tracks a state that takes one of a finite number of values by keeping a probability for each value, called the belief. Each cycle shifts and blurs the belief to predict the next state, then multiplies it by the likelihood of a new measurement and renormalizes.
+A discrete Bayes filter tracks a state with a finite number of values by keeping a probability, the belief, for each value and updating it with every measurement.
 
 {download}`This page as a notebook <discrete-bayes.md>` runs in JupyterLab; see [Running the notebooks](../../notebooks/running.md). Its code uses a simulated cart and requires no hardware.
 

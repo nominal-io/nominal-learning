@@ -11,7 +11,7 @@ kernelspec:
 
 # 2. IQ files and SigMF
 {.lead}
-A recording of a radio signal is an array of {gloss}`IQ samples` written to a file as raw bytes. The file records neither its data type nor its sample rate, so a second file of metadata, standardized as SigMF, describes both.
+A radio recording is an array of {gloss}`IQ samples` stored as raw bytes, described by a separate metadata file in the SigMF standard.
 
 {download}`This page as a notebook <iq-files-and-sigmf.md>` runs in JupyterLab; see [Running the notebooks](../../notebooks/running.md). Its code uses IQEngine's `synthetic` example recording from `learning.data`, which downloads on first use, and requires no radio.
 

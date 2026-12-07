@@ -11,7 +11,7 @@ kernelspec:
 
 # 6. Synchronization
 {.lead}
-Synchronization is the set of receiver steps that estimate the transmitter's symbol timing, carrier frequency and carrier phase from the received samples, so that the samples can be demodulated. Without it, the symbols of a digital signal are sampled at the wrong instants and rotate on the constellation instead of sitting in clusters.
+Synchronization is the set of receiver steps that estimate a transmitter's symbol timing, carrier frequency and carrier phase so that received samples can be demodulated.
 
 {download}`This page as a notebook <synchronization.md>` runs in JupyterLab; see [Running the notebooks](../../notebooks/running.md). Its code uses simulated signals and requires no radio.
 

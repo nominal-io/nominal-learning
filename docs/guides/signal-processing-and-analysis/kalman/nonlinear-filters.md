@@ -11,7 +11,7 @@ kernelspec:
 
 # 5. Nonlinear filtering: EKF and UKF
 {.lead}
-The Kalman filter assumes linear process and measurement models. When either is nonlinear, as in a radar's range and bearing, the extended Kalman filter (EKF) linearizes the model at the current estimate, and the unscented Kalman filter (UKF) propagates a small set of sample points through the model.
+The extended and unscented Kalman filters extend the Kalman filter to nonlinear models, by linearizing the model at the current estimate or by propagating sample points through it.
 
 {download}`This page as a notebook <nonlinear-filters.md>` runs in JupyterLab; see [Running the notebooks](../../notebooks/running.md). Its code uses a simulated target and requires no sensor.
 
