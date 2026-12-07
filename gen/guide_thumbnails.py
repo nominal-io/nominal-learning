@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import base64
 import html
+import re
 import struct
 import zlib
 from collections.abc import Callable
@@ -44,6 +45,26 @@ JET = [
     (0.8, (255, 228, 40)),
     (1, (255, 64, 24)),
 ]
+
+
+# Dark-theme colors -> their light-theme counterparts. Every thumbnail is drawn once, on the dark panel,
+# and its light variant is the same drawing with these colors swapped, so a new drawing needs nothing extra.
+LIGHT = {
+    "#0e1626": "#f6f8fc",  # panel gradient, start
+    "#070b14": "#e6ebf5",  # panel gradient, end
+    "#1c2740": "#c9d2e3",  # frame edge
+    "#fff": "#16203a",  # grid lines
+    INK: "#16203a",
+    MUTE: "#5b6786",
+    EDGE: "#46526f",
+    CYAN: "#0a8fb0",
+    YELLOW: "#b58900",
+    AMBER: "#c47f00",
+    GREEN: "#1f9d2f",
+    MAGENTA: "#a43bd6",
+    RED: "#d12a1d",
+    BLUE: "#1479b8",
+}
 
 
 def _rng(name: str) -> np.random.Generator:
@@ -175,10 +196,10 @@ class Svg:
         )
         return f"url(#{i})"
 
-    def render(self) -> str:
-        """Draw or emit a render element."""
+    def render(self, light: bool = False) -> str:
+        """Return the SVG, on the dark panel, or with the light theme's colors if ``light``."""
         sc = f' transform="scale({self.scale})"' if self.scale != 1 else ""
-        return (
+        svg = (
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><defs>'
             f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e1626"/>'
             f'<stop offset="1" stop-color="#070b14"/></linearGradient>'
@@ -187,6 +208,9 @@ class Svg:
             f'{"".join(self.defs)}</defs><rect width="{W}" height="{H}" fill="url(#bg)"/>'
             f"<g{sc}>{''.join(self.back)}{''.join(self.body)}</g></svg>\n"
         )
+        if light:
+            svg = re.sub(r"#[0-9a-fA-F]{3,6}\b", lambda m: LIGHT.get(m.group(0).lower(), m.group(0)), svg)
+        return svg
 
 
 def _frame(s: Svg) -> None:
@@ -548,6 +572,49 @@ def sigmf_stream(s: Svg) -> None:
     s.raster(_spectrogram(470, 1600, 0.14, bands, "sig"), 0, 258, W, 242)
 
 
+def sdr_overview(s: Svg) -> None:
+    """An antenna feeding a receiver chain, and the IQ constellation it hands to software."""
+    g = _rng("sdr")
+    # antenna: a mast with a V on top, and waves
+    s.add('<g transform="translate(0 50)">')
+    s.line(100, 330, 100, 190, EDGE, 5)
+    s.line(100, 190, 62, 130, EDGE, 5)
+    s.line(100, 190, 138, 130, EDGE, 5)
+    for r, op in ((46, 0.9), (78, 0.55), (110, 0.25)):
+        s.path(
+            f"M{100 - r * 0.7:.1f} {100 - r * 0.7:.1f}A{r} {r} 0 0 1 {100 + r * 0.7:.1f} {100 - r * 0.7:.1f}",
+            stroke=CYAN,
+            sw=5,
+            op=op,
+        )
+    s.add("</g>")
+    # receiver chain: RF -> ADC -> computer
+    x0 = 190
+    for k, label in enumerate(("RF", "ADC", "PC")):
+        x = x0 + k * 130
+        s.rect(x, 205, 100, 90, EDGE, "none", 12, 3.5)
+        s.text(x + 50, 261, label, 32, INK, "middle", 700)
+        if k < 2:
+            s.line(x + 104, 250, x + 126, 250, MUTE, 4, arrow=True)
+    s.line(122, 250, 186, 250, MUTE, 4, arrow=True)
+    # IQ plane with QPSK points and noise, on the right
+    cx, cy, half = 660, 250, 100
+    s.line(cx - half, cy, cx + half, cy, MUTE, 3)
+    s.line(cx, cy - half, cx, cy + half, MUTE, 3)
+    s.text(cx + half, cy + 30, "I", 26, MUTE, "end", 600)
+    s.text(cx + 14, cy - half + 24, "Q", 26, MUTE, "start", 600)
+    pts = g.integers(0, 4, 110)
+    ang = np.pi / 4 + pts * np.pi / 2
+    px = cx + 62 * np.cos(ang) + g.normal(0, 11, pts.size)
+    py = cy + 62 * np.sin(ang) + g.normal(0, 11, pts.size)
+    for x, y, c in zip(px, py, pts, strict=True):
+        s.circle(float(x), float(y), 6, fill=(CYAN, AMBER, GREEN, MAGENTA)[int(c)], op=0.85)
+    # a sine pair along the bottom: I and Q are the same wave a quarter cycle apart
+    xs = np.linspace(40, W - 40, 300)
+    s.poly(xs, 448 + 28 * np.sin(xs / 20), CYAN, 4)
+    s.poly(xs, 448 + 28 * np.cos(xs / 20), AMBER, 4)
+
+
 def rf_radio(s: Svg) -> None:
     """A spectrogram of two radios' bands, with a burst across the middle."""
     g = _rng("rfburst")
@@ -561,6 +628,301 @@ def rf_radio(s: Svg) -> None:
     idx = _spectrogram(1000, 1600, 0.28, bands, "rf").astype(float)
     burst = np.exp(-(((np.arange(1000) - 540) / 22) ** 2))[:, None] * (0.4 + 0.2 * g.random(1600))[None, :] * 255 * 0.22
     s.raster(np.clip(idx + burst, 0, 255).astype(np.uint8), 0, 0, W, H)
+
+
+# -- Series: software-defined radio, Kalman filters ----------------------------------------
+def iq_files_and_sigmf(s: Svg) -> None:
+    """A row of interleaved I and Q sample blocks, with a JSON metadata card above."""
+    # metadata card
+    s.rect(120, 70, 560, 140, EDGE, "none", 14, 3)
+    s.text(150, 112, "sample_rate", 26, MUTE)
+    s.text(650, 112, "480000", 26, YELLOW, "end", 700)
+    s.text(150, 152, "datatype", 26, MUTE)
+    s.text(650, 152, "cf32_le", 26, YELLOW, "end", 700)
+    s.text(150, 192, "frequency", 26, MUTE)
+    s.text(650, 192, "8486285000", 26, YELLOW, "end", 700)
+    s.line(400, 210, 400, 290, EDGE, 3, arrow=True)
+    # interleaved samples
+    for k in range(8):
+        x = 60 + k * 85
+        s.rect(x, 300, 77, 70, CYAN if k % 2 == 0 else AMBER, "none", 8, 4)
+        s.text(x + 38.5, 346, "I" if k % 2 == 0 else "Q", 30, CYAN if k % 2 == 0 else AMBER, "middle", 700)
+    s.text(400, 424, "raw bytes: I, Q, I, Q, ...", 26, MUTE, "middle")
+    _frame(s)
+
+
+def filtering_and_decimation(s: Svg) -> None:
+    """A spectrum with a wanted band and an interferer, the low-pass filter's response, and decimated samples."""
+    g = _rng("filtering")
+    x0, x1, base = 60, W - 60, 330
+    xs = np.linspace(x0, x1, 240)
+    u = (xs - x0) / (x1 - x0)  # 0..1 across the span
+    wanted = 150 * np.exp(-(((u - 0.35) / 0.07) ** 2))
+    interf = 110 * np.exp(-(((u - 0.82) / 0.06) ** 2))
+    floor = 14 + 5 * g.random(xs.size)
+    ys = base - (wanted + interf + floor)
+    s.line(x0, base, x1, base, MUTE, 3)
+    s.poly(xs, ys, CYAN, 4)
+    # the low-pass filter's response, over the wanted band
+    resp = 1 / (1 + np.exp((u - 0.55) / 0.015))
+    s.poly(xs, base - 20 - 200 * resp, AMBER, 4, dash="10 8")
+    s.text(x0 + 6, 80, "low-pass", 26, AMBER, "start", 600)
+    s.text(x1 - 6, 190, "interferer", 24, MUTE, "end", 500)
+    # every fourth sample, marked along the bottom
+    for k in range(0, 40, 1):
+        x = x0 + k * (x1 - x0) / 39
+        s.circle(x, 410, 5, fill=MUTE, op=0.5)
+        if k % 4 == 0:
+            s.circle(x, 410, 9, fill=GREEN)
+    s.text(x0, 460, "keep every 4th sample", 24, MUTE, "start", 500)
+
+
+def noise_snr_and_link_budgets(s: Svg) -> None:
+    """A noisy spectrum with a signal above its dashed floor, and two antennas on a dashed path."""
+    g = _rng("noisesnr")
+    xs = np.linspace(40, W - 40, 220)
+    floor_y = 330
+    # spectrum: a noise floor with jitter, and a raised signal band
+    bump = 120 * np.exp(-(((xs - 540) / 90) ** 8))
+    ys = floor_y - bump + g.normal(0, 7, xs.size) - 14 * np.exp(-(((xs - 540) / 90) ** 8))
+    s.poly(xs, ys, CYAN, 4)
+    s.line(40, floor_y, W - 40, floor_y, AMBER, 3, dash="10 8")
+    s.text(60, floor_y + 34, "noise floor", 24, AMBER, "start", 600)
+    # SNR arrow
+    s.line(690, floor_y - 6, 690, floor_y - 126, INK, 3, arrow=True)
+    s.text(702, floor_y - 66, "SNR", 28, INK, "start", 700)
+    # antennas and the path between them
+    for x in (110, 330):
+        s.line(x, 190, x, 100, EDGE, 5)
+        s.line(x, 100, x - 24, 62, EDGE, 5)
+        s.line(x, 100, x + 24, 62, EDGE, 5)
+    s.line(150, 130, 290, 130, GREEN, 4, dash="12 8", arrow=True)
+    s.text(220, 108, "Lp", 26, GREEN, "middle", 700)
+
+
+def digital_modulation(s: Svg) -> None:
+    """A noisy 16-QAM constellation beside an eye diagram."""
+    g = _rng("digital-modulation")
+    # 16-QAM: noisy clouds on a 4 x 4 grid, left
+    cx, cy, step = 235, 250, 78
+    s.line(cx - 170, cy, cx + 170, cy, MUTE, 2.5, op=0.6)
+    s.line(cx, cy - 170, cx, cy + 170, MUTE, 2.5, op=0.6)
+    for i in (-1.5, -0.5, 0.5, 1.5):
+        for q in (-1.5, -0.5, 0.5, 1.5):
+            px = cx + i * step + g.normal(0, 11, 14)
+            py = cy + q * step + g.normal(0, 11, 14)
+            for x, y in zip(px, py, strict=True):
+                s.circle(float(x), float(y), 4.5, fill=CYAN, op=0.75)
+    # eye diagram, right: overlaid raised-cosine-shaped BPSK pulses with a little noise
+    ex, ey, ew, eh = 520, 250, 240, 90
+    t = np.linspace(-1, 1, 80)
+    beta = 0.5
+    for _ in range(40):
+        a = g.choice([-1.0, 1.0], 5)
+        y = np.zeros_like(t)
+        for k, ak in zip(range(-2, 3), a, strict=True):
+            u = t - k
+            den = 1 - (2 * beta * u) ** 2
+            den = np.where(np.abs(den) < 1e-6, 1e-6, den)
+            y += ak * np.sinc(u) * np.cos(np.pi * beta * u) / den
+        y += g.normal(0, 0.03, t.size)
+        s.poly(ex + (t + 1) / 2 * ew, ey - np.clip(y, -1.4, 1.4) * eh, AMBER, 2.5, op=0.35)
+    s.line(ex + ew / 2, ey - 1.5 * eh, ex + ew / 2, ey + 1.5 * eh, MUTE, 2, dash="6 8", op=0.6)
+
+
+def synchronization(s: Svg) -> None:
+    """A smeared ring of constellation points, an arrow, and four clean clusters on IQ axes."""
+    g = _rng("synchronization")
+    # left: points smeared around a circle, as a rotating constellation looks
+    cx, cy, r = 190, 250, 100
+    th = g.uniform(0, 2 * np.pi, 160)
+    rad = r + g.normal(0, 6, th.size)
+    for a, rr in zip(th, rad, strict=True):
+        s.circle(cx + float(rr * np.cos(a)), cy + float(rr * np.sin(a)), 5, fill=MUTE, op=0.8)
+    # a rotation arrow along the ring
+    s.path(f"M{cx + 140} {cy - 40}A150 150 0 0 0 {cx + 40} {cy - 142}", stroke=AMBER, sw=5)
+    s.line(cx + 40, cy - 142, cx + 62, cy - 148, AMBER, 5)
+    s.line(cx + 40, cy - 142, cx + 52, cy - 122, AMBER, 5)
+    # center: arrow from before to after
+    s.line(340, 250, 450, 250, CYAN, 6, arrow=True)
+    s.text(395, 225, "lock", 26, CYAN, "middle", 600)
+    # right: IQ axes with four tight clusters
+    px, py, half = 620, 250, 120
+    s.line(px - half, py, px + half, py, MUTE, 3)
+    s.line(px, py - half, px, py + half, MUTE, 3)
+    s.text(px + half, py + 30, "I", 26, MUTE, "end", 600)
+    s.text(px + 14, py - half + 24, "Q", 26, MUTE, "start", 600)
+    colors = (CYAN, AMBER, GREEN, MAGENTA)
+    for k in range(4):
+        ang = np.pi / 4 + k * np.pi / 2
+        mx, my = px + 70 * np.cos(ang), py + 70 * np.sin(ang)
+        for dx, dy in g.normal(0, 7, (22, 2)):
+            s.circle(float(mx + dx), float(my + dy), 5, fill=colors[k], op=0.85)
+    # bottom: a loop arrow, the feedback that does it
+    s.path("M250 420H550", stroke=EDGE, sw=4)
+    s.line(550, 420, 550, 395, EDGE, 4, arrow=True)
+    s.line(250, 420, 250, 445, EDGE, 4)
+    s.text(400, 460, "PLL", 26, MUTE, "middle", 600)
+
+
+def discrete_bayes(s: Svg) -> None:
+    """A rail of cells with doors and a cart, under a belief histogram that peaks over the cart."""
+    n, x0, cw = 16, 60, 45
+    hall = [1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0]
+    belief = np.array([0.5, 0.9, 0.08, 0.06, 0.45, 0.05, 0.05, 0.04, 0.4, 0.06, 0.35, 0.05, 0.04, 0.3, 0.05, 0.05])
+    # belief bars
+    for i in range(n):
+        h = 230 * belief[i]
+        s.rect(x0 + i * cw + 6, 310 - h, cw - 12, h, CYAN, CYAN, 3, 2, op=0.85 if belief[i] > 0.2 else 0.5)
+    s.text(x0, 70, "belief", 30, MUTE, "start", 600)
+    # cells and doors
+    s.line(x0, 320, x0 + n * cw, 320, EDGE, 4)
+    s.line(x0, 400, x0 + n * cw, 400, EDGE, 4)
+    for i in range(n + 1):
+        s.line(x0 + i * cw, 320, x0 + i * cw, 400, MUTE, 2)
+    for i, d in enumerate(hall):
+        if d:
+            s.rect(x0 + i * cw + 8, 345, cw - 16, 55, AMBER, AMBER, 3, 2, op=0.9)
+    # cart on cell 1, with an arrow showing its motion
+    cx = x0 + 1 * cw + cw / 2
+    s.rect(cx - 17, 425, 34, 22, GREEN, "none", 5, 3.5)
+    s.circle(cx - 9, 454, 6, fill=GREEN)
+    s.circle(cx + 9, 454, 6, fill=GREEN)
+    s.line(cx + 26, 436, cx + 90, 436, GREEN, 4, arrow=True)
+
+
+def kalman_filter_1d(s: Svg) -> None:
+    """Three Gaussians on one axis: a wide prior, a measurement, and the narrower posterior."""
+    x = np.linspace(60, 740, 200)
+
+    def bell(mu: float, sd: float, peak: float) -> np.ndarray:
+        return 400 - peak * np.exp(-0.5 * ((x - mu) / sd) ** 2)
+
+    s.line(60, 400, 740, 400, MUTE, 3)
+    s.poly(x, bell(300, 95, 130), AMBER, 5)
+    s.poly(x, bell(520, 60, 205), CYAN, 5)
+    s.poly(x, bell(455, 42, 285), GREEN, 6, fill="none")
+    for mu, c in ((300, AMBER), (520, CYAN), (455, GREEN)):
+        s.line(mu, 400, mu, 412, c, 4)
+    s.text(300, 440, "prior", 24, AMBER, "middle", 600)
+    s.text(550, 440, "sensor", 24, CYAN, "middle", 600)
+    s.text(440, 100, "estimate", 24, GREEN, "middle", 700)
+    s.line(440, 112, 455, 150, GREEN, 3, arrow=True)
+
+
+def multivariate_kalman(s: Svg) -> None:
+    """A tilted covariance ellipse that shrinks after an update, and a track with noisy points."""
+    g = _rng("mvkf")
+    # prior and posterior ellipses, tilted by the same angle
+    for rx, ry, col, op, dash in ((120, 46, MUTE, 0.9, "8 8"), (70, 30, CYAN, 1.0, "")):
+        a = np.linspace(0, 2 * np.pi, 80)
+        ang = -0.62
+        ex = 230 + rx * np.cos(a) * np.cos(ang) - ry * np.sin(a) * np.sin(ang)
+        ey = 250 + rx * np.cos(a) * np.sin(ang) + ry * np.sin(a) * np.cos(ang)
+        s.poly(ex, ey, col, 4, op, dash)
+    s.line(110, 250, 350, 250, MUTE, 2, op=0.5)
+    s.line(230, 110, 230, 390, MUTE, 2, op=0.5)
+    s.circle(230, 250, 8, fill=CYAN)
+    s.text(350, 285, "position", 24, MUTE, "end", 600)
+    s.text(244, 126, "velocity", 24, MUTE, "start", 600)
+    # a noisy track with its filtered estimate, on the right
+    xs = np.linspace(430, 760, 40)
+    truth = 380 - 0.45 * (xs - 430) + 12 * np.sin((xs - 430) / 45)
+    s.poly(xs, truth, AMBER, 4)
+    for x, y in zip(xs, truth + g.normal(0, 22, xs.size), strict=True):
+        s.circle(float(x), float(y), 5, fill=GREEN, op=0.8)
+    # block labels along the bottom
+    s.text(430, 450, "x = Fx", 24, INK, "start", 600)
+    s.text(520, 450, "K = PHᵀ(HPHᵀ+R)⁻¹", 22, INK, "start", 600)
+
+
+def tuning_kalman_filters(s: Svg) -> None:
+    """Noisy measurements and three estimates of a step: one lags, one tracks, one is noisy."""
+    g = _rng("tuning-kalman")
+    x = np.linspace(60, 780, 260)
+    truth = np.where(x < 330, 380.0, 150.0)
+    meas = truth + g.normal(0, 26, x.size)
+    s.poly(x, meas, MUTE, 3, 0.55)
+    lag = 380 - 230 * (1 - np.exp(-np.clip(x - 330, 0, None) / 150))
+    s.poly(x, np.where(x < 330, 380.0, lag), AMBER, 6)
+    good = 380 - 230 * (1 - np.exp(-np.clip(x - 330, 0, None) / 22))
+    s.poly(x, np.where(x < 330, 380.0, good), CYAN, 7)
+    noisy = truth + 0.7 * (meas - truth)
+    s.poly(x, noisy - 90, MAGENTA, 4, 0.9)
+    _frame(s)
+
+
+def nonlinear_filters(s: Svg) -> None:
+    """A curved arc of samples, the ellipse of a Gaussian fitted to it, and five sigma points on the arc."""
+    g = _rng("nonlinear")
+    r = g.normal(1.0, 0.04, 260)
+    a = g.normal(0.0, 0.42, 260)
+    px = _map(r * np.sin(a), -0.9, 0.9, 150, 650)
+    py = _map(r * np.cos(a), 0.4, 1.1, 440, 80)
+    for x, y in zip(px, py, strict=True):
+        s.circle(x, y, 4.5, fill=CYAN, op=0.45)
+    t = np.linspace(0, 2 * np.pi, 120)
+    s.poly(400 + 215 * np.cos(t), 330 + 105 * np.sin(t), YELLOW, 5, dash="14 10")
+    for ang, size in ((0.0, 17), (-0.8, 10), (0.8, 10), (-0.4, 10), (0.4, 10)):
+        s.circle(
+            float(_map(np.sin(ang), -0.9, 0.9, 150, 650)),
+            float(_map(np.cos(ang), 0.4, 1.1, 440, 80)),
+            size,
+            fill=MAGENTA,
+            stroke=INK,
+            sw=3,
+        )
+    _frame(s)
+
+
+def particle_filters(s: Svg) -> None:
+    """Weighted particles clustered around a vehicle, with beacons at the corners."""
+    g = _rng("particle-filters")
+    vx, vy = 430, 260
+    beacons = [(90, 70), (710, 70), (710, 430), (90, 430)]
+    # range arcs from two beacons that cross at the vehicle
+    for bx, by in beacons[:2]:
+        r = float(np.hypot(vx - bx, vy - by))
+        s.circle(bx, by, r, stroke=MUTE, sw=2, op=0.35)
+    # particles: a broad cloud, with heavier (larger, brighter) ones nearer the vehicle
+    px = vx + g.normal(0, 95, 170)
+    py = vy + g.normal(0, 70, 170)
+    for x, y in zip(px, py, strict=True):
+        d = float(np.hypot(x - vx, y - vy))
+        w = float(np.exp(-((d / 70) ** 2)))
+        s.circle(float(x), float(y), 3 + 8 * w, fill=CYAN if w > 0.35 else MUTE, op=0.35 + 0.55 * w)
+    # the vehicle and its estimate
+    s.line(vx - 14, vy - 14, vx + 14, vy + 14, AMBER, 5)
+    s.line(vx - 14, vy + 14, vx + 14, vy - 14, AMBER, 5)
+    # beacons
+    for bx, by in beacons:
+        s.path(f"M{bx} {by - 16}L{bx + 16} {by}L{bx} {by + 16}L{bx - 16} {by}Z", fill=EDGE)
+    s.text(W / 2, 478, "predict, weight, resample", 26, MUTE, "middle", 600)
+
+
+def smoothing(s: Svg) -> None:
+    """Noisy readings, a lagging filter estimate, and a smoother estimate on the true track."""
+    g = _rng("smoothing")
+    xs = np.linspace(60, W - 60, 60)
+    speed = np.interp(xs, [60, 240, 360, 520, 600, W - 60], [0, 0, 1, 1, 0, 0])
+    truth = np.cumsum(speed) / speed.sum()
+    y_true = 400 - 260 * truth
+    z = y_true + g.normal(0, 26, xs.size)
+    # filter estimate: exponential smoothing, which lags and wanders
+    kf = np.empty_like(z)
+    kf[0] = z[0]
+    for i in range(1, z.size):
+        kf[i] = kf[i - 1] + 0.3 * (z[i] - kf[i - 1])
+    kf += 10
+    s.line(60, 440, W - 60, 440, MUTE, 3)
+    s.line(60, 440, 60, 80, MUTE, 3)
+    for x, y in zip(xs, z, strict=True):
+        s.circle(float(x), float(y), 6, fill=MUTE, op=0.8)
+    s.poly(xs, kf, AMBER, 4)
+    s.poly(xs, y_true, CYAN, 6)
+    # backward arrow along the bottom: the smoother's second pass
+    s.line(W - 120, 470, 140, 470, GREEN, 4, arrow=True)
+    s.text(W // 2, 74, "filter  ->  smoother", 26, INK, "middle", 600)
 
 
 # -- Guides without a picture from the mock ---------------------------------------------------------
@@ -751,6 +1113,19 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "flight-sdr": (flight_sdr, False, 1.0),
     "sigmf-stream": (sigmf_stream, False, 1.0),
     "rf-radio": (rf_radio, False, 1.0),
+    "sdr-overview": (sdr_overview, True, 1.0),
+    "iq-files-and-sigmf": (iq_files_and_sigmf, False, 1.0),
+    "filtering-and-decimation": (filtering_and_decimation, False, 1.0),
+    "noise-snr-and-link-budgets": (noise_snr_and_link_budgets, False, 1.0),
+    "digital-modulation": (digital_modulation, False, 1.0),
+    "synchronization": (synchronization, False, 1.0),
+    "discrete-bayes": (discrete_bayes, False, 1.0),
+    "kalman-filter-1d": (kalman_filter_1d, False, 1.0),
+    "multivariate-kalman": (multivariate_kalman, False, 1.0),
+    "tuning-kalman-filters": (tuning_kalman_filters, False, 1.0),
+    "nonlinear-filters": (nonlinear_filters, False, 1.0),
+    "particle-filters": (particle_filters, False, 1.0),
+    "smoothing": (smoothing, False, 1.0),
     "sensors-and-instrumentation": (sensors_and_instrumentation, True, 1.25),
     "test-design": (test_design, True, 1.25),
     "safety": (safety, True, 1.25),
@@ -766,12 +1141,19 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
 
 
 def main() -> None:
-    """Draw every thumbnail."""
+    """Draw every thumbnail in its dark and light variants, and the stylesheet that swaps them."""
     OUT.mkdir(parents=True, exist_ok=True)
+    rules = []
     for name, (draw, grid, scale) in THUMBNAILS.items():
         svg = Svg(grid=grid, scale=scale)
         draw(svg)
         (OUT / f"{name}.svg").write_text(svg.render(), encoding="utf-8")
+        (OUT / f"{name}-light.svg").write_text(svg.render(light=True), encoding="utf-8")
+        rules.append(f'html:not(.dark) img[src$="/{name}.svg"] {{ content: url("thumbnails/{name}-light.svg"); }}')
+    header = (
+        "/* Generated by gen/guide_thumbnails.py. In the light theme, a card shows its thumbnail's light variant. */\n"
+    )
+    (OUT.parent / "thumbnails-light.css").write_text(header + "\n".join(rules) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

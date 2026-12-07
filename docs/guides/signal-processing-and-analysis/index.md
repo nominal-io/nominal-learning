@@ -30,6 +30,26 @@ Spectra, windows, PSDs, spectrograms and orders: what a signal's frequencies sho
 What a Smith chart plots, how to read one, and how to use it to match an antenna, with interactive charts.
 :::
 
+:::{grid-item-card} Software-defined radio
+:link: sdr/index
+:link-type: doc
+:img-top: /_static/thumbnails/sdr-overview.svg
+:img-alt: An antenna, a receiver chain, and an IQ constellation
+:class-card: category-card
+
+IQ samples, sampling and spectra for software-defined radio, in short notebooks that run on simulated signals.
+:::
+
+:::{grid-item-card} Kalman filters
+:link: kalman/index
+:link-type: doc
+:img-top: /_static/thumbnails/kalman-filter-1d.svg
+:img-alt: Noisy measurements with a smooth Kalman filter estimate and its uncertainty band
+:class-card: category-card
+
+State estimation from noisy measurements: the g-h, Bayes, Kalman, nonlinear and particle filters, and smoothers, in short notebooks on simulated data.
+:::
+
 :::{grid-item-card} Plane with an SDR
 :link: flight-sdr
 :link-type: doc

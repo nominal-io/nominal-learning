@@ -190,3 +190,8 @@ html:has(.guides-rows) .sy-container {
     grid-area: cards;
   }
 }
+
+/* A numbered series' cards (software-defined radio, Kalman filters): no arrow after the title. */
+.yue .series-card .sd-card-title::after {
+  content: none;
+}
