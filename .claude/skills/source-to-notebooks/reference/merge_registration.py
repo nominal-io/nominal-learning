@@ -36,7 +36,7 @@ TITLES = {  # H1 text without the number
     "instrument-drivers": "Instrument drivers: PyMeasure and QCoDeS",
     "experiments-and-datasets": "Procedures, sweeps and datasets",
     "test-sequencing-openhtf": "Test sequencing with OpenHTF",
-    "instro-overview": "instro: one maintained library for instruments",
+    "instro-overview": "instro: one library to rule them all",
 }
 
 

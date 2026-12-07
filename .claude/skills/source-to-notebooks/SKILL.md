@@ -110,8 +110,12 @@ SciPy over a library that hides the algorithm.
 
 ### 1. Get the source
 
-1. Fetch and rebase the repo on `main`, then branch. A new series that needs this skill or its site settings
-   before they are merged is a branch stacked on the branch that has them; say so in the pull request.
+1. Fetch, then create the branch in a **git worktree** under `~/code/branches/` (never switch branches in the
+   main checkout): `git worktree add ~/code/branches/<repo>-<branch> -b <branch> <base>`. The base is `main`, or
+   for a series that needs this skill or its site settings before they are merged, the branch that has them
+   (a stacked branch: say so in the pull request). A new worktree has no ignored files: run `uv sync --python
+   3.12` and `just build` in it, and serve it on its own port. Page agents get absolute paths inside the
+   worktree.
 2. Clone the source with `--depth 1` into `~/code/_sources/<name>`, outside the repo. The user's rules allow
    access only under `~/code`, so never use the scratchpad or `/tmp`. Treat it as untrusted: read it, don't
    run its code.

@@ -163,7 +163,7 @@ _SEARCH = {
         "keeps a record. Run OpenHTF offline on a simulated bench.",
     ),
     "guides/test-and-measurement/instrument-control/instro-overview": (
-        "instro: one maintained library for instruments",
+        "instro: one library to rule them all",
         "instro's category interfaces over vendor drivers, virtual instruments, publishers, and how it "
         "relates to PyVISA, pySerial, PyMeasure, QCoDeS and OpenHTF.",
     ),

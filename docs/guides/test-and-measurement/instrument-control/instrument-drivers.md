@@ -11,13 +11,13 @@ kernelspec:
 
 # 4. Instrument drivers: PyMeasure and QCoDeS
 {.lead}
-An instrument driver is a Python object that stands for one instrument: its attributes and methods hide the command strings, so that a script reads `dmm.voltage_range = 10` instead of formatting and sending `VOLT:RANG 10`. [PyMeasure](https://pymeasure.readthedocs.io) and [QCoDeS](https://microsoft.github.io/Qcodes/) are two open-source Python collections of such drivers, and each defines its own model for writing one.
+An instrument driver is a Python object that stands for one instrument, and [PyMeasure](https://pymeasure.readthedocs.io) and [QCoDeS](https://microsoft.github.io/Qcodes/) are two open-source collections of such drivers with different models.
 
 {download}`This page as a notebook <instrument-drivers.md>` runs in JupyterLab; see [Running the notebooks](../../notebooks/running.md). Its code runs on simulated transports and requires no instrument.
 
 ## Overview
 
-A {gloss}`driver` for an instrument is the software layer that translates between a program's variables and the instrument's commands.[^wiki-driver] Its purpose is hardware abstraction: a standardized interface that makes higher-level code independent of the specific hardware.[^wiki-driver] Below the driver is a transport, such as a [serial port](serial-ports-pyserial.md) or a [VISA](visa-and-pyvisa.md) session, which moves strings and bytes. Above it is the experiment, which uses quantities such as a source voltage or a lock-in time constant. The driver holds the mapping between the two: the command syntax of one model, the units, the allowed values and the quirks, such as an instrument that expects an index where the script holds a physical value.[^pm-properties]
+A {gloss}`driver` is the software layer that translates between a program's variables and an instrument's commands, so that higher-level code is independent of the specific hardware.[^wiki-driver] Below the driver is a transport, such as a [serial port](serial-ports-pyserial.md) or a [VISA](visa-and-pyvisa.md) session. Above it is the experiment, which uses quantities such as a source voltage. The driver holds the command syntax, units and allowed values of one model.[^pm-properties]
 
 ```{figure} images/420-Lock-in-Amplifier.jpg
 :alt: A gray bench instrument with a black front panel labelled 420 Dual Phase Lock-in Amplifier, with an input sensitivity switch, output time constant and offset controls, a reference phase shift control, an analog meter and a power switch
@@ -63,19 +63,14 @@ PyMeasure models a quantity as a Python property and a connection as an adapter 
   <text x="675" y="309" text-anchor="middle" fill="currentColor" stroke="none">instrument: "VOLT:RANG 10"</text>
 </svg>
 ```
+
 ## PyMeasure: properties and adapters
 
-A PyMeasure driver subclasses `Instrument`, which takes an adapter and a name. The adapter handles the communication and the driver holds the command syntax, so one driver runs over different connections.[^pm-adapters] A resource string such as `"GPIB::4"` builds a `VISAAdapter`, the default, based on [PyVISA](visa-and-pyvisa.md). The other documented adapters are `SerialAdapter`, `PrologixAdapter` (a GPIB controller on a serial port) and the test adapters `ProtocolAdapter` and `FakeAdapter`.[^pm-connecting][^pm-adapters] Leaving a `with` block calls the instrument's `shutdown` method, which puts the system into a safe state.[^pm-connecting]
+A PyMeasure driver subclasses `Instrument`, which takes an adapter. The adapter handles the communication and the driver holds the command syntax, so one driver runs over different connections.[^pm-adapters] A resource string such as `"GPIB::4"` builds a `VISAAdapter`, the default, based on [PyVISA](visa-and-pyvisa.md).[^pm-connecting] Leaving a `with` block calls the instrument's `shutdown` method, which puts the system into a safe state.[^pm-connecting]
 
-The documentation names Python properties as the preferred way to handle variables that are read or set. Three factory functions create them:[^pm-properties]
+The documentation names Python properties as the preferred way to read or set a variable. `Instrument.measurement` creates a read-only property, and `Instrument.control` creates a readable and settable one, with an optional validator that limits the values.[^pm-properties]
 
-- `Instrument.measurement(get_command, docs)` creates a read-only property that sends a query.
-- `Instrument.control(get_command, set_command, docs)` creates a readable and settable property, with the set command written as a format string such as `":VOLT %g"`.
-- `Instrument.setting(set_command, docs)` creates a write-only property.
-
-Each property requires a docstring. A `validator` with `values` limits what can be set: `strict_range` and `strict_discrete_set` raise a `ValueError`, and the truncated variants clip to the nearest allowed value. `map_values` translates between physical values and instrument codes, and `get_process` and `set_process` apply a function to a value read back or about to be sent.[^pm-properties]
-
-The cell defines a voltmeter and runs it on a `ProtocolAdapter`, a simulated transport. The adapter receives a list of expected (sent, reply) message pairs and raises an error if the driver sends anything else.[^pm-tests] `SCPIMixin` adds the standard `id` property, which sends `*IDN?`.[^pm-connecting]
+The cell defines a voltmeter and runs it on a `ProtocolAdapter`, a simulated transport that raises an error if the driver sends anything other than the expected messages.[^pm-tests]
 
 ```{code-cell} ipython3
 from pymeasure.adapters import ProtocolAdapter
@@ -122,13 +117,11 @@ except ValueError as err:
 
 ## QCoDeS: instruments and parameters
 
-A QCoDeS driver subclasses `Instrument`, or `VisaInstrument` for instruments with a text interface such as Ethernet, GPIB, serial or USB. The driver documentation describes a driver as an object that holds a connection handle and has sub-objects, the `Parameter` objects, that represent the instrument's state.[^qc-drivers] A parameter is a single value of a single feature, such as a frequency or a range, and is created with `add_parameter`. Its attributes include a name, a label, a unit, `get_cmd`, `set_cmd` and a validator in `vals`.[^qc-drivers]
+A QCoDeS driver subclasses `Instrument`, or `VisaInstrument` for instruments with a text interface. It holds a connection handle and `Parameter` objects that represent the instrument's state.[^qc-drivers] A parameter is a single value of a single feature, created with `add_parameter`, with a name, a unit, `get_cmd`, `set_cmd` and a validator in `vals`; a value outside the validator raises an error.[^qc-drivers][^qc-params]
 
-The commands are SCPI strings with a `{}` placeholder, or Python callables. `False` marks a parameter that cannot be read or set, and `None` marks a manual parameter that only stores the last value set.[^qc-drivers] `get_parser` and `set_parser` convert values, and `val_mapping` translates between values and instrument codes. Validators such as `Numbers`, `Ints` and `Enum` come from `qcodes.validators`, and a value outside them raises an error.[^qc-params]
+A `Station` collects the instruments of an experiment, and its `snapshot` records the current value and unit of each parameter.[^qc-15min] The [next page](experiments-and-datasets.md) covers the datasets that read parameters.
 
-A `Station` collects the instruments of an experiment. Its `snapshot` is a nested dictionary of every instrument and the current value, unit and validators of each parameter. The documentation describes it as a record of the setup that is typically saved with every run.[^qc-15min] The [next page](experiments-and-datasets.md) covers the plots and datasets that read parameters.
-
-The cell implements the same voltmeter. A `VisaInstrument` would open a real connection. The cell instead subclasses `Instrument` and implements `write_raw` and `ask_raw` against `SimDevice`, a stand-in that mimics the firmware's command parser. QCoDeS writes configuration to the home folder, so the cell points the home and user paths at a temporary folder.
+The cell implements the same voltmeter. It implements `write_raw` and `ask_raw` against a stand-in for the firmware, in place of the VISA session a `VisaInstrument` would open.
 
 ```{code-cell} ipython3
 import os
@@ -217,48 +210,28 @@ qdmm.close()
 
 | Concept | PyMeasure | QCoDeS |
 |---|---|---|
-| One quantity | A property made by `Instrument.control`, `.measurement` or `.setting` | A `Parameter` created by `add_parameter`; read with `p()`, set with `p(value)` |
-| Allowed values | `validator` with `values` | `vals` with a validator such as `Numbers` or `Enum` |
-| Value translation | `map_values`, `get_process`, `set_process` | `val_mapping`, `get_parser`, `set_parser` |
-| Transport | `Adapter` object: VISA, serial, Prologix, protocol, fake | The instrument's `write_raw` and `ask_raw`: a VISA session, a vendor DLL or in-memory |
-| Test without hardware | `ProtocolAdapter`, `expected_protocol` | `DummyInstrument` and other mock instruments |
+| One quantity | A property made by `Instrument.control` | A `Parameter` created by `add_parameter` |
+| Allowed values | `validator` with `values` | `vals` with a validator such as `Enum` |
+| Transport | An `Adapter` object | The instrument's `write_raw` and `ask_raw` |
 | Record of the setup | Not part of the driver model | `Station` and `snapshot` |
 
-A PyMeasure property is declared with the command that reads or sets the value on the instrument.[^pm-properties] A QCoDeS parameter keeps its last value, timestamp, validators and unit, so it can be snapshotted and passed to a plotting or dataset layer.[^qc-params][^qc-15min]
-
-## Testing without hardware
-
-Both projects document simulation as part of writing a driver. PyMeasure's protocol tests use the `expected_protocol` context manager, which builds the driver on a `ProtocolAdapter` and fails if the sent or received messages differ from the listed pairs. The listed messages omit termination characters, which belong to the real adapter.[^pm-tests]
-
-QCoDeS provides mock instruments in `qcodes.instrument_drivers.mock_instruments`. `DummyInstrument` has manual parameters (`get_cmd=None`, `set_cmd=None`) that store a value, and the 15-minute tutorial runs a measurement on a dummy digital-to-analog converter and a dummy multimeter.[^qc-15min][^qc-src] For a `VisaInstrument` driver, the driver guide advises a simulated PyVISA instrument and a test.[^qc-drivers] [VISA, SCPI and PyVISA](visa-and-pyvisa.md) covers simulated VISA backends.
-
-## What each ships
-
-The instro documentation lists 186 PyMeasure instruments from 64 manufacturers and 138 QCoDeS instruments from 22 manufacturers, including 12 simulated QCoDeS entries, as of the instro commit read for this series. Both lists include the Keithley 2400 and the SR830 and SR860 lock-in amplifiers.[^instro-db]
-
-PyMeasure describes itself as a repository of instrument classes together with a system for running experiment procedures, with graphical interfaces for plotting live data and queueing experiments. The two parts are independent, so a driver runs on its own, in a script, or inside a PyMeasure `Procedure`.[^pm-home]
-
-QCoDeS describes itself as a data acquisition framework developed by a quantum-computing research consortium for nanoelectronic device experiments, usable wherever a system with many degrees of freedom is computer-controlled. It is primarily intended for use from Jupyter notebooks.[^qc-readme]
-
-[instro](instro-overview.md) is a third collection of drivers and is under active development. Its category classes, such as `InstroPSU`, take a vendor-specific driver and expose a vendor-agnostic API, so they sit above the vendor drivers.[^instro-psu] Its integrations publish the commands and readings of PyMeasure and QCoDeS instruments through instro publishers without rewriting the drivers.[^instro-pm] An open pull request, in review on 2026-12-07, proposes test sequencing on these category interfaces.[^instro-pr]
+A PyMeasure property is declared with the command that reads or sets the value.[^pm-properties] A QCoDeS parameter keeps its last value, unit and validators, so it can be snapshotted and passed to a dataset layer.[^qc-params][^qc-15min]
 
 ## Drivers in Nominal
 
-A driver reads values from an instrument. Nominal receives them as {gloss}`channel` data in a dataset, which is a separate step from driving the instrument. [instro: one maintained library for instruments](instro-overview.md) wraps instruments, including PyMeasure and QCoDeS ones, and sends their commands and measurements to Nominal. The [bench bring-up guide](../bench-bringup.md) connects three simulated instruments to Nominal through instro.
+[instro](instro-overview.md) is Nominal's third collection of drivers, with one interface per instrument category over vendor drivers,[^instro-psu] and it can publish PyMeasure and QCoDeS drivers.[^instro-pm] The [bench bring-up guide](../bench-bringup.md) sends the readings of three simulated instruments to Nominal as {gloss}`channel` data.
 
 ## Further reading
 
-- [PyMeasure documentation](https://pymeasure.readthedocs.io): connecting to an instrument, adding instruments, writing properties and tests.
-- [QCoDeS documentation](https://microsoft.github.io/Qcodes/): the 15-minute tutorial, the driver-writing notebooks, the parameter notebooks and the driver API.
-- [PyMeasure's list of instruments](https://pymeasure.readthedocs.io/en/latest/api/instruments/index.html) and [QCoDeS's driver API](https://microsoft.github.io/Qcodes/drivers_api/index.html).
-- [Device driver](https://en.wikipedia.org/wiki/Device_driver) and [lock-in amplifier](https://en.wikipedia.org/wiki/Lock-in_amplifier) on Wikipedia.
+- [PyMeasure documentation](https://pymeasure.readthedocs.io): connecting to an instrument, writing properties and tests.
+- [QCoDeS documentation](https://microsoft.github.io/Qcodes/): the 15-minute tutorial and the driver-writing notebooks.
+- [Device driver](https://en.wikipedia.org/wiki/Device_driver) on Wikipedia.
 - [SCPI cheat sheet](../scpi-cheat-sheet.md) for the command syntax that most of these drivers wrap.
 
 ## References
 
 [^wiki-driver]: Wikipedia, ["Device driver"](https://en.wikipedia.org/wiki/Device_driver), accessed 2026-12-07. CC BY-SA 4.0. States that a device driver's main purpose is hardware abstraction, a standardized interface so that higher-level code is independent of the specific hardware.
 [^wiki-lockin]: Wikipedia, ["Lock-in amplifier"](https://en.wikipedia.org/wiki/Lock-in_amplifier), accessed 2026-12-07. CC BY-SA 4.0. Describes it as an amplifier that can extract a signal with a known carrier wave from an extremely noisy environment; the article carries a banner about missing inline citations, so it is cited for the definition only.
-[^pm-home]: PyMeasure, ["PyMeasure scientific package"](https://pymeasure.readthedocs.io/en/latest/), documentation home page, read at commit b4d3e0cf8de98496aadf8e519c83ee69363678ec, accessed 2026-12-07. MIT license.
 [^pm-connecting]: PyMeasure, ["Connecting to an instrument"](https://pymeasure.readthedocs.io/en/latest/tutorial/connecting.html), accessed 2026-12-07. MIT license. Resource strings, the default `VISAAdapter`, `Prologix` adapter, the `id` property and the `with` statement calling `shutdown`.
 [^pm-adapters]: PyMeasure, ["pymeasure.adapters"](https://pymeasure.readthedocs.io/en/latest/api/adapters.html), accessed 2026-12-07. MIT license. Adapter classes and the statement that they make instruments independent of the communication method. Source: [`instrument.py`](https://github.com/pymeasure/pymeasure/blob/b4d3e0cf8de98496aadf8e519c83ee69363678ec/pymeasure/instruments/instrument.py).
 [^pm-properties]: PyMeasure, ["Writing properties"](https://pymeasure.readthedocs.io/en/latest/dev/adding_instruments/properties.html), accessed 2026-12-07. MIT license. The `control`, `measurement` and `setting` factories, validators, `map_values`, `get_process` and `set_process`, and channels.
@@ -266,9 +239,6 @@ A driver reads values from an instrument. Nominal receives them as {gloss}`chann
 [^qc-drivers]: QCoDeS, ["Creating QCoDeS instrument drivers"](https://microsoft.github.io/Qcodes/examples/writing_drivers/Creating-Instrument-Drivers.html), accessed 2026-12-07. MIT license. Base classes, parameters, `get_cmd` and `set_cmd`, custom parameter classes and simulation.
 [^qc-params]: QCoDeS, ["Parameters in QCoDeS"](https://microsoft.github.io/Qcodes/examples/Parameters/Parameters.html), accessed 2026-12-07. MIT license. Parameter subclasses with `get_raw` and `set_raw`, delegate parameters, validators.
 [^qc-15min]: QCoDeS, ["15 minutes to QCoDeS"](https://microsoft.github.io/Qcodes/examples/basic_examples/15_minutes_to_QCoDeS.html), accessed 2026-12-07. MIT license. Dummy instruments, the station, the snapshot and the database.
-[^qc-readme]: QCoDeS, [repository README](https://github.com/QCoDeS/Qcodes), read at commit b948b75e7691f96649cd2d4604561a6ef1c643b9, accessed 2026-12-07. MIT license.
-[^qc-src]: QCoDeS, [`mock_instruments/__init__.py`](https://github.com/microsoft/Qcodes/blob/b948b75e7691f96649cd2d4604561a6ef1c643b9/src/qcodes/instrument_drivers/mock_instruments/__init__.py), accessed 2026-12-07. MIT license. `DummyInstrument` and related mock classes.
 [^instro-db]: instro, ["Supported instruments"](https://instro.nominal.io/instruments), generated from `docs/_data/instrument_snapshot.json` at commit 6dcce2d0d4ae13ed83356185ebc3e6a72ac64c65, accessed 2026-12-07. Apache-2.0 license. The counts and categories in the text are from the snapshot at that commit; the live page changes as drivers are added.
 [^instro-pm]: instro, ["Pymeasure Instruments"](https://instro.nominal.io/library/pymeasure) and its QCoDeS counterpart, accessed 2026-12-07. Apache-2.0 license.
 [^instro-psu]: instro, ["Power Supply (PSU)"](https://instro.nominal.io/psu), accessed 2026-12-07. Apache-2.0 license. `InstroPSU` is initialized with a vendor-specific driver and provides a vendor-agnostic API.
-[^instro-pr]: instro, pull request 815, ["feat(sequencer): run OpenHTF test sequences on instro instruments"](https://github.com/nominal-io/instro/pull/815), open and not merged, accessed 2026-12-07. Apache-2.0 license.

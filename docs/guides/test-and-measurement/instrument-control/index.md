@@ -2,7 +2,7 @@
 # Instrument control in Python
 
 {.lead}
-What exists for controlling instruments from Python, how the libraries fit together, and how instro combines them. Read in order; each page takes about ten minutes and runs on simulated instruments. Condensed from the documentation of pySerial, PyVISA, PyMeasure, QCoDeS, OpenHTF and instro.
+What exists for controlling instruments from Python and how the libraries fit together, condensed from the documentation of pySerial, PyVISA, PyMeasure, QCoDeS, OpenHTF and instro.
 
 ::::{grid} 1 2 4 4
 :gutter: 4
@@ -56,7 +56,7 @@ What exists for controlling instruments from Python, how the libraries fit toget
 :class-card: category-card series-card
 :::
 
-:::{grid-item-card} 7. instro: one maintained library for instruments
+:::{grid-item-card} 7. instro: one library to rule them all
 :link: instro-overview
 :link-type: doc
 :img-top: /_static/thumbnails/instro-overview.svg
