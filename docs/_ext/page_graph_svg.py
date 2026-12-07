@@ -1,20 +1,20 @@
 """Draws the guide maps of page_graph.py as SVG mind maps, in the manner of the HyperPhysics concept maps.
 
-Every concept is an ellipse with its title in italic, and thin straight lines join an ellipse to its children. There
-are four kinds of view, each a page of its own:
+Every concept is an ellipse with its title, and thin straight lines join an ellipse to its children. There
+are three kinds of view, each a page of its own:
 
 - the hub: "Learning" in the middle, with one ellipse for each category around it;
 - a category's map: the category at the top, its guides as a tree below it;
-- a series' map: the series at the top, its parts in order along a winding path;
-- the index: every guide and glossary term in alphabetical order, with a link for each letter.
+- a series' map: the series at the top, its parts in order along a winding path.
 
-Guides that don't exist yet (placeholders from `_data/graph-stubs.yml`) are dashed ellipses with a "planned" tag,
-and aren't linked.
+The big ellipse at the top of a map links one level up, as in HyperPhysics: a series to its category, a
+category to the hub, and the hub to the guides page. Guides that don't exist yet (placeholders from
+`_data/graph-stubs.yml`) are dashed ellipses with muted text, and aren't linked.
 
 The layout is computed here, at build time, and is deterministic, with no force simulation: the tree is laid
 out in rows, each ellipse centred over its children, and ellipses that still touch are pushed apart. The SVG
-has no colors of its own: _static/page-graph.css colors it with the theme's variables, so it follows the
-light and dark toggle.
+has no colors or font of its own: _static/page-graph.css colors it with the theme's variables, so it follows
+the light and dark toggle, and the text takes the page's font.
 """
 
 import math
@@ -29,7 +29,6 @@ ROW = 112  # distance between rows of a tree
 ROOT_CAP, CAP = 3, 2  # most children of the root, and of any other ellipse
 MARGIN = 30
 MIN_W, MIN_H = 900, 460
-FONT = "Arial, Helvetica, sans-serif"
 _NARROW = set("iljtfI.,:;'|! ()[]/-")
 _WIDE = set("mwMW")
 
@@ -39,13 +38,13 @@ def text_width(text, size, bold=False):
     total = 0.0
     for ch in text:
         if ch in _NARROW:
-            total += 0.30
+            total += 0.32
         elif ch in _WIDE:
-            total += 0.86
+            total += 0.90
         elif ch.isupper():
-            total += 0.68
+            total += 0.70
         else:
-            total += 0.56
+            total += 0.59
     return total * size * (1.07 if bold else 1.0) + 1
 
 
@@ -78,14 +77,15 @@ def slug(name):
 class Ellipse:
     """One concept: its lines of text, size and place, and where it links (nothing, for a placeholder)."""
 
-    def __init__(self, ident, label, href=None, planned=False, size=SIZE, bold=False, width=190, lines=3):
+    def __init__(self, ident, label, href=None, planned=False, size=SIZE, bold=False, width=190, lines=3, up=None):
         self.ident, self.label, self.href, self.planned = ident, label, href, planned
+        self.up = up  # the name of the map above, for a title ellipse that links up
         self.size, self.bold = size, bold
         self.lines = wrap(label, size, width, bold, lines)
         half_h = len(self.lines) * size * 1.18 / 2
         half_w = max(text_width(line, size, bold) for line in self.lines) / 2
         self.ry = half_h + size * 0.85
-        self.rx = half_w / math.sqrt(1 - (half_h / self.ry) ** 2) + 6
+        self.rx = half_w / math.sqrt(1 - (half_h / self.ry) ** 2) + 10
         self.x = self.y = 0.0
         self.root = False
 
@@ -160,7 +160,7 @@ def _render(ells, lines, label, extra=()):
     out.extend(extra)
     return (
         f'<svg class="pg-svg" xmlns="http://www.w3.org/2000/svg" viewBox="{left:.1f} {top:.1f} {width:.1f} {height:.1f}" '
-        f'font-family="{FONT}" role="group" aria-label="{escape(label)}">{"".join(out)}</svg>'
+        f'role="group" aria-label="{escape(label)}">{"".join(out)}</svg>'
     )
 
 
@@ -173,13 +173,11 @@ def _ellipse(e):
         f'<text x="{e.x:.1f}" y="{first + i * step:.1f}" font-size="{e.size}" text-anchor="middle">{escape(line)}</text>'
         for i, line in enumerate(e.lines)
     )
-    tag = ""
-    if e.planned:
-        tag = f'<text class="pg-tag" x="{e.x + e.rx * 0.6:.1f}" y="{e.y - e.ry - 4:.1f}" font-size="11">planned</text>'
-    title = f"<title>{escape(e.label)}{' (planned)' if e.planned else ''}</title>"
-    body = f'<g class="{cls}">{title}{shape}{text}{tag}</g>'
+    title = f"<title>{escape(('Up to ' + e.up) if e.up else e.label)}{' (planned)' if e.planned else ''}</title>"
+    body = f'<g class="{cls}">{title}{shape}{text}</g>'
     if e.href:
-        return f'<a href="{escape(e.href)}" aria-label="{escape(e.label)}">{body}</a>'
+        label = f"Up to {e.up}" if e.up else e.label
+        return f'<a href="{escape(e.href)}" aria-label="{escape(label)}">{body}</a>'
     return f'<g role="group" aria-label="{escape(e.label)}, planned">{body}</g>'
 
 
@@ -202,7 +200,15 @@ class Maps:
     # ---- the hub ----
 
     def hub(self):
-        root = Ellipse("root", "Learning", self.uri(self.names["home"]), size=36, bold=True, width=400)
+        root = Ellipse(
+            "root",
+            "Learning",
+            self.uri(self.names["home"]),
+            size=36,
+            bold=True,
+            width=400,
+            up=self.byid[self.names["home"]]["title"],
+        )
         root.root = True
         root.x, root.y = 480, 320
         ells, lines = [root], []
@@ -211,7 +217,7 @@ class Maps:
         for i, cat in enumerate(self.cats):
             angle = math.radians(-90 + 360 * i / count + (7 if i % 2 else -5))
             scale = 1.0 if i % 2 == 0 else 0.86
-            e = Ellipse(slug(cat), cat, self.uri(self.names["category"][cat]), size=21, width=190, lines=2)
+            e = Ellipse(slug(cat), cat, self.uri(self.names["category"][cat]), size=21, width=205, lines=3)
             e.x = root.x + radius_x * scale * math.cos(angle)
             e.y = root.y + radius_y * scale * math.sin(angle)
             ells.append(e)
@@ -226,7 +232,9 @@ class Maps:
         return sorted(nodes, key=lambda n: n["order"])
 
     def category(self, cat):
-        root = Ellipse("root", cat, size=ROOT_SIZE, bold=True, width=300, lines=2)
+        root = Ellipse(
+            "root", cat, self.uri(self.names["hub"]), size=ROOT_SIZE, bold=True, width=300, lines=2, up="Learning"
+        )
         root.root = True
         members = self._members(cat)
         ells = {}
@@ -251,10 +259,6 @@ class Maps:
             else:
                 ells[n["id"]] = Ellipse(n["id"], n["title"], n["url"])
                 affinity[n["id"]] = set(self.links.get(n["id"], ()))
-        if cat == self.names["reference"]:
-            index = Ellipse("a-z", "Index of guides and terms", self.uri(self.names["index_page"]))
-            ells["a-z"] = index
-            affinity["a-z"] = set()
         order = list(ells)
 
         # attach each ellipse to the tree: the first few to the root, then to a linked ellipse, or any with room
@@ -283,7 +287,7 @@ class Maps:
         _separate(all_ells)
         lines = [(everyone[parent[i]], everyone[i], "planned" if ells[i].planned else "tree") for i in order]
         lines += self._cross(everyone, parent, affinity, order)
-        return _render(all_ells, lines, f"Map of {cat}"), any(e.planned for e in ells.values())
+        return _render(all_ells, lines, f"Map of {cat}")
 
     def _cross(self, everyone, parent, affinity, order):
         """A few more lines, between linked guides that aren't parent and child, where nothing is in the way."""
@@ -314,7 +318,10 @@ class Maps:
 
     def series(self, name):
         parts = sorted((n for n in self.data["nodes"] if n.get("series") == name), key=lambda n: n["order"])
-        root = Ellipse("root", name, size=ROOT_SIZE, bold=True, width=300, lines=2)
+        cat = parts[0]["category"]
+        root = Ellipse(
+            "root", name, self.uri(self.names["category"][cat]), size=ROOT_SIZE, bold=True, width=300, lines=2, up=cat
+        )
         root.root = True
         root.x, root.y = 450, root.ry + 20
         ells, lines = [root], []
@@ -333,72 +340,14 @@ class Maps:
         _separate(ells[1:])
         return _render(ells, lines, f"Parts of {name}, in order")
 
-    # ---- the index ----
-
-    def index(self):
-        entries = []
-        for n in self.data["nodes"]:
-            if n["kind"] == "page" and n["category"] not in ("Reference",) or n["kind"] == "term":
-                entries.append((n["title"], n["url"], "glossary" if n["kind"] == "term" else n["category"]))
-        letters = {}
-        for title, url, note in sorted(entries, key=lambda e: e[0].lower()):
-            first = title.lstrip("0123456789. ")[:1].upper()
-            letters.setdefault(first if first.isalpha() else "#", []).append((title, url, note))
-        bar = " ".join(f'<a href="#letter-{k.lower() if k != "#" else "num"}">{k}</a>' for k in letters)
-        body = "".join(
-            f'<h2 id="letter-{k.lower() if k != "#" else "num"}">{k}</h2><ul>'
-            + "".join(
-                f'<li><a href="{escape(u)}">{escape(t)}</a> <span class="pg-note">{escape(n)}</span></li>'
-                for t, u, n in items
-            )
-            + "</ul>"
-            for k, items in letters.items()
-        )
-        return f'<p class="pg-letters">{bar}</p><div class="pg-az">{body}</div>'
-
-
-def _nav(maps, view):
-    """The links beside a map: back to the hub, up one level, the index, and the reference."""
-    names = maps.names
-    items = []
-    if view != "hub":
-        items.append(("Learning", names["hub"]))
-    if view.startswith("series:"):
-        cat = maps.byid[next(n["id"] for n in maps.data["nodes"] if n.get("series") == view[7:])]["category"]
-        items.append((f"Back to {cat}", names["category"][cat]))
-    if view != "index":
-        items.append(("Index", names["index_page"]))
-    items.append(("Reference", names["glossary"]))
-    links = "".join(f'<li><a href="{escape(maps.uri(doc))}">{escape(text)}</a></li>' for text, doc in items)
-    return f'<nav class="pg-nav" aria-label="Guide map"><ul>{links}</ul></nav>'
-
-
-def _list(maps, cat):
-    items = "".join(
-        f'<li><a href="{escape(n["url"])}">{escape(n["title"])}</a></li>'
-        if n["kind"] == "page"
-        else f"<li>{escape(n['title'])} (planned)</li>"
-        for n in maps._members(cat)
-    )
-    return f'<details class="pg-list"><summary>List of pages</summary><ul>{items}</ul></details>'
-
 
 def render_view(data, view, uri, names):
-    """The HTML of one view: "hub", "cat:<category>", "series:<name>" or "index"."""
+    """The HTML of one view: "hub", "cat:<category>" or "series:<name>"."""
     maps = Maps(data, uri, names)
-    caption = ""
     if view == "hub":
         svg = maps.hub()
-        extra = ""
-    elif view == "index":
-        return f'<div class="page-graph">{_nav(maps, view)}{maps.index()}</div>'
     elif view.startswith("cat:"):
-        svg, planned = maps.category(view[4:])
-        extra = _list(maps, view[4:])
-        caption = "Dashed ellipses are planned, not written yet." if planned else ""
+        svg = maps.category(view[4:])
     else:
         svg = maps.series(view[7:])
-        extra = ""
-        caption = "Dashed ellipses are planned, not written yet." if "pg-planned" in svg else ""
-    note = f'<p class="pg-caption">{caption}</p>' if caption else ""
-    return f'<div class="page-graph">{_nav(maps, view)}{svg}{note}{extra}</div>'
+    return f'<div class="page-graph">{svg}</div>'

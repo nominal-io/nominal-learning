@@ -17,7 +17,7 @@ that chain a series in order.
 
 The `{page-graph} <view>` directive puts a map on a page, as SVG written at build time by page_graph_svg.py,
 so it works without JavaScript. The views are the hub (reference/graph.md, which is written by hand), a
-map for each category and each series, and an alphabetical index. The pages of all but the hub are written
+map for each category and each series. The pages of all but the hub are written
 into `reference/graph/` before the build reads the pages, from the captions of the root page's toctrees and
 the series in the data file; they are not kept in git. The same data is written to `_static/graph.json`
 for anything else that wants it. Pages are read in parallel, so the graph is built after reading, when the
@@ -224,9 +224,6 @@ def _names(app, data):
     return {
         "hub": base,
         "home": app.env.config.root_doc,
-        "index_page": f"{base}/a-z",
-        "glossary": app.env.config.nominal_glossary,
-        "reference": "Reference",
         "category": {c: f"{base}/{slug(c)}" for c in data["categories"]},
         "series": {s["name"]: f"{base}/{slug(s['category'])}/{slug(s['name'])}" for s in data["series"]},
     }
@@ -268,9 +265,13 @@ def _write_json(app, exception):
 
 _PAGE = """---
 orphan: true
+layout: simple
 ---
 
 # {title}
+
+{{.lead}}
+{subtitle}
 
 ```{{page-graph}} {view}
 ```
@@ -284,13 +285,17 @@ def _generate(app):
     root = Path(app.srcdir) / f"{app.config.root_doc}.md"
     captions = re.findall(r"^:caption: (.+)$", root.read_text(encoding="utf-8"), re.M)
     series = yaml.safe_load((Path(app.srcdir) / app.config.page_graph_data).read_text(encoding="utf-8"))["stubs"]
-    pages = {f"{base}/a-z.md": _PAGE.format(title="Index of guides and terms", view="index")}
+    pages = {}
     for caption in captions:
-        pages[f"{base}/{slug(caption)}.md"] = _PAGE.format(title=f"{caption}: guide map", view=f"cat:{caption}")
+        pages[f"{base}/{slug(caption)}.md"] = _PAGE.format(
+            title=caption, subtitle="The guides in this category, and how they link.", view=f"cat:{caption}"
+        )
     for stub in series:
         if stub.get("series"):
             path = f"{base}/{slug(stub['category'])}/{slug(stub['series'])}.md"
-            pages[path] = _PAGE.format(title=f"{stub['series']}: guide map", view=f"series:{stub['series']}")
+            pages[path] = _PAGE.format(
+                title=stub["series"], subtitle="The parts of this series, in order.", view=f"series:{stub['series']}"
+            )
     folder = Path(app.srcdir) / base
     for old in folder.rglob("*.md"):
         if old.relative_to(app.srcdir).as_posix() not in pages:

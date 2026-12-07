@@ -2,9 +2,9 @@
 #
 # The categories of the maps are the captions of the toctrees in docs/index.md.
 #
-# stubs: guides that are placeholders. Each shows on its category's map as a dashed ellipse tagged
-#   "planned", with only its title. A stub isn't a page and says nothing about its content.
-#   - title, category: what the box says, and the map it's on.
+# stubs: guides that are placeholders. Each shows on its category's map as a dashed ellipse
+#   with muted text, and only its title. A stub isn't a page and says nothing about its content.
+#   - title, category: what the ellipse says, and the map it's on.
 #   - series: stubs with the same series are one ellipse on the category's map, which opens a map of its
 #     own that lists them in the order given here.
 #   - connects: existing pages (a docname) and glossary terms (the term's heading) the stub links to.

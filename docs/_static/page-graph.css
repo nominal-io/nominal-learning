@@ -1,64 +1,45 @@
 /* The guide maps (docs/_ext/page_graph_svg.py): mind maps of ellipses joined by thin lines, in the theme's
-   colors. The SVG has none of its own, so it follows the light and dark toggle. Every pairing of text and
-   fill below is 4.5:1 or better in both themes. */
+   colors and the page's font. The SVG has neither of its own, so it follows the light and dark toggle.
+   Every pairing of text and fill below is 4.5:1 or better in both themes. */
 .pg-svg {
   --pg-bg: var(--sy-c-surface);
-  --pg-fill: #e3f1e7;
-  --pg-hover: #c3e2cb;
+  --pg-fill: var(--blue-3);
+  --pg-hover: var(--blue-5);
   --pg-line: var(--sy-c-light);
   --pg-ink: var(--sy-c-text);
-  --pg-root: var(--nominal-green, #419b55); /* nominal.io's brand green, from the theme */
-  --pg-root-hover: #5cb36f;
-  --pg-root-ink: #0c0c0c;
+  --pg-root: var(--blue-11); /* the theme's blue: 4.9:1 with white */
+  --pg-root-hover: #0a5ba8;
+  --pg-root-ink: #ffffff;
 }
 html.dark .pg-svg {
-  --pg-fill: #27403a;
-  --pg-hover: #35594f;
+  --pg-root: var(--blue-9); /* 6.6:1 with near-black */
+  --pg-root-hover: #3ba3ff;
+  --pg-root-ink: #0c0c0c;
 }
 .pg-svg {
   display: block;
   width: 100%;
   height: auto; /* the whole map fits the page's width */
+  font-family: inherit;
 }
 .pg-svg .pg-bg { fill: var(--pg-bg); stroke: var(--sy-c-border); }
 .pg-svg .pg-line { stroke: var(--pg-line); stroke-width: 1.3; fill: none; }
 .pg-svg .pg-line.pg-dash { stroke-dasharray: 5 4; }
 .pg-svg .pg-line.pg-cross { stroke-opacity: 0.55; }
 .pg-svg .pg-ell ellipse { fill: var(--pg-fill); stroke: var(--pg-line); stroke-width: 1.3; }
-.pg-svg .pg-ell text { fill: var(--pg-ink); font-style: italic; }
-.pg-svg .pg-root ellipse { fill: var(--pg-root); stroke: var(--pg-root-ink); }
+.pg-svg .pg-ell text { fill: var(--pg-ink); font-family: inherit; }
+.pg-svg .pg-root ellipse { fill: var(--pg-root); stroke: var(--pg-root); }
 .pg-svg .pg-root text { fill: var(--pg-root-ink); font-weight: 700; }
-.pg-svg .pg-planned ellipse { fill: var(--pg-bg); /* no fill, so the panel shows, but a line behind can't show through */ stroke-dasharray: 5 4; }
+.pg-svg .pg-planned ellipse { fill: var(--pg-bg); stroke-dasharray: 5 4; } /* the panel's color: no fill, but no line shows through */
 .pg-svg .pg-planned text { fill: var(--sy-c-light); }
-.pg-svg .pg-planned .pg-tag { font-size: 11px; font-style: normal; letter-spacing: 0.04em; }
 
-/* the affordance of the original's image map: a hovered or focused ellipse lights up, and its text is underlined */
+/* a hovered or focused ellipse lights up, and its text is underlined */
 .page-graph a { cursor: pointer; text-decoration: none; }
 .page-graph a:hover .pg-ell ellipse,
 .page-graph a:focus-visible .pg-ell ellipse { fill: var(--pg-hover); }
 .page-graph a:hover .pg-root ellipse,
 .page-graph a:focus-visible .pg-root ellipse { fill: var(--pg-root-hover); }
-.page-graph a:hover .pg-ell text:not(.pg-tag),
-.page-graph a:focus-visible .pg-ell text:not(.pg-tag) { text-decoration: underline; }
+.page-graph a:hover .pg-ell text,
+.page-graph a:focus-visible .pg-ell text { text-decoration: underline; }
 .page-graph a:focus-visible { outline: none; }
-.page-graph a:focus-visible .pg-ell ellipse { stroke: var(--sy-c-bold); stroke-width: 3; }
-
-/* the links beside a map, as in the original's right-hand column */
-.page-graph .pg-nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.75rem; padding: 0; list-style: none; }
-.page-graph .pg-nav a {
-  display: inline-block;
-  padding: 0.2rem 0.8rem;
-  border: 1px solid var(--sy-c-border);
-  border-radius: 1rem;
-  color: var(--sy-c-link);
-}
-.page-graph .pg-nav a:hover { border-color: var(--sy-c-link); }
-.page-graph .pg-caption { margin: 0.5rem 0 0; color: var(--sy-c-light); font-size: 0.9em; }
-.page-graph .pg-list { margin: 0.5rem 0 1rem; }
-
-/* the index */
-.page-graph .pg-letters { font-size: 1.1em; letter-spacing: 0.3em; }
-.page-graph .pg-az { columns: 2 18rem; column-gap: 2rem; }
-.page-graph .pg-az h2 { margin: 1rem 0 0.25rem; break-after: avoid; }
-.page-graph .pg-az ul { margin: 0; padding-left: 1.1rem; }
-.page-graph .pg-note { color: var(--sy-c-light); font-size: 0.85em; }
+.page-graph a:focus-visible .pg-ell ellipse { stroke: var(--sy-c-bold); stroke-width: 3.5; }
