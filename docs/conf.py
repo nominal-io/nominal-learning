@@ -121,7 +121,6 @@ _PAGE_ASSETS = {
     "guides/control-and-automation/what-is-a-plc": ("plc-exhibits.css", "plc-exhibits.js"),
     "guides/test-and-measurement/scpi-cheat-sheet": ("scpi-cheat-sheet.css", "scpi-cheat-sheet.js"),
     "guides/signal-processing-and-analysis/smith-chart": ("smith-exhibits.css", "smith-exhibits.js"),
-    "reference/graph": ("page-graph.css", "page-graph.js"),
 }
 
 
@@ -247,6 +246,8 @@ def _page_assets(app, pagename, _templatename, context, doctree):
         css, js = _PAGE_ASSETS[pagename]
         app.add_css_file(css)
         app.add_js_file(js, type="module")
+    if pagename == "reference/graph" or pagename.startswith("reference/graph/"):
+        app.add_css_file("page-graph.css")
     if pagename == "guides/test-and-measurement/scpi-cheat-sheet":
         app.add_js_file(None, body=_faq_json_ld(doctree.deepcopy(), context), type="application/ld+json")
 

@@ -1,48 +1,64 @@
-/* The concept maps on reference/graph.md (SVG from _ext/page_graph_svg.py). Each map has a dark panel of
-   its own, so it reads the same in light and dark site themes; this file switches the views and
-   highlights a hovered or focused guide's neighbours. */
-.page-graph .pg-scroll {
-  overflow-x: auto;
-  border-radius: 1rem;
-  border: 1px solid var(--sy-c-border);
+/* The guide maps (docs/_ext/page_graph_svg.py): mind maps of ellipses joined by thin lines, in the theme's
+   colors. The SVG has none of its own, so it follows the light and dark toggle. Every pairing of text and
+   fill below is 4.5:1 or better in both themes. */
+.pg-svg {
+  --pg-bg: var(--sy-c-surface);
+  --pg-fill: #e3f1e7;
+  --pg-hover: #c3e2cb;
+  --pg-line: var(--sy-c-light);
+  --pg-ink: var(--sy-c-text);
+  --pg-root: var(--nominal-green, #419b55); /* nominal.io's brand green, from the theme */
+  --pg-root-hover: #5cb36f;
+  --pg-root-ink: #0c0c0c;
 }
-.page-graph .pg-svg {
+html.dark .pg-svg {
+  --pg-fill: #27403a;
+  --pg-hover: #35594f;
+}
+.pg-svg {
   display: block;
   width: 100%;
-  min-width: 720px; /* a narrower screen scrolls the map sideways, not shrinks its text */
-  height: auto;
+  height: auto; /* the whole map fits the page's width */
 }
-.page-graph .pg-hub .pg-svg { min-width: 640px; }
-.page-graph .pg-hint { margin: 0 0 0.75rem; }
+.pg-svg .pg-bg { fill: var(--pg-bg); stroke: var(--sy-c-border); }
+.pg-svg .pg-line { stroke: var(--pg-line); stroke-width: 1.3; fill: none; }
+.pg-svg .pg-line.pg-dash { stroke-dasharray: 5 4; }
+.pg-svg .pg-line.pg-cross { stroke-opacity: 0.55; }
+.pg-svg .pg-ell ellipse { fill: var(--pg-fill); stroke: var(--pg-line); stroke-width: 1.3; }
+.pg-svg .pg-ell text { fill: var(--pg-ink); font-style: italic; }
+.pg-svg .pg-root ellipse { fill: var(--pg-root); stroke: var(--pg-root-ink); }
+.pg-svg .pg-root text { fill: var(--pg-root-ink); font-weight: 700; }
+.pg-svg .pg-planned ellipse { fill: var(--pg-bg); /* no fill, so the panel shows, but a line behind can't show through */ stroke-dasharray: 5 4; }
+.pg-svg .pg-planned text { fill: var(--sy-c-light); }
+.pg-svg .pg-planned .pg-tag { font-size: 11px; font-style: normal; letter-spacing: 0.04em; }
+
+/* the affordance of the original's image map: a hovered or focused ellipse lights up, and its text is underlined */
+.page-graph a { cursor: pointer; text-decoration: none; }
+.page-graph a:hover .pg-ell ellipse,
+.page-graph a:focus-visible .pg-ell ellipse { fill: var(--pg-hover); }
+.page-graph a:hover .pg-root ellipse,
+.page-graph a:focus-visible .pg-root ellipse { fill: var(--pg-root-hover); }
+.page-graph a:hover .pg-ell text:not(.pg-tag),
+.page-graph a:focus-visible .pg-ell text:not(.pg-tag) { text-decoration: underline; }
+.page-graph a:focus-visible { outline: none; }
+.page-graph a:focus-visible .pg-ell ellipse { stroke: var(--sy-c-bold); stroke-width: 3; }
+
+/* the links beside a map, as in the original's right-hand column */
+.page-graph .pg-nav ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.75rem; padding: 0; list-style: none; }
+.page-graph .pg-nav a {
+  display: inline-block;
+  padding: 0.2rem 0.8rem;
+  border: 1px solid var(--sy-c-border);
+  border-radius: 1rem;
+  color: var(--sy-c-link);
+}
+.page-graph .pg-nav a:hover { border-color: var(--sy-c-link); }
+.page-graph .pg-caption { margin: 0.5rem 0 0; color: var(--sy-c-light); font-size: 0.9em; }
 .page-graph .pg-list { margin: 0.5rem 0 1rem; }
 
-/* With :has, one view shows at a time: the hub, or the category in the URL's #hash. Without it, all show. */
-@supports selector(:has(*)) {
-  .page-graph .pg-view { display: none; }
-  .page-graph .pg-view:target { display: block; }
-  .page-graph:not(:has(.pg-view:target)) .pg-hub { display: block; }
-}
-
-.page-graph a { text-decoration: none; }
-.page-graph a:focus-visible { outline: none; }
-.page-graph a:focus-visible > rect,
-.page-graph a:focus-visible > path {
-  stroke: #ffffff;
-  stroke-width: 3.5;
-}
-.page-graph .pg-hubbox:hover > rect { stroke: #ffffff; }
-.page-graph .pg-btn:hover > rect { fill: rgba(255, 255, 255, 0.18); }
-.page-graph .pg-box:hover > rect,
-.page-graph .pg-term:hover > rect,
-.page-graph .pg-tab:hover > path { stroke: #ffffff; }
-
-/* highlighting: a hovered or focused guide, its links and the guides at their other ends */
-.page-graph .pg-svg.pg-dim .pg-n,
-.page-graph .pg-svg.pg-dim .pg-e { opacity: 0.22; transition: opacity 0.12s; }
-.page-graph .pg-svg.pg-dim .pg-n.pg-on,
-.page-graph .pg-svg.pg-dim .pg-e.pg-on { opacity: 1; }
-.page-graph .pg-svg.pg-dim .pg-e.pg-on { stroke-opacity: 1; stroke-width: 2.6; }
-@media (prefers-reduced-motion: reduce) {
-  .page-graph .pg-svg.pg-dim .pg-n,
-  .page-graph .pg-svg.pg-dim .pg-e { transition: none; }
-}
+/* the index */
+.page-graph .pg-letters { font-size: 1.1em; letter-spacing: 0.3em; }
+.page-graph .pg-az { columns: 2 18rem; column-gap: 2rem; }
+.page-graph .pg-az h2 { margin: 1rem 0 0.25rem; break-after: avoid; }
+.page-graph .pg-az ul { margin: 0; padding-left: 1.1rem; }
+.page-graph .pg-note { color: var(--sy-c-light); font-size: 0.85em; }

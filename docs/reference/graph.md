@@ -1,11 +1,9 @@
 # Guide map
 
 {.lead}
-A map of the guides by category, with the links between them and the glossary terms they use.
+A map of the guides by category. Pick a category to see its guides and how they link.
 
-Pick a category to see its guides as boxes, joined by the links between them. Each box opens its page. Pills under a box are glossary terms that two or more pages use, and the tab above a box leads to another category it links to. Dashed boxes tagged **planned** are placeholders for guides that don't exist yet. Hover or focus a box to highlight its links.
+Each ellipse opens a map or a guide. The **Index** link lists every guide and glossary term in alphabetical order. Dashed ellipses are planned guides that aren't written yet. The map is built from the links already in the pages, and the planned guides come from [graph-stubs.yml](https://github.com/nominal-io/nominal-learning/blob/main/docs/_data/graph-stubs.yml).
 
-The map is built from the links already in the pages. The placeholders come from [graph-stubs.yml](https://github.com/nominal-io/nominal-learning/blob/main/docs/_data/graph-stubs.yml).
-
-```{page-graph}
+```{page-graph} hub
 ```

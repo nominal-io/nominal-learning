@@ -1,26 +1,14 @@
 # Inputs of the guide graph (docs/reference/graph.md), read by docs/_ext/page_graph.py.
 #
-# categories: a short name for each category's tabs on the map. The categories themselves are the
-#   captions of the toctrees in docs/index.md.
-# quiet: categories that tabs on the maps don't lead to, because most guides link to them.
-# stubs: guides that are placeholders. Each shows on its category's map as a dashed box tagged
+# The categories of the maps are the captions of the toctrees in docs/index.md.
+#
+# stubs: guides that are placeholders. Each shows on its category's map as a dashed ellipse tagged
 #   "planned", with only its title. A stub isn't a page and says nothing about its content.
 #   - title, category: what the box says, and the map it's on.
-#   - series: stubs with the same series are chained in the order listed here.
+#   - series: stubs with the same series are one ellipse on the category's map, which opens a map of its
+#     own that lists them in the order given here.
 #   - connects: existing pages (a docname) and glossary terms (the term's heading) the stub links to.
 #   - evidence: where the stub comes from. It isn't shown.
-categories:
-  Notebooks: Notebooks
-  Engineering Data Infrastructure: Data infrastructure
-  Signal Processing & Analysis: Signal processing
-  Test & Measurement: Test and measurement
-  Communications & Networking: Communications
-  Control & Automation: Control
-  Reference: Reference
-  Sample data: Sample data
-
-quiet: [Notebooks]
-
 stubs:
   # the SDR series on the sdr-series branch
   - title: What is a software-defined radio?

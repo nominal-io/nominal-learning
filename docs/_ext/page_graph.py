@@ -15,12 +15,16 @@ Placeholders for guides that don't exist yet come from `_data/graph-stubs.yml` (
 are nodes of kind `stub`, with `planned` edges to the pages and terms they connect to and `series` edges
 that chain a series in order.
 
-The `{page-graph}` directive puts the maps on a page, as SVG written at build time by page_graph_svg.py, so
-they work without JavaScript. The same data is written to `_static/graph.json` for anything else that
-wants it. Pages are read in parallel, so the graph is built after reading, when the writer resolves the page
-that has the directive; that page is rebuilt on every build, so it never goes stale.
+The `{page-graph} <view>` directive puts a map on a page, as SVG written at build time by page_graph_svg.py,
+so it works without JavaScript. The views are the hub (reference/graph.md, which is written by hand), a
+map for each category and each series, and an alphabetical index. The pages of all but the hub are written
+into `reference/graph/` before the build reads the pages, from the captions of the root page's toctrees and
+the series in the data file; they are not kept in git. The same data is written to `_static/graph.json`
+for anything else that wants it. Pages are read in parallel, so the graph is built after reading, when the
+writer resolves a page with the directive; those pages are rebuilt on every build, so they never go stale.
 """
 
+import copy
 import json
 import posixpath
 import re
@@ -29,7 +33,7 @@ from pathlib import Path
 import yaml
 from docutils import nodes
 from docutils.parsers.rst import Directive
-from page_graph_svg import render_maps
+from page_graph_svg import render_view, slug
 from sphinx import addnodes
 from sphinx.util import logging
 
@@ -44,10 +48,13 @@ class page_graph(nodes.General, nodes.Element):
 
 
 class PageGraphDirective(Directive):
+    required_arguments = 1
+    final_argument_whitespace = True
+
     def run(self):
         env = self.state.document.settings.env
         env.note_dependency(str(Path(env.srcdir) / env.config.page_graph_data))
-        return [page_graph()]
+        return [page_graph(view=self.arguments[0])]
 
 
 def _docname(env, refdoc, target):
@@ -88,7 +95,7 @@ def _owner(node):
 
 
 def _stubs(app, graph_nodes, edges, captions):
-    """Add the placeholders in the data file as nodes, with edges. Returns the short names and quiet categories."""
+    """Add the placeholders in the data file as nodes, with edges. Returns the (category, series) pairs."""
     path = Path(app.srcdir) / app.config.page_graph_data
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     terms = {n["title"].lower(): n["id"] for n in graph_nodes.values() if n["kind"] == "term"}
@@ -119,7 +126,7 @@ def _stubs(app, graph_nodes, edges, captions):
             if series in previous:
                 edges[(previous[series], sid)] = "series"
             previous[series] = sid
-    return data["categories"], data.get("quiet", [])
+    return sorted({(n["category"], n["series"]) for n in graph_nodes.values() if n.get("series")})
 
 
 def build_graph(app, skip=()):
@@ -128,6 +135,8 @@ def build_graph(app, skip=()):
     glossary = env.config.nominal_glossary
     categories, captions = _categories(env)
     root = env.config.root_doc
+    graph_page = env.config.page_graph_doc
+    skip = set(skip) | {d for d in env.found_docs if d == graph_page or d.startswith(graph_page + "/")}
 
     def is_listing(docname):
         return docname == root or posixpath.basename(docname) == "index"
@@ -190,34 +199,62 @@ def build_graph(app, skip=()):
             elif linked:
                 add(source, linked, "listing" if is_listing(docname) and not in_glossary else "link")
 
-    short, quiet = _stubs(app, graph_nodes, edges, captions)
+    series = _stubs(app, graph_nodes, edges, captions)
     return {
-        "categories": [{"name": c, "short": short.get(c, c)} for c in captions],
-        "quiet": quiet,
+        "categories": captions,
+        "series": [{"category": c, "name": n} for c, n in series],
         "nodes": list(graph_nodes.values()),
         "edges": [{"source": s, "target": t, "kind": k} for (s, t), k in sorted(edges.items())],
     }
 
 
-def _outdated(app, env, added, changed, removed):
-    """The graph page shows every page's links, so it's outdated whenever any page is."""
+def _graph_docs(env):
     graph_page = env.config.page_graph_doc
-    return [graph_page] if graph_page in env.found_docs and (added or changed or removed) else []
+    return sorted(d for d in env.found_docs if d == graph_page or d.startswith(graph_page + "/"))
+
+
+def _outdated(app, env, added, changed, removed):
+    """The maps show every page's links, so they're outdated whenever any page is."""
+    return _graph_docs(env) if (added or changed or removed) else []
+
+
+def _names(app, data):
+    """The docnames of the views: where each map's links to the other maps go."""
+    base = app.env.config.page_graph_doc
+    return {
+        "hub": base,
+        "home": app.env.config.root_doc,
+        "index_page": f"{base}/a-z",
+        "glossary": app.env.config.nominal_glossary,
+        "reference": "Reference",
+        "category": {c: f"{base}/{slug(c)}" for c in data["categories"]},
+        "series": {s["name"]: f"{base}/{slug(s['category'])}/{slug(s['name'])}" for s in data["series"]},
+    }
+
+
+def _graph(app):
+    """The graph without URLs, built once per build (and once per worker of a parallel one)."""
+    if getattr(app, "_page_graph", None) is None:
+        app._page_graph = build_graph(app)
+    return app._page_graph
 
 
 def _fill(app, doctree, docname):
     placeholders = list(doctree.findall(page_graph))
     if not placeholders:
         return
-    data = build_graph(app, skip=(docname,))
+    data = copy.deepcopy(_graph(app))
     glossary = app.env.config.nominal_glossary
     for node in data["nodes"]:
         if node["kind"] == "term":
             node["url"] = app.builder.get_relative_uri(docname, glossary) + "#" + node.pop("anchor")
         elif node["kind"] != "stub":
             node["url"] = app.builder.get_relative_uri(docname, node["id"])
-    html = render_maps(data, app.builder.get_relative_uri(docname, app.env.config.root_doc))
+    names = _names(app, data)
     for placeholder in placeholders:
+        html = render_view(
+            data, placeholder["view"], lambda target: app.builder.get_relative_uri(docname, target), names
+        )
         placeholder.replace_self(nodes.raw("", html, format="html"))
 
 
@@ -226,7 +263,43 @@ def _write_json(app, exception):
         return
     out = Path(app.outdir) / "_static" / "graph.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(build_graph(app), ensure_ascii=False, indent=1), encoding="utf-8")
+    out.write_text(json.dumps(_graph(app), ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+_PAGE = """---
+orphan: true
+---
+
+# {title}
+
+```{{page-graph}} {view}
+```
+"""
+
+
+def _generate(app):
+    """Write the pages of the maps other than the hub, from the root page's captions and the data file."""
+    app._page_graph = None
+    base = app.config.page_graph_doc
+    root = Path(app.srcdir) / f"{app.config.root_doc}.md"
+    captions = re.findall(r"^:caption: (.+)$", root.read_text(encoding="utf-8"), re.M)
+    series = yaml.safe_load((Path(app.srcdir) / app.config.page_graph_data).read_text(encoding="utf-8"))["stubs"]
+    pages = {f"{base}/a-z.md": _PAGE.format(title="Index of guides and terms", view="index")}
+    for caption in captions:
+        pages[f"{base}/{slug(caption)}.md"] = _PAGE.format(title=f"{caption}: guide map", view=f"cat:{caption}")
+    for stub in series:
+        if stub.get("series"):
+            path = f"{base}/{slug(stub['category'])}/{slug(stub['series'])}.md"
+            pages[path] = _PAGE.format(title=f"{stub['series']}: guide map", view=f"series:{stub['series']}")
+    folder = Path(app.srcdir) / base
+    for old in folder.rglob("*.md"):
+        if old.relative_to(app.srcdir).as_posix() not in pages:
+            old.unlink()
+    for name, text in pages.items():
+        path = Path(app.srcdir) / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not path.exists() or path.read_text(encoding="utf-8") != text:
+            path.write_text(text, encoding="utf-8")
 
 
 def setup(app):
@@ -234,6 +307,7 @@ def setup(app):
     app.add_config_value("page_graph_data", "_data/graph-stubs.yml", "env")
     app.add_node(page_graph)
     app.add_directive("page-graph", PageGraphDirective)
+    app.connect("builder-inited", _generate)
     app.connect("env-get-outdated", _outdated)
     app.connect("doctree-resolved", _fill)
     app.connect("build-finished", _write_json)
