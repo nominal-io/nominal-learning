@@ -53,6 +53,11 @@ notebooks = [
     "pyvisa-sim>=0.6",
     "instro",
     "nominal-learning[all,plotly]",
+    "pymeasure>=0.16.0",
+    "qcodes>=0.63.0",
+    "openhtf>=1.6.3",
+    "pyserial>=3.5",
+    "pyvisa>=1.16.2",
 ]
 dev = [
     "jupyterlab>=4.4",

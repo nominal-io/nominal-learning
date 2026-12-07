@@ -79,6 +79,8 @@ Acquiring, measuring and validating real-world data from physical systems.
 
 [![Steel piping with a pressure gauge](/_static/thumbnails/leak-check.png)Production leak check](guides/test-and-measurement/leak-test.md)
 
+[![A stack of eight labeled layers, from instrument at the bottom to data platform at the top, with the projects that occupy each layer.](/_static/thumbnails/instrument-control-landscape.svg)Instrument control in Python](guides/test-and-measurement/instrument-control/index.md)
+
 [![SCPI commands sent to an instrument, and its answers](/_static/thumbnails/scpi-cheat-sheet.svg)SCPI cheat sheet](guides/test-and-measurement/scpi-cheat-sheet.md)
 
 ::::
@@ -184,6 +186,7 @@ guides/introduction-to-measurement
 guides/test-and-measurement/bench-bringup
 guides/test-and-measurement/leak-test
 guides/test-and-measurement/scpi-cheat-sheet
+Instrument control in Python <guides/test-and-measurement/instrument-control/index>
 guides/measurement-quality
 guides/sensors-and-instrumentation
 guides/test-design

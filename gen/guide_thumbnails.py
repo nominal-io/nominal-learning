@@ -67,6 +67,26 @@ LIGHT = {
 }
 
 
+def _light_color(color: str) -> str:
+    """A color's light-theme counterpart: its entry in LIGHT, else a very dark color tinted toward white.
+
+    Drawings use dark tints as fills, such as "#0b1a2c" for a box. Left alone, such a box stays dark under the
+    dark text that LIGHT gives the labels in it.
+    """
+    c = color.lower()
+    if c in LIGHT:
+        return LIGHT[c]
+    h = c[1:]
+    if len(h) == 3:
+        h = "".join(ch * 2 for ch in h)
+    if len(h) != 6:
+        return color
+    r, g, b = (int(h[i : i + 2], 16) for i in (0, 2, 4))
+    if 0.2126 * r + 0.7152 * g + 0.0722 * b > 60:  # not a dark fill
+        return color
+    return "#" + "".join(f"{round(v + (255 - v) * 0.9):02x}" for v in (r, g, b))
+
+
 def _rng(name: str) -> np.random.Generator:
     return np.random.default_rng(sum(map(ord, name)))
 
@@ -209,7 +229,7 @@ class Svg:
             f"<g{sc}>{''.join(self.back)}{''.join(self.body)}</g></svg>\n"
         )
         if light:
-            svg = re.sub(r"#[0-9a-fA-F]{3,6}\b", lambda m: LIGHT.get(m.group(0).lower(), m.group(0)), svg)
+            svg = re.sub(r"#[0-9a-fA-F]{3,6}\b", lambda m: _light_color(m.group(0)), svg)
         return svg
 
 
@@ -925,6 +945,152 @@ def smoothing(s: Svg) -> None:
     s.text(W // 2, 74, "filter  ->  smoother", 26, INK, "middle", 600)
 
 
+# -- Series: instrument control in Python ----------------------------------------
+def instrument_control_landscape(s: Svg) -> None:
+    """Eight stacked layers from a data platform down to an instrument, with the top and bottom highlighted."""
+    labels = ("Data", "Sequencing", "Experiments", "Drivers", "Messages", "Libraries", "Bus", "Instrument")
+    for i, label in enumerate(labels):
+        y = 40 + i * 54
+        edge = CYAN if i in (0, 7) else EDGE
+        s.rect(150, y, 500, 44, edge, "none", 10, 3.5 if i in (0, 7) else 2.5)
+        s.text(400, y + 31, label, 26, INK, "middle", 600)
+    s.line(100, 50, 100, 460, MUTE, 4, arrow=True)
+
+
+def serial_ports_pyserial(s: Svg) -> None:
+    """A UART frame: idle, start bit, eight data bits and a stop bit as a green digital waveform."""
+    bits = [1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1]  # idle, start, D0..D7 of 0x4B, stop, idle
+    x0, w, hi, lo = 40, 60, 190, 310
+    px, py = [x0], [hi]
+    prev = bits[0]
+    for i, b in enumerate(bits):
+        x = x0 + i * w
+        if b != prev:
+            px.append(x)
+            py.append(hi if prev else lo)
+            px.append(x)
+            py.append(hi if b else lo)
+        px.append(x + w)
+        py.append(hi if b else lo)
+        prev = b
+    for x in (x0 + w, x0 + 2 * w, x0 + 10 * w, x0 + 11 * w):
+        s.line(x, 140, x, 360, MUTE, 1.5, dash="5 7", op=0.6)
+    s.poly(px, py, GREEN, 7)
+    s.text(x0 + 1.5 * w, 400, "start", 24, MUTE, "middle")
+    s.text(x0 + 6 * w, 400, "8 data bits", 24, MUTE, "middle")
+    s.text(x0 + 10.5 * w, 400, "stop", 24, MUTE, "middle")
+    _frame(s)
+
+
+def visa_and_pyvisa(s: Svg) -> None:
+    """A Python box, a VISA resource name, and an instrument, over four buses."""
+    s.rect(30, 170, 170, 120, CYAN, "#0f2a33", 14, 5)
+    s.text(115, 242, "Python", 36, INK, "middle", 600)
+    s.line(200, 230, 260, 230, INK, 5, arrow=True)
+    s.rect(260, 190, 290, 80, YELLOW, "#2a2508", 12, 4)
+    s.add(
+        '<text x="405" y="243" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
+        'font-size="26" font-weight="600" fill="#ffe01a" text-anchor="middle">GPIB0::12::INSTR</text>'
+    )
+    s.line(550, 230, 600, 230, INK, 5, arrow=True)
+    s.rect(600, 170, 150, 120, EDGE, "#161e2e", 14, 5)
+    s.text(675, 242, "Instrument", 24, INK, "middle", 600)
+    for i, name in enumerate(("GPIB", "Serial", "USB", "LAN")):
+        x = 70 + i * 170
+        s.rect(x, 360, 140, 54, MUTE, "#161e2e", 10, 3)
+        s.text(x + 70, 396, name, 24, INK, "middle", 500)
+    s.text(400, 120, "VISA", 48, GREEN, "middle", 700)
+    _frame(s)
+
+
+def instrument_drivers(s: Svg) -> None:
+    """Two driver models sending the same command to one instrument."""
+    mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    for x, name, line, color in (
+        (60, "PyMeasure", "dmm.voltage_range = 10", CYAN),
+        (440, "QCoDeS", "dmm.voltage_range(10)", AMBER),
+    ):
+        s.rect(x, 50, 300, 130, color, "#0f1a30", 14, 2.5)
+        s.text(x + 150, 98, name, 30, color, "middle", 700)
+        s.add(
+            f'<text x="{x + 150}" y="147" font-family="{mono}" font-size="21" font-weight="600" '
+            f'fill="{INK}" text-anchor="middle">{html.escape(line)}</text>'
+        )
+        s.line(x + 150, 180, 400, 290, color, 2.5, arrow=True)
+    s.rect(220, 300, 360, 130, MUTE, "#0f1a30", 14, 2.5)
+    s.add(
+        f'<text x="400" y="352" font-family="{mono}" font-size="30" font-weight="600" '
+        f'fill="{GREEN}" text-anchor="middle">VOLT:RANG 10</text>'
+    )
+    s.text(400, 400, "instrument", 22, MUTE, "middle", 500)
+
+
+def experiments_and_datasets(s: Svg) -> None:
+    """A swept curve in the middle, a CSV file on the left and a database of runs on the right."""
+    x = np.linspace(300, 500, 80)
+    t = (x - 400) / 100
+    s.poly(x, 250 - 90 * (0.8 * t + 0.35 * t**3) / 1.15, YELLOW, 6)
+    s.line(300, 250, 500, 250, MUTE, 2.5, op=0.6)
+    s.line(400, 150, 400, 350, MUTE, 2.5, op=0.6)
+    # a CSV file: commented header lines, then rows
+    s.path("M50 120H150L200 170V380H50Z", fill="#14243a", stroke=CYAN, sw=5)
+    s.path("M150 120V170H200", stroke=CYAN, sw=5)
+    for k in range(2):
+        s.line(70, 200 + k * 20, 150 - k * 20, 200 + k * 20, MUTE, 4)
+    for k in range(5):
+        s.line(70, 270 + k * 20, 175, 270 + k * 20, CYAN, 4, op=0.8)
+    # a database: a cylinder with three stacked runs
+    for k in range(3):
+        y = 150 + k * 70
+        s.path(f"M590 {y}V{y + 55}A90 24 0 0 0 770 {y + 55}V{y}", fill="#2a2210", stroke=AMBER, sw=5)
+        s.path(f"M590 {y}A90 24 0 0 1 770 {y}A90 24 0 0 1 590 {y}Z", fill="#2a2210", stroke=AMBER, sw=5)
+    s.line(300, 250, 205, 250, INK, 4, arrow=True)
+    s.line(500, 250, 585, 250, INK, 4, arrow=True)
+    s.text(125, 430, "CSV", 26, INK, "middle", 600)
+    s.text(680, 430, "SQLite", 26, INK, "middle", 600)
+    _frame(s)
+
+
+def test_sequencing_openhtf(s: Svg) -> None:
+    """A checklist of test steps, each with a value bar inside its limits; the third fails."""
+    rows = [("connect", 0.0, True), ("vout", 0.55, True), ("load reg.", 0.92, False), ("current", 0.4, True)]
+    for i, (name, val, ok) in enumerate(rows):
+        y = 70 + i * 100
+        color = GREEN if ok else RED
+        s.rect(40, y, 720, 76, EDGE, "#0b1a2c", 14, 3)
+        s.circle(92, y + 38, 26, "none", color, 5)
+        if ok:
+            s.poly([78, 90, 108], [y + 38, y + 50, y + 26], color, 6)
+        else:
+            s.line(80, y + 26, 104, y + 50, color, 6)
+            s.line(104, y + 26, 80, y + 50, color, 6)
+        s.text(140, y + 47, name, 28, INK, "start", 500)
+        if name != "connect":
+            s.rect(360, y + 28, 340, 20, MUTE, "none", 10, 2, 0.8)  # the limits
+            s.circle(360 + 340 * val, y + 38, 11, color)
+
+
+def instro_overview(s: Svg) -> None:
+    """Separate layers on the left, instro's three layers on the right, joined by a dashed arrow."""
+    for i in range(3):
+        y = 70 + i * 120
+        s.rect(40, y, 230, 90, MUTE, "none", 12, 3, 0.7)
+        s.rect(400, y, 230, 90, CYAN, "#0f2a33", 12, 5)
+        if i < 2:
+            s.line(155, y + 90, 155, y + 120, MUTE, 3, arrow=True, op=0.7)
+            s.line(515, y + 90, 515, y + 120, CYAN, 3, arrow=True)
+    s.line(400, 190, 270, 190, YELLOW, 4, dash="10 8", arrow=True)
+    s.rect(670, 70, 100, 90, GREEN, "#0f2a14", 12, 4)
+    s.line(630, 115, 670, 115, GREEN, 4, arrow=True)
+    s.text(155, 125, "PyMeasure", 26, INK, "middle", 600, 0.8)
+    s.text(155, 245, "drivers", 26, INK, "middle", 600, 0.8)
+    s.text(155, 365, "PyVISA", 26, INK, "middle", 600, 0.8)
+    s.text(515, 125, "Interface", 28, INK, "middle", 600)
+    s.text(515, 245, "drivers", 28, INK, "middle", 600)
+    s.text(515, 365, "VISA", 28, INK, "middle", 600)
+    s.text(720, 125, "out", 26, INK, "middle", 600)
+
+
 # -- Guides without a picture from the mock ---------------------------------------------------------
 def sensors_and_instrumentation(s: Svg) -> None:
     """A 4-20 mA transmitter's output rising with pressure, between its fault bands."""
@@ -1137,6 +1303,13 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "derived-channels": (derived_channels, False, 1.0),
     "self-serve-telemetry-access": (self_serve_telemetry_access, False, 1.0),
     "live-monitoring-vs-post-test-review": (live_monitoring_vs_post_test_review, True, 1.0),
+    "instrument-control-landscape": (instrument_control_landscape, False, 1.0),
+    "serial-ports-pyserial": (serial_ports_pyserial, False, 1.0),
+    "visa-and-pyvisa": (visa_and_pyvisa, False, 1.0),
+    "instrument-drivers": (instrument_drivers, False, 1.0),
+    "experiments-and-datasets": (experiments_and_datasets, False, 1.0),
+    "test-sequencing-openhtf": (test_sequencing_openhtf, False, 1.0),
+    "instro-overview": (instro_overview, False, 1.0),
 }
 
 

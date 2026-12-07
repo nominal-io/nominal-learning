@@ -132,6 +132,41 @@ _PAGE_ASSETS = {
 # matter it doesn't know when it formats a notebook. README.md, "Search titles and descriptions", has
 # the rules.
 _SEARCH = {
+    "guides/test-and-measurement/instrument-control/instrument-control-landscape": (
+        "The Python instrument control ecosystem",
+        "Layers from instrument to data platform, and where pySerial, PyVISA, PyMeasure, QCoDeS, OpenHTF and "
+        "instro fit, with licenses and simulation options.",
+    ),
+    "guides/test-and-measurement/instrument-control/serial-ports-pyserial": (
+        "Serial ports and pySerial: UART, timeouts, loopback",
+        "How a UART serial link frames bytes (8N1, baud rate, RS-232), and how pySerial opens a port, sets "
+        "timeouts and reads replies, with a no-hardware loopback.",
+    ),
+    "guides/test-and-measurement/instrument-control/visa-and-pyvisa": (
+        "VISA, SCPI and PyVISA",
+        "VISA resource names, PyVISA's write, read and query, termination characters, timeouts, ASCII and "
+        "binary arrays, GPIB, and the pyvisa-sim backend.",
+    ),
+    "guides/test-and-measurement/instrument-control/instrument-drivers": (
+        "Instrument drivers: PyMeasure and QCoDeS",
+        "How PyMeasure properties and adapters and QCoDeS parameters and stations model an instrument driver,"
+        " with one simulated voltmeter written in both.",
+    ),
+    "guides/test-and-measurement/instrument-control/experiments-and-datasets": (
+        "Procedures, sweeps and datasets",
+        "PyMeasure procedures and CSV results versus QCoDeS stations, dond sweeps and SQLite runs, with a "
+        "simulated I-V sweep, plus what each record holds.",
+    ),
+    "guides/test-and-measurement/instrument-control/test-sequencing-openhtf": (
+        "Test sequencing with OpenHTF",
+        "A test sequencer runs fixed steps on every unit, judges each measurement against its limits and "
+        "keeps a record. Run OpenHTF offline on a simulated bench.",
+    ),
+    "guides/test-and-measurement/instrument-control/instro-overview": (
+        "instro: one maintained library for instruments",
+        "instro's category interfaces over vendor drivers, virtual instruments, publishers, and how it "
+        "relates to PyVISA, pySerial, PyMeasure, QCoDeS and OpenHTF.",
+    ),
     "guides/signal-processing-and-analysis/sdr/iq-files-and-sigmf": (
         "IQ files and SigMF: storing radio recordings",
         "How IQ samples are stored in binary files, with data types, interleaving and endianness, read in "

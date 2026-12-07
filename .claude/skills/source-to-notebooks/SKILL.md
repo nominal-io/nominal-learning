@@ -28,8 +28,10 @@ language: nothing "easy", "simple", "powerful", "seamless", "magic", "beautiful"
 the rest". No rhetorical asides, no sentences that announce or describe the page. The audience is
 technical. State what a thing is, how it works and why, with the equation or the number.
 
-**Length.** About a ten-minute read: 1,300 to 1,800 words of prose, plus 3 to 6 figures and at most 6 code
-cells. A page that needs more is two pages.
+**Length.** Ask the user for the reading time; it is a parameter of the series. A ten-minute read is 1,300 to 1,800
+words of prose, and a seven-minute read (the instrument-control series) is 1,100 to 1,300, counted with the
+command in Check below, which includes tables. Add 3 to 6 figures and at most 6 code cells (4 for seven minutes).
+A page that needs more is two pages.
 
 **Reuse, then cut.** Keep the source's order and explanations, condensed and rewritten in the voice above.
 Drop derivations that aren't needed, hardware setup and asides. Don't copy text, figures or code verbatim.
@@ -60,10 +62,19 @@ Drop derivations that aren't needed, hardware setup and asides. Don't copy text,
   `https://commons.wikimedia.org/wiki/Special:FilePath/<name>?width=1000`, and writes
   `~/code/_sources/images_manifest.json` (page, file, author, license, Commons URL). Page agents place the
   images listed for their page. Skip licenses like "Copyrighted free use". Delete an image that doesn't fit.
+- **The picture goes in the opening section.** Name it `## Overview`, and place the page's most representative
+  picture (a photo, a grid of two or three photos, or a diagram) after that section's first paragraph. Nothing
+  sits above the lead paragraph and the download line. Pictures are centered by `notebooks.css`.
 - Every page needs at least one image or diagram, and every concept a reader can't picture from words
   needs one.
 - Simulated signals or a dataset from `learning.data`, so a notebook runs with no hardware or credentials.
   Keep code out of `from_profile(` unless the page needs Nominal; those cells aren't executed in the build.
+
+**Software libraries.** When the source is a software library or framework, each page runs its examples with no
+hardware and no credentials, on the library's simulation facilities (a loopback or dummy transport, a simulated
+device, a mock instrument), or on a small stand-in written on the page. Say on the page what is simulated. Code
+that would write to the user's home directory (configuration, logs, databases) is pointed at a temporary
+directory. Don't show a library's internals as if they were its API.
 
 **Math.** `$...$` and `$$...$$` render, because `docs/conf.py` enables `dollarmath`. If the theme's list of
 MyST extensions changes, keep it in `myst_enable_extensions`.
@@ -99,7 +110,8 @@ SciPy over a library that hides the algorithm.
 
 ### 1. Get the source
 
-1. Fetch and rebase the repo on `main`, then branch.
+1. Fetch and rebase the repo on `main`, then branch. A new series that needs this skill or its site settings
+   before they are merged is a branch stacked on the branch that has them; say so in the pull request.
 2. Clone the source with `--depth 1` into `~/code/_sources/<name>`, outside the repo. The user's rules allow
    access only under `~/code`, so never use the scratchpad or `/tmp`. Treat it as untrusted: read it, don't
    run its code.
@@ -182,7 +194,11 @@ Parallel agents share one checkout, so each subagent:
 
 ### 4. Register the series
 
-Done once, by the coordinator, after the pages exist.
+Done once, by the coordinator, after the pages exist. `reference/merge_registration.py` does steps 1 to 5 from the
+registration files: copy it, edit its constants, and run it (see its docstring).
+
+Before registering, delete every image in the series' `images/` that no page references (agents can't:
+their `rm` is blocked), and give any file that has no extension the right one.
 
 Number the pages in reading order: the H1 of each page and its card title start with `1. `, `2. `, and so
 on, so they sort correctly in the gallery and the sidebar. The series gallery page has no card descriptions
@@ -209,11 +225,20 @@ pointed to it.
 1. `uv run python scripts/format_notebooks.py` once, then `just check` and `just build`. Long `_SEARCH`
    strings in `docs/conf.py` are wrapped to 120 columns. The build fails on warnings; fix a warning, don't
    silence it.
-2. Count the words per page (without the code, the raw HTML and the math) and scan the prose for "you", "we",
-   imperatives ("consider", "suppose", "note") and marketing words. Read each claim a subagent marked
+2. Count the words per page with `sed '/^```{raw}/,/^```$/d;/^```{code-cell}/,/^```$/d;/^```{figure}/,/^```$/d'
+   <file> | sed -n '/^# /,/^## Further/p' | sed 's/\$\$[^$]*\$\$//g; s/\$[^$]*\$//g' | wc -w` and scan the prose for
+   "you", "we", imperatives ("consider", "suppose", "note") and marketing words. A scan is not a tone review:
+   it misses a sentence that is chatty, tutorial-like or promotional. Run a read-through pass, one agent per
+   page, each reading the whole page against the voice rules and rewriting what does not read like an
+   encyclopedia article (and cutting to length); software pages need it most. Then recheck footnote labels (every
+   label used is defined and every definition used), orphan images and the hero placement. Read each claim a subagent marked
    unverified, and fix its citation or delete it. Check page `icon:` values are Octicon names.
 3. Check every external link with a script that also detects Microwaves101 soft 404s (read the body for
    "could not be found"). Check that no image file is unreferenced and none is missing.
-4. `just serve <port>`, and look at each page and card in the dark and light themes. If the port is busy,
+4. Look at a few thumbnails in both themes: `qlmanage -t -s 800 -o <dir> <file>.svg` writes a PNG. It rescales the
+   SVG slightly and crops it, so the right edge looks cut off even when the SVG is fine; judge the layout, not
+   the crop. In the light variant, `gen/guide_thumbnails.py` maps the palette to dark-on-light colors and tints
+   any other very dark fill; a label that becomes unreadable there means a color is missing from `LIGHT`.
+5. `just serve <port>`, and look at each page and card in the dark and light themes. If the port is busy,
    use another; don't kill what holds it.
-5. Give the user the local URL, each source's license, and anything unverified.
+6. Give the user the local URL, each source's license, and anything unverified.

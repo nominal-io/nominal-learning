@@ -461,6 +461,18 @@ A unit known to be good, kept as a reference to develop and check production tes
 
 Also called a golden sample or reference unit. A golden unit can degrade over time, so check it against its own history. See [Test design](../guides/test-design.md#the-golden-unit).
 
+## GPIB
+
+General Purpose Interface Bus: a parallel instrument bus, standardized as IEEE 488, in which a controller addresses up to 15 devices.
+
+Each device has a primary address from 0 to 30, and a controller addresses one device as the talker and others as listeners. See [VISA, SCPI and PyVISA](../guides/test-and-measurement/instrument-control/visa-and-pyvisa.md).
+
+## GPIB (IEEE-488)
+
+A short-range, eight-bit parallel bus, developed by Hewlett-Packard and standardized as IEEE 488.1, that connects test instruments to a computer.
+
+Also called the General Purpose Interface Bus or HP-IB. Test equipment still uses it. See [The Python instrument control ecosystem](../guides/test-and-measurement/instrument-control/instrument-control-landscape.md).
+
 ## Gray code
 
 An ordering of binary numbers in which neighboring values differ in one bit.
@@ -964,6 +976,12 @@ Short for supervisory control and data acquisition: software that monitors and c
 
 It shows [HMI](#hmi) screens, records data in a [historian](#historian), and names each value a [tag](#tag).
 
+## SCPI
+
+Standard Commands for Programmable Instruments: a common syntax, command structure and data format for controlling programmable test instruments.
+
+SCPI does not define the physical link. It runs over GPIB, RS-232, USB and Ethernet, among others. See [SCPI commands cheat sheet](../guides/test-and-measurement/scpi-cheat-sheet.md).
+
 ## Sensor
 
 A device that measures something physical, such as pressure or flow, and turns it into an electrical signal.
@@ -1131,6 +1149,12 @@ A document that says what to test on a DUT, how, and the [pass/fail criteria](#p
 
 A test plan is carried out as one or more [sequences](#sequence). Each scenario in it is a test case.
 
+## Test record
+
+The result of one test run on one unit: its identifier, start and end times, each step's measurements and outcome, and the overall pass or fail.
+
+A test sequencer such as OpenHTF writes one record per unit, for example as a JSON file. See [Test sequencing with OpenHTF](../guides/test-and-measurement/instrument-control/test-sequencing-openhtf.md).
+
 ## Test stand
 
 The equipment that runs tests on a device under test: its sensors, actuators, DAQ, power, and the software that drives them.
@@ -1195,6 +1219,12 @@ Also called an automatic abort or an interlock trip. An abort that an operator s
 
 A trip in an ordinary control system is [equipment protection](#equipment-protection), and gets little or no credit as protection for people. A trip that protects people is a [safety function](#safety-function), carried out by a rated system such as a [safety controller](#safety-controller).
 
+## UART
+
+A universal asynchronous receiver-transmitter (UART) converts bytes to a stream of framed bits for a serial link, and back.
+
+A UART sends each byte as a start bit, 5 to 8 data bits, an optional parity bit and one or two stop bits, at a baud rate that both ends set in advance. It needs no shared clock line. RS-232, RS-485 and TTL-level links use UARTs, and USB-to-serial adapters contain one. See [Serial ports and pySerial](../guides/test-and-measurement/instrument-control/serial-ports-pyserial.md).
+
 ## Uncertainty
 
 How far the true value may be from a measurement, given as a range and a probability, such as ±0.7 psig at about 95%.
@@ -1229,6 +1259,12 @@ Variances of independent quantities add, which is why a prediction step widens a
 An instrument that sends a sine wave into a device and measures the waves that reflect from it and pass through it, in magnitude and phase, across a [sweep](#sweep) of frequencies.
 
 Its results are S-parameters, often saved as a Touchstone file. See [Reading a frequency sweep](../guides/signal-processing-and-analysis/smith-chart.md#reading-a-frequency-sweep).
+
+## VISA
+
+Virtual Instrument Software Architecture: an industry-standard API for communicating with instruments over GPIB, serial, USB, Ethernet and other interfaces.
+
+Several vendors implement it, and PyVISA is a Python front end to such implementations. See [The Python instrument control ecosystem](../guides/test-and-measurement/instrument-control/instrument-control-landscape.md).
 
 ## Voltage standing wave ratio (VSWR)
 
