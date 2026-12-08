@@ -657,7 +657,7 @@ A carpet plot is more than a lookup table. Its shape says how the two inputs tra
 
 ### Fly across the carpet
 
-A point on the carpet is one moment of flight, and a flight is a path across it. Press a button to fly one of three paths. The airplane on the left is drawn at its angle of attack, with its four forces to scale, and the dot on the right is where it is on the drag carpet:
+A point on the carpet is one moment of flight, and a flight is a path across it. Press a button to fly one of three paths. The airplane on the left tilts with its angle of attack and carries its four forces, and the dot on the right is where it is on the drag carpet. The picture exaggerates what's small: the tilt is drawn 5 times too large, and the drag and thrust arrows 4 times too long. The title gives the true numbers:
 
 ```{code-cell} ipython3
 :tags: [hide-input]
@@ -676,6 +676,7 @@ PATHS = {
     "Cruise": (np.linspace(60, 90, 30), np.linspace(1200, 900, 30)),
 }
 NEWTONS = 1 / 12_000  # how long an arrow is drawn for each newton
+TILT = 5  # the airplane's tilt is drawn 5 times too large, so you can see it
 
 
 def flight_traces(airspeeds, path_masses, k):
@@ -687,7 +688,8 @@ def flight_traces(airspeeds, path_masses, k):
         cl, fine_cl, fine_alphas
     )  # the angle at which the airfoil gives that lift
     parts = [
-        pitched(part, alpha, pivot=(-0.2, 0.0)) for part in (FUSELAGE, FIN, WING)
+        pitched(part, TILT * alpha, pivot=(-0.2, 0.0))
+        for part in (FUSELAGE, FIN, WING)
     ]
     x = np.concatenate([np.append(part[:, 0], np.nan) for part in parts])
     y = np.concatenate([np.append(part[:, 1], np.nan) for part in parts])
