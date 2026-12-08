@@ -1,5 +1,9 @@
 /* The carpet plot guide's animations, built by carpet-exhibits.js. */
 .carpet-lab {
+  --carpet-sky-top: #cfe4fb;
+  --carpet-sky-bottom: #f5f9fe;
+  --carpet-runway: #d9dee7;
+  --carpet-warn: #c2410c;
   max-width: 100%;
   margin: 1rem 0 0;
   border: 1px solid var(--sy-c-border);
@@ -9,16 +13,39 @@
   line-height: 1.5;
 }
 
+html.dark .carpet-lab {
+  --carpet-sky-top: #0b1730;
+  --carpet-sky-bottom: #27365c;
+  --carpet-runway: #131a2b;
+  --carpet-warn: #ff8a4c;
+}
+
 .carpet-lab[hidden] { display: none; }
 
-.carpet-lab .carpet-controls {
+.carpet-lab .carpet-head {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  padding: .7rem .75rem .6rem;
+  border-bottom: 1px solid var(--sy-c-border);
+}
+
+.carpet-lab .carpet-head strong { font-size: 1rem; }
+
+.carpet-lab .carpet-head span { opacity: .8; }
+
+.carpet-lab .carpet-controls,
+.carpet-lab .carpet-cards,
+.carpet-lab .carpet-gauges {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: stretch;
   gap: .5rem .75rem;
   padding: .65rem .75rem;
   border-bottom: 1px solid var(--sy-c-border);
 }
+
+.carpet-lab .carpet-controls { align-items: center; }
 
 .carpet-lab button {
   min-height: 1.9rem;
@@ -32,15 +59,51 @@
 
 .carpet-lab button:hover { border-color: var(--sy-c-text); }
 
+/* A scenario button with its one-line explanation */
+.carpet-lab .carpet-card {
+  display: flex;
+  flex: 1 1 11rem;
+  flex-direction: column;
+  gap: .2rem;
+  padding: .5rem .65rem;
+  text-align: left;
+}
+
+.carpet-lab .carpet-card span { font-size: .8125rem; opacity: .8; }
+
+.carpet-lab .carpet-card.carpet-active {
+  border-color: #00cc96;
+  box-shadow: inset 0 0 0 1px #00cc96;
+}
+
+.carpet-lab .carpet-gauge {
+  display: flex;
+  flex: 1 1 8rem;
+  flex-direction: column;
+}
+
+.carpet-lab .carpet-gauge span {
+  font-size: .75rem;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  opacity: .7;
+}
+
+.carpet-lab .carpet-gauge b {
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.carpet-lab .carpet-gauge.carpet-best b { color: #00cc96; }
+
 .carpet-lab label {
   display: flex;
   align-items: center;
   gap: .5rem;
 }
 
-.carpet-lab input[type="range"] { width: 12rem; max-width: 100%; }
-
-.carpet-lab output { font-variant-numeric: tabular-nums; }
+.carpet-lab input[type="range"] { width: 14rem; max-width: 100%; }
 
 .carpet-lab svg {
   display: block;
@@ -52,39 +115,62 @@
 
 .carpet-lab svg text {
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
-.carpet-lab .carpet-wind {
-  stroke: currentColor;
-  stroke-width: 3;
-  opacity: .35;
+.carpet-lab svg text.carpet-note {
+  fill: currentColor;
+  font-size: 13px;
+  font-weight: 400;
+  opacity: .75;
 }
+
+.carpet-lab .carpet-sky-top { stop-color: var(--carpet-sky-top); }
+.carpet-lab .carpet-sky-bottom { stop-color: var(--carpet-sky-bottom); }
+.carpet-lab .carpet-runway { fill: var(--carpet-runway); }
+
+.carpet-lab .carpet-air {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-dasharray: 16 14;
+  stroke-linecap: round;
+  opacity: .38;
+}
+
+.carpet-lab .carpet-space { fill: #02040c; }
+.carpet-lab .carpet-sun { fill: #ffd34d; filter: drop-shadow(0 0 14px #ffd34d); }
+.carpet-lab .carpet-tick { stroke: currentColor; stroke-width: 2; opacity: .6; }
+.carpet-lab .carpet-record { stroke: #ff6692; stroke-width: 1.5; stroke-dasharray: 6 6; }
+.carpet-lab .carpet-wing path { fill: none; stroke: #ffa15a; stroke-width: 5; stroke-linecap: round; filter: drop-shadow(0 0 8px rgb(255 161 90 / 60%)); }
+.carpet-lab .carpet-wing circle { fill: #ffa15a; }
+.carpet-lab .carpet-payload { fill: #19d3f3; fill-opacity: .7; stroke: #19d3f3; stroke-width: 1.5; }
 
 .carpet-lab .carpet-foil {
   fill: #ffa15a;
-  fill-opacity: .35;
+  fill-opacity: .4;
   stroke: #ffa15a;
-  stroke-width: 2;
+  stroke-width: 2.5;
   stroke-linejoin: round;
 }
 
 .carpet-lab .carpet-force {
-  stroke-width: 5;
+  stroke-width: 6;
   stroke-linecap: round;
 }
 
 .carpet-lab .carpet-plane {
-  fill-opacity: .4;
+  fill-opacity: .55;
   stroke-width: 2;
   stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgb(255 255 255 / 25%));
 }
 
 .carpet-lab .carpet-ground {
   stroke: currentColor;
-  stroke-width: 2;
-  stroke-dasharray: 26 18;
-  opacity: .3;
+  stroke-width: 3;
+  stroke-dasharray: 34 26;
+  opacity: .35;
 }
 
 .carpet-lab .carpet-trail {
@@ -93,4 +179,24 @@
   opacity: .7;
 }
 
+/* A wing that has run off the top of the carpet */
+.carpet-lab svg.carpet-off .carpet-plane { fill: var(--carpet-warn); stroke: var(--carpet-warn); }
+.carpet-lab svg.carpet-off text:not(.carpet-note) { fill: var(--carpet-warn); }
+
+.carpet-lab .carpet-story {
+  margin: 0;
+  padding: .65rem .75rem;
+  min-height: 3.2em;
+}
+
 .carpet-lab-fallback { font-style: italic; }
+
+/* The caption under each chart on the page */
+.yue p.carpet-caption {
+  margin: .25rem auto 1.75rem;
+  max-width: 44rem;
+  font-size: .9rem;
+  line-height: 1.5;
+  text-align: center;
+  opacity: .85;
+}
