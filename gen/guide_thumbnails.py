@@ -884,6 +884,17 @@ def test_data_file_formats(s: Svg) -> None:
     _frame(s)
 
 
+def mcap_video_data_lake(s: Svg) -> None:
+    """A video frame with a play button, above a trace on the same time axis."""
+    s.rect(150, 60, 500, 250, CYAN, "#0f2a3a", 18, 6)
+    s.path("M365 135L465 185L365 235Z", fill=INK)
+    x = np.linspace(150, 650, 200)
+    y = 420 - 70 / (1 + np.exp(-(x - 430) / 12))
+    s.poly(x, y, AMBER, 6)
+    s.line(430, 60, 430, 450, GREEN, 4, dash="10 8")
+    _frame(s)
+
+
 def data_lake_vs_test_data_platform(s: Svg) -> None:
     """Two layers: test data above a data lake, joined by arrows both ways."""
     s.rect(120, 96, 560, 120, GREEN, "#10321c", 22, 5)
@@ -975,6 +986,7 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "control": (control, True, 1.25),
     "statistical-analysis": (statistical_analysis, True, 1.25),
     "test-data-file-formats": (test_data_file_formats, False, 1.0),
+    "mcap-video-data-lake": (mcap_video_data_lake, False, 1.0),
     "data-lake-vs-test-data-platform": (data_lake_vs_test_data_platform, False, 1.0),
     "replacing-a-historian": (replacing_a_historian, True, 1.0),
     "derived-channels": (derived_channels, False, 1.0),
