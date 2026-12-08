@@ -213,6 +213,21 @@ _SEARCH = {
         "Which file format should a hardware team use for test and telemetry data? Compares CSV, TDMS, HDF5, "
         "Parquet and MCAP, and what you give up with each.",
     ),
+    "guides/flight-test/carpet-plot": (
+        "What Is a Carpet Plot? How to Read and Plot One in Python",
+        "What is a carpet plot, and how do you read one? Build a cheater plot step by step with "
+        "interactive Plotly charts, using an airplane's drag as the example.",
+    ),
+    "guides/flight-test/mavlink": (
+        "MAVLink for Beginners: Packets and Messages in Python",
+        "What is MAVLink, and how does a drone's telemetry work? Build, checksum and decode MAVLink 2 "
+        "packets with pymavlink, with interactive charts.",
+    ),
+    "guides/flight-test/chapter-10": (
+        "What Is IRIG 106 Chapter 10? File Format, with Python",
+        "What is an IRIG 106 Chapter 10 file? Read the 24-byte packet header, TMATS, time packets and "
+        "MIL-STD-1553 messages in Python, with interactive charts.",
+    ),
     "guides/mcap-video-data-lake": (
         "MCAP Video Data Lake: Store, Sync and Label Robot Video",
         "What is MCAP, and how did it replace ROS bags? Build an MCAP video file, upload it to Nominal, "
@@ -257,7 +272,13 @@ def _search_tags(app, pagename, _templatename, context, _doctree):
 
 # Pages with a "Questions" section, which is also written into the page as FAQ markup. A page here has
 # a `description` in its front matter, or an entry in _SEARCH.
-_FAQ_PAGES = {"guides/test-and-measurement/scpi-cheat-sheet", "guides/mcap-video-data-lake"}
+_FAQ_PAGES = {
+    "guides/test-and-measurement/scpi-cheat-sheet",
+    "guides/mcap-video-data-lake",
+    "guides/flight-test/carpet-plot",
+    "guides/flight-test/mavlink",
+    "guides/flight-test/chapter-10",
+}
 
 
 def _faq_json_ld(doctree, context) -> str:

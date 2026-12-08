@@ -13,6 +13,12 @@ html.light img[src$="/bus-protocols.svg"] {
 html.light img[src$="/can-bus.svg"] {
   content: url("thumbnails/can-bus-light.svg");
 }
+html.light img[src$="/carpet-plot.svg"] {
+  content: url("thumbnails/carpet-plot-light.svg");
+}
+html.light img[src$="/chapter-10.svg"] {
+  content: url("thumbnails/chapter-10-light.svg");
+}
 html.light img[src$="/communications.svg"] {
   content: url("thumbnails/communications-light.svg");
 }
@@ -63,6 +69,12 @@ html.light img[src$="/live-monitoring-vs-post-test-review.svg"] {
 }
 html.light img[src$="/matlab-data-lake.svg"] {
   content: url("thumbnails/matlab-data-lake-light.svg");
+}
+html.light img[src$="/mavlink.svg"] {
+  content: url("thumbnails/mavlink-light.svg");
+}
+html.light img[src$="/mcap-video-data-lake.svg"] {
+  content: url("thumbnails/mcap-video-data-lake-light.svg");
 }
 html.light img[src$="/measurement-quality.svg"] {
   content: url("thumbnails/measurement-quality-light.svg");

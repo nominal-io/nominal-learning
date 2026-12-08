@@ -130,6 +130,27 @@ Designing, implementing and operating control systems for test and production.
 ::::
 :::::
 
+:::::{div} guides-row
+::::{div} guides-head
+{octicon}`paper-airplane;1.1em` [Flight Test](guides/flight-test/index.md)
+
+[View all →](guides/flight-test/index.md)
+::::
+
+::::{div} guides-desc
+Reading, decoding and plotting the data that aircraft and drones produce in flight.
+::::
+
+::::{div} guides-cards sp-gallery
+[![Two families of crossing lines that form a slanted grid, with one point marked on it](/_static/thumbnails/carpet-plot.svg)What is a carpet plot?](guides/flight-test/carpet-plot.md)
+
+[![A drone and a ground station joined by a row of bytes](/_static/thumbnails/mavlink.svg)Introduction to MAVLink for beginners](guides/flight-test/mavlink.md)
+
+[![A file drawn as a row of packets of different sizes, each starting with a header](/_static/thumbnails/chapter-10.svg)What is IRIG 106 Chapter 10?](guides/flight-test/chapter-10.md)
+
+::::
+:::::
+
 ::::::
 
 ```{toctree}
@@ -213,6 +234,16 @@ guides/distributed-control
 guides/control-and-automation/what-is-a-plc
 guides/alarms
 guides/safety
+```
+
+```{toctree}
+:hidden:
+:caption: Flight Test
+
+Overview <guides/flight-test/index>
+Carpet plot <guides/flight-test/carpet-plot>
+MAVLink <guides/flight-test/mavlink>
+IRIG 106 Chapter 10 <guides/flight-test/chapter-10>
 ```
 
 ```{toctree}

@@ -895,6 +895,54 @@ def mcap_video_data_lake(s: Svg) -> None:
     _frame(s)
 
 
+def carpet_plot(s: Svg) -> None:
+    """Two families of crossing lines that form a slanted grid, with one point marked on it."""
+    u = np.linspace(0, 1, 5)
+
+    def at(a: float, b: float) -> tuple[float, float]:
+        return 150 + 170 * a + 400 * b, 420 - 250 * a**1.4 - 50 * b - 50 * a * b
+
+    for b in u:  # lines along the first input
+        xs, ys = zip(*(at(a, b) for a in np.linspace(0, 1, 30)), strict=True)
+        s.poly(xs, ys, AMBER, 5)
+    for a in u:  # lines along the second input
+        xs, ys = zip(*(at(a, b) for b in np.linspace(0, 1, 30)), strict=True)
+        s.poly(xs, ys, CYAN, 5)
+    x, y = at(0.62, 0.38)
+    s.line(70, y, x, y, MAGENTA, 4, dash="10 8")
+    s.circle(x, y, 13, fill=MAGENTA)
+    _frame(s)
+
+
+def mavlink(s: Svg) -> None:
+    """A drone and a ground station joined by a row of bytes."""
+    for cx, cy in ((95, 150), (205, 150), (95, 250), (205, 250)):  # the drone's four rotors
+        s.circle(cx, cy, 34, stroke=CYAN, sw=5)
+        s.line(cx, cy, 150, 200, CYAN, 5)
+    s.rect(125, 180, 50, 40, CYAN, "#0f2a3a", 8, 5)
+    s.rect(590, 150, 150, 100, EDGE, "#14243a", 10, 5)  # the ground station's screen
+    s.line(620, 280, 710, 280, EDGE, 6)
+    s.line(665, 250, 665, 280, EDGE, 6)
+    for k, color in enumerate((GREEN, MAGENTA, AMBER, AMBER, AMBER, BLUE)):  # one packet
+        s.rect(268 + k * 50, 180, 40, 40, color, "#14243a", 6, 5)
+    s.text(400, 390, "FD 09 00 00 2A 01", 40, MUTE, "middle", 500)
+    _frame(s)
+
+
+def chapter_10(s: Svg) -> None:
+    """A file drawn as a row of packets of different sizes, each starting with a header."""
+    y = 110
+    for row in ((90, 230, 150, 190), (310, 120, 230), (160, 280, 220)):
+        x = 60
+        for k, w in enumerate(row):
+            color = (CYAN, AMBER, MAGENTA, GREEN)[(k + len(row)) % 4]
+            s.rect(x, y, w - 14, 76, color, "#14243a", 8, 5)
+            s.rect(x, y, 34, 76, color, color, 8, 5)  # the packet's header
+            x += w
+        y += 104
+    _frame(s)
+
+
 def data_lake_vs_test_data_platform(s: Svg) -> None:
     """Two layers: test data above a data lake, joined by arrows both ways."""
     s.rect(120, 96, 560, 120, GREEN, "#10321c", 22, 5)
@@ -987,6 +1035,9 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "statistical-analysis": (statistical_analysis, True, 1.25),
     "test-data-file-formats": (test_data_file_formats, False, 1.0),
     "mcap-video-data-lake": (mcap_video_data_lake, False, 1.0),
+    "carpet-plot": (carpet_plot, False, 1.0),
+    "mavlink": (mavlink, False, 1.0),
+    "chapter-10": (chapter_10, False, 1.0),
     "data-lake-vs-test-data-platform": (data_lake_vs_test_data_platform, False, 1.0),
     "replacing-a-historian": (replacing_a_historian, True, 1.0),
     "derived-channels": (derived_channels, False, 1.0),

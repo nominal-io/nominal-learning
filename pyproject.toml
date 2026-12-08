@@ -57,6 +57,8 @@ notebooks = [
     "opencv-python-headless>=4.10",
     "mcap-protobuf-support>=0.5",
     "foxglove-schemas-protobuf>=0.3",
+    "pymavlink>=2.4.40",
+    "pychapter10>=1.1",
 ]
 dev = [
     "jupyterlab>=4.4",
