@@ -1,0 +1,61 @@
+/* The guide maps (docs/_ext/page_graph_svg.py): mind maps of shapes joined by hairlines, styled as on
+   nominal.io (flat, neutral surfaces, 1px borders, small tracked capitals in the brand's label font) in the
+   theme's colors. The SVG has no colors or font of its own, so it follows the light and dark toggle. Every
+   pairing of text and fill below is 4.5:1 or better in both themes. */
+.pg-svg {
+  --pg-bg: var(--sy-c-background);
+  --pg-surface: var(--sy-c-surface);
+  --pg-line: color-mix(in srgb, var(--sy-c-text) 32%, transparent);
+  --pg-ink: var(--sy-c-text);
+  --pg-muted: var(--sy-c-light);
+  --pg-accent: var(--blue-9); /* the theme's blue, only on the root and on a hovered or focused shape */
+  --pg-accent-fill: var(--blue-3);
+  --pg-root: var(--blue-11); /* 4.9:1 with white */
+  --pg-root-ink: #ffffff;
+}
+html.dark .pg-svg {
+  --pg-root: var(--blue-9); /* 6.6:1 with near-black */
+  --pg-root-ink: #0c0c0c;
+}
+.pg-svg {
+  display: block;
+  width: 100%;
+  height: auto; /* the whole map fits the page's width */
+  font-family: var(--nominal-f-label, ui-monospace, monospace); /* the brand's label font, which the theme loads */
+}
+.pg-svg text { letter-spacing: 0.06em; }
+.pg-svg .pg-bg { fill: var(--pg-bg); stroke: var(--sy-c-border); vector-effect: non-scaling-stroke; }
+.pg-svg .pg-line { stroke: var(--pg-line); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
+.pg-svg .pg-line.pg-dash { stroke-dasharray: 4 3; }
+.pg-svg .pg-line.pg-cross { stroke-opacity: 0.6; }
+.pg-svg .pg-ell .pg-shape { fill: var(--pg-surface); stroke: var(--pg-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pg-svg .pg-ell text { fill: var(--pg-ink); }
+.pg-svg .pg-root .pg-shape { fill: var(--pg-root); stroke: none; }
+.pg-svg .pg-root text { fill: var(--pg-root-ink); font-weight: 500; }
+.pg-svg .pg-planned .pg-shape { fill: var(--pg-bg); stroke-dasharray: 4 3; } /* the panel's color: no fill, but no line shows through */
+.pg-svg .pg-planned text { fill: var(--pg-muted); }
+
+/* a hovered, focused or linked-to shape (from the table of contents): the border takes the accent and the fill a tint */
+.page-graph a { cursor: pointer; text-decoration: none; }
+.page-graph a:hover .pg-ell .pg-shape,
+.page-graph a:focus-visible .pg-ell .pg-shape,
+.pg-svg :target .pg-ell .pg-shape { fill: var(--pg-accent-fill); stroke: var(--pg-accent); stroke-width: 1.5; }
+.page-graph a:hover .pg-root .pg-shape,
+.page-graph a:focus-visible .pg-root .pg-shape { fill: var(--pg-accent); }
+.page-graph a:hover .pg-ell text,
+.page-graph a:focus-visible .pg-ell text { text-decoration: underline; }
+.page-graph a:focus-visible { outline: none; }
+.page-graph a:focus-visible .pg-ell .pg-shape { stroke-width: 2.5; }
+
+/* the headings for screen readers: one for each shape a map leads to, which the page's table of contents lists */
+.page-graph .pg-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

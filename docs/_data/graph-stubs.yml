@@ -1,0 +1,91 @@
+# Inputs of the guide graph (docs/reference/graph.md), read by docs/_ext/page_graph.py.
+#
+# The categories of the maps are the captions of the toctrees in docs/index.md.
+#
+# stubs: guides that are placeholders. Each shows on its category's map as a dashed ellipse
+#   with muted text, and only its title. A stub isn't a page and says nothing about its content.
+#   - title, category: what the ellipse says, and the map it's on.
+#   - series: stubs with the same series are one ellipse on the category's map, which opens a map of its
+#     own that lists them in the order given here.
+#   - connects: existing pages (a docname) and glossary terms (the term's heading) the stub links to.
+#   - evidence: where the stub comes from. It isn't shown.
+stubs:
+  # the SDR series on the sdr-series branch
+  - title: What is a software-defined radio?
+    category: Signal Processing & Analysis
+    series: Software-defined radio
+    connects: [guides/signal-processing-and-analysis/flight-sdr]
+    evidence: sdr-series branch, sdr/sdr-overview.md
+  - title: IQ files and SigMF
+    category: Signal Processing & Analysis
+    series: Software-defined radio
+    connects: [guides/signal-processing-and-analysis/sigmf-stream]
+    evidence: sdr-series branch, sdr/iq-files-and-sigmf.md
+  - title: Filtering and decimation
+    category: Signal Processing & Analysis
+    series: Software-defined radio
+    connects: [Filter, Aliasing]
+    evidence: sdr-series branch, sdr/filtering-and-decimation.md
+  - title: Noise, SNR and link budgets
+    category: Signal Processing & Analysis
+    series: Software-defined radio
+    connects: [Noise, guides/signal-processing-and-analysis/rf-radio-field-test]
+    evidence: sdr-series branch, sdr/noise-snr-and-link-budgets.md
+  - title: Digital modulation
+    category: Signal Processing & Analysis
+    series: Software-defined radio
+    evidence: sdr-series branch, sdr/digital-modulation.md
+  - title: Synchronization
+    category: Signal Processing & Analysis
+    series: Software-defined radio
+    evidence: sdr-series branch, sdr/synchronization.md
+
+  # the Kalman filter series on the sdr-series branch
+  - title: Discrete Bayes filter
+    category: Signal Processing & Analysis
+    series: Kalman filters
+    evidence: sdr-series branch, kalman/discrete-bayes.md
+  - title: One-dimensional Kalman filter
+    category: Signal Processing & Analysis
+    series: Kalman filters
+    evidence: sdr-series branch, kalman/kalman-filter-1d.md
+  - title: Multivariate Kalman filter
+    category: Signal Processing & Analysis
+    series: Kalman filters
+    evidence: sdr-series branch, kalman/multivariate-kalman.md
+  - title: Designing and tuning Kalman filters
+    category: Signal Processing & Analysis
+    series: Kalman filters
+    evidence: sdr-series branch, kalman/tuning-kalman-filters.md
+  - title: "Nonlinear filtering: EKF and UKF"
+    category: Signal Processing & Analysis
+    series: Kalman filters
+    evidence: sdr-series branch, kalman/nonlinear-filters.md
+  - title: Particle filters
+    category: Signal Processing & Analysis
+    series: Kalman filters
+    evidence: sdr-series branch, kalman/particle-filters.md
+  - title: Smoothing
+    category: Signal Processing & Analysis
+    series: Kalman filters
+    evidence: sdr-series branch, kalman/smoothing.md
+
+  # a guide taken off the site for now
+  - title: Manufacturing types
+    category: Engineering Data Infrastructure
+    connects: [guides/data-provenance, Traceability, Lot, Discrete manufacturing, Continuous process]
+    evidence: shelved/manufacturing-types.md
+
+  # clusters of glossary terms that no guide uses or links
+  - title: Valves and actuators
+    category: Control & Automation
+    connects: [guides/control, Actuator, Proportional valve, Solenoid valve]
+    evidence: glossary terms Actuator, Proportional valve, Solenoid valve and Pressure regulator
+  - title: Test plans and pass/fail criteria
+    category: Test & Measurement
+    connects: [guides/test-design, Test plan, Pass/fail criteria, Tolerance]
+    evidence: glossary terms Test plan, Pass/fail criteria, Tolerance and Fixture
+  - title: Operating envelope and derating
+    category: Test & Measurement
+    connects: [Operating envelope, Derating, Duty cycle]
+    evidence: glossary terms Operating envelope, Derating, Duty cycle and Dwell

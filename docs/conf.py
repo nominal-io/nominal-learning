@@ -14,7 +14,7 @@ from sphinx import addnodes
 
 HERE = Path(__file__).resolve().parent
 
-# _ext holds link_titles, copied from the docs hub's projects/_ext/ for its {gloss} role
+# _ext holds link_titles, copied from the docs hub's projects/_ext/ for its {gloss} role, and page_graph
 sys.path.insert(0, str(HERE / "_ext"))
 
 project = "Learning"
@@ -30,6 +30,7 @@ extensions = [
     "sphinx_copybutton",
     "nominal_sphinx_theme",
     "link_titles",
+    "page_graph",
 ]
 
 # {gloss} terms link to reference/glossary.md, styled by gloss.css, with the popup from gloss.js.
@@ -246,6 +247,8 @@ def _page_assets(app, pagename, _templatename, context, doctree):
         css, js = _PAGE_ASSETS[pagename]
         app.add_css_file(css)
         app.add_js_file(js, type="module")
+    if pagename == "reference/graph" or pagename.startswith("reference/graph/"):
+        app.add_css_file("page-graph.css")
     if pagename == "guides/test-and-measurement/scpi-cheat-sheet":
         app.add_js_file(None, body=_faq_json_ld(doctree.deepcopy(), context), type="application/ld+json")
 

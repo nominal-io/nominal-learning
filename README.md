@@ -26,7 +26,8 @@ docs/                       the site: the guides and the reference
 docs/guides/<category>/     a category's landing page and its notebooks
 docs/guides/notebooks/      Running the notebooks, and the notebooks that fit no category
 docs/reference/sample-data/ the learning.data docs
-docs/_ext/                  the {gloss} role
+docs/_ext/                  the {gloss} role, and the maps on reference/graph.md
+docs/_data/graph-stubs.yml  the placeholder guides on those maps
 docs/_templates/            the page template that writes a page's search title
 docs/_static/thumbnails/    the card pictures, each with a -light version; gen/guide_thumbnails.py draws them
 src/learning/data/          the sample datasets: `from learning.data.rf import sigmf_synthetic`

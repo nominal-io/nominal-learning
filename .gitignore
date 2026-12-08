@@ -221,3 +221,6 @@ __marimo__/
 
 # Files the notebooks write while they run
 docs/**/rf_radio_data/
+
+# The guide map pages that docs/_ext/page_graph.py writes at the start of each build
+/docs/reference/graph/
