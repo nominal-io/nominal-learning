@@ -13,7 +13,7 @@ kernelspec:
 {.lead}
 A carpet plot shows how one quantity depends on two others, on a flat page. It draws two families of crossing lines, one for each input, so the plot looks like a woven carpet. You read the result at the place where your two input values cross.[^wiki-carpet]
 
-Every chart on this page is interactive: hover to read values, and drag the sliders. {download}`Download this page as a notebook <carpet-plot.md>` to run its code in JupyterLab. [Running the notebooks](../notebooks/running.md) explains how to set it up.
+Every chart on this page is interactive: hover to read values, drag the sliders, and press **Play** on the animations. {download}`Download this page as a notebook <carpet-plot.md>` to run its code in JupyterLab. [Running the notebooks](../notebooks/running.md) explains how to set it up.
 
 ## The problem a carpet plot solves
 
@@ -34,6 +34,7 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 from learning.style import COLORS, set_plotly_style
+from plotly.subplots import make_subplots
 
 set_plotly_style()  # plots that suit the page in its light and dark themes
 TEAL, PURPLE, ORANGE, BLUE, PINK = COLORS[:5]
@@ -270,9 +271,558 @@ print(f"Read from the grid: {read_carpet(airspeed, mass):.1f} N")
 print(f"From the equations: {drag(airspeed, mass):.1f} N")
 ```
 
+## An airfoil's carpet
+
+The drag example has an airplane's whole wing in two numbers, $C_{D0}$ and $e$. A carpet plot works just as well one level down, on the wing's cross-section: its airfoil.
+
+An airfoil's lift depends on its shape and on how it meets the air. Two numbers stand in for those here:
+
+- **Camber** is "a measure of the curvature of the airfoil".[^nasa-foilsim] In a four-digit NACA airfoil name, the first digit is the most camber, as a percentage of the chord, the airfoil's length from front to back. The second digit says where along the chord that is, in tenths. The last two digits are the thickness, as a percentage of the chord. A NACA 2412 has 2% camber, at 40% of the chord, and is 12% thick.[^wiki-naca]
+- **Angle of attack** is "the angle between the chord line of the airfoil and the flight direction".[^nasa-incline]
+
+NeuralFoil, by Peter Sharpe, is "a tool for rapid aerodynamics analysis of airfoils". It uses machine learning to give an airfoil's lift, drag and moment coefficients at an angle of attack and a Reynolds number, and its authors measure it at about 30 times the speed of XFoil, the program it's modeled on, for one analysis.[^neuralfoil] His AeroSandbox library supplies the airfoil shapes.[^aerosandbox] This cell fills a whole grid of angles and cambers:
+
+```{code-cell} ipython3
+import aerosandbox as asb
+import neuralfoil as nf
+
+alphas = np.arange(-4, 13, 2.0)  # angle of attack, degrees
+cambers = np.array([0, 2, 4, 6])  # most camber, percent of chord
+REYNOLDS = 3e6
+
+
+def naca(camber):
+    """Return the four-digit name of the 12% thick airfoil with a camber in percent."""
+    return (
+        f"{camber}412" if camber else "0012"
+    )  # with no camber, there's no position to give
+
+
+airfoils = {camber: asb.Airfoil(f"naca{naca(camber)}") for camber in cambers}
+aero = {
+    camber: nf.get_aero_from_airfoil(airfoil, alpha=alphas, Re=REYNOLDS)
+    for camber, airfoil in airfoils.items()
+}
+CL = np.array([aero[camber]["CL"] for camber in cambers])  # one row for each camber
+CD = np.array([aero[camber]["CD"] for camber in cambers])
+
+pd.DataFrame(
+    CL,
+    index=[f"NACA {naca(c)}" for c in cambers],
+    columns=[f"{a:+.0f}°" for a in alphas],
+).round(2)
+```
+
+That table is a function of two inputs, so it's a carpet. Drag the slider to change the camber. The airfoil on the left changes shape, and its line lights up on the carpet:
+
+```{code-cell} ipython3
+:tags: [hide-input]
+
+def section_x(alpha, camber, slope=4.0):
+    """Return where a point sits on the airfoil carpet's cheater axis."""
+    return (alpha - alphas[0]) / 2 + slope * camber / 2
+
+
+def section_carpet(**kwargs):
+    """Return a carpet trace of lift coefficient against angle of attack and camber."""
+    return go.Carpet(
+        a=alphas,
+        b=cambers,
+        x=section_x(alphas[None, :], cambers[:, None]),
+        y=CL,
+        aaxis=dict(
+            title=dict(text="Angle of attack"),
+            ticksuffix="°",
+            color=TEAL,
+            gridcolor=TEAL,
+            smoothing=0,
+            minorgridcount=0,
+        ),
+        baxis=dict(
+            title=dict(text="Camber"),
+            ticksuffix="%",
+            color=ORANGE,
+            gridcolor=ORANGE,
+            smoothing=0,
+            minorgridcount=0,
+        ),
+        **kwargs,
+    )
+
+
+fig = make_subplots(
+    rows=1, cols=2, column_widths=[0.42, 0.58], horizontal_spacing=0.1
+)
+fig.add_trace(section_carpet(), row=1, col=2)
+titles = []
+for row, camber in enumerate(cambers):
+    outline = airfoils[camber].coordinates
+    fig.add_scatter(
+        x=outline[:, 0],
+        y=outline[:, 1],
+        mode="lines",
+        fill="toself",
+        line=dict(color=ORANGE),
+        hoverinfo="skip",
+        row=1,
+        col=1,
+    )
+    fig.add_scattercarpet(
+        a=alphas,
+        b=[camber] * alphas.size,
+        mode="lines+markers",
+        line=dict(color=ORANGE, width=4),
+        customdata=np.stack([CL[row], CD[row], CL[row] / CD[row]], axis=-1),
+        hovertemplate=(
+            "%{a}° angle of attack<br>Lift coefficient %{customdata[0]:.2f}<br>"
+            "Drag coefficient %{customdata[1]:.4f}<br>Lift ÷ drag %{customdata[2]:.0f}<extra></extra>"
+        ),
+        row=1,
+        col=2,
+    )
+    titles.append(
+        f"NACA {naca(camber)}: {camber}% camber. At 4° its lift coefficient is {CL[row][4]:.2f},"
+        f" and at 0° it's {CL[row][2]:.2f}"
+    )
+fig.update_layout(height=380, hovermode="closest", showlegend=False)
+fig.update_xaxes(visible=False, row=1, col=1)
+fig.update_yaxes(visible=False, scaleanchor="x", range=[-0.25, 0.25], row=1, col=1)
+fig.update_xaxes(showticklabels=False, showgrid=False, row=1, col=2)
+fig.update_yaxes(title_text="Lift coefficient", row=1, col=2)
+add_slider(fig, [f"NACA {naca(c)}" for c in cambers], titles, static=1, per_step=2)
+fig
+```
+
+The carpet shows two things at a glance. The teal lines are evenly spaced, because "the lift varies almost linearly for small angles of attack".[^nasa-incline] And the orange lines are the same shape, each higher than the last: camber adds lift at every angle. A symmetric airfoil, the NACA 0012, makes no lift at 0°, and a cambered one does.
+
+### Pitch the airfoil
+
+Press **Play** to tilt a NACA 2412 from −4° to 12°, or drag the slider. The arrows are its lift and its drag, and the dot is the same airfoil on the carpet. The drag arrow is drawn 30 times too long, or you couldn't see it:
+
+```{code-cell} ipython3
+:tags: [hide-input]
+
+def pitched(points, alpha, pivot=(0.25, 0.0)):
+    """Return points turned nose-up by an angle in degrees, about a pivot. The nose is on the left."""
+    angle = np.radians(-alpha)
+    turn = np.array(
+        [[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]]
+    )
+    return (np.asarray(points) - pivot) @ turn.T + pivot
+
+
+def arrow(start, end, color, **kwargs):
+    """Return a scatter trace that draws an arrow between two points."""
+    return go.Scatter(
+        x=[start[0], end[0]],
+        y=[start[1], end[1]],
+        mode="lines+markers",
+        line=dict(color=color, width=4),
+        marker=dict(symbol="arrow", size=[0, 14], angleref="previous", color=color),
+        hoverinfo="skip",
+        **kwargs,
+    )
+
+
+def play_controls(labels, prefix, y=-0.12):
+    """Return the layout for Play and Pause buttons and a slider with one step for each frame."""
+    # A carpet isn't a trace that Plotly can move between frames, so each frame redraws the figure
+    go_to = dict(
+        frame=dict(duration=0, redraw=True),
+        mode="immediate",
+        transition=dict(duration=0),
+    )
+    play = dict(
+        frame=dict(duration=70, redraw=True),
+        fromcurrent=True,
+        transition=dict(duration=0),
+    )
+    return dict(
+        updatemenus=[
+            dict(
+                type="buttons",
+                direction="left",
+                x=0,
+                y=y,
+                xanchor="left",
+                yanchor="top",
+                pad=dict(t=8),
+                bgcolor="rgba(128, 128, 128, 0.25)",
+                bordercolor=GRID,
+                buttons=[
+                    dict(label="▶ Play", method="animate", args=[None, play]),
+                    dict(label="❚❚ Pause", method="animate", args=[[None], go_to]),
+                ],
+            )
+        ],
+        sliders=[
+            dict(
+                steps=[
+                    dict(label=label, method="animate", args=[[label], go_to])
+                    for label in labels
+                ],
+                x=0.4,
+                len=0.6,
+                y=y,
+                yanchor="top",
+                pad=dict(t=8),
+                currentvalue=dict(prefix=prefix, font=dict(size=12)),
+                bgcolor="rgba(128, 128, 128, 0.25)",
+                bordercolor=GRID,
+                tickcolor=GRID,
+            )
+        ],
+    )
+
+
+sweep = np.arange(-4, 12.1, 0.5)
+angle_labels = [f"{alpha:+.1f}°" for alpha in sweep]
+swept = nf.get_aero_from_airfoil(airfoils[2], alpha=sweep, Re=REYNOLDS)
+outline = airfoils[2].coordinates
+
+
+def pitch_traces(k):
+    """Return the moving traces at step k of the sweep: the airfoil, two arrows and the dot."""
+    alpha, cl, cd = sweep[k], swept["CL"][k], swept["CD"][k]
+    shape = pitched(outline, alpha)
+    return [
+        go.Scatter(
+            x=shape[:, 0],
+            y=shape[:, 1],
+            mode="lines",
+            fill="toself",
+            line=dict(color=ORANGE),
+            hoverinfo="skip",
+        ),
+        arrow((0.25, 0), (0.25, 0.35 * cl), TEAL),  # lift, across the airflow
+        arrow(
+            (0.25, 0), (0.25 + 0.35 * 30 * cd, 0), PINK
+        ),  # drag, along the airflow
+        go.Scatter(
+            x=[section_x(alpha, 2)],
+            y=[cl],
+            mode="markers",
+            marker=dict(size=14, color=PURPLE),
+            hoverinfo="skip",
+        ),
+    ]
+
+
+fig = make_subplots(
+    rows=1, cols=2, column_widths=[0.42, 0.58], horizontal_spacing=0.1
+)
+fig.add_trace(section_carpet(), row=1, col=2)
+for y in (-0.3, -0.1, 0.1, 0.3, 0.5):  # the oncoming air
+    fig.add_trace(arrow((-0.55, y), (-0.3, y), GRID), row=1, col=1)
+for trace, column in zip(pitch_traces(0), (1, 1, 1, 2), strict=True):
+    fig.add_trace(trace, row=1, col=column)
+moving = list(range(len(fig.data) - 4, len(fig.data)))
+fig.frames = [
+    go.Frame(
+        name=angle_labels[k],
+        data=pitch_traces(k),
+        traces=moving,
+        layout=dict(
+            title_text=f"NACA 2412 at {sweep[k]:+.1f}°: lift coefficient {swept['CL'][k]:.2f},"
+            f" drag coefficient {swept['CD'][k]:.4f}"
+        ),
+    )
+    for k in range(sweep.size)
+]
+fig.update_layout(
+    title=dict(text=fig.frames[0].layout.title.text, font=dict(size=14)),
+    height=440,
+    hovermode="closest",
+    showlegend=False,
+    margin=dict(b=90),
+    **play_controls(angle_labels, "Angle of attack "),
+)
+fig.update_xaxes(visible=False, range=[-0.6, 1.15], row=1, col=1)
+fig.update_yaxes(visible=False, scaleanchor="x", range=[-0.45, 0.65], row=1, col=1)
+fig.update_xaxes(showticklabels=False, showgrid=False, row=1, col=2)
+fig.update_yaxes(title_text="Lift coefficient", row=1, col=2)
+fig
+```
+
+Lift grows steadily with the angle, and drag grows faster the further the airfoil tilts. The carpet stops at 12° on purpose. Tilt a wing far enough and the flow separates from it, which is why "aircraft wings will abruptly lose lift at high inclination to the flow".[^nasa-incline] Past that point two angles give the same lift, and the carpet's lines would cross.
+
+### A carpet doesn't have to be a table
+
+The grid of a carpet is two families of lines, and nothing says they have to come from a table of test points. Any curved grid works. This is how to draw the air moving around an airfoil.
+
+Lorena Barba's AeroPython course builds up to this picture in Python: "we can generate the flow around some airfoils starting with the flow around 2D cylinders".[^aeropython] The flow around a spinning cylinder has a formula. Joukowski's mapping function, $z + 1/z$, "converts a circular cylinder into a family of airfoil shapes", and it carries the flow along with the shape.[^nasa-foilsim] The spin isn't free to choose. The Kutta condition says the airfoil makes enough circulation "to move the rear stagnation point on the airfoil to the trailing edge".[^nasa-foilsim]
+
+So make a grid of circles and spokes around the cylinder, and send it through the mapping. The circles and spokes become a carpet's two families of lines, wrapped around the airfoil. Plotly's `Contourcarpet` then draws the streamlines on that grid. Drag the slider to change the angle of attack:
+
+```{code-cell} ipython3
+:tags: [hide-input]
+
+CENTER = (
+    -0.1 + 0.1j
+)  # the cylinder's centre; moving it changes the airfoil's thickness and camber
+RADIUS = abs(
+    1 - CENTER
+)  # the cylinder passes through 1, which maps to the sharp trailing edge
+rings = RADIUS * np.geomspace(1, 4, 28)
+spokes = np.linspace(0, 2 * np.pi, 121)
+zeta = CENTER + rings[None, :] * np.exp(
+    1j * spokes[:, None]
+)  # one row for each spoke
+mapped = zeta + 1 / zeta  # Joukowski's mapping
+chord = np.ptp(mapped[:, 0].real)
+
+
+def stream_function(alpha):
+    """Return the stream function on the grid, and the lift coefficient, at an angle in degrees."""
+    a = np.radians(alpha)
+    circulation = (
+        4 * np.pi * RADIUS * np.sin(a + np.arcsin(CENTER.imag / RADIUS))
+    )  # the Kutta condition
+    local = (zeta - CENTER) * np.exp(-1j * a)
+    potential = (
+        local
+        + RADIUS**2 / local
+        + 1j * circulation / (2 * np.pi) * np.log(local / RADIUS)
+    )
+    return (
+        potential.imag,
+        2 * circulation / chord,
+    )  # lift is density × speed × circulation
+
+
+fig = go.Figure()
+titles = []
+flow_angles = [0, 4, 8, 12]
+for alpha in flow_angles:
+    psi, cl = stream_function(alpha)
+    name = f"flow-{alpha}"
+    turned = mapped * np.exp(
+        -1j * np.radians(alpha)
+    )  # draw the oncoming air as level
+    fig.add_carpet(
+        a=rings,
+        b=spokes,
+        x=turned.real,
+        y=turned.imag,
+        carpet=name,
+        aaxis=dict(
+            showticklabels="none",
+            gridcolor=GRID,
+            startline=False,
+            endline=False,
+            smoothing=0,
+        ),
+        baxis=dict(
+            showticklabels="none",
+            gridcolor=GRID,
+            startline=False,
+            endline=False,
+            smoothing=0,
+        ),
+    )
+    fig.add_contourcarpet(
+        a=rings,
+        b=spokes,
+        z=psi,
+        carpet=name,
+        contours=dict(start=-3, end=3, size=0.2, coloring="none"),
+        line=dict(color=TEAL, width=1.5),
+        showscale=False,
+    )
+    fig.add_scatter(
+        x=turned[:, 0].real,
+        y=turned[:, 0].imag,
+        mode="lines",
+        fill="toself",
+        line=dict(color=ORANGE),
+        hoverinfo="skip",
+    )
+    titles.append(f"{alpha}° angle of attack: lift coefficient {cl:.2f}")
+fig.update_layout(
+    height=420,
+    showlegend=False,
+    hovermode=False,
+    xaxis=dict(visible=False, range=[-4.2, 4.2]),
+    yaxis=dict(visible=False, scaleanchor="x", range=[-2.1, 2.1]),
+)
+add_slider(fig, [f"{alpha}°" for alpha in flow_angles], titles, static=0, per_step=3)
+fig
+```
+
+The faint grey grid is the carpet, and the teal lines are contours on it. The lift follows from the circulation: for a spinning cylinder it's the air's density times its speed times the circulation.[^nasa-foilcyl] Plotly's own carpet tutorial ends with the same kind of picture.[^plotly-carpet-contour]
+
 ## What a carpet plot shows
 
 A carpet plot is more than a lookup table. Its shape says how the two inputs trade against each other.
+
+### Fly across the carpet
+
+A point on the carpet is one moment of flight, and a flight is a path across it. Press a button to fly one of three paths. The airplane on the left is drawn at its angle of attack, with its four forces to scale, and the dot on the right is where it is on the drag carpet:
+
+```{code-cell} ipython3
+:tags: [hide-input]
+
+# The airplane from the side, nose to the left: fuselage, fin and wing
+FUSELAGE = [(-1.0, 0.0), (-0.85, 0.09), (-0.45, 0.17), (-0.2, 0.17), (0.2, 0.1), (1.0, 0.05), (1.0, 0.0), (0.2, -0.08), (-0.6, -0.1), (-0.9, -0.06), (-1.0, 0.0)]  # fmt: skip
+FIN = [(0.72, 0.06), (0.95, 0.42), (1.08, 0.42), (1.0, 0.04), (0.72, 0.06)]
+WING = [(-0.42, -0.03), (0.02, -0.06), (0.02, -0.02), (-0.42, 0.02), (-0.42, -0.03)]
+
+fine_alphas = np.linspace(-4, 12, 161)
+fine_cl = nf.get_aero_from_airfoil(airfoils[2], alpha=fine_alphas, Re=REYNOLDS)["CL"]
+
+PATHS = {
+    "Speed up": (np.linspace(50, 90, 30), np.full(30, 1000.0)),
+    "Burn fuel": (np.full(30, 60.0), np.linspace(1200, 800, 30)),
+    "Cruise": (np.linspace(60, 90, 30), np.linspace(1200, 900, 30)),
+}
+NEWTONS = 1 / 12_000  # how long an arrow is drawn for each newton
+
+
+def flight_traces(airspeeds, path_masses, k):
+    """Return the moving traces at step k of a path: the airplane, four arrows, the trail and the dot."""
+    airspeed, mass = airspeeds[k], path_masses[k]
+    force = drag(airspeed, mass)
+    cl = mass * G / (density(0) * airspeed**2 / 2 * S)
+    alpha = np.interp(
+        cl, fine_cl, fine_alphas
+    )  # the angle at which the airfoil gives that lift
+    parts = [
+        pitched(part, alpha, pivot=(-0.2, 0.0)) for part in (FUSELAGE, FIN, WING)
+    ]
+    x = np.concatenate([np.append(part[:, 0], np.nan) for part in parts])
+    y = np.concatenate([np.append(part[:, 1], np.nan) for part in parts])
+    weight = mass * G * NEWTONS
+    thrust = force * NEWTONS * 4  # drag and thrust are drawn 4 times too long
+    return (
+        [
+            go.Scatter(
+                x=x,
+                y=y,
+                mode="lines",
+                fill="toself",
+                line=dict(color=ORANGE),
+                hoverinfo="skip",
+            ),
+            arrow((-0.2, 0), (-0.2, weight), TEAL),  # lift
+            arrow((-0.2, 0), (-0.2, -weight), BLUE),  # weight
+            arrow((-0.2, 0), (-0.2 + thrust, 0), PINK),  # drag
+            arrow((-0.2, 0), (-0.2 - thrust, 0), PURPLE),  # thrust
+            go.Scatter(
+                x=cheater_x(airspeeds[: k + 1], path_masses[: k + 1]),
+                y=drag(airspeeds[: k + 1], path_masses[: k + 1]),
+                mode="lines",
+                line=dict(color=PURPLE, width=3),
+                hoverinfo="skip",
+            ),
+            go.Scatter(
+                x=[cheater_x(airspeed, mass)],
+                y=[force],
+                mode="markers",
+                marker=dict(size=14, color=PURPLE),
+                hoverinfo="skip",
+            ),
+        ],
+        f"{airspeed:.0f} m/s at {mass:,.0f} kg: {alpha:+.1f}° angle of attack, {force:,.0f} N of drag",
+    )
+
+
+fig = make_subplots(
+    rows=1, cols=2, column_widths=[0.42, 0.58], horizontal_spacing=0.1
+)
+fig.add_trace(carpet(), row=1, col=2)
+first, title = flight_traces(*PATHS["Speed up"], 0)
+for trace, column in zip(first, (1, 1, 1, 1, 1, 2, 2), strict=True):
+    fig.add_trace(trace, row=1, col=column)
+moving = list(range(1, len(fig.data)))
+
+frames = []
+for name, (airspeeds, path_masses) in PATHS.items():
+    for k in range(airspeeds.size):
+        data, text = flight_traces(airspeeds, path_masses, k)
+        frames.append(
+            go.Frame(
+                name=f"{name} {k}",
+                group=name,
+                data=data,
+                traces=moving,
+                layout=dict(title_text=text),
+            )
+        )
+fig.frames = frames
+
+play = dict(
+    frame=dict(duration=90, redraw=True),
+    transition=dict(duration=0),
+    mode="immediate",
+)
+fig.update_layout(
+    title=dict(text=title, font=dict(size=14)),
+    height=470,
+    hovermode="closest",
+    showlegend=False,
+    margin=dict(b=80),
+    updatemenus=[
+        dict(
+            type="buttons",
+            direction="left",
+            x=0,
+            y=-0.08,
+            xanchor="left",
+            yanchor="top",
+            pad=dict(t=8),
+            bgcolor="rgba(128, 128, 128, 0.25)",
+            bordercolor=GRID,
+            buttons=[
+                dict(label=f"▶ {name}", method="animate", args=[name, play])
+                for name in PATHS
+            ]
+            + [
+                dict(
+                    label="❚❚ Pause",
+                    method="animate",
+                    args=[[None], dict(mode="immediate")],
+                )
+            ],
+        )
+    ],
+    annotations=[
+        dict(
+            text=text,
+            x=x,
+            y=y,
+            xref="x",
+            yref="y",
+            showarrow=False,
+            font=dict(color=color, size=12),
+        )
+        for text, x, y, color in (
+            ("Lift", -0.2, 1.08, TEAL),
+            ("Weight", -0.2, -1.08, BLUE),
+            ("Drag", 0.95, -0.2, PINK),
+            ("Thrust", -1.15, -0.2, PURPLE),
+        )
+    ],
+)
+fig.update_xaxes(visible=False, range=[-1.5, 1.3], row=1, col=1)
+fig.update_yaxes(visible=False, scaleanchor="x", range=[-1.2, 1.2], row=1, col=1)
+fig.update_xaxes(
+    showticklabels=False,
+    showgrid=False,
+    range=[-1.2, cheater_x(90, 1200) + 0.5],
+    row=1,
+    col=2,
+)
+fig.update_yaxes(title_text="Drag (N)", row=1, col=2)
+fig
+```
+
+The three paths cross the carpet in three ways:
+
+- **Speed up** holds the mass and runs up a line of constant mass. The drag climbs steeply, and the nose comes down, because a faster wing needs a smaller angle of attack to make the same lift.
+- **Burn fuel** holds the airspeed and runs back along a line of constant airspeed. The drag falls a little as the weight comes off.
+- **Cruise** does both at once and cuts across the grid. No single line of the carpet describes it, which is the reason to draw both families.
+
+The angle of attack comes from the airfoil carpet above: the airplane needs a lift coefficient, and the NACA 2412's line gives the angle that makes it. That treats the whole wing as its airfoil, which is a simplification.
 
 ### Lines and limits on the carpet
 
@@ -572,6 +1122,8 @@ Use Plotly's `Carpet` trace. Give it the two inputs as `a` and `b` and the outpu
 
 - NASA Glenn Research Center, [Beginner's Guide to Aeronautics](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/), for the lift and drag equations this page uses.
 - D. P. Raymer, *Aircraft Design: A Conceptual Approach*, AIAA, a standard textbook that uses carpet plots to size an aircraft.
+- L. A. Barba and O. Mesnard, [AeroPython](https://github.com/barbagroup/AeroPython), a course of Jupyter notebooks that builds the flow around an airfoil from sources, vortices and panels.
+- P. Sharpe, [NeuralFoil](https://github.com/peterdsharpe/NeuralFoil) and [AeroSandbox](https://github.com/peterdsharpe/AeroSandbox), for airfoil and aircraft analysis in Python.
 - Plotly, [Carpet Plots in Python](https://plotly.com/python/carpet-plot/), for the trace's other options.
 - [What is a Smith chart?](../signal-processing-and-analysis/smith-chart.md), for another chart that turns two numbers into a place on a page.
 
@@ -584,6 +1136,14 @@ Use Plotly's `Carpet` trace. Give it the two inputs as `a` and `b` and the outpu
 [^nasa-induced]: NASA Glenn Research Center, ["Induced Drag Coefficient"](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/induced-drag-coefficient/), Beginner's Guide to Aeronautics, updated 2023-07-27. Retrieved 2026-12-08.
 [^nasa-ld]: NASA Glenn Research Center, ["Lift to Drag Ratio"](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-to-drag-ratio/), Beginner's Guide to Aeronautics, updated 2024-07-19. Retrieved 2026-12-08.
 [^nasa-atmosphere]: NASA Glenn Research Center, ["Earth Atmosphere Model - Metric Units"](https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html), updated 2021-05-13. Retrieved 2026-12-08.
+[^wiki-naca]: Wikipedia, ["NACA airfoil"](https://en.wikipedia.org/wiki/NACA_airfoil), "Four-digit series", last edited 2026-10-31. Retrieved 2026-12-08.
+[^nasa-foilsim]: NASA Glenn Research Center, ["Conformal Mapping"](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/foilsim/), Beginner's Guide to Aeronautics, updated 2024-07-17. Retrieved 2026-12-08.
+[^nasa-foilcyl]: NASA Glenn Research Center, ["Lift of Rotating Cylinder Interactive"](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/foilcyl/), Beginner's Guide to Aeronautics, updated 2024-07-17. Retrieved 2026-12-08.
+[^nasa-incline]: NASA Glenn Research Center, ["Effects of Inclination on Lift Interactive"](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/incline/), Beginner's Guide to Aeronautics, updated 2024-07-17. Retrieved 2026-12-08.
+[^neuralfoil]: P. Sharpe and R. J. Hansman, ["NeuralFoil: An Airfoil Aerodynamics Analysis Tool Using Physics-Informed Machine Learning"](https://arxiv.org/abs/2503.16323), arXiv:2503.16323, 2025, and the [NeuralFoil README](https://github.com/peterdsharpe/NeuralFoil). Retrieved 2026-12-08.
+[^aerosandbox]: P. D. Sharpe, [AeroSandbox](https://github.com/peterdsharpe/AeroSandbox), README. Described in "AeroSandbox: A Differentiable Framework for Aircraft Design Optimization", master's thesis, MIT, 2021. Retrieved 2026-12-08.
+[^aeropython]: L. A. Barba and O. Mesnard, ["Aero Python: classical aerodynamics of potential flow using Python"](https://doi.org/10.21105/jose.00045), Journal of Open Source Education, 2(15), 45, 2019. The quotation is from the lesson ["Joukowski Transformation"](https://github.com/barbagroup/AeroPython/blob/master/lessons/06_Lesson06_Assignment.ipynb). Retrieved 2026-12-08.
+[^plotly-carpet-contour]: Plotly, ["Carpet Contour Plot in Python"](https://plotly.com/python/carpet-contour/), "Add Multiple Traces". Retrieved 2026-12-08.
 [^plotly-carpet]: Plotly, ["Carpet Plots in Python"](https://plotly.com/python/carpet-plot/). Retrieved 2026-12-08.
 [^plotly-carpet-ref]: Plotly, ["Carpet traces in Python"](https://plotly.com/python/reference/carpet/), figure reference, attribute `x`. Retrieved 2026-12-08.
 [^plotly-scattercarpet]: Plotly, ["Scattercarpet traces in Python"](https://plotly.com/python/reference/scattercarpet/), figure reference. Retrieved 2026-12-08.
