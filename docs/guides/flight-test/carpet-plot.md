@@ -351,7 +351,7 @@ def section_carpet(**kwargs):
 
 
 fig = make_subplots(
-    rows=1, cols=2, column_widths=[0.42, 0.58], horizontal_spacing=0.1
+    rows=1, cols=2, column_widths=[0.36, 0.64], horizontal_spacing=0.14
 )
 fig.add_trace(section_carpet(), row=1, col=2)
 titles = []
@@ -382,12 +382,19 @@ for row, camber in enumerate(cambers):
     )
     titles.append(
         f"NACA {naca(camber)}: {camber}% camber. At 4° its lift coefficient is {CL[row][4]:.2f},"
-        f" and at 0° it's {CL[row][2]:.2f}"
+        f" and at 0° it's {abs(CL[row][2]):.2f}"
     )
 fig.update_layout(height=380, hovermode="closest", showlegend=False)
-fig.update_xaxes(visible=False, row=1, col=1)
+fig.update_layout(margin=dict(l=10))
+fig.update_xaxes(visible=False, range=[-0.03, 1.03], row=1, col=1)
 fig.update_yaxes(visible=False, scaleanchor="x", range=[-0.25, 0.25], row=1, col=1)
-fig.update_xaxes(showticklabels=False, showgrid=False, row=1, col=2)
+carpet_range = [
+    section_x(alphas[0], 0) - 2.5,
+    section_x(alphas[-1], cambers[-1]) + 1,
+]
+fig.update_xaxes(
+    showticklabels=False, showgrid=False, range=carpet_range, row=1, col=2
+)
 fig.update_yaxes(title_text="Lift coefficient", row=1, col=2)
 add_slider(fig, [f"NACA {naca(c)}" for c in cambers], titles, static=1, per_step=2)
 fig
@@ -397,154 +404,176 @@ The carpet shows two things at a glance. The teal lines are evenly spaced, becau
 
 ### Pitch the airfoil
 
-Press **Play** to tilt a NACA 2412 from −4° to 12°, or drag the slider. The arrows are its lift and its drag, and the dot is the same airfoil on the carpet. The drag arrow is drawn 30 times too long, or you couldn't see it:
+Press **Play** to tilt a NACA 2412 from −4° to 12° and back, or drag the slider. The arrows are its lift and its drag, and the dot on the carpet below is the same airfoil. The drag arrow is drawn 30 times too long, or you couldn't see it:
 
 ```{code-cell} ipython3
 :tags: [hide-input]
 
-def pitched(points, alpha, pivot=(0.25, 0.0)):
-    """Return points turned nose-up by an angle in degrees, about a pivot. The nose is on the left."""
-    angle = np.radians(-alpha)
-    turn = np.array(
-        [[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]]
-    )
-    return (np.asarray(points) - pivot) @ turn.T + pivot
+import json
+
+from IPython.display import HTML, display
 
 
-def arrow(start, end, color, **kwargs):
-    """Return a scatter trace that draws an arrow between two points."""
-    return go.Scatter(
-        x=[start[0], end[0]],
-        y=[start[1], end[1]],
-        mode="lines+markers",
-        line=dict(color=color, width=4),
-        marker=dict(symbol="arrow", size=[0, 14], angleref="previous", color=color),
-        hoverinfo="skip",
-        **kwargs,
+def exhibit(kind, data):
+    """Show one of this page's animations, which the published page's script draws from this data."""
+    display(
+        HTML(
+            f'<div class="carpet-lab" data-carpet-exhibit="{kind}" hidden>'
+            f'<script type="application/json">{json.dumps(data)}</script></div>'
+            '<p class="carpet-lab-fallback">This animation runs on the published page.</p>'
+        )
     )
 
 
-def play_controls(labels, prefix, y=-0.12):
-    """Return the layout for Play and Pause buttons and a slider with one step for each frame."""
-    # A carpet isn't a trace that Plotly can move between frames, so each frame redraws the figure
-    go_to = dict(
-        frame=dict(duration=0, redraw=True),
-        mode="immediate",
-        transition=dict(duration=0),
-    )
-    play = dict(
-        frame=dict(duration=70, redraw=True),
-        fromcurrent=True,
-        transition=dict(duration=0),
-    )
+def marker(alpha, camber, cl, color):
+    """Return a layout shape: a dot on the airfoil carpet, which the animation moves."""
     return dict(
-        updatemenus=[
-            dict(
-                type="buttons",
-                direction="left",
-                x=0,
-                y=y,
-                xanchor="left",
-                yanchor="top",
-                pad=dict(t=8),
-                bgcolor="rgba(128, 128, 128, 0.25)",
-                bordercolor=GRID,
-                buttons=[
-                    dict(label="▶ Play", method="animate", args=[None, play]),
-                    dict(label="❚❚ Pause", method="animate", args=[[None], go_to]),
-                ],
-            )
-        ],
-        sliders=[
-            dict(
-                steps=[
-                    dict(label=label, method="animate", args=[[label], go_to])
-                    for label in labels
-                ],
-                x=0.4,
-                len=0.6,
-                y=y,
-                yanchor="top",
-                pad=dict(t=8),
-                currentvalue=dict(prefix=prefix, font=dict(size=12)),
-                bgcolor="rgba(128, 128, 128, 0.25)",
-                bordercolor=GRID,
-                tickcolor=GRID,
-            )
-        ],
+        type="circle",
+        xref="x",
+        yref="y",
+        xsizemode="pixel",
+        ysizemode="pixel",
+        xanchor=section_x(alpha, camber),
+        yanchor=cl,
+        x0=-8,
+        x1=8,
+        y0=-8,
+        y1=8,
+        fillcolor=color,
+        line=dict(color=color),
     )
 
 
-sweep = np.arange(-4, 12.1, 0.5)
-angle_labels = [f"{alpha:+.1f}°" for alpha in sweep]
-swept = nf.get_aero_from_airfoil(airfoils[2], alpha=sweep, Re=REYNOLDS)
-outline = airfoils[2].coordinates
+def outline_of(airfoil, points=90):
+    """Return an airfoil's outline as a short list of [x, y] pairs."""
+    coordinates = airfoil.coordinates
+    return coordinates[:: max(1, len(coordinates) // points)].round(4).tolist()
 
 
-def pitch_traces(k):
-    """Return the moving traces at step k of the sweep: the airfoil, two arrows and the dot."""
-    alpha, cl, cd = sweep[k], swept["CL"][k], swept["CD"][k]
-    shape = pitched(outline, alpha)
-    return [
-        go.Scatter(
-            x=shape[:, 0],
-            y=shape[:, 1],
-            mode="lines",
-            fill="toself",
-            line=dict(color=ORANGE),
-            hoverinfo="skip",
-        ),
-        arrow((0.25, 0), (0.25, 0.35 * cl), TEAL),  # lift, across the airflow
-        arrow(
-            (0.25, 0), (0.25 + 0.35 * 30 * cd, 0), PINK
-        ),  # drag, along the airflow
-        go.Scatter(
-            x=[section_x(alpha, 2)],
-            y=[cl],
-            mode="markers",
-            marker=dict(size=14, color=PURPLE),
-            hoverinfo="skip",
-        ),
-    ]
-
-
-fig = make_subplots(
-    rows=1, cols=2, column_widths=[0.42, 0.58], horizontal_spacing=0.1
-)
-fig.add_trace(section_carpet(), row=1, col=2)
-for y in (-0.3, -0.1, 0.1, 0.3, 0.5):  # the oncoming air
-    fig.add_trace(arrow((-0.55, y), (-0.3, y), GRID), row=1, col=1)
-for trace, column in zip(pitch_traces(0), (1, 1, 1, 2), strict=True):
-    fig.add_trace(trace, row=1, col=column)
-moving = list(range(len(fig.data) - 4, len(fig.data)))
-fig.frames = [
-    go.Frame(
-        name=angle_labels[k],
-        data=pitch_traces(k),
-        traces=moving,
-        layout=dict(
-            title_text=f"NACA 2412 at {sweep[k]:+.1f}°: lift coefficient {swept['CL'][k]:.2f},"
-            f" drag coefficient {swept['CD'][k]:.4f}"
-        ),
-    )
-    for k in range(sweep.size)
+CARPET_RANGE = [
+    section_x(alphas[0], 0) - 2.5,
+    section_x(alphas[-1], cambers[-1]) + 1,
 ]
-fig.update_layout(
-    title=dict(text=fig.frames[0].layout.title.text, font=dict(size=14)),
-    height=440,
-    hovermode="closest",
-    showlegend=False,
-    margin=dict(b=90),
-    **play_controls(angle_labels, "Angle of attack "),
+sweep = np.arange(-4, 12.1, 0.5)
+swept = nf.get_aero_from_airfoil(airfoils[2], alpha=sweep, Re=REYNOLDS)
+
+exhibit(
+    "pitch",
+    dict(
+        outline=outline_of(airfoils[2]),
+        alphas=sweep.tolist(),
+        cl=swept["CL"].round(4).tolist(),
+        cd=swept["CD"].round(5).tolist(),
+        x=dict(a0=float(alphas[0]), da=2, offset=float(section_x(alphas[0], 2))),
+        colors=dict(lift=TEAL, drag=PINK),
+    ),
 )
-fig.update_xaxes(visible=False, range=[-0.6, 1.15], row=1, col=1)
-fig.update_yaxes(visible=False, scaleanchor="x", range=[-0.45, 0.65], row=1, col=1)
-fig.update_xaxes(showticklabels=False, showgrid=False, row=1, col=2)
-fig.update_yaxes(title_text="Lift coefficient", row=1, col=2)
+
+fig = go.Figure(section_carpet())
+fig.update_layout(
+    height=380,
+    showlegend=False,
+    hovermode=False,
+    margin=dict(t=20),
+    xaxis=dict(showticklabels=False, showgrid=False, range=CARPET_RANGE),
+    yaxis_title="Lift coefficient",
+    shapes=[marker(sweep[0], 2, swept["CL"][0], PURPLE)],
+)
 fig
 ```
 
 Lift grows steadily with the angle, and drag grows faster the further the airfoil tilts. The carpet stops at 12° on purpose. Tilt a wing far enough and the flow separates from it, which is why "aircraft wings will abruptly lose lift at high inclination to the flow".[^nasa-incline] Past that point two angles give the same lift, and the carpet's lines would cross.
+
+### Fly three airfoils
+
+An airplane in level flight needs its lift to equal its weight, so its speed and mass fix the lift coefficient it needs. The airfoil decides the angle of attack that gives it. These three airplanes are the same except for the airfoil of their wings. Press a button to fly all three through the same change:
+
+```{code-cell} ipython3
+:tags: [hide-input]
+
+# The airplane from the side, nose to the left: fuselage, fin and wing
+FUSELAGE = [(-1.0, 0.0), (-0.85, 0.09), (-0.45, 0.17), (-0.2, 0.17), (0.2, 0.1), (1.0, 0.05), (1.0, 0.0), (0.2, -0.08), (-0.6, -0.1), (-0.9, -0.06)]  # fmt: skip
+FIN = [(0.72, 0.06), (0.95, 0.42), (1.08, 0.42), (1.0, 0.04)]
+WING = [(-0.42, -0.03), (0.02, -0.06), (0.02, -0.02), (-0.42, 0.02)]
+
+fine_alphas = np.linspace(-4, 12, 161)
+flown = {
+    camber: color
+    for camber, color in zip((0, 2, 4), (PURPLE, PINK, BLUE), strict=True)
+}
+fine_cl = {
+    camber: nf.get_aero_from_airfoil(
+        airfoils[camber], alpha=fine_alphas, Re=REYNOLDS
+    )["CL"]
+    for camber in flown
+}
+PATHS = {
+    "Speed up": dict(airspeed=[35, 90], mass=[1000, 1000]),
+    "Slow down": dict(airspeed=[90, 35], mass=[1000, 1000]),
+    "Burn fuel": dict(airspeed=[45, 45], mass=[1200, 800]),
+}
+
+exhibit(
+    "fly",
+    dict(
+        airfoils=[
+            dict(
+                name=f"NACA {naca(camber)}",
+                camber=int(camber),
+                color=color,
+                outline=outline_of(airfoils[camber], 60),
+                alphas=fine_alphas.round(2).tolist(),
+                cl=fine_cl[camber].round(4).tolist(),
+            )
+            for camber, color in flown.items()
+        ],
+        airplane=[FUSELAGE, FIN, WING],
+        paths=PATHS,
+        g=G,
+        density=float(density(0)),
+        wing_area=S,
+        tilt=2,  # the airplanes' tilt is drawn twice too large, so you can see it
+        x=dict(a0=float(alphas[0]), da=2, slope=4.0, db=2),
+    ),
+)
+
+start_cl = 1000 * G / (density(0) * 35**2 / 2 * S)
+fig = go.Figure(section_carpet())
+fig.update_layout(
+    height=380,
+    showlegend=False,
+    hovermode=False,
+    margin=dict(t=20),
+    xaxis=dict(showticklabels=False, showgrid=False, range=CARPET_RANGE),
+    yaxis_title="Lift coefficient",
+    shapes=[
+        marker(
+            np.interp(start_cl, fine_cl[camber], fine_alphas),
+            camber,
+            start_cl,
+            color,
+        )
+        for camber, color in flown.items()
+    ]
+    + [
+        dict(
+            type="line",
+            xref="paper",
+            x0=0,
+            x1=1,
+            yref="y",
+            y0=start_cl,
+            y1=start_cl,
+            line=dict(color=GRID, dash="dot"),
+        )
+    ],
+)
+fig
+```
+
+The three dots are always level with each other, on the dotted line, because the three airplanes need the same lift coefficient. Each dot sits on its own airfoil's orange line, so each reads a different angle of attack off the teal lines. The symmetric NACA 0012 has to fly nose-high to make the lift that the cambered NACA 4412 makes nearly level. The airplanes' tilt is drawn twice too large.
+
+Going faster slides all three dots down the carpet. The air does more of the work, so the wing needs less angle. Burning fuel does the same thing more slowly, by taking weight off. The drawing treats the whole wing as its airfoil, which is a simplification.
 
 ### A carpet doesn't have to be a table
 
@@ -654,177 +683,6 @@ The faint grey grid is the carpet, and the teal lines are contours on it. The li
 ## What a carpet plot shows
 
 A carpet plot is more than a lookup table. Its shape says how the two inputs trade against each other.
-
-### Fly across the carpet
-
-A point on the carpet is one moment of flight, and a flight is a path across it. Press a button to fly one of three paths. The airplane on the left tilts with its angle of attack and carries its four forces, and the dot on the right is where it is on the drag carpet. The picture exaggerates what's small: the tilt is drawn 5 times too large, and the drag and thrust arrows 4 times too long. The title gives the true numbers:
-
-```{code-cell} ipython3
-:tags: [hide-input]
-
-# The airplane from the side, nose to the left: fuselage, fin and wing
-FUSELAGE = [(-1.0, 0.0), (-0.85, 0.09), (-0.45, 0.17), (-0.2, 0.17), (0.2, 0.1), (1.0, 0.05), (1.0, 0.0), (0.2, -0.08), (-0.6, -0.1), (-0.9, -0.06), (-1.0, 0.0)]  # fmt: skip
-FIN = [(0.72, 0.06), (0.95, 0.42), (1.08, 0.42), (1.0, 0.04), (0.72, 0.06)]
-WING = [(-0.42, -0.03), (0.02, -0.06), (0.02, -0.02), (-0.42, 0.02), (-0.42, -0.03)]
-
-fine_alphas = np.linspace(-4, 12, 161)
-fine_cl = nf.get_aero_from_airfoil(airfoils[2], alpha=fine_alphas, Re=REYNOLDS)["CL"]
-
-PATHS = {
-    "Speed up": (np.linspace(50, 90, 30), np.full(30, 1000.0)),
-    "Burn fuel": (np.full(30, 60.0), np.linspace(1200, 800, 30)),
-    "Cruise": (np.linspace(60, 90, 30), np.linspace(1200, 900, 30)),
-}
-NEWTONS = 1 / 12_000  # how long an arrow is drawn for each newton
-TILT = 5  # the airplane's tilt is drawn 5 times too large, so you can see it
-
-
-def flight_traces(airspeeds, path_masses, k):
-    """Return the moving traces at step k of a path: the airplane, four arrows, the trail and the dot."""
-    airspeed, mass = airspeeds[k], path_masses[k]
-    force = drag(airspeed, mass)
-    cl = mass * G / (density(0) * airspeed**2 / 2 * S)
-    alpha = np.interp(
-        cl, fine_cl, fine_alphas
-    )  # the angle at which the airfoil gives that lift
-    parts = [
-        pitched(part, TILT * alpha, pivot=(-0.2, 0.0))
-        for part in (FUSELAGE, FIN, WING)
-    ]
-    x = np.concatenate([np.append(part[:, 0], np.nan) for part in parts])
-    y = np.concatenate([np.append(part[:, 1], np.nan) for part in parts])
-    weight = mass * G * NEWTONS
-    thrust = force * NEWTONS * 4  # drag and thrust are drawn 4 times too long
-    return (
-        [
-            go.Scatter(
-                x=x,
-                y=y,
-                mode="lines",
-                fill="toself",
-                line=dict(color=ORANGE),
-                hoverinfo="skip",
-            ),
-            arrow((-0.2, 0), (-0.2, weight), TEAL),  # lift
-            arrow((-0.2, 0), (-0.2, -weight), BLUE),  # weight
-            arrow((-0.2, 0), (-0.2 + thrust, 0), PINK),  # drag
-            arrow((-0.2, 0), (-0.2 - thrust, 0), PURPLE),  # thrust
-            go.Scatter(
-                x=cheater_x(airspeeds[: k + 1], path_masses[: k + 1]),
-                y=drag(airspeeds[: k + 1], path_masses[: k + 1]),
-                mode="lines",
-                line=dict(color=PURPLE, width=3),
-                hoverinfo="skip",
-            ),
-            go.Scatter(
-                x=[cheater_x(airspeed, mass)],
-                y=[force],
-                mode="markers",
-                marker=dict(size=14, color=PURPLE),
-                hoverinfo="skip",
-            ),
-        ],
-        f"{airspeed:.0f} m/s at {mass:,.0f} kg: {alpha:+.1f}° angle of attack, {force:,.0f} N of drag",
-    )
-
-
-fig = make_subplots(
-    rows=1, cols=2, column_widths=[0.42, 0.58], horizontal_spacing=0.1
-)
-fig.add_trace(carpet(), row=1, col=2)
-first, title = flight_traces(*PATHS["Speed up"], 0)
-for trace, column in zip(first, (1, 1, 1, 1, 1, 2, 2), strict=True):
-    fig.add_trace(trace, row=1, col=column)
-moving = list(range(1, len(fig.data)))
-
-frames = []
-for name, (airspeeds, path_masses) in PATHS.items():
-    for k in range(airspeeds.size):
-        data, text = flight_traces(airspeeds, path_masses, k)
-        frames.append(
-            go.Frame(
-                name=f"{name} {k}",
-                group=name,
-                data=data,
-                traces=moving,
-                layout=dict(title_text=text),
-            )
-        )
-fig.frames = frames
-
-play = dict(
-    frame=dict(duration=90, redraw=True),
-    transition=dict(duration=0),
-    mode="immediate",
-)
-fig.update_layout(
-    title=dict(text=title, font=dict(size=14)),
-    height=470,
-    hovermode="closest",
-    showlegend=False,
-    margin=dict(b=80),
-    updatemenus=[
-        dict(
-            type="buttons",
-            direction="left",
-            x=0,
-            y=-0.08,
-            xanchor="left",
-            yanchor="top",
-            pad=dict(t=8),
-            bgcolor="rgba(128, 128, 128, 0.25)",
-            bordercolor=GRID,
-            buttons=[
-                dict(label=f"▶ {name}", method="animate", args=[name, play])
-                for name in PATHS
-            ]
-            + [
-                dict(
-                    label="❚❚ Pause",
-                    method="animate",
-                    args=[[None], dict(mode="immediate")],
-                )
-            ],
-        )
-    ],
-    annotations=[
-        dict(
-            text=text,
-            x=x,
-            y=y,
-            xref="x",
-            yref="y",
-            showarrow=False,
-            font=dict(color=color, size=12),
-        )
-        for text, x, y, color in (
-            ("Lift", -0.2, 1.08, TEAL),
-            ("Weight", -0.2, -1.08, BLUE),
-            ("Drag", 0.95, -0.2, PINK),
-            ("Thrust", -1.15, -0.2, PURPLE),
-        )
-    ],
-)
-fig.update_xaxes(visible=False, range=[-1.5, 1.3], row=1, col=1)
-fig.update_yaxes(visible=False, scaleanchor="x", range=[-1.2, 1.2], row=1, col=1)
-fig.update_xaxes(
-    showticklabels=False,
-    showgrid=False,
-    range=[-1.2, cheater_x(90, 1200) + 0.5],
-    row=1,
-    col=2,
-)
-fig.update_yaxes(title_text="Drag (N)", row=1, col=2)
-fig
-```
-
-The three paths cross the carpet in three ways:
-
-- **Speed up** holds the mass and runs up a line of constant mass. The drag climbs steeply, and the nose comes down, because a faster wing needs a smaller angle of attack to make the same lift.
-- **Burn fuel** holds the airspeed and runs back along a line of constant airspeed. The drag falls a little as the weight comes off.
-- **Cruise** does both at once and cuts across the grid. No single line of the carpet describes it, which is the reason to draw both families.
-
-The angle of attack comes from the airfoil carpet above: the airplane needs a lift coefficient, and the NACA 2412's line gives the angle that makes it. That treats the whole wing as its airfoil, which is a simplification.
 
 ### Lines and limits on the carpet
 

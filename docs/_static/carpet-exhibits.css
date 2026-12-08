@@ -1,0 +1,96 @@
+/* The carpet plot guide's animations, built by carpet-exhibits.js. */
+.carpet-lab {
+  max-width: 100%;
+  margin: 1rem 0 0;
+  border: 1px solid var(--sy-c-border);
+  background: var(--sy-c-surface);
+  color: var(--sy-c-text);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.carpet-lab[hidden] { display: none; }
+
+.carpet-lab .carpet-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+  padding: .65rem .75rem;
+  border-bottom: 1px solid var(--sy-c-border);
+}
+
+.carpet-lab button {
+  min-height: 1.9rem;
+  border: 1px solid var(--sy-c-border);
+  padding: .2rem .6rem;
+  background: var(--sy-c-background);
+  color: var(--sy-c-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.carpet-lab button:hover { border-color: var(--sy-c-text); }
+
+.carpet-lab label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.carpet-lab input[type="range"] { width: 12rem; max-width: 100%; }
+
+.carpet-lab output { font-variant-numeric: tabular-nums; }
+
+.carpet-lab svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.carpet-lab svg + svg { border-top: 1px solid var(--sy-c-border); }
+
+.carpet-lab svg text {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.carpet-lab .carpet-wind {
+  stroke: currentColor;
+  stroke-width: 3;
+  opacity: .35;
+}
+
+.carpet-lab .carpet-foil {
+  fill: #ffa15a;
+  fill-opacity: .35;
+  stroke: #ffa15a;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.carpet-lab .carpet-force {
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.carpet-lab .carpet-plane {
+  fill-opacity: .4;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.carpet-lab .carpet-ground {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-dasharray: 26 18;
+  opacity: .3;
+}
+
+.carpet-lab .carpet-trail {
+  stroke-width: 2;
+  stroke-dasharray: 3 7;
+  opacity: .7;
+}
+
+.carpet-lab-fallback { font-style: italic; }

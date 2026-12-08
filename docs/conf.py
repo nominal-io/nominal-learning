@@ -124,6 +124,7 @@ _PAGE_ASSETS = {
     "guides/control-and-automation/what-is-a-plc": ("plc-exhibits.css", "plc-exhibits.js"),
     "guides/test-and-measurement/scpi-cheat-sheet": ("scpi-cheat-sheet.css", "scpi-cheat-sheet.js"),
     "guides/signal-processing-and-analysis/smith-chart": ("smith-exhibits.css", "smith-exhibits.js"),
+    "guides/flight-test/carpet-plot": ("carpet-exhibits.css", "carpet-exhibits.js"),
 }
 
 
