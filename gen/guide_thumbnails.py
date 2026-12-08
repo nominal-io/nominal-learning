@@ -618,7 +618,182 @@ def rf_radio(s: Svg) -> None:
     s.raster(np.clip(idx + burst, 0, 255).astype(np.uint8), 0, 0, W, H)
 
 
+def sdr_overview(s: Svg) -> None:
+    """An antenna feeding a receiver chain, and the IQ constellation it hands to software."""
+    g = _rng("sdr")
+    # antenna: a mast with a V on top, and waves
+    s.add('<g transform="translate(0 50)">')
+    s.line(100, 330, 100, 190, EDGE, 5)
+    s.line(100, 190, 62, 130, EDGE, 5)
+    s.line(100, 190, 138, 130, EDGE, 5)
+    for r, op in ((46, 0.9), (78, 0.55), (110, 0.25)):
+        s.path(
+            f"M{100 - r * 0.7:.1f} {100 - r * 0.7:.1f}A{r} {r} 0 0 1 {100 + r * 0.7:.1f} {100 - r * 0.7:.1f}",
+            stroke=CYAN,
+            sw=5,
+            op=op,
+        )
+    s.add("</g>")
+    # receiver chain: RF -> ADC -> computer
+    x0 = 190
+    for k, label in enumerate(("RF", "ADC", "PC")):
+        x = x0 + k * 130
+        s.rect(x, 205, 100, 90, EDGE, "none", 12, 3.5)
+        s.text(x + 50, 261, label, 32, INK, "middle", 700)
+        if k < 2:
+            s.line(x + 104, 250, x + 126, 250, MUTE, 4, arrow=True)
+    s.line(122, 250, 186, 250, MUTE, 4, arrow=True)
+    # IQ plane with QPSK points and noise, on the right
+    cx, cy, half = 660, 250, 100
+    s.line(cx - half, cy, cx + half, cy, MUTE, 3)
+    s.line(cx, cy - half, cx, cy + half, MUTE, 3)
+    s.text(cx + half, cy + 30, "I", 26, MUTE, "end", 600)
+    s.text(cx + 14, cy - half + 24, "Q", 26, MUTE, "start", 600)
+    pts = g.integers(0, 4, 110)
+    ang = np.pi / 4 + pts * np.pi / 2
+    px = cx + 62 * np.cos(ang) + g.normal(0, 11, pts.size)
+    py = cy + 62 * np.sin(ang) + g.normal(0, 11, pts.size)
+    for x, y, c in zip(px, py, pts, strict=True):
+        s.circle(float(x), float(y), 6, fill=(CYAN, AMBER, GREEN, MAGENTA)[int(c)], op=0.85)
+    # a sine pair along the bottom: I and Q are the same wave a quarter cycle apart
+    xs = np.linspace(40, W - 40, 300)
+    s.poly(xs, 448 + 28 * np.sin(xs / 20), CYAN, 4)
+    s.poly(xs, 448 + 28 * np.cos(xs / 20), AMBER, 4)
+
+
 # -- Series: software-defined radio, Kalman filters ----------------------------------------
+def iq_files_and_sigmf(s: Svg) -> None:
+    """A row of interleaved I and Q sample blocks, with a JSON metadata card above."""
+    # metadata card
+    s.rect(120, 70, 560, 140, EDGE, "none", 14, 3)
+    s.text(150, 112, "sample_rate", 26, MUTE)
+    s.text(650, 112, "480000", 26, YELLOW, "end", 700)
+    s.text(150, 152, "datatype", 26, MUTE)
+    s.text(650, 152, "cf32_le", 26, YELLOW, "end", 700)
+    s.text(150, 192, "frequency", 26, MUTE)
+    s.text(650, 192, "8486285000", 26, YELLOW, "end", 700)
+    s.line(400, 210, 400, 290, EDGE, 3, arrow=True)
+    # interleaved samples
+    for k in range(8):
+        x = 60 + k * 85
+        s.rect(x, 300, 77, 70, CYAN if k % 2 == 0 else AMBER, "none", 8, 4)
+        s.text(x + 38.5, 346, "I" if k % 2 == 0 else "Q", 30, CYAN if k % 2 == 0 else AMBER, "middle", 700)
+    s.text(400, 424, "raw bytes: I, Q, I, Q, ...", 26, MUTE, "middle")
+    _frame(s)
+
+
+def filtering_and_decimation(s: Svg) -> None:
+    """A spectrum with a wanted band and an interferer, the low-pass filter's response, and decimated samples."""
+    g = _rng("filtering")
+    x0, x1, base = 60, W - 60, 330
+    xs = np.linspace(x0, x1, 240)
+    u = (xs - x0) / (x1 - x0)  # 0..1 across the span
+    wanted = 150 * np.exp(-(((u - 0.35) / 0.07) ** 2))
+    interf = 110 * np.exp(-(((u - 0.82) / 0.06) ** 2))
+    floor = 14 + 5 * g.random(xs.size)
+    ys = base - (wanted + interf + floor)
+    s.line(x0, base, x1, base, MUTE, 3)
+    s.poly(xs, ys, CYAN, 4)
+    # the low-pass filter's response, over the wanted band
+    resp = 1 / (1 + np.exp((u - 0.55) / 0.015))
+    s.poly(xs, base - 20 - 200 * resp, AMBER, 4, dash="10 8")
+    s.text(x0 + 6, 80, "low-pass", 26, AMBER, "start", 600)
+    s.text(x1 - 6, 190, "interferer", 24, MUTE, "end", 500)
+    # every fourth sample, marked along the bottom
+    for k in range(0, 40, 1):
+        x = x0 + k * (x1 - x0) / 39
+        s.circle(x, 410, 5, fill=MUTE, op=0.5)
+        if k % 4 == 0:
+            s.circle(x, 410, 9, fill=GREEN)
+    s.text(x0, 460, "keep every 4th sample", 24, MUTE, "start", 500)
+
+
+def noise_snr_and_link_budgets(s: Svg) -> None:
+    """A noisy spectrum with a signal above its dashed floor, and two antennas on a dashed path."""
+    g = _rng("noisesnr")
+    xs = np.linspace(40, W - 40, 220)
+    floor_y = 330
+    # spectrum: a noise floor with jitter, and a raised signal band
+    bump = 120 * np.exp(-(((xs - 540) / 90) ** 8))
+    ys = floor_y - bump + g.normal(0, 7, xs.size) - 14 * np.exp(-(((xs - 540) / 90) ** 8))
+    s.poly(xs, ys, CYAN, 4)
+    s.line(40, floor_y, W - 40, floor_y, AMBER, 3, dash="10 8")
+    s.text(60, floor_y + 34, "noise floor", 24, AMBER, "start", 600)
+    # SNR arrow
+    s.line(690, floor_y - 6, 690, floor_y - 126, INK, 3, arrow=True)
+    s.text(702, floor_y - 66, "SNR", 28, INK, "start", 700)
+    # antennas and the path between them
+    for x in (110, 330):
+        s.line(x, 190, x, 100, EDGE, 5)
+        s.line(x, 100, x - 24, 62, EDGE, 5)
+        s.line(x, 100, x + 24, 62, EDGE, 5)
+    s.line(150, 130, 290, 130, GREEN, 4, dash="12 8", arrow=True)
+    s.text(220, 108, "Lp", 26, GREEN, "middle", 700)
+
+
+def digital_modulation(s: Svg) -> None:
+    """A noisy 16-QAM constellation beside an eye diagram."""
+    g = _rng("digital-modulation")
+    # 16-QAM: noisy clouds on a 4 x 4 grid, left
+    cx, cy, step = 235, 250, 78
+    s.line(cx - 170, cy, cx + 170, cy, MUTE, 2.5, op=0.6)
+    s.line(cx, cy - 170, cx, cy + 170, MUTE, 2.5, op=0.6)
+    for i in (-1.5, -0.5, 0.5, 1.5):
+        for q in (-1.5, -0.5, 0.5, 1.5):
+            px = cx + i * step + g.normal(0, 11, 14)
+            py = cy + q * step + g.normal(0, 11, 14)
+            for x, y in zip(px, py, strict=True):
+                s.circle(float(x), float(y), 4.5, fill=CYAN, op=0.75)
+    # eye diagram, right: overlaid raised-cosine-shaped BPSK pulses with a little noise
+    ex, ey, ew, eh = 520, 250, 240, 90
+    t = np.linspace(-1, 1, 80)
+    beta = 0.5
+    for _ in range(40):
+        a = g.choice([-1.0, 1.0], 5)
+        y = np.zeros_like(t)
+        for k, ak in zip(range(-2, 3), a, strict=True):
+            u = t - k
+            den = 1 - (2 * beta * u) ** 2
+            den = np.where(np.abs(den) < 1e-6, 1e-6, den)
+            y += ak * np.sinc(u) * np.cos(np.pi * beta * u) / den
+        y += g.normal(0, 0.03, t.size)
+        s.poly(ex + (t + 1) / 2 * ew, ey - np.clip(y, -1.4, 1.4) * eh, AMBER, 2.5, op=0.35)
+    s.line(ex + ew / 2, ey - 1.5 * eh, ex + ew / 2, ey + 1.5 * eh, MUTE, 2, dash="6 8", op=0.6)
+
+
+def synchronization(s: Svg) -> None:
+    """A smeared ring of constellation points, an arrow, and four clean clusters on IQ axes."""
+    g = _rng("synchronization")
+    # left: points smeared around a circle, as a rotating constellation looks
+    cx, cy, r = 190, 250, 100
+    th = g.uniform(0, 2 * np.pi, 160)
+    rad = r + g.normal(0, 6, th.size)
+    for a, rr in zip(th, rad, strict=True):
+        s.circle(cx + float(rr * np.cos(a)), cy + float(rr * np.sin(a)), 5, fill=MUTE, op=0.8)
+    # a rotation arrow along the ring
+    s.path(f"M{cx + 140} {cy - 40}A150 150 0 0 0 {cx + 40} {cy - 142}", stroke=AMBER, sw=5)
+    s.line(cx + 40, cy - 142, cx + 62, cy - 148, AMBER, 5)
+    s.line(cx + 40, cy - 142, cx + 52, cy - 122, AMBER, 5)
+    # center: arrow from before to after
+    s.line(340, 250, 450, 250, CYAN, 6, arrow=True)
+    s.text(395, 225, "lock", 26, CYAN, "middle", 600)
+    # right: IQ axes with four tight clusters
+    px, py, half = 620, 250, 120
+    s.line(px - half, py, px + half, py, MUTE, 3)
+    s.line(px, py - half, px, py + half, MUTE, 3)
+    s.text(px + half, py + 30, "I", 26, MUTE, "end", 600)
+    s.text(px + 14, py - half + 24, "Q", 26, MUTE, "start", 600)
+    colors = (CYAN, AMBER, GREEN, MAGENTA)
+    for k in range(4):
+        ang = np.pi / 4 + k * np.pi / 2
+        mx, my = px + 70 * np.cos(ang), py + 70 * np.sin(ang)
+        for dx, dy in g.normal(0, 7, (22, 2)):
+            s.circle(float(mx + dx), float(my + dy), 5, fill=colors[k], op=0.85)
+    # bottom: a loop arrow, the feedback that does it
+    s.path("M250 420H550", stroke=EDGE, sw=4)
+    s.line(550, 420, 550, 395, EDGE, 4, arrow=True)
+    s.line(250, 420, 250, 445, EDGE, 4)
+    s.text(400, 460, "PLL", 26, MUTE, "middle", 600)
 
 
 def discrete_bayes(s: Svg) -> None:
@@ -980,6 +1155,12 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "derived-channels": (derived_channels, False, 1.0),
     "self-serve-telemetry-access": (self_serve_telemetry_access, False, 1.0),
     "live-monitoring-vs-post-test-review": (live_monitoring_vs_post_test_review, True, 1.0),
+    "sdr-overview": (sdr_overview, True, 1.0),
+    "iq-files-and-sigmf": (iq_files_and_sigmf, False, 1.0),
+    "filtering-and-decimation": (filtering_and_decimation, False, 1.0),
+    "noise-snr-and-link-budgets": (noise_snr_and_link_budgets, False, 1.0),
+    "digital-modulation": (digital_modulation, False, 1.0),
+    "synchronization": (synchronization, False, 1.0),
     "discrete-bayes": (discrete_bayes, False, 1.0),
     "kalman-filter-1d": (kalman_filter_1d, False, 1.0),
     "multivariate-kalman": (multivariate_kalman, False, 1.0),

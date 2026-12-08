@@ -97,6 +97,12 @@ Comparing a sensor or instrument with a known reference, and recording the diffe
 
 Calibration doesn't change the sensor. Changing it so it reads correctly, such as by zeroing it, is a separate step called adjustment. Calibration is repeated on a schedule, because sensors [drift](#drift). Traceable calibration links a result to a reference, such as a national standard, through an unbroken chain of calibrations, each adding to the uncertainty.
 
+## Carrier frequency offset
+
+Summary: The difference between the frequency of a received carrier and the frequency of the receiver's local oscillator, caused by oscillator inaccuracy and Doppler shift.
+
+Detail: A carrier offset appears in baseband IQ samples as a rotation of the constellation at a constant rate. Oscillator accuracy is specified in parts per million of the carrier frequency, so the offset grows with the center frequency.
+
 ## Channel
 
 A named value that a system reads or writes, such as `inlet_pressure`, together with the series of values it records over time.
@@ -143,6 +149,12 @@ A range, computed from a sample, that contains the true value, such as a populat
 
 Also called confidence limits. See [Confidence intervals](../guides/statistical-analysis.md#confidence-intervals).
 
+## Constellation
+
+The set of points on the IQ plane that a modulation scheme can send.
+
+Each point is one symbol, with an amplitude and a phase. BPSK has 2 points, QPSK 4 and 16-QAM 16. At a fixed average power, more points sit closer together, so a higher-order constellation carries more bits per symbol and tolerates less noise. FSK cannot be drawn as a constellation, because its symbols differ in frequency.
+
 ## Continuous process
 
 A process that runs without breaks between units of product, such as a refinery, or a rolling mill making aluminum sheet.
@@ -174,6 +186,12 @@ Software that reads a system's channels, decides what each actuator should do, a
 Also called control logic, control code, or on a PLC a PLC program or ladder logic.
 
 Control software works with channels, not with hardware. [Drivers](#driver) connect channels to hardware.
+
+## Costas loop
+
+Summary: A phase-locked loop that recovers the carrier frequency and phase of a BPSK or QPSK signal from the received symbols.
+
+Detail: Its phase error, formed from the in-phase and quadrature components of the corrected samples, is zero when the constellation points lie on their ideal positions. It has a 90-degree phase ambiguity for QPSK, which differential coding resolves.
 
 ## Covariance matrix
 
@@ -215,6 +233,18 @@ Also called a dead zone. It's used in several places:
 - **Alarms:** past an [alarm](#alarm)'s limit, so a noisy value must come back by a margin before the alarm clears.
 - **Historians:** a [historian](#historian) stores a new value only when it differs from the last stored value by at least the deadband.
 - **Metrology:** an instrument's insensitivity: the largest change in the measured quantity, in either direction, that doesn't change its reading.
+
+## Decibel (dB)
+
+Ten times the base-10 logarithm of a power ratio, which turns multiplying ratios into adding decibels.
+
+dBm is a power relative to 1 mW and dBW one relative to 1 W. Twenty times the logarithm is used for voltage or current amplitude ratios.
+
+## Decimation
+
+Keeping every Mth sample of a signal, which divides the sample rate by M.
+
+A low-pass filter must come first. Without it, energy outside the new span folds into it as aliasing. See [Filtering and decimation](../guides/signal-processing-and-analysis/sdr/filtering-and-decimation.md#decimation).
 
 ## Derating
 
@@ -306,6 +336,12 @@ A sensor on a shaft that reports its position or speed as a stream of pulses.
 
 A tachometer measures speed only.
 
+## Endianness
+
+The order in which a multi-byte number's bytes are stored: big-endian stores the most significant byte first, little-endian the least significant.
+
+A binary file does not record its byte order, so a reader must know it. SigMF data types end in `_le` or `_be`. Most current computers are little-endian. See [IQ files and SigMF](../guides/signal-processing-and-analysis/sdr/iq-files-and-sigmf.md).
+
 ## Engineering control
 
 A hazard control built into the equipment that keeps people away from a hazard, such as a guard, an interlock, or fail-safe wiring.
@@ -341,6 +377,12 @@ In vibration and acoustics testing, excitation also means the [stimulus](#stimul
 - Summary: A Kalman filter for nonlinear models that linearizes the process and measurement functions at the current estimate.
 - Detail: The EKF replaces the matrices F and H of the linear filter with the Jacobians of the nonlinear functions, evaluated at the latest state estimate. The state is still propagated through the nonlinear function itself. It requires derivatives and is not optimal. See [Nonlinear filtering: EKF and UKF](../guides/signal-processing-and-analysis/kalman/nonlinear-filters.md).
 
+## Eye diagram
+
+A display that overlays many short segments of a received digital signal, each aligned to the symbol timing.
+
+The pattern resembles an eye. The height of the opening is the margin against noise, and the width is the margin against timing error. Noise, intersymbol interference and timing error close the eye. A complex signal has one eye for I and one for Q.
+
 ## Fail-safe
 
 A design where a failure, such as a power loss or a broken wire, leaves the system in a safe state.
@@ -364,6 +406,12 @@ See [From samples to a spectrum](../guides/frequency-domain.md#from-samples-to-a
 Processing that removes unwanted parts of a signal, such as a low-pass filter, which removes fast noise and keeps slow changes.
 
 A filter can be hardware, before the ADC, or software, after it. Filtering delays a signal slightly, which matters for [closed-loop](#closed-loop) control. See [Filters in the frequency domain](../guides/frequency-domain.md#filters-in-the-frequency-domain).
+
+## FIR filter (finite impulse response)
+
+A filter whose output is a weighted sum of the latest input samples, with the weights called taps.
+
+Its impulse response is the list of taps and has finite length. Filtering is the convolution of the signal with the taps. See [Filtering and decimation](../guides/signal-processing-and-analysis/sdr/filtering-and-decimation.md#filter-taps-and-convolution).
 
 ## Fixture
 
@@ -412,6 +460,12 @@ Also called material traceability. A backward trace goes from a product to its m
 A unit known to be good, kept as a reference to develop and check production tests.
 
 Also called a golden sample or reference unit. A golden unit can degrade over time, so check it against its own history. See [Test design](../guides/test-design.md#the-golden-unit).
+
+## Gray code
+
+An ordering of binary numbers in which neighboring values differ in one bit.
+
+Constellations are labeled with a Gray code, so that a noise-induced decision error between neighboring points causes one bit error, not several.
 
 ## Ground loop
 
@@ -521,6 +575,18 @@ A condition that must be true before a machine allows an action, or that stops t
 
 An interlock that protects people is a [safety function](#safety-function), built and rated as one, such as a switch wired [fail-safe](#fail-safe) or logic in a [safety controller](#safety-controller). An interlock can also protect equipment, such as control software that sends motor commands only while a machine is running. See [Guards and interlocks](../guides/safety.md#guards-and-interlocks).
 
+## Intersymbol interference (ISI)
+
+Distortion in which a symbol affects the samples of the symbols after it.
+
+Filtering lengthens each pulse in time, so neighboring pulses overlap. The overlap does not matter at the sampling instants if the pulse shape is zero at every nonzero multiple of the symbol period, as a raised-cosine pulse is. A filter that is too narrow, or a receiver that samples at the wrong time, leaves ISI.
+
+## IQ samples
+
+Complex numbers, each holding the amplitude and phase of a radio signal at one instant: I, the in-phase part, is the real part, and Q, the quadrature part, is the imaginary part.
+
+A software-defined radio produces them at its [sample rate](#sample-rate). See [What is a software-defined radio?](../guides/signal-processing-and-analysis/sdr/sdr-overview.md#iq-samples).
+
 ## ISA-95
 
 The standard for connecting a factory's control systems to its business systems, published internationally as IEC 62264.
@@ -580,6 +646,12 @@ A value a measurement must stay above or below. A test limit decides pass or fai
 
 Also called a threshold or a bound, or in rocket engine testing a redline. Upper and lower limits together make an allowed range.
 
+## Link budget
+
+An accounting of the gains and losses between a transmitter and a receiver, which gives the received signal power.
+
+Compared with the receiver's noise power, it gives the {gloss}`SNR <signal-to-noise ratio>` and the link margin. See [Noise, SNR and link budgets](../guides/signal-processing-and-analysis/sdr/noise-snr-and-link-budgets.md).
+
 ## Load cell
 
 A sensor that measures force, using strain gauges that stretch slightly under load.
@@ -634,6 +706,12 @@ Random variation in a measurement that doesn't come from the quantity being meas
 
 Signal-to-noise ratio (SNR) compares the size of the real signal with the noise. [Filters](#filter), shielded cables and electrical isolation reduce noise.
 
+## Noise figure (NF)
+
+How much a device degrades the signal-to-noise ratio, in decibels.
+
+It is the input SNR divided by the output SNR, referred to a standard 290 K source. In an amplifier chain, the first stage sets most of it (the Friis formula). See [Noise, SNR and link budgets](../guides/signal-processing-and-analysis/sdr/noise-snr-and-link-budgets.md#noise-figure-and-the-friis-cascade).
+
 ## Normalized innovation squared (NIS)
 
 The statistic $\mathbf y^\mathsf T\mathbf S^{-1}\mathbf y$, which follows a chi-squared distribution when a Kalman filter is consistent.
@@ -672,11 +750,23 @@ The conditions a test result must meet for the DUT to pass, such as a maximum le
 
 Also called acceptance criteria. They come from the DUT's specification.
 
+## Passband
+
+The range of frequencies a filter lets through; the stopband is the range it blocks.
+
+The transition band lies between them. See [Filtering and decimation](../guides/signal-processing-and-analysis/sdr/filtering-and-decimation.md#what-a-filter-does).
+
 ## Personal protective equipment (PPE)
 
 Equipment people wear to reduce their exposure to a hazard, such as safety glasses, gloves, or hearing protection.
 
 PPE is the last level of the [hierarchy of controls](#hierarchy-of-controls). Use it with the other controls, not instead of them.
+
+## Phase-locked loop (PLL)
+
+Summary: A feedback circuit or algorithm that makes the phase of its oscillator follow the phase of an input signal.
+
+Detail: A phase detector compares the oscillator's phase with the input's, a loop filter smooths the error, and the error adjusts the oscillator's frequency. Receivers use PLLs to recover carrier phase and symbol timing. See [Synchronization](../guides/signal-processing-and-analysis/sdr/synchronization.md).
 
 ## PID control
 
@@ -749,6 +839,12 @@ Compare a [solenoid valve](#solenoid-valve).
 The record of where data came from and what was done to it.
 
 Also called data provenance. For a recording of a test, it covers the source of each channel, its units, the software that wrote the data, each change made afterward, and the unit that was tested. See [Data provenance](../guides/data-provenance.md).
+
+## Pulse shaping
+
+Filtering a symbol stream with a low-pass filter so that its spectrum occupies a limited band.
+
+A rectangular pulse has a sinc spectrum with large sidelobes. A raised-cosine pulse, usually split into a root raised-cosine filter at the transmitter and another at the receiver, confines the signal to about the symbol rate times one plus the roll-off factor, with no intersymbol interference at the sampling instants.
 
 ## Ramp
 
@@ -856,6 +952,12 @@ How often a channel's value is read, in samples per second or hertz (Hz).
 
 Also called a sampling rate, a scan rate, or an acquisition rate. Sampling too slowly causes [aliasing](#aliasing).
 
+## Saturation
+
+The clipping of a signal that exceeds the full-scale range of an ADC, which truncates its peaks to the maximum sample value.
+
+Clipping flattens the waveform and adds spectral components that are not in the signal. Also called clipping. See [IQ files and SigMF](../guides/signal-processing-and-analysis/sdr/iq-files-and-sigmf.md).
+
 ## SCADA
 
 Short for supervisory control and data acquisition: software that monitors and controls equipment spread across a site from one place.
@@ -893,6 +995,18 @@ Shelving hides an alarm without fixing it, so alarm software such as Ignition li
 - Summary: A small set of weighted points chosen to have a given mean and covariance, used by the unscented transform.
 - Detail: For an n-dimensional Gaussian, the scaled scheme uses 2n + 1 points: the mean and a pair along each column of a matrix square root of the covariance. The points depend on the mean and covariance only, not on the function applied to them.
 
+## SigMF
+
+The Signal Metadata Format, an open standard that describes a recording of digital samples, usually IQ samples, with a JSON metadata file beside the raw data file.
+
+A SigMF recording is a `.sigmf-meta` file, with the data type, sample rate, center frequency and annotations, and a `.sigmf-data` file of samples with no header. Collections group recordings, and Archives bundle files as a tar. See [IQ files and SigMF](../guides/signal-processing-and-analysis/sdr/iq-files-and-sigmf.md).
+
+## Signal-to-noise ratio (SNR)
+
+The ratio of signal power to noise power, usually in decibels.
+
+0 dB means equal powers. It can be estimated from a spectrum, as the signal's power above the noise floor divided by the noise power in the same band.
+
 ## Smith chart
 
 A circular graph of the complex [reflection coefficient](#reflection-coefficient), with a grid of circles and arcs that reads as normalized impedance. The center is a matched load.
@@ -910,6 +1024,12 @@ Detail: A Kalman filter is causal and uses only past data, so it can run live. A
 Testing a controller's code on a desktop computer against a model of the system it controls, with no real hardware.
 
 SiL checks that the code behaves like the controller's model. It comes between [MiL](#model-in-the-loop-mil) and [PiL](#processor-in-the-loop-pil). See [Test design](../guides/test-design.md#testing-before-the-hardware-is-ready-mil-sil-pil-and-hil).
+
+## Software-defined radio (SDR)
+
+Radio signal processing done in software. Also, a device that digitizes a radio signal and sends its samples to a computer.
+
+The samples are [IQ samples](#iq-samples). See [What is a software-defined radio?](../guides/signal-processing-and-analysis/sdr/sdr-overview.md).
 
 ## Solenoid valve
 
@@ -974,6 +1094,24 @@ An E-stop has to be category 0 or 1.
 ## Sweep
 
 Running a test across a range of one input, such as speed, in steps or continuously, and recording the response at each point.
+
+## Symbol
+
+One of the waveform states a digital modulation sends in each interval.
+
+A scheme with $M$ states carries $\log_2 M$ bits per symbol. A point of the constellation represents each state.
+
+## Symbol rate
+
+The number of symbols sent per second, in baud.
+
+The bit rate is the symbol rate times the bits per symbol. A radio's sample rate divided by the symbol rate is the number of samples per symbol.
+
+## Symbol timing recovery
+
+Summary: Estimating, from the received samples, the instants at which to sample each symbol, usually at the pulse peaks.
+
+Detail: Also called clock recovery. The Mueller and Muller detector is a common feedback method. Timing recovery outputs one sample per symbol.
 
 ## Tag
 

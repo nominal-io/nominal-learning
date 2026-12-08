@@ -28,6 +28,9 @@ html.light img[src$="/data-provenance.svg"] {
 html.light img[src$="/derived-channels.svg"] {
   content: url("thumbnails/derived-channels-light.svg");
 }
+html.light img[src$="/digital-modulation.svg"] {
+  content: url("thumbnails/digital-modulation-light.svg");
+}
 html.light img[src$="/discrete-bayes.svg"] {
   content: url("thumbnails/discrete-bayes-light.svg");
 }
@@ -36,6 +39,9 @@ html.light img[src$="/distributed-control.svg"] {
 }
 html.light img[src$="/engineering-data.svg"] {
   content: url("thumbnails/engineering-data-light.svg");
+}
+html.light img[src$="/filtering-and-decimation.svg"] {
+  content: url("thumbnails/filtering-and-decimation-light.svg");
 }
 html.light img[src$="/flight-sdr.svg"] {
   content: url("thumbnails/flight-sdr-light.svg");
@@ -48,6 +54,9 @@ html.light img[src$="/introduction-to-control.svg"] {
 }
 html.light img[src$="/introduction-to-measurement.svg"] {
   content: url("thumbnails/introduction-to-measurement-light.svg");
+}
+html.light img[src$="/iq-files-and-sigmf.svg"] {
+  content: url("thumbnails/iq-files-and-sigmf-light.svg");
 }
 html.light img[src$="/kalman-filter-1d.svg"] {
   content: url("thumbnails/kalman-filter-1d-light.svg");
@@ -73,6 +82,9 @@ html.light img[src$="/multivariate-kalman.svg"] {
 html.light img[src$="/network-performance.svg"] {
   content: url("thumbnails/network-performance-light.svg");
 }
+html.light img[src$="/noise-snr-and-link-budgets.svg"] {
+  content: url("thumbnails/noise-snr-and-link-budgets-light.svg");
+}
 html.light img[src$="/nonlinear-filters.svg"] {
   content: url("thumbnails/nonlinear-filters-light.svg");
 }
@@ -97,6 +109,9 @@ html.light img[src$="/safety.svg"] {
 html.light img[src$="/scpi-cheat-sheet.svg"] {
   content: url("thumbnails/scpi-cheat-sheet-light.svg");
 }
+html.light img[src$="/sdr-overview.svg"] {
+  content: url("thumbnails/sdr-overview-light.svg");
+}
 html.light img[src$="/self-serve-telemetry-access.svg"] {
   content: url("thumbnails/self-serve-telemetry-access-light.svg");
 }
@@ -114,6 +129,9 @@ html.light img[src$="/smoothing.svg"] {
 }
 html.light img[src$="/statistical-analysis.svg"] {
   content: url("thumbnails/statistical-analysis-light.svg");
+}
+html.light img[src$="/synchronization.svg"] {
+  content: url("thumbnails/synchronization-light.svg");
 }
 html.light img[src$="/systems-engineering.svg"] {
   content: url("thumbnails/systems-engineering-light.svg");

@@ -30,6 +30,16 @@ Spectra, windows, PSDs, spectrograms and orders: what a signal's frequencies sho
 What a Smith chart plots, how to read one, and how to use it to match an antenna, with interactive charts.
 :::
 
+:::{grid-item-card} Software-defined radio
+:link: sdr/index
+:link-type: doc
+:img-top: /_static/thumbnails/sdr-overview.svg
+:img-alt: An antenna, a receiver chain, and an IQ constellation
+:class-card: category-card
+
+IQ samples, sampling and spectra for software-defined radio, in short notebooks that run on simulated signals.
+:::
+
 :::{grid-item-card} Kalman filters
 :link: kalman/index
 :link-type: doc
