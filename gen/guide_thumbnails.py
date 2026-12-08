@@ -618,6 +618,169 @@ def rf_radio(s: Svg) -> None:
     s.raster(np.clip(idx + burst, 0, 255).astype(np.uint8), 0, 0, W, H)
 
 
+# -- Series: software-defined radio, Kalman filters ----------------------------------------
+
+
+def discrete_bayes(s: Svg) -> None:
+    """A rail of cells with doors and a cart, under a belief histogram that peaks over the cart."""
+    n, x0, cw = 16, 60, 45
+    hall = [1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0]
+    belief = np.array([0.5, 0.9, 0.08, 0.06, 0.45, 0.05, 0.05, 0.04, 0.4, 0.06, 0.35, 0.05, 0.04, 0.3, 0.05, 0.05])
+    # belief bars
+    for i in range(n):
+        h = 230 * belief[i]
+        s.rect(x0 + i * cw + 6, 310 - h, cw - 12, h, CYAN, CYAN, 3, 2, op=0.85 if belief[i] > 0.2 else 0.5)
+    s.text(x0, 70, "belief", 30, MUTE, "start", 600)
+    # cells and doors
+    s.line(x0, 320, x0 + n * cw, 320, EDGE, 4)
+    s.line(x0, 400, x0 + n * cw, 400, EDGE, 4)
+    for i in range(n + 1):
+        s.line(x0 + i * cw, 320, x0 + i * cw, 400, MUTE, 2)
+    for i, d in enumerate(hall):
+        if d:
+            s.rect(x0 + i * cw + 8, 345, cw - 16, 55, AMBER, AMBER, 3, 2, op=0.9)
+    # cart on cell 1, with an arrow showing its motion
+    cx = x0 + 1 * cw + cw / 2
+    s.rect(cx - 17, 425, 34, 22, GREEN, "none", 5, 3.5)
+    s.circle(cx - 9, 454, 6, fill=GREEN)
+    s.circle(cx + 9, 454, 6, fill=GREEN)
+    s.line(cx + 26, 436, cx + 90, 436, GREEN, 4, arrow=True)
+
+
+def kalman_filter_1d(s: Svg) -> None:
+    """Three Gaussians on one axis: a wide prior, a measurement, and the narrower posterior."""
+    x = np.linspace(60, 740, 200)
+
+    def bell(mu: float, sd: float, peak: float) -> np.ndarray:
+        return 400 - peak * np.exp(-0.5 * ((x - mu) / sd) ** 2)
+
+    s.line(60, 400, 740, 400, MUTE, 3)
+    s.poly(x, bell(300, 95, 130), AMBER, 5)
+    s.poly(x, bell(520, 60, 205), CYAN, 5)
+    s.poly(x, bell(455, 42, 285), GREEN, 6, fill="none")
+    for mu, c in ((300, AMBER), (520, CYAN), (455, GREEN)):
+        s.line(mu, 400, mu, 412, c, 4)
+    s.text(300, 440, "prior", 24, AMBER, "middle", 600)
+    s.text(550, 440, "sensor", 24, CYAN, "middle", 600)
+    s.text(440, 100, "estimate", 24, GREEN, "middle", 700)
+    s.line(440, 112, 455, 150, GREEN, 3, arrow=True)
+
+
+def multivariate_kalman(s: Svg) -> None:
+    """A tilted covariance ellipse that shrinks after an update, and a track with noisy points."""
+    g = _rng("mvkf")
+    # prior and posterior ellipses, tilted by the same angle
+    for rx, ry, col, op, dash in ((120, 46, MUTE, 0.9, "8 8"), (70, 30, CYAN, 1.0, "")):
+        a = np.linspace(0, 2 * np.pi, 80)
+        ang = -0.62
+        ex = 230 + rx * np.cos(a) * np.cos(ang) - ry * np.sin(a) * np.sin(ang)
+        ey = 250 + rx * np.cos(a) * np.sin(ang) + ry * np.sin(a) * np.cos(ang)
+        s.poly(ex, ey, col, 4, op, dash)
+    s.line(110, 250, 350, 250, MUTE, 2, op=0.5)
+    s.line(230, 110, 230, 390, MUTE, 2, op=0.5)
+    s.circle(230, 250, 8, fill=CYAN)
+    s.text(350, 285, "position", 24, MUTE, "end", 600)
+    s.text(244, 126, "velocity", 24, MUTE, "start", 600)
+    # a noisy track with its filtered estimate, on the right
+    xs = np.linspace(430, 760, 40)
+    truth = 380 - 0.45 * (xs - 430) + 12 * np.sin((xs - 430) / 45)
+    s.poly(xs, truth, AMBER, 4)
+    for x, y in zip(xs, truth + g.normal(0, 22, xs.size), strict=True):
+        s.circle(float(x), float(y), 5, fill=GREEN, op=0.8)
+    # block labels along the bottom
+    s.text(430, 450, "x = Fx", 24, INK, "start", 600)
+    s.text(520, 450, "K = PHᵀ(HPHᵀ+R)⁻¹", 22, INK, "start", 600)
+
+
+def tuning_kalman_filters(s: Svg) -> None:
+    """Noisy measurements and three estimates of a step: one lags, one tracks, one is noisy."""
+    g = _rng("tuning-kalman")
+    x = np.linspace(60, 780, 260)
+    truth = np.where(x < 330, 380.0, 150.0)
+    meas = truth + g.normal(0, 26, x.size)
+    s.poly(x, meas, MUTE, 3, 0.55)
+    lag = 380 - 230 * (1 - np.exp(-np.clip(x - 330, 0, None) / 150))
+    s.poly(x, np.where(x < 330, 380.0, lag), AMBER, 6)
+    good = 380 - 230 * (1 - np.exp(-np.clip(x - 330, 0, None) / 22))
+    s.poly(x, np.where(x < 330, 380.0, good), CYAN, 7)
+    noisy = truth + 0.7 * (meas - truth)
+    s.poly(x, noisy - 90, MAGENTA, 4, 0.9)
+    _frame(s)
+
+
+def nonlinear_filters(s: Svg) -> None:
+    """A curved arc of samples, the ellipse of a Gaussian fitted to it, and five sigma points on the arc."""
+    g = _rng("nonlinear")
+    r = g.normal(1.0, 0.04, 260)
+    a = g.normal(0.0, 0.42, 260)
+    px = _map(r * np.sin(a), -0.9, 0.9, 150, 650)
+    py = _map(r * np.cos(a), 0.4, 1.1, 440, 80)
+    for x, y in zip(px, py, strict=True):
+        s.circle(x, y, 4.5, fill=CYAN, op=0.45)
+    t = np.linspace(0, 2 * np.pi, 120)
+    s.poly(400 + 215 * np.cos(t), 330 + 105 * np.sin(t), YELLOW, 5, dash="14 10")
+    for ang, size in ((0.0, 17), (-0.8, 10), (0.8, 10), (-0.4, 10), (0.4, 10)):
+        s.circle(
+            float(_map(np.sin(ang), -0.9, 0.9, 150, 650)),
+            float(_map(np.cos(ang), 0.4, 1.1, 440, 80)),
+            size,
+            fill=MAGENTA,
+            stroke=INK,
+            sw=3,
+        )
+    _frame(s)
+
+
+def particle_filters(s: Svg) -> None:
+    """Weighted particles clustered around a vehicle, with beacons at the corners."""
+    g = _rng("particle-filters")
+    vx, vy = 430, 260
+    beacons = [(90, 70), (710, 70), (710, 430), (90, 430)]
+    # range arcs from two beacons that cross at the vehicle
+    for bx, by in beacons[:2]:
+        r = float(np.hypot(vx - bx, vy - by))
+        s.circle(bx, by, r, stroke=MUTE, sw=2, op=0.35)
+    # particles: a broad cloud, with heavier (larger, brighter) ones nearer the vehicle
+    px = vx + g.normal(0, 95, 170)
+    py = vy + g.normal(0, 70, 170)
+    for x, y in zip(px, py, strict=True):
+        d = float(np.hypot(x - vx, y - vy))
+        w = float(np.exp(-((d / 70) ** 2)))
+        s.circle(float(x), float(y), 3 + 8 * w, fill=CYAN if w > 0.35 else MUTE, op=0.35 + 0.55 * w)
+    # the vehicle and its estimate
+    s.line(vx - 14, vy - 14, vx + 14, vy + 14, AMBER, 5)
+    s.line(vx - 14, vy + 14, vx + 14, vy - 14, AMBER, 5)
+    # beacons
+    for bx, by in beacons:
+        s.path(f"M{bx} {by - 16}L{bx + 16} {by}L{bx} {by + 16}L{bx - 16} {by}Z", fill=EDGE)
+    s.text(W / 2, 478, "predict, weight, resample", 26, MUTE, "middle", 600)
+
+
+def smoothing(s: Svg) -> None:
+    """Noisy readings, a lagging filter estimate, and a smoother estimate on the true track."""
+    g = _rng("smoothing")
+    xs = np.linspace(60, W - 60, 60)
+    speed = np.interp(xs, [60, 240, 360, 520, 600, W - 60], [0, 0, 1, 1, 0, 0])
+    truth = np.cumsum(speed) / speed.sum()
+    y_true = 400 - 260 * truth
+    z = y_true + g.normal(0, 26, xs.size)
+    # filter estimate: exponential smoothing, which lags and wanders
+    kf = np.empty_like(z)
+    kf[0] = z[0]
+    for i in range(1, z.size):
+        kf[i] = kf[i - 1] + 0.3 * (z[i] - kf[i - 1])
+    kf += 10
+    s.line(60, 440, W - 60, 440, MUTE, 3)
+    s.line(60, 440, 60, 80, MUTE, 3)
+    for x, y in zip(xs, z, strict=True):
+        s.circle(float(x), float(y), 6, fill=MUTE, op=0.8)
+    s.poly(xs, kf, AMBER, 4)
+    s.poly(xs, y_true, CYAN, 6)
+    # backward arrow along the bottom: the smoother's second pass
+    s.line(W - 120, 470, 140, 470, GREEN, 4, arrow=True)
+    s.text(W // 2, 74, "filter  ->  smoother", 26, INK, "middle", 600)
+
+
 # -- Guides without a picture from the mock ---------------------------------------------------------
 def sensors_and_instrumentation(s: Svg) -> None:
     """A 4-20 mA transmitter's output rising with pressure, between its fault bands."""
@@ -817,6 +980,13 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "derived-channels": (derived_channels, False, 1.0),
     "self-serve-telemetry-access": (self_serve_telemetry_access, False, 1.0),
     "live-monitoring-vs-post-test-review": (live_monitoring_vs_post_test_review, True, 1.0),
+    "discrete-bayes": (discrete_bayes, False, 1.0),
+    "kalman-filter-1d": (kalman_filter_1d, False, 1.0),
+    "multivariate-kalman": (multivariate_kalman, False, 1.0),
+    "tuning-kalman-filters": (tuning_kalman_filters, False, 1.0),
+    "nonlinear-filters": (nonlinear_filters, False, 1.0),
+    "particle-filters": (particle_filters, False, 1.0),
+    "smoothing": (smoothing, False, 1.0),
 }
 
 

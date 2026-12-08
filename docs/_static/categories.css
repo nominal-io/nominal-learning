@@ -197,3 +197,8 @@ html.light .yue .category-card .sd-card-img-top,
 html.light .yue .guides-cards img {
   background: #eef2f9;
 }
+
+/* A numbered series' cards (software-defined radio, Kalman filters, instrument control): no arrow after the title. */
+.yue .series-card .sd-card-title::after {
+  content: none;
+}
