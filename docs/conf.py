@@ -121,6 +121,10 @@ html_theme_options = theme_options(
 
 # Pages with interactive parts of their own, and the stylesheet and script each one loads.
 _PAGE_ASSETS = {
+    "guides/communications-and-networking/choosing-an-industrial-communication-protocol": (
+        "motor-demo.css",
+        "motor-demo.js",
+    ),
     "guides/control-and-automation/what-is-a-plc": ("plc-exhibits.css", "plc-exhibits.js"),
     "guides/test-and-measurement/scpi-cheat-sheet": ("scpi-cheat-sheet.css", "scpi-cheat-sheet.js"),
     "guides/signal-processing-and-analysis/smith-chart": ("smith-exhibits.css", "smith-exhibits.js"),
@@ -133,6 +137,11 @@ _PAGE_ASSETS = {
 # matter it doesn't know when it formats a notebook. README.md, "Search titles and descriptions", has
 # the rules.
 _SEARCH = {
+    "guides/communications-and-networking/choosing-an-industrial-communication-protocol": (
+        "Industrial protocols: EtherNet/IP, PROFINET, OPC UA, MQTT",
+        "Compare EtherNet/IP, PROFINET, ADS, OPC UA and MQTT for drive I/O, requests between controllers, "
+        "operator panels and plant-wide data collection.",
+    ),
     "guides/signal-processing-and-analysis/kalman/discrete-bayes": (
         "Discrete Bayes filter: belief, predict and update",
         "How a discrete Bayes filter tracks a state with a histogram belief: multiply by the measurement "

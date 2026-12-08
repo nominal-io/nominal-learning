@@ -96,6 +96,8 @@ Moving data between instruments, controllers and systems reliably and at scale.
 ::::{div} guides-cards sp-gallery
 [![The Modbus TCP, EtherNet/IP and PROFINET protocols](/_static/thumbnails/communications.svg)Industrial communications](guides/communications.md)
 
+[![A drive, a PLC, an HMI and a SCADA system linked in a chain](/_static/thumbnails/choosing-an-industrial-communication-protocol.svg)Choosing an industrial communication protocol](guides/communications-and-networking/choosing-an-industrial-communication-protocol.md)
+
 [![A green digital square wave on a grid](/_static/thumbnails/can-bus.svg)CAN bus](guides/can-bus.md)
 
 [![A noisy throughput trace](/_static/thumbnails/network-performance.svg)Network performance](guides/network-performance.md)
@@ -194,6 +196,7 @@ guides/systems-engineering
 
 Overview <guides/communications-and-networking/index>
 guides/communications
+guides/communications-and-networking/choosing-an-industrial-communication-protocol
 guides/can-bus
 guides/communications-and-networking/bus-protocols
 guides/network-performance
