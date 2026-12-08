@@ -1,9 +1,9 @@
 # Choosing an industrial communication protocol
 
 {.lead}
-“Can we get the pump pressure over Ethernet?” My first question would be who needs the reading. A programmable logic controller ({gloss}`PLC`) adjusting the pump speed has a different deadline from the engineer investigating a pressure drop the next morning.
+Which of EtherNet/IP, PROFINET, ADS, OPC UA and MQTT should carry a pump’s pressure reading depends on who needs it. A programmable logic controller ({gloss}`PLC`) adjusting the pump speed has a different deadline from the engineer investigating a pressure drop the next morning.
 
-Suppose a cooling-water pump, P-101, comes with its own controller. A transmitter measures the water pressure in the outlet pipe. The controller compares that measurement with the requested pressure and adjusts the drive for motor M-101. An operator has a screen with a box labeled *Pressure*. Is that the pressure the operator wants or the pressure in the pipe? Those two numbers travel in opposite directions.
+Suppose a cooling-water pump, P-101, comes with its own controller. A transmitter measures the water pressure in the outlet pipe. The controller compares that measurement with the requested pressure and adjusts the drive for motor M-101. An operator has a screen with a box labeled *Pressure*. That box could show the pressure the operator wants or the pressure in the pipe, and those two numbers travel in opposite directions.
 
 (protocol-guide-drive)=
 ## Cyclic I/O between a controller and a drive
@@ -11,12 +11,13 @@ Suppose a cooling-water pump, P-101, comes with its own controller. A transmitte
 Start at the drive. The pump PLC sends it a speed command and gets feedback. With cyclic input/output (I/O), the two devices agree on which fields to exchange, then send them on a repeating schedule. On a PowerFlex 525 drive using **EtherNet/IP**, for example, one 16-bit field carries the frequency command in hundredths of a hertz. Send `3000` and you’re asking for 30.00 Hz. If the feedback field reads `2980`, the drive is reporting 29.80 Hz. To find out what happened to the water, you still need the pressure transmitter.[^drive][^enip-io]
 
 ::::{container} motor-demo
-```{image} protocol-figures/nema-17-stepper.jpg
+```{image} protocol-figures/three-phase-induction-motor.jpg
 :class: motor-photo
-:alt: NEMA 17 stepper motor with a shaft projecting from its square silver face and four wire leads on the left.
+:alt: Gray three-phase induction motor seen from the side, with a finned body, a terminal box, a nameplate and a shaft projecting on the right.
 ```
 
 ```{raw} html
+<noscript><p>The interactive pump panels on this page need JavaScript.</p></noscript>
 <div class="motor-motion" hidden>
   <div class="motor-bearing" aria-hidden="true"><div class="motor-spindle"></div></div>
   <span>Shaft end view · slow motion</span>
@@ -43,16 +44,16 @@ Start at the drive. The pump PLC sends it a speed command and gets feedback. Wit
 
 **Select 45 Hz to start the pump.** The command word jumps to `4500`. The drive’s output frequency rises first, then the shaft catches up. Look for the same run state, actual shaft speed and retained speed setpoint at the [PLC](#process-control-between-controllers) and [operator panel](#hmi-interoperability-at-the-operator-panel). All three views share one pump simulation in your browser.
 
-[NEMA 17 stepper motor photo by oomlout](https://commons.wikimedia.org/wiki/File:Nema_17_Stepper_Motor.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), resized.
+[Three-phase induction motor photo by KishanMalaviyaatCHETAK ELECTRICALS](https://commons.wikimedia.org/wiki/File:Three_Phase_Induction_Motor.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), resized.
 ::::
 
-Suppose the EtherNet/IP connection sends an output packet every 10 ms. What happens if the PLC computes a new command just after a packet leaves? Almost the entire interval can pass before the next packet carries it to the drive. The *requested packet interval* describes that exchange. A deadline for the whole loop also includes the wait for the PLC task to run and the time the drive takes to apply its command.[^enip-io][^plc-timing]
+Suppose the EtherNet/IP connection sends an output packet every 10 ms. If the PLC computes a new command just after a packet leaves, almost the entire interval can pass before the next packet carries it to the drive. The *requested packet interval* describes that exchange. A deadline for the whole loop also includes the wait for the PLC task to run and the time the drive takes to apply its command.[^enip-io][^plc-timing]
 
 On a controller and drive built for **PROFINET**, RT (real-time) communication carries that same cyclic I/O. For a single pump, you might only care how old its command can get. Now picture two drives moving opposite ends of a gantry. Each could receive a command on time and still move a little ahead of its partner. For machinery that needs that synchronization, PROFINET IRT (isochronous real-time) schedules traffic against synchronized clocks and requires IRT-capable equipment along the path. EtherNet/IP has its own option for coordinated axes in devices that support CIP Motion and CIP Sync.[^pn-io][^enip-io]
 
 You can also watch a drive value on a laptop. Beckhoff’s Automation Device Specification (**ADS**) lets an application subscribe to a variable in TwinCAT, Beckhoff’s control software. ADS can buffer notifications before the application receives them. An **OPC UA** Client/Server subscription has a similar limitation for this job. The server samples on a best-effort basis and can revise the interval the client requests. Both are useful ways to observe the pump. A drive command that has to arrive every cycle needs a verified delivery deadline for the whole path. OPC UA Field eXchange (UAFX) has separate provisions for time-sensitive networks.[^ads][^ua-timing]
 
-What if the PLC publishes the speed command every 10 ms over **MQTT**? The PLC sends each message to a *broker*, which forwards it to clients subscribed to the matching *topic*. MQTT’s quality of service (QoS) settings govern delivery. A command that arrives a cycle late can still satisfy the highest QoS level. Keep the drive on its cyclic link and use MQTT to publish speed feedback for other readers.[^mqtt]
+Suppose the PLC publishes the speed command every 10 ms over **MQTT**. The PLC sends each message to a *broker*, which forwards it to clients subscribed to the matching *topic*. MQTT’s quality of service (QoS) settings govern delivery. A command that arrives a cycle late can still satisfy the highest QoS level. Keep the drive on its cyclic link and use MQTT to publish speed feedback for other readers.[^mqtt]
 
 ## Process control between controllers
 
@@ -183,7 +184,7 @@ Select **900 RPM**. If the motor is stopped, press **Start**. In this model, dis
 :align: center
 :alt: Siemens SIMATIC operator panel showing “Unit Stop,” a flow reading of 0.0 l/h and a vessel with pipes. Mode and Reset controls sit below the diagram.
 
-**What does the operator need from the PLC?** On this panel, “Unit Stop” reports a state, `0.0 l/h` reports a flow rate and *Reset* gives the operator a way to send a command back. [Photo by ZianMan](https://commons.wikimedia.org/wiki/File:SIMATIC_HMI.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), resized.
+**An operator panel shows states and readings, and sends commands.** On this panel, “Unit Stop” reports a state, `0.0 l/h` reports a flow rate and *Reset* gives the operator a way to send a command back. [Photo by ZianMan](https://commons.wikimedia.org/wiki/File:SIMATIC_HMI.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), resized.
 ```
 
 For one machine, start with the panel’s supported drivers. A TwinCAT HMI can map PLC symbols over **ADS** and grant an operator group write access to the target. For a Rockwell controller, a visualization system such as Ignition can use its Logix driver to read tags over **EtherNet/IP**. On a Siemens S7-1200 G2, the panel can plug into the PLC’s **PROFINET** port. The panel still needs a compatible SIMATIC HMI driver. Reading a PLC tag from a screen and exchanging cyclic I/O with a drive are different services available through that port.[^ads-hmi][^logix-driver][^s7-hmi]
@@ -194,14 +195,14 @@ An **MQTT** panel can subscribe to a topic such as `pump/1/discharge-pressure`. 
 
 ## SCADA integration across machines
 
-The next morning, an engineer opens the pressure trend in the plant’s supervisory control and data acquisition ({gloss}`SCADA`) system. The shift log mentions a pressure drop, but the trace sits at 3.2 bar all night. Did the pump really hold pressure that well? A graph can look just as steady when the system keeps plotting the last reading it had.
+The next morning, an engineer opens the pressure trend in the plant’s supervisory control and data acquisition ({gloss}`SCADA`) system. The shift log mentions a pressure drop, but the trace sits at 3.2 bar all night. The pump might have held pressure that well. A graph can look just as steady when the system keeps plotting the last reading it had.
 
 ```{figure} protocol-figures/eclipse-scada-trend.png
 :width: 350px
 :align: center
 :alt: Eclipse SCADA trend with three traces against time. Light rises and falls while temperature and humidity change little.
 
-**Three sensors on one time axis.** In this Eclipse SCADA demo, the green light trace rises and falls while the temperature and humidity traces stay nearly level. How would you tell if one of those sensors had stopped sending readings? [Screenshot by Jens Reimann](https://commons.wikimedia.org/wiki/File:Eclipse_SCADA_Demo_System.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped to the trend.
+**Three sensors on one time axis.** In this Eclipse SCADA demo, the green light trace rises and falls while the temperature and humidity traces stay nearly level. The level traces alone don’t show whether those two sensors are still sending readings. [Screenshot by Jens Reimann](https://commons.wikimedia.org/wiki/File:Eclipse_SCADA_Demo_System.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped to the trend.
 ```
 
 **OPC UA** gives a collector more to work with than the number alone. A reading can include status and a source timestamp. If the measurement stays constant and its status stays good, the source timestamp can stay the same too. If the server subsequently loses contact with the transmitter, it can return the last usable number and mark it *uncertain*. A {gloss}`historian` that records the status can mark that part of the trend as last known pressure. Polling the same number more often can’t recover that distinction.[^ua-data][^ua-quality]
@@ -218,11 +219,11 @@ For a plant full of TwinCAT machines, collecting symbols over **ADS** may be all
 **A view across the treatment plant.** In Freer, Texas, water district manager Diana Adame can check the status of three arsenic-removal vessels from the operations office. [Photo by Lance Cheung, USDA](https://www.flickr.com/photos/usdagov/9407104372/), [public domain](https://creativecommons.org/publicdomain/mark/1.0/), resized.
 ```
 
-These protocols can coexist at one pump station. The drive can exchange cyclic I/O over **PROFINET** while a gateway publishes pressure over MQTT. The controller can also expose device diagnostics and asset information through an OPC UA server using the PROFINET companion specification. If I were answering the engineer’s original request, I’d ask the supplier for measured discharge pressure in bar, with its source time and status. Then I’d check what the trend shows when the transmitter stops reporting. If the graph keeps drawing 3.2 bar and gives no sign that the reading is uncertain, the next shift will be asking the same question.[^pn-scada][^ua-data][^mqtt]
+These protocols can coexist at one pump station. The drive can exchange cyclic I/O over **PROFINET** while a gateway publishes pressure over MQTT. The controller can also expose device diagnostics and asset information through an OPC UA server using the PROFINET companion specification. To give the engineer a trend that answers the question, ask the supplier for measured discharge pressure in bar, with its source time and status. Then check what the trend shows when the transmitter stops reporting. If the graph keeps drawing 3.2 bar and gives no sign that the reading is uncertain, it can’t tell a steady pump from a silent transmitter.[^pn-scada][^ua-data][^mqtt]
 
 ## Further reading
 
-- [[What is a PLC?](../control-and-automation/what-is-a-plc.md)]{#gloss-guide-plc} follows an input through the controller to an output.
+- [What is a PLC?](../control-and-automation/what-is-a-plc.md) follows an input through the controller to an output.
 - [OPC UA](../opc-ua.md) shows how to browse a server and subscribe to a variable.
 
 ## References

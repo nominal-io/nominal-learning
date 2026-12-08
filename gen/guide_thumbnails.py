@@ -473,6 +473,19 @@ def communications(s: Svg) -> None:
     _frame(s)
 
 
+def choosing_an_industrial_communication_protocol(s: Svg) -> None:
+    """A drive, a PLC, an HMI and a SCADA system in a chain, with the kind of exchange under each."""
+    stages = (("Drive", "cyclic I/O"), ("PLC", "setpoints"), ("HMI", "operator"), ("SCADA", "trends"))
+    for k, (name, job) in enumerate(stages):
+        x = 34 + k * 190
+        if k:
+            s.line(x - 34, 230, x - 8, 230, INK, 5, arrow=True)
+        s.rect(x, 170, 156, 120, CYAN if k == 0 else EDGE, "#0f2a33" if k == 0 else "#161e2e", 14, 5)
+        s.text(x + 78, 243, name, 36, INK, "middle", 600)
+        s.text(x + 78, 334, job, 24, MUTE, "middle", 400)
+    _frame(s)
+
+
 def systems_engineering(s: Svg) -> None:
     """Two subsystems that meet at an interface control document."""
     for x, name in ((44, "A"), (556, "B")):
@@ -974,6 +987,11 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "labview-data-lake": (labview_data_lake, False, 1.0),
     "systems-engineering": (systems_engineering, False, 1.0),
     "communications": (communications, False, 1.0),
+    "choosing-an-industrial-communication-protocol": (
+        choosing_an_industrial_communication_protocol,
+        False,
+        1.0,
+    ),
     "introduction-to-control": (introduction_to_control, False, 1.0),
     "opc-ua": (opc_ua, False, 1.0),
     "scpi-cheat-sheet": (scpi_cheat_sheet, False, 1.0),

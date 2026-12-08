@@ -23,8 +23,8 @@ How a computer talks to instruments and controllers: the OSI layers, CAN, serial
 :::{grid-item-card} Choosing an industrial communication protocol
 :link: /guides/communications-and-networking/choosing-an-industrial-communication-protocol
 :link-type: doc
-:img-top: /_static/thumbnails/distributed-control.svg
-:img-alt: A laptop connected to three controllers
+:img-top: /_static/thumbnails/choosing-an-industrial-communication-protocol.svg
+:img-alt: A drive, a PLC, an HMI and a SCADA system linked in a chain
 :class-card: category-card
 
 Follow a pump’s speed command and pressure reading to see where EtherNet/IP, PROFINET, ADS, OPC UA and MQTT fit.

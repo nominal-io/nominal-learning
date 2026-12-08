@@ -13,6 +13,9 @@ html.light img[src$="/bus-protocols.svg"] {
 html.light img[src$="/can-bus.svg"] {
   content: url("thumbnails/can-bus-light.svg");
 }
+html.light img[src$="/choosing-an-industrial-communication-protocol.svg"] {
+  content: url("thumbnails/choosing-an-industrial-communication-protocol-light.svg");
+}
 html.light img[src$="/communications.svg"] {
   content: url("thumbnails/communications-light.svg");
 }
@@ -63,6 +66,9 @@ html.light img[src$="/live-monitoring-vs-post-test-review.svg"] {
 }
 html.light img[src$="/matlab-data-lake.svg"] {
   content: url("thumbnails/matlab-data-lake-light.svg");
+}
+html.light img[src$="/mcap-video-data-lake.svg"] {
+  content: url("thumbnails/mcap-video-data-lake-light.svg");
 }
 html.light img[src$="/measurement-quality.svg"] {
   content: url("thumbnails/measurement-quality-light.svg");
