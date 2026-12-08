@@ -456,6 +456,7 @@ fig.update_layout(
         showticklabels=False, showgrid=False, range=[-0.5, cheater_x(90, 1200) + 0.5]
     ),
 )
+flight_carpet = fig  # kept for the last section
 fig
 ```
 
@@ -498,9 +499,26 @@ The earlier charts on this page pass `x` as well, so that ordinary traces, such 
 
 ## Put a carpet plot in a Nominal workbook
 
-A carpet in a notebook shows one flight. To keep the test points with the airplane they came from, and to draw the same carpet for the next flight, upload them to Nominal as channels on the airplane's asset. Nominal stores each channel against time, and each test point already has the time it was flown.
+A carpet in a notebook shows one flight. In Nominal, the same figure sits in a workbook beside the flight's channels. For now you add a carpet to a workbook by hand, from the figure's JSON.
 
-This uploads the points with the [Nominal Python Client](https://dev.nominal.io/python/), and creates a workbook for them. It needs a `default` profile, which [Running the notebooks](../notebooks/running.md) covers:
+Plotly writes any figure as JSON, with its traces and its layout:[^plotly-json]
+
+```{code-cell} ipython3
+import tempfile
+from pathlib import Path
+
+carpet_file = Path(tempfile.mkdtemp()) / "trainer-001-drag-carpet.json"
+flight_carpet.write_json(
+    carpet_file
+)  # the carpet with the flight's test points on it
+
+text = carpet_file.read_text()
+print(f"{len(text):,} characters, starting {text[:70]} ...")
+```
+
+In the workbook, add a panel, select **Plotly**, and give the panel that JSON. Nominal's documentation has the panel's settings, and says where Plotly panels are available.[^nominal-plotly] A carpet added this way is a picture of the flight you exported. It doesn't update when new data arrives, so export it again after the next flight.
+
+The test points themselves belong in Nominal as channels, so the workbook can plot them against time next to the carpet. Nominal stores each channel against time, and each test point already has the time it was flown. This uploads the points to the airplane's asset with the [Nominal Python Client](https://dev.nominal.io/python/), and creates the workbook. It needs a `default` profile, which [Running the notebooks](../notebooks/running.md) covers:
 
 ```python
 from nominal.core import NominalClient
@@ -511,7 +529,7 @@ client = NominalClient.from_profile("default")
 # The asset is the airplane, and the dataset holds its performance test points
 asset = client.create_asset(
     "Trainer 001",
-    description="Four-seat trainer, level-flight drag survey",
+    description="Light airplane, level-flight drag survey",
     labels=["flight-test"],
 )
 dataset = asset.get_or_create_dataset("performance", name="Trainer 001 performance points")
@@ -522,19 +540,7 @@ workbook = asset.create_workbook(title="Trainer 001 drag carpet")
 print(workbook.nominal_url)
 ```
 
-The workbook opens with no panels. Open the URL that the code prints, add a panel, and select **Plotly**. Nominal's documentation has the panel's settings, and says where Plotly panels are available.[^nominal-plotly] You can also ask Nominal's Analyst to build the panel:
-
-```text
-add a Plotly carpet plot of predicted_drag against airspeed and mass, with drag as points on it
-```
-
-A workbook is where the carpet meets the rest of the flight. Beside it, plot `airspeed` and `error` against time, and each dot on the carpet has the minutes of flight it came from.[^nominal-workbooks] To make the same workbook for the next airplane, upload its points to a `performance` dataset on its own asset, then clone the workbook onto that asset. The clone keeps the panels:
-
-```python
-other = client.create_asset("Trainer 002", labels=["flight-test"])
-# ... upload its points to a "performance" dataset, as above ...
-copy = workbook.clone(title="Trainer 002 drag carpet", assets=[other])
-```
+Open the URL that the code prints. With the carpet in one panel, plot `airspeed` and `error` against time in another, and each dot on the carpet has the minutes of flight it came from.[^nominal-workbooks]
 
 ## Questions
 
@@ -582,5 +588,6 @@ Use Plotly's `Carpet` trace. Give it the two inputs as `a` and `b` and the outpu
 [^plotly-carpet-ref]: Plotly, ["Carpet traces in Python"](https://plotly.com/python/reference/carpet/), figure reference, attribute `x`. Retrieved 2026-12-08.
 [^plotly-scattercarpet]: Plotly, ["Scattercarpet traces in Python"](https://plotly.com/python/reference/scattercarpet/), figure reference. Retrieved 2026-12-08.
 [^plotly-contourcarpet]: Plotly, ["Contourcarpet traces in Python"](https://plotly.com/python/reference/contourcarpet/), figure reference. Retrieved 2026-12-08.
+[^plotly-json]: Plotly, ["plotly.graph_objects.Figure"](https://plotly.com/python-api-reference/generated/plotly.graph_objects.Figure.html), Python API reference, methods `to_json` and `write_json`. Retrieved 2026-12-08.
 [^nominal-plotly]: Nominal, ["Plotly panels"](https://docs.nominal.io/core/documentation/platform/workbooks/plotly-panels), Nominal documentation, which needs a sign-in. Retrieved 2026-12-08.
 [^nominal-workbooks]: Nominal, ["Workbooks"](https://dev.nominal.io/platform/workbooks/). Retrieved 2026-12-08.
