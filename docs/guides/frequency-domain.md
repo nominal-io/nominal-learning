@@ -396,7 +396,7 @@ plt.show()
 
 A {gloss}`filter` is described by which frequencies it passes: a low-pass filter passes low frequencies, a high-pass filter high ones, and band-pass and band-reject filters pass or block a band between. The cutoff frequency divides the band a filter passes, its passband, from the transition band, where it starts to block. Analog filters put it where the amplitude falls to 0.707, or −3 dB, while digital filters use 99%, 90%, 70.7% or 50%, so check which one a filter uses.[^smith-filters]
 
-A filter can't be optimized for both domains at once: a good {gloss}`step response` means a poor frequency response, and the reverse. If the information is in the time domain, such as the shape of a step, choose a filter for its step response. If it's in the frequency domain, choose one for its frequency response.[^smith-filters] [Control](control.md#reading-a-step-response) covers reading a step response.
+A filter can't be optimized for both domains at once: a good {gloss}`step response` means a poor frequency response, and the reverse. If the information is in the time domain, such as the shape of a step, choose a filter for its step response. If it's in the frequency domain, choose one for its frequency response.[^smith-filters] [Control loops in practice](control.md#how-to-read-a-step-response) covers reading a step response.
 
 A frequency response describes a device, where a spectrum describes a signal. At radio frequencies, a device's response is often its reflection at each frequency, drawn on a [Smith chart](signal-processing-and-analysis/smith-chart.md).
 

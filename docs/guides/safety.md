@@ -204,7 +204,7 @@ Nominal stores the data a system records, and marks spans of it for review. An e
 ## Related guides
 
 - [Alarms](alarms.md), on what deserves an alarm, and how an alarm differs from a trip.
-- [Distributed control](distributed-control.md), on what each controller is responsible for.
+- [Central and distributed control](distributed-control.md), on what each controller is responsible for.
 - [What is a PLC?](control-and-automation/what-is-a-plc.md), on how a PLC reads inputs and switches outputs.
 
 ## References

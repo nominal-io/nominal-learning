@@ -379,6 +379,11 @@ Nominal stores time-series data with the metadata that relates it to the physica
 - [Time-series data](time-series-data.md), on channels, timestamps and drawing long recordings.
 - [Data provenance](data-provenance.md), on recording where data came from and what was done to it.
 - [Telemetry ingestion](telemetry-ingestion.md), on moving values from their source to a store as they're measured.
+- [Test data file formats](test-data-file-formats.md), on choosing between CSV, TDMS, HDF5, Parquet and MCAP.
+- [Derived channels](derived-channels.md), on defining a calculated channel once and applying it to every run.
+- [Data lake or test data platform](data-lake-vs-test-data-platform.md), on what each layer owns and how to connect them.
+- [Replacing a historian](replacing-a-historian.md), on what a deadband hides, and moving test data out of a historian.
+- [Self-serve telemetry access](self-serve-telemetry-access.md), on letting test engineers query telemetry themselves.
 
 ## References
 

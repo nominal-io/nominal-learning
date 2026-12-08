@@ -5,15 +5,23 @@ at any size. Spectrograms are rendered at 1600 x 1000 pixels (twice a card's wid
 screen) and embedded in their SVG, with their axes and traces drawn over them as vectors. The data
 is made up and seeded, so rerunning the script reproduces the files. Only NumPy is needed.
 
+Two thumbnails are SVGs drawn by hand and kept as they are: bus-protocols and what-is-a-plc.
 Three thumbnails are photographs, not drawings, and are PNG files kept as they are: bench-bringup,
 leak-check and telemetry-ingestion. Each article has one thumbnail, used by the guides page and by
 its category page alike.
+
+Each thumbnail has a light-theme version, ``<name>-light.svg`` or ``<name>-light.png``. A drawing is
+made in the dark palette, then its colors are remapped for a light page (see ``light_color``), and
+its spectrograms use a light colormap. A photograph is lightened (see ``light_photo``). The script also
+writes ``docs/_static/thumbnails-light.css``, which shows the light file on a light page.
 """
 
 from __future__ import annotations
 
 import base64
+import colorsys
 import html
+import re
 import struct
 import zlib
 from collections.abc import Callable
@@ -22,6 +30,9 @@ from pathlib import Path
 import numpy as np
 
 OUT = Path(__file__).parent.parent / "docs" / "_static" / "thumbnails"
+LIGHT_CSS = OUT.parent / "thumbnails-light.css"
+HAND_DRAWN = ("bus-protocols", "what-is-a-plc")  # SVGs drawn by hand, not by this script; it only lightens them
+PHOTOS = ("bench-bringup", "leak-check", "telemetry-ingestion")
 W, H = 800, 500  # 16:10
 
 INK = "#f2f5fb"
@@ -43,6 +54,17 @@ JET = [
     (0.66, (28, 214, 218)),
     (0.8, (255, 228, 40)),
     (1, (255, 64, 24)),
+]
+
+
+# The spectrogram colormap on a light page: the floor is near white instead of navy.
+LIGHT_JET = [
+    (0, (236, 241, 249)),
+    (0.3, (150, 185, 235)),
+    (0.5, (40, 130, 225)),
+    (0.66, (20, 190, 180)),
+    (0.8, (250, 190, 20)),
+    (1, (225, 40, 20)),
 ]
 
 
@@ -73,19 +95,49 @@ def indexed_png_uri(index: np.ndarray, palette: np.ndarray) -> str:
     return "data:image/png;base64," + base64.b64encode(png).decode()
 
 
-def jet_palette() -> np.ndarray:
-    """Return a 256-entry RGB palette that follows the classic jet colormap."""
-    pos = [p for p, _ in JET]
-    cols = np.array([c for _, c in JET], dtype=float)
+def jet_palette(light: bool = False) -> np.ndarray:
+    """Return a 256-entry RGB palette that follows the classic jet colormap, or its light version."""
+    stops = LIGHT_JET if light else JET
+    pos = [p for p, _ in stops]
+    cols = np.array([c for _, c in stops], dtype=float)
     v = np.linspace(0, 1, 256)
     return np.stack([np.interp(v, pos, cols[:, k]) for k in range(3)], axis=-1)
+
+
+def light_color(hex_color: str) -> str:
+    """Remap a color of the dark panels for a light panel.
+
+    A dark color (a panel, its edge) becomes a light one, and a light neutral (text, lines) becomes
+    dark. A bright color keeps its hue but gets darker, so it holds against white.
+    """
+    h = hex_color.lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    r, g, b = (int(h[i : i + 2], 16) / 255 for i in (0, 2, 4))
+    hue, lum, sat = colorsys.rgb_to_hls(r, g, b)
+    vivid = colorsys.rgb_to_hsv(r, g, b)[1]  # HLS saturation is high for near-white, so ask HSV
+    if lum < 0.3:
+        lum, sat = 1 - 0.9 * lum, sat * 0.6
+    elif vivid < 0.35:
+        lum = 1 - lum
+    else:
+        lum = min(0.42, max(0.3, lum - 0.22))
+    r, g, b = colorsys.hls_to_rgb(hue, lum, sat)
+    return f"#{round(r * 255):02x}{round(g * 255):02x}{round(b * 255):02x}"
+
+
+def lighten_svg(svg: str) -> str:
+    """Remap every color in an SVG's markup with ``light_color``."""
+    # embedded spectrograms are base64, which has no "#", so only colors match
+    return re.sub(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b", lambda m: light_color(m.group()), svg)
 
 
 class Svg:
     """A small SVG builder: a dark panel with a faint dashed grid, and helpers for drawing on it."""
 
-    def __init__(self, grid: bool = True, scale: float = 1.0) -> None:
+    def __init__(self, grid: bool = True, scale: float = 1.0, light: bool = False) -> None:
         self.scale = scale
+        self.light = light
         self.defs: list[str] = []
         self.body: list[str] = []
         self.back: list[str] = []
@@ -163,7 +215,7 @@ class Svg:
         """Embed a picture of palette indices (see jet_palette), drawn into a box of w x h."""
         self.add(
             f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="none" '
-            f'href="{indexed_png_uri(index, jet_palette())}"/>'
+            f'href="{indexed_png_uri(index, jet_palette(self.light))}"/>'
         )
 
     def vgrad(self, top: str, bottom: str) -> str:
@@ -178,7 +230,7 @@ class Svg:
     def render(self) -> str:
         """Draw or emit a render element."""
         sc = f' transform="scale({self.scale})"' if self.scale != 1 else ""
-        return (
+        svg = (
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><defs>'
             f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e1626"/>'
             f'<stop offset="1" stop-color="#070b14"/></linearGradient>'
@@ -187,6 +239,9 @@ class Svg:
             f'{"".join(self.defs)}</defs><rect width="{W}" height="{H}" fill="url(#bg)"/>'
             f"<g{sc}>{''.join(self.back)}{''.join(self.body)}</g></svg>\n"
         )
+        if self.light:
+            svg = lighten_svg(svg)
+        return svg
 
 
 def _frame(s: Svg) -> None:
@@ -563,6 +618,169 @@ def rf_radio(s: Svg) -> None:
     s.raster(np.clip(idx + burst, 0, 255).astype(np.uint8), 0, 0, W, H)
 
 
+# -- Series: software-defined radio, Kalman filters ----------------------------------------
+
+
+def discrete_bayes(s: Svg) -> None:
+    """A rail of cells with doors and a cart, under a belief histogram that peaks over the cart."""
+    n, x0, cw = 16, 60, 45
+    hall = [1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0]
+    belief = np.array([0.5, 0.9, 0.08, 0.06, 0.45, 0.05, 0.05, 0.04, 0.4, 0.06, 0.35, 0.05, 0.04, 0.3, 0.05, 0.05])
+    # belief bars
+    for i in range(n):
+        h = 230 * belief[i]
+        s.rect(x0 + i * cw + 6, 310 - h, cw - 12, h, CYAN, CYAN, 3, 2, op=0.85 if belief[i] > 0.2 else 0.5)
+    s.text(x0, 70, "belief", 30, MUTE, "start", 600)
+    # cells and doors
+    s.line(x0, 320, x0 + n * cw, 320, EDGE, 4)
+    s.line(x0, 400, x0 + n * cw, 400, EDGE, 4)
+    for i in range(n + 1):
+        s.line(x0 + i * cw, 320, x0 + i * cw, 400, MUTE, 2)
+    for i, d in enumerate(hall):
+        if d:
+            s.rect(x0 + i * cw + 8, 345, cw - 16, 55, AMBER, AMBER, 3, 2, op=0.9)
+    # cart on cell 1, with an arrow showing its motion
+    cx = x0 + 1 * cw + cw / 2
+    s.rect(cx - 17, 425, 34, 22, GREEN, "none", 5, 3.5)
+    s.circle(cx - 9, 454, 6, fill=GREEN)
+    s.circle(cx + 9, 454, 6, fill=GREEN)
+    s.line(cx + 26, 436, cx + 90, 436, GREEN, 4, arrow=True)
+
+
+def kalman_filter_1d(s: Svg) -> None:
+    """Three Gaussians on one axis: a wide prior, a measurement, and the narrower posterior."""
+    x = np.linspace(60, 740, 200)
+
+    def bell(mu: float, sd: float, peak: float) -> np.ndarray:
+        return 400 - peak * np.exp(-0.5 * ((x - mu) / sd) ** 2)
+
+    s.line(60, 400, 740, 400, MUTE, 3)
+    s.poly(x, bell(300, 95, 130), AMBER, 5)
+    s.poly(x, bell(520, 60, 205), CYAN, 5)
+    s.poly(x, bell(455, 42, 285), GREEN, 6, fill="none")
+    for mu, c in ((300, AMBER), (520, CYAN), (455, GREEN)):
+        s.line(mu, 400, mu, 412, c, 4)
+    s.text(300, 440, "prior", 24, AMBER, "middle", 600)
+    s.text(550, 440, "sensor", 24, CYAN, "middle", 600)
+    s.text(440, 100, "estimate", 24, GREEN, "middle", 700)
+    s.line(440, 112, 455, 150, GREEN, 3, arrow=True)
+
+
+def multivariate_kalman(s: Svg) -> None:
+    """A tilted covariance ellipse that shrinks after an update, and a track with noisy points."""
+    g = _rng("mvkf")
+    # prior and posterior ellipses, tilted by the same angle
+    for rx, ry, col, op, dash in ((120, 46, MUTE, 0.9, "8 8"), (70, 30, CYAN, 1.0, "")):
+        a = np.linspace(0, 2 * np.pi, 80)
+        ang = -0.62
+        ex = 230 + rx * np.cos(a) * np.cos(ang) - ry * np.sin(a) * np.sin(ang)
+        ey = 250 + rx * np.cos(a) * np.sin(ang) + ry * np.sin(a) * np.cos(ang)
+        s.poly(ex, ey, col, 4, op, dash)
+    s.line(110, 250, 350, 250, MUTE, 2, op=0.5)
+    s.line(230, 110, 230, 390, MUTE, 2, op=0.5)
+    s.circle(230, 250, 8, fill=CYAN)
+    s.text(350, 285, "position", 24, MUTE, "end", 600)
+    s.text(244, 126, "velocity", 24, MUTE, "start", 600)
+    # a noisy track with its filtered estimate, on the right
+    xs = np.linspace(430, 760, 40)
+    truth = 380 - 0.45 * (xs - 430) + 12 * np.sin((xs - 430) / 45)
+    s.poly(xs, truth, AMBER, 4)
+    for x, y in zip(xs, truth + g.normal(0, 22, xs.size), strict=True):
+        s.circle(float(x), float(y), 5, fill=GREEN, op=0.8)
+    # block labels along the bottom
+    s.text(430, 450, "x = Fx", 24, INK, "start", 600)
+    s.text(520, 450, "K = PHᵀ(HPHᵀ+R)⁻¹", 22, INK, "start", 600)
+
+
+def tuning_kalman_filters(s: Svg) -> None:
+    """Noisy measurements and three estimates of a step: one lags, one tracks, one is noisy."""
+    g = _rng("tuning-kalman")
+    x = np.linspace(60, 780, 260)
+    truth = np.where(x < 330, 380.0, 150.0)
+    meas = truth + g.normal(0, 26, x.size)
+    s.poly(x, meas, MUTE, 3, 0.55)
+    lag = 380 - 230 * (1 - np.exp(-np.clip(x - 330, 0, None) / 150))
+    s.poly(x, np.where(x < 330, 380.0, lag), AMBER, 6)
+    good = 380 - 230 * (1 - np.exp(-np.clip(x - 330, 0, None) / 22))
+    s.poly(x, np.where(x < 330, 380.0, good), CYAN, 7)
+    noisy = truth + 0.7 * (meas - truth)
+    s.poly(x, noisy - 90, MAGENTA, 4, 0.9)
+    _frame(s)
+
+
+def nonlinear_filters(s: Svg) -> None:
+    """A curved arc of samples, the ellipse of a Gaussian fitted to it, and five sigma points on the arc."""
+    g = _rng("nonlinear")
+    r = g.normal(1.0, 0.04, 260)
+    a = g.normal(0.0, 0.42, 260)
+    px = _map(r * np.sin(a), -0.9, 0.9, 150, 650)
+    py = _map(r * np.cos(a), 0.4, 1.1, 440, 80)
+    for x, y in zip(px, py, strict=True):
+        s.circle(x, y, 4.5, fill=CYAN, op=0.45)
+    t = np.linspace(0, 2 * np.pi, 120)
+    s.poly(400 + 215 * np.cos(t), 330 + 105 * np.sin(t), YELLOW, 5, dash="14 10")
+    for ang, size in ((0.0, 17), (-0.8, 10), (0.8, 10), (-0.4, 10), (0.4, 10)):
+        s.circle(
+            float(_map(np.sin(ang), -0.9, 0.9, 150, 650)),
+            float(_map(np.cos(ang), 0.4, 1.1, 440, 80)),
+            size,
+            fill=MAGENTA,
+            stroke=INK,
+            sw=3,
+        )
+    _frame(s)
+
+
+def particle_filters(s: Svg) -> None:
+    """Weighted particles clustered around a vehicle, with beacons at the corners."""
+    g = _rng("particle-filters")
+    vx, vy = 430, 260
+    beacons = [(90, 70), (710, 70), (710, 430), (90, 430)]
+    # range arcs from two beacons that cross at the vehicle
+    for bx, by in beacons[:2]:
+        r = float(np.hypot(vx - bx, vy - by))
+        s.circle(bx, by, r, stroke=MUTE, sw=2, op=0.35)
+    # particles: a broad cloud, with heavier (larger, brighter) ones nearer the vehicle
+    px = vx + g.normal(0, 95, 170)
+    py = vy + g.normal(0, 70, 170)
+    for x, y in zip(px, py, strict=True):
+        d = float(np.hypot(x - vx, y - vy))
+        w = float(np.exp(-((d / 70) ** 2)))
+        s.circle(float(x), float(y), 3 + 8 * w, fill=CYAN if w > 0.35 else MUTE, op=0.35 + 0.55 * w)
+    # the vehicle and its estimate
+    s.line(vx - 14, vy - 14, vx + 14, vy + 14, AMBER, 5)
+    s.line(vx - 14, vy + 14, vx + 14, vy - 14, AMBER, 5)
+    # beacons
+    for bx, by in beacons:
+        s.path(f"M{bx} {by - 16}L{bx + 16} {by}L{bx} {by + 16}L{bx - 16} {by}Z", fill=EDGE)
+    s.text(W / 2, 478, "predict, weight, resample", 26, MUTE, "middle", 600)
+
+
+def smoothing(s: Svg) -> None:
+    """Noisy readings, a lagging filter estimate, and a smoother estimate on the true track."""
+    g = _rng("smoothing")
+    xs = np.linspace(60, W - 60, 60)
+    speed = np.interp(xs, [60, 240, 360, 520, 600, W - 60], [0, 0, 1, 1, 0, 0])
+    truth = np.cumsum(speed) / speed.sum()
+    y_true = 400 - 260 * truth
+    z = y_true + g.normal(0, 26, xs.size)
+    # filter estimate: exponential smoothing, which lags and wanders
+    kf = np.empty_like(z)
+    kf[0] = z[0]
+    for i in range(1, z.size):
+        kf[i] = kf[i - 1] + 0.3 * (z[i] - kf[i - 1])
+    kf += 10
+    s.line(60, 440, W - 60, 440, MUTE, 3)
+    s.line(60, 440, 60, 80, MUTE, 3)
+    for x, y in zip(xs, z, strict=True):
+        s.circle(float(x), float(y), 6, fill=MUTE, op=0.8)
+    s.poly(xs, kf, AMBER, 4)
+    s.poly(xs, y_true, CYAN, 6)
+    # backward arrow along the bottom: the smoother's second pass
+    s.line(W - 120, 470, 140, 470, GREEN, 4, arrow=True)
+    s.text(W // 2, 74, "filter  ->  smoother", 26, INK, "middle", 600)
+
+
 # -- Guides without a picture from the mock ---------------------------------------------------------
 def sensors_and_instrumentation(s: Svg) -> None:
     """A 4-20 mA transmitter's output rising with pressure, between its fault bands."""
@@ -655,6 +873,89 @@ def statistical_analysis(s: Svg) -> None:
     s.line(60, 40, 60, 350, INK, 2.5)
 
 
+# -- The guides on storing and reviewing data ---------------------------------------------------------
+def test_data_file_formats(s: Svg) -> None:
+    """Four files, labeled CSV, TDMS, HDF5 and MCAP."""
+    for k, (label, color) in enumerate((("CSV", EDGE), ("TDMS", AMBER), ("HDF5", CYAN), ("MCAP", GREEN))):
+        x = 44 + k * 188
+        s.path(f"M{x} 130H{x + 104}L{x + 148} 174V370H{x}Z", fill="#14243a", stroke=color, sw=5)
+        s.path(f"M{x + 104} 130V174H{x + 148}", stroke=color, sw=5)
+        s.text(x + 74, 290, label, 40, INK, "middle", 600)
+    _frame(s)
+
+
+def mcap_video_data_lake(s: Svg) -> None:
+    """A video frame with a play button, above a trace on the same time axis."""
+    s.rect(150, 60, 500, 250, CYAN, "#0f2a3a", 18, 6)
+    s.path("M365 135L465 185L365 235Z", fill=INK)
+    x = np.linspace(150, 650, 200)
+    y = 420 - 70 / (1 + np.exp(-(x - 430) / 12))
+    s.poly(x, y, AMBER, 6)
+    s.line(430, 60, 430, 450, GREEN, 4, dash="10 8")
+    _frame(s)
+
+
+def data_lake_vs_test_data_platform(s: Svg) -> None:
+    """Two layers: test data above a data lake, joined by arrows both ways."""
+    s.rect(120, 96, 560, 120, GREEN, "#10321c", 22, 5)
+    s.text(400, 172, "Test data", 46, INK, "middle", 500)
+    s.rect(120, 290, 560, 120, EDGE, "#14243a", 22, 5)
+    s.text(400, 366, "Data lake", 46, INK, "middle", 500)
+    s.line(330, 226, 330, 278, INK, 6, arrow=True)
+    s.line(470, 280, 470, 228, INK, 6, arrow=True)
+    _frame(s)
+
+
+def replacing_a_historian(s: Svg) -> None:
+    """A noisy raw trace with one spike, and the flat line a deadband stores."""
+    g = _rng("historian")
+    x = np.linspace(20, 780, 380)
+    raw = 300 + g.normal(0, 9, x.size)
+    raw[188:192] -= 190
+    s.poly(x, raw, CYAN, 4)
+    s.poly([20, 780], [300, 300], AMBER, 7)
+    s.line(20, 250, 780, 250, AMBER, 2, dash="10 10", op=0.6)
+    s.line(20, 350, 780, 350, AMBER, 2, dash="10 10", op=0.6)
+
+
+def derived_channels(s: Svg) -> None:
+    """A noisy channel, an arrow through a function, and the smooth channel it makes."""
+    g = _rng("derived")
+    x = np.linspace(30, 300, 140)
+    s.poly(x, 250 - 60 * np.sin((x - 30) / 86) + g.normal(0, 12, x.size), CYAN, 4)
+    s.line(322, 250, 372, 250, INK, 6, arrow=True)
+    s.rect(390, 196, 110, 108, EDGE, "#14243a", 18, 5)
+    s.text(445, 268, "f(x)", 44, INK, "middle", 500)
+    s.line(512, 250, 562, 250, INK, 6, arrow=True)
+    x2 = np.linspace(580, 770, 100)
+    s.poly(x2, 250 - 60 * np.sin((x2 - 580) / 60.5), GREEN, 6)
+    _frame(s)
+
+
+def self_serve_telemetry_access(s: Svg) -> None:
+    """A query box above the rows it returns."""
+    s.rect(70, 70, 660, 92, CYAN, "#14243a", 18, 5)
+    s.text(104, 132, "SELECT ... FROM runs", 40, INK, "start", 500)
+    for k in range(4):
+        y = 214 + k * 62
+        s.rect(70, y, 200, 40, EDGE, "#16233a", 8, 3)
+        s.rect(290, y, 200, 40, EDGE, "#16233a", 8, 3)
+        s.rect(510, y, 220, 40, GREEN if k == 0 else EDGE, "#16233a", 8, 3)
+    _frame(s)
+
+
+def live_monitoring_vs_post_test_review(s: Svg) -> None:
+    """A trace up to a "now" line, with the part already recorded shaded."""
+    g = _rng("live")
+    x = np.linspace(20, 560, 280)
+    y = 270 - 70 * np.sin(x / 70) + g.normal(0, 7, x.size)
+    s.poly([20, 560, 560, 20], [90, 90, 430, 430], "none", 0, fill="#14243a", op=0.8)
+    s.poly(x, y, CYAN, 5)
+    s.line(560, 60, 560, 450, AMBER, 5)
+    s.circle(560, float(y[-1]), 11, fill=AMBER)
+    s.text(580, 100, "now", 40, AMBER, "start", 600)
+
+
 # name: (drawing, whether the panel has its dashed grid, scale of a drawing made on a 640 x 400 panel)
 THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "introduction-to-measurement": (introduction_to_measurement, True, 1.0),
@@ -684,16 +985,63 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "safety": (safety, True, 1.25),
     "control": (control, True, 1.25),
     "statistical-analysis": (statistical_analysis, True, 1.25),
+    "test-data-file-formats": (test_data_file_formats, False, 1.0),
+    "mcap-video-data-lake": (mcap_video_data_lake, False, 1.0),
+    "data-lake-vs-test-data-platform": (data_lake_vs_test_data_platform, False, 1.0),
+    "replacing-a-historian": (replacing_a_historian, True, 1.0),
+    "derived-channels": (derived_channels, False, 1.0),
+    "self-serve-telemetry-access": (self_serve_telemetry_access, False, 1.0),
+    "live-monitoring-vs-post-test-review": (live_monitoring_vs_post_test_review, True, 1.0),
+    "discrete-bayes": (discrete_bayes, False, 1.0),
+    "kalman-filter-1d": (kalman_filter_1d, False, 1.0),
+    "multivariate-kalman": (multivariate_kalman, False, 1.0),
+    "tuning-kalman-filters": (tuning_kalman_filters, False, 1.0),
+    "nonlinear-filters": (nonlinear_filters, False, 1.0),
+    "particle-filters": (particle_filters, False, 1.0),
+    "smoothing": (smoothing, False, 1.0),
 }
 
 
+def light_photo(name: str) -> None:
+    """Write ``<name>-light.png``: the photograph with its shadows lifted toward white."""
+    import matplotlib.image as mpimg  # only needed here; matplotlib is in the gen group
+
+    img = mpimg.imread(OUT / f"{name}.png")[..., :3].astype(float)
+    # a gamma below 1 brightens the shadows most, and a blend with white softens the contrast
+    lit = 0.78 * img**0.6 + 0.22
+    mpimg.imsave(OUT / f"{name}-light.png", np.clip(lit, 0, 1))
+
+
+def light_css() -> str:
+    """CSS that swaps each thumbnail for its light file when the theme is light."""
+    names = [(n, "svg") for n in (*THUMBNAILS, *HAND_DRAWN)] + [(n, "png") for n in PHOTOS]
+    head = (
+        "/* Generated by gen/guide_thumbnails.py; do not edit. On a light page (Shibuya sets html.light,\n"
+        "   also when the system setting is light), each thumbnail shows its -light file. Sphinx copies\n"
+        "   the pictures to _images/, so the rules match on the file name. */\n"
+    )
+    rules = [
+        f'html.light img[src$="/{n}.{ext}"] {{\n  content: url("thumbnails/{n}-light.{ext}");\n}}\n'
+        for n, ext in sorted(names)
+    ]
+    return head + "".join(rules)
+
+
 def main() -> None:
-    """Draw every thumbnail."""
+    """Draw every thumbnail, in its dark and light versions."""
     OUT.mkdir(parents=True, exist_ok=True)
     for name, (draw, grid, scale) in THUMBNAILS.items():
-        svg = Svg(grid=grid, scale=scale)
-        draw(svg)
-        (OUT / f"{name}.svg").write_text(svg.render(), encoding="utf-8")
+        for light in (False, True):
+            svg = Svg(grid=grid, scale=scale, light=light)
+            draw(svg)
+            suffix = "-light" if light else ""
+            (OUT / f"{name}{suffix}.svg").write_text(svg.render(), encoding="utf-8")
+    for name in HAND_DRAWN:
+        dark = (OUT / f"{name}.svg").read_text(encoding="utf-8")
+        (OUT / f"{name}-light.svg").write_text(lighten_svg(dark), encoding="utf-8")
+    for name in PHOTOS:
+        light_photo(name)
+    LIGHT_CSS.write_text(light_css(), encoding="utf-8")
 
 
 if __name__ == "__main__":

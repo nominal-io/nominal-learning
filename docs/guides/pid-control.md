@@ -13,7 +13,7 @@ kernelspec:
 {.lead}
 A PID controller adds an integral and a derivative term to proportional feedback. This page adds each term in turn to a simulated heater, and shows what each one changes.
 
-{download}`Download this page as a notebook <pid-control.md>` to run its code in JupyterLab. [Running the notebooks](notebooks/running.md) explains how to set it up. It uses the heater from [Introduction to control](introduction-to-control.md).
+{download}`Download this page as a notebook <pid-control.md>` to run its code in JupyterLab. [Running the notebooks](notebooks/running.md) explains how to set it up. It uses the heater from [Feedback control basics](introduction-to-control.md).
 
 ## The three terms
 
@@ -111,7 +111,7 @@ On this heater:
 - **PI** reaches the setpoint, including after the room cools. It overshoots it on the way up, as the table's peak shows.
 - **PID** barely changes the response, but its output is much noisier. The derivative term differentiates the noise in the measurement, as well as the signal.
 
-The derivative term is meant to reduce overshoot,[^ni-pid] but on this process it has little overshoot to reduce. [Control](control.md) covers step responses, integral windup and loop rates.
+The derivative term is meant to reduce overshoot,[^ni-pid] but on this process it has little overshoot to reduce. [Control loops in practice](control.md#output-limits-and-integral-windup) covers integral windup, step responses and loop rates.
 
 ## Tuning
 
@@ -143,7 +143,7 @@ Then plot the attempts' temperature channels in one {gloss}`workbook`, and compa
 
 ## Further reading
 
-- [Control](control.md), on tuning a dynamometer's speed loop.
+- [Control loops in practice](control.md), on tuning a dynamometer's speed loop.
 - K. J. Åström and R. M. Murray, [Feedback Systems: An Introduction for Scientists and Engineers](https://fbswiki.org/wiki/index.php/Main_Page), a free textbook, with a chapter on PID control.
 - NI, [The PID Controller & Theory Explained](https://www.ni.com/en/shop/labview/pid-theory-explained.html).
 

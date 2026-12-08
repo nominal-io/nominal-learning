@@ -17,7 +17,8 @@ plotly = ["plotly>=6.0"]
 med = ["nominal-learning[pandas,wfdb]"]
 rf = ["nominal-learning[numpy]"]
 aero = ["nominal-learning[pandas]"]
-all = ["nominal-learning[med,rf,aero]"]
+auto = ["nominal-learning[pandas]"]
+all = ["nominal-learning[med,rf,aero,auto]"]
 
 [build-system]
 requires = ["hatchling"]
@@ -52,6 +53,10 @@ notebooks = [
     "pyvisa-sim>=0.6",
     "instro",
     "nominal-learning[all,plotly]",
+    "av>=14",
+    "opencv-python-headless>=4.10",
+    "mcap-protobuf-support>=0.5",
+    "foxglove-schemas-protobuf>=0.3",
 ]
 dev = [
     "jupyterlab>=4.4",

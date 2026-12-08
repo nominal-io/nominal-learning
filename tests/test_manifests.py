@@ -7,7 +7,7 @@ DATASETS = nd.catalog()
 
 
 def test_domains():
-    assert nd.domains() == ["aero", "med", "rf"]
+    assert nd.domains() == ["aero", "auto", "med", "rf"]
 
 
 @pytest.mark.parametrize("dataset", DATASETS, ids=lambda d: d.id)

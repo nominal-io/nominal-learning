@@ -11,7 +11,7 @@ kernelspec:
 # Sample data
 
 {.lead}
-`learning.data` holds sample datasets for Nominal's open-source projects, grouped by domain: `aero`, `med` and `rf`.
+`learning.data` holds sample datasets for Nominal's open-source projects, grouped by domain: `aero`, `auto`, `med` and `rf`.
 
 Each dataset is a {py:class}`~learning.data.Dataset` with up to three ways to be accessed:
 
@@ -20,8 +20,8 @@ Each dataset is a {py:class}`~learning.data.Dataset` with up to three ways to be
 * as a pandas {py:class}`~pandas.DataFrame`, with {py:attr}`~learning.data.Dataset.df`
 
 ## Usage 
-Import a dataset from its domain: {py:mod}`~learning.data.aero`, {py:mod}`~learning.data.med` or
-{py:mod}`~learning.data.rf`. Importing reads only a small manifest; nothing is downloaded or parsed
+Import a dataset from its domain: {py:mod}`~learning.data.aero`, {py:mod}`~learning.data.auto`,
+{py:mod}`~learning.data.med` or {py:mod}`~learning.data.rf`. Importing reads only a small manifest; nothing is downloaded or parsed
 until you use the dataset.
 
 +++

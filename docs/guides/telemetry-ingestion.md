@@ -109,6 +109,8 @@ A Nominal dataset takes data both ways: streamed from the system as it runs, or 
 - [Engineering data and warehousing](engineering-data.md), on file formats, historians and data lakes.
 - [Communications](communications.md), on the buses and protocols a pipeline reads from.
 - [OPC UA](opc-ua.md), on reading values from an OPC UA server.
+- [Test data file formats](test-data-file-formats.md), on choosing between CSV, TDMS, HDF5, Parquet and MCAP.
+- [Live monitoring and post-test review](live-monitoring-vs-post-test-review.md), on watching a test as it runs and reviewing it afterward.
 
 ## References
 
