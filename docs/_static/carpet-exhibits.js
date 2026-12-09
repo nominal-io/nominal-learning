@@ -1741,6 +1741,91 @@ function workbookExhibit(lab, data) {
   show();
 }
 
+// -- Phone-sized screens --------------------------------------------------------------------------------
+// Plotly doesn't wrap titles or shrink a three-dimensional scene to a narrow chart, so do it here.
+const NARROW = 520; // px
+
+function wrapTitle(text, width) {
+  if (typeof text !== "string" || text.includes("<br>")) return text;
+  const most = Math.max(Math.floor(width / 7.4), 20); // characters on a line
+  const lines = [""];
+  for (const word of text.split(" ")) {
+    const line = lines[lines.length - 1];
+    if (line && line.length + word.length + 1 > most) lines.push(word);
+    else lines[lines.length - 1] = line ? `${line} ${word}` : word;
+  }
+  return lines.join("<br>");
+}
+
+function fitNarrow(plot) {
+  const width = plot.getBoundingClientRect().width;
+  const layout = plot.layout;
+  const update = { ...(layout.meta?.narrow || {}) }; // a chart can bring its own changes for a narrow screen
+  let lines = 1;
+  const wrap = (text) => {
+    const wrapped = wrapTitle(text, width);
+    if (typeof wrapped === "string") lines = Math.max(lines, wrapped.split("<br>").length);
+    return wrapped;
+  };
+  if (layout.title?.text) update["title.text"] = wrap(layout.title.text);
+  // The title of the bottom axis is wrapped as well, and a slider under it moves down to make room
+  const below = (text) => {
+    const wrapped = wrapTitle(text, width * 0.72); // the axis is narrower than the chart
+    if (typeof wrapped === "string" && wrapped.includes("<br>")) deep = true;
+    return wrapped;
+  };
+  let deep = false;
+  if (layout.xaxis?.title?.text) update["xaxis.title.text"] = below(layout.xaxis.title.text);
+  (layout.sliders || []).forEach((slider, i) => {
+    // Each step of a slider sets the title again, so wrap those too, and keep the end labels on the chart
+    update[`sliders[${i}].steps`] = slider.steps.map((step) => {
+      const changes = step.args?.[1];
+      if (!changes || !("title.text" in changes)) return step;
+      const wrapped = { ...changes, "title.text": wrap(changes["title.text"]) };
+      if ("xaxis.title.text" in changes) wrapped["xaxis.title.text"] = below(changes["xaxis.title.text"]);
+      return { ...step, args: [step.args[0], wrapped, ...step.args.slice(2)] };
+    });
+    update[`sliders[${i}].x`] = 0.16;
+    update[`sliders[${i}].len`] = 0.68;
+  });
+  if (deep && layout.sliders?.length) {
+    layout.sliders.forEach((slider, i) => (update[`sliders[${i}].pad.t`] = (slider.pad?.t ?? 0) + 22));
+    update.height = (layout.height ?? 450) + 22;
+  }
+  if (lines > 1) {
+    update["title.yref"] = "container";
+    update["title.y"] = 0.98;
+    update["title.yanchor"] = "top";
+    update["margin.t"] = (layout.margin?.t ?? 60) + 17 * (lines - 1);
+  }
+  const ratio = layout.scene?.aspectratio;
+  if (ratio) {
+    const scale = Math.min(width / 540, 1); // a scene is sized by the chart's height, so shrink it to the width
+    update["scene.aspectratio"] = { x: ratio.x * scale, y: ratio.y * scale, z: ratio.z * scale };
+  }
+  const carpets = plot.data.map((trace, i) => (trace.type === "carpet" ? i : -1)).filter((i) => i >= 0);
+  const done = carpets.length
+    ? window.Plotly.restyle(plot, { "aaxis.tickfont.size": 10, "baxis.tickfont.size": 10, "aaxis.title.font.size": 11, "baxis.title.font.size": 11 }, carpets)
+    : Promise.resolve();
+  if (update.height) {
+    // The chart's box and the box around it each have a fixed height of their own
+    plot.style.height = `${update.height}px`;
+    if (plot.parentElement.style.height) plot.parentElement.style.height = `${update.height}px`;
+  }
+  done.then(() => window.Plotly.relayout(plot, update));
+}
+
+if (window.matchMedia(`(max-width: ${NARROW}px)`).matches) {
+  // Charts are drawn as the page loads them, so keep looking for new ones
+  setInterval(() => {
+    for (const plot of document.querySelectorAll(".plotly-graph-div:not([data-carpet-narrow])")) {
+      if (!plot._fullLayout || !window.Plotly) continue;
+      plot.dataset.carpetNarrow = "";
+      fitNarrow(plot);
+    }
+  }, 300);
+}
+
 // The hero at the top of a page has no data of its own: it borrows the climb animation's, further down
 const climbLab = document.querySelector('.carpet-lab[data-carpet-exhibit="climb"]');
 for (const lab of document.querySelectorAll(".carpet-lab[data-carpet-exhibit]")) {

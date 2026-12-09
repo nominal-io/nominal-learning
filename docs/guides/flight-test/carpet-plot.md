@@ -113,9 +113,9 @@ AIRPLANE = dict(
 )
 
 
-def plane_shape(x, y, mass, color=ORANGE, xref="x", yref="y"):
+def plane_shape(x, y, mass, color=ORANGE, xref="x", yref="y", size=1.0):
     """Return a layout shape: an airplane beside a point, drawn bigger for a bigger mass."""
-    scale = 19 * (mass / 1000) ** 1.5
+    scale = 19 * size * (mass / 1000) ** 1.5
     path = "".join(
         "M"
         + "L".join(f"{scale * (1.5 - px):.1f},{-scale * py:.1f}" for px, py in part)
@@ -213,6 +213,18 @@ fig.update_layout(
     yaxis_title="Drag (N)",
     height=500,
     showlegend=False,
+    # On a phone-sized screen, the page's script applies these: a smaller key
+    meta=dict(
+        narrow={
+            "xaxis.domain": [0, 0.74],
+            "shapes": [
+                plane_shape(
+                    0.8, 0.12 + 0.19 * k, mass, color, "paper", "paper", 0.55
+                )
+                for k, (mass, color) in enumerate(zip(masses, COLORS, strict=False))
+            ],
+        }
+    ),
     # A key made of airplanes: bigger means heavier
     shapes=[
         plane_shape(0.83, 0.12 + 0.19 * k, mass, color, "paper", "paper")
@@ -422,6 +434,10 @@ add_slider(
     layouts=layouts,
     active=len(slopes) - 1,  # start on the finished carpet
 )
+# On a phone-sized screen, the page's script shortens the slider's label to fit
+fig.update_layout(
+    meta=dict(narrow={"sliders[0].currentvalue.prefix": "Slid apart: "})
+)
 fig
 ```
 
@@ -523,6 +539,15 @@ fig.update_layout(
     showlegend=False,
     margin=dict(l=0, r=0, t=40, b=0),
     title=dict(text=views[3][2], font=dict(size=14)),
+    # On a phone-sized screen, the page's script applies these: fewer, smaller tick labels
+    meta=dict(
+        narrow={
+            "scene.xaxis.dtick": 20,
+            "scene.xaxis.tickfont.size": 10,
+            "scene.yaxis.tickfont.size": 10,
+            "scene.zaxis.tickfont.size": 10,
+        }
+    ),
     scene=dict(
         # No axis titles: seen from the side they overlap, so the units are on the ticks
         xaxis=dict(
@@ -651,6 +676,8 @@ fig.update_layout(
     margin=dict(t=20),
     yaxis_title="Drag (N)",
     xaxis=CHEATER_AXIS,
+    # On a phone-sized screen there's no room for the second label
+    meta=dict(narrow={"annotations[1].visible": False}),
     # The animation moves all of these: the two thick lines, the dotted line and the dot
     shapes=[
         carpet_line(airspeed, np.linspace(800, 1200, 21), TEAL),
@@ -1498,13 +1525,33 @@ for axis in (2, 3):  # the time cursor, in both time series panels
 fig.update_xaxes(showticklabels=False, showgrid=False, row=1, col=1)
 fig.update_xaxes(tickformat="%H:%M")
 fig.update_layout(
-    height=480, showlegend=False, hovermode="closest", margin=dict(t=50, b=30, l=10)
+    height=480,
+    showlegend=False,
+    hovermode="closest",
+    margin=dict(t=50, b=30, l=10),
+    # On a phone-sized screen, the page's script stacks the three panels
+    meta=dict(
+        narrow={
+            "height": 860,
+            "xaxis.domain": [0, 1],
+            "yaxis.domain": [0.56, 1],
+            "xaxis2.domain": [0, 1],
+            "yaxis2.domain": [0.28, 0.45],
+            "xaxis3.domain": [0, 1],
+            "yaxis3.domain": [0, 0.17],
+            "annotations[0].x": 0.5,
+            "annotations[1].x": 0.5,
+            "annotations[1].y": 0.45,
+            "annotations[2].x": 0.5,
+            "annotations[2].y": 0.17,
+        }
+    ),
 )
 fig
 ```
 
 {.carpet-caption}
-**A mock-up of a carpet in a workbook, not a screenshot.** Left: the carpet with the flight's test points, as a Plotly panel. Right: the same flight's airspeed and error channels against time. The pink ring and lines are the time cursor.
+**A mock-up of a carpet in a workbook, not a screenshot.** The carpet with the flight's test points is a Plotly panel. The other two panels are the same flight's airspeed and error channels against time. The pink ring and lines are the time cursor.
 
 In the workbook, add a panel, select **Plotly**, and give the panel that JSON. Nominal's documentation has the panel's settings, and says where Plotly panels are available.[^nominal-plotly] A carpet added by hand is a picture of the flight you exported. It doesn't change when new data arrives, so export it again after the next flight.
 

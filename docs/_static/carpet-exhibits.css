@@ -71,7 +71,7 @@ html.dark .carpet-lab {
 }
 
 /* The mock-up of a workbook: one frame around its bar and its panels */
-.cell_output.carpet-workbook { border: 1px solid var(--sy-c-border); }
+.cell_output.carpet-workbook { padding: 0; border: 1px solid var(--sy-c-border); }
 .cell_output.carpet-workbook .carpet-lab { margin: 0; border-width: 0 0 1px; }
 
 .carpet-lab button {
@@ -281,3 +281,14 @@ html.dark .carpet-lab {
 
 /* Room for the longest verdict, so the chart doesn't jump down when you click */
 .cell_output.carpet-challenge .carpet-story { min-height: 6.2em; }
+
+/* Phone-sized screens */
+@media (max-width: 520px) {
+  /* Plotly's toolbar stays open on a touch screen, on top of the chart's title */
+  .cell_output .plotly-graph-div .modebar-container { display: none; }
+}
+
+/* A slider that's easy to hit with a finger */
+@media (pointer: coarse) {
+  .carpet-lab input[type="range"] { min-height: 2rem; }
+}

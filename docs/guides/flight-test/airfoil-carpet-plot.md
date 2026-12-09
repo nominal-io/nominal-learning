@@ -295,7 +295,23 @@ for row, camber in enumerate(cambers):
         f"NACA {naca(camber)}: {camber}% camber. At 4° its lift coefficient is {CL[row][4]:.2f},"
         f" and at 0° it's {abs(CL[row][2]):.2f}"
     )
-fig.update_layout(height=380, hovermode="closest", showlegend=False)
+fig.update_layout(
+    height=380,
+    hovermode="closest",
+    showlegend=False,
+    # On a phone-sized screen, the page's script puts the airfoil above the carpet
+    meta=dict(
+        narrow={
+            "height": 480,
+            "xaxis.domain": [0.1, 0.9],
+            "yaxis.domain": [0.8, 1],
+            "xaxis.range": [-0.03, 1.03],
+            "yaxis.range": [-0.25, 0.25],
+            "xaxis2.domain": [0, 1],
+            "yaxis2.domain": [0, 0.74],
+        }
+    ),
+)
 fig.update_layout(margin=dict(l=10))
 fig.update_xaxes(visible=False, range=[-0.03, 1.03], row=1, col=1)
 fig.update_yaxes(visible=False, scaleanchor="x", range=[-0.25, 0.25], row=1, col=1)
@@ -321,7 +337,7 @@ fig
 ```
 
 {.carpet-caption}
-**One carpet for four wing shapes.** Left: the airfoil. Right: its lift coefficient. A teal line is one angle of attack, and an orange line is one airfoil. Drag the slider under the chart to change the airfoil, and its orange line lights up. The purple dot is the airfoil in the animation above. Hover on a dot for its numbers.
+**One carpet for four wing shapes.** The orange outline is the airfoil, and the carpet is its lift coefficient. A teal line is one angle of attack, and an orange line is one airfoil. Drag the slider under the chart to change the airfoil, and its orange line lights up. The purple dot is the airfoil in the animation above. Hover on a dot for its numbers.
 
 The airfoil carpet shows two things at a glance. The teal lines are evenly spaced, because "the lift varies almost linearly for small angles of attack".[^nasa-incline] And the four orange lines are the same shape, each one higher than the last: more camber gives more lift at every angle. The airfoil with no camber, the NACA 0012, makes no lift at 0°. The cambered airfoils do.
 
