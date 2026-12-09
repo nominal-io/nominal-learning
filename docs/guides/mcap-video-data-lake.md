@@ -8,7 +8,7 @@ kernelspec:
   name: python3
 ---
 
-# A scalable data lake for MCAP video
+# A scalable lakehouse for MCAP video
 
 {.lead}
 MCAP is the file format that ROS 2 records to by default, and it can hold a camera's video as timestamped messages next to every other sensor.[^iron][^mcap-home][^fg-video-schema] This guide explains MCAP in plain words, traces how it replaced the ROS bag formats, and works one short clip from file to labeled video in Nominal.
@@ -296,11 +296,11 @@ To review it, open a workbook on the run, add a video panel and select the `vide
 
 A check can do the labeling on every later recording. A check is a condition on channel data, and it creates an event wherever the condition is met.[^nominal-checklists][^nominal-workbooks]
 
-## What a video data lake needs
+## What a video lakehouse needs
 
-A {gloss}`data lake` holds everyone's recordings in one store. A general-purpose {gloss}`lakehouse` keeps a video as a file. Apache Spark's binary file source, for example, "converts each file into a single record that contains the raw content and metadata of the file", in four columns: `path`, `modificationTime`, `length` and `content`.[^spark-binary] None of the four is a frame's time, the camera or the test. You add those as tables of your own, and write the code that joins them to the telemetry.
+A {gloss}`lakehouse` holds everyone's recordings in one store. Nominal's launch video calls lakehouses built for business tables, such as Databricks and Snowflake, legacy data lakehouses.[^nominal-launch] A lakehouse built on Apache Spark keeps a video as a file. Spark's binary file source, for example, "converts each file into a single record that contains the raw content and metadata of the file", in four columns: `path`, `modificationTime`, `length` and `content`.[^spark-binary] None of the four is a frame's time, the camera or the test. You add those as tables of your own, and write the code that joins them to the telemetry.
 
-Nominal is built for test and operational data from hardware, and video is one of its channel types.[^nominal-data-model] The five areas below are where that changes the work.
+The video describes Nominal as "The Hardware Intelligence Platform. Powered by a purpose-built lakehouse for engineering data."[^nominal-launch] Video is one of its channel types.[^nominal-data-model] The five areas below are where that changes the work.
 
 ### Storage
 
@@ -324,7 +324,7 @@ The video plays in a workbook, in a panel beside the charts.[^nominal-video-inge
 
 ### Choosing
 
-Use Nominal when the video is evidence about hardware: it has to be found by asset and run, watched against telemetry, and labeled by the engineers who ran the test. Use a general-purpose lakehouse when video is one input among many to pipelines that a data team owns, such as training sets assembled from several sources. [Data lake or test data platform](data-lake-vs-test-data-platform.md) covers how to connect the two.
+Use Nominal when the video is evidence about hardware: it has to be found by asset and run, watched against telemetry, and labeled by the engineers who ran the test. A team that keeps video in a legacy data lakehouse builds the frame times, the tables and the joins itself. [Legacy data lakehouse or purpose-built lakehouse](data-lake-vs-test-data-platform.md) covers moving from one to the other.
 
 ## Questions
 
@@ -371,7 +371,7 @@ Label spans of time with events. Create an event from code, or drag across a cha
 
 - [Test data file formats](test-data-file-formats.md) compares MCAP with CSV, TDMS, HDF5 and Parquet.
 - [Time-series data](time-series-data.md) covers lining up channels that don't share timestamps.
-- [Data lake or test data platform](data-lake-vs-test-data-platform.md) covers where a lake and a test data layer meet.
+- [Legacy data lakehouse or purpose-built lakehouse](data-lake-vs-test-data-platform.md) covers what engineering data needs from a lakehouse, and how to move to one built for it.
 
 ## References
 
@@ -401,3 +401,4 @@ Label spans of time with events. Create an event from code, or drag across a cha
 [^nominal-workbooks]: Nominal, ["Workbooks"](https://dev.nominal.io/platform/workbooks/). Retrieved 2026-12-07.
 [^nominal-data-model]: Nominal, ["Data model core concepts"](https://dev.nominal.io/platform/data-model/). Retrieved 2026-12-07.
 [^nominal-glossary]: Nominal, ["Glossary"](https://dev.nominal.io/platform/reference/glossary/). Retrieved 2026-12-07.
+[^nominal-launch]: Nominal, "The Hardware Intelligence Platform", launch video, on [nominal.io](https://nominal.io).

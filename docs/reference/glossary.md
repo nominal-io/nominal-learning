@@ -554,7 +554,7 @@ In one dimension, K = P / (P + R), where P is the variance of the prediction and
 
 A data lake with database features added over its files, such as transactions, data versioning, auditing and query optimization.
 
-The files stay in open formats, such as Parquet, so other tools can still read them directly. See [Data lake](#data-lake), and [Data lake or test data platform](../guides/data-lake-vs-test-data-platform.md) for where a lakehouse and a test data platform meet.
+The files stay in open formats, such as Parquet, so other tools can still read them directly. See [Data lake](#data-lake), and [Legacy data lakehouse or purpose-built lakehouse](../guides/data-lake-vs-test-data-platform.md) for what engineering data needs from one.
 
 ## Latency
 

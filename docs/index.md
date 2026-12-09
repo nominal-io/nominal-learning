@@ -21,7 +21,7 @@ Storing, organizing and analyzing engineering data at lab, fleet and manufacturi
 ::::{div} guides-cards sp-gallery
 [![Four files, labeled CSV, TDMS, HDF5 and MCAP](/_static/thumbnails/test-data-file-formats.svg)Test data file formats](guides/test-data-file-formats.md)
 
-[![Two layers, test data above a data lake, joined by arrows both ways](/_static/thumbnails/data-lake-vs-test-data-platform.svg)Data lake or test data platform](guides/data-lake-vs-test-data-platform.md)
+[![Two layers, purpose-built above legacy lakehouse, joined by arrows both ways](/_static/thumbnails/data-lake-vs-test-data-platform.svg)Legacy or purpose-built lakehouse](guides/data-lake-vs-test-data-platform.md)
 
 [![A noisy trace with one spike, and the flat line a deadband stores](/_static/thumbnails/replacing-a-historian.svg)Replacing a historian](guides/replacing-a-historian.md)
 

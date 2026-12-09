@@ -909,11 +909,11 @@ def mcap_video_data_lake(s: Svg) -> None:
 
 
 def data_lake_vs_test_data_platform(s: Svg) -> None:
-    """Two layers: test data above a data lake, joined by arrows both ways."""
+    """Two layers: purpose-built above legacy lakehouse, joined by arrows both ways."""
     s.rect(120, 96, 560, 120, GREEN, "#10321c", 22, 5)
-    s.text(400, 172, "Test data", 46, INK, "middle", 500)
+    s.text(400, 172, "Purpose-built", 46, INK, "middle", 500)
     s.rect(120, 290, 560, 120, EDGE, "#14243a", 22, 5)
-    s.text(400, 366, "Data lake", 46, INK, "middle", 500)
+    s.text(400, 366, "Legacy lakehouse", 46, INK, "middle", 500)
     s.line(330, 226, 330, 278, INK, 6, arrow=True)
     s.line(470, 280, 470, 228, INK, 6, arrow=True)
     _frame(s)

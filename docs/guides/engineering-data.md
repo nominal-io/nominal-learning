@@ -88,7 +88,7 @@ Facebook built Gorilla, an in-memory {gloss}`time-series database`, for its moni
 
 ### Warehouses, lakes and lakehouses
 
-{gloss}`Data warehouses <data warehouse>` began as a way to collect data from a business's operational databases for decision support and business intelligence, written to a schema chosen in advance. {gloss}`Data lakes <data lake>` came next: low-cost storage with a file interface, holding raw data in open formats such as Parquet, with the schema applied when the data is read. Analysis tools, such as machine learning libraries, can read those files directly. A lakehouse keeps data in open formats on low-cost storage, and adds database features over it, such as transactions, versioning, indexing and caching.[^lakehouse]
+{gloss}`Data warehouses <data warehouse>` began as a way to collect data from a business's operational databases for decision support and business intelligence, written to a schema chosen in advance. {gloss}`Data lakes <data lake>` came next: low-cost storage with a file interface, holding raw data in open formats such as Parquet, with the schema applied when the data is read. Analysis tools, such as machine learning libraries, can read those files directly. A lakehouse keeps data in open formats on low-cost storage, and adds database features over it, such as transactions, versioning, indexing and caching.[^lakehouse] Nominal's launch video calls lakehouses built for business tables, such as Databricks and Snowflake, legacy data lakehouses.[^nominal-launch]
 
 ```mermaid
 flowchart LR
@@ -357,7 +357,7 @@ with h5py.File(folder / "run.h5") as h5:
 
 ## Where this fits in Nominal
 
-Nominal stores time-series data with the metadata that relates it to the physical world: assets for equipment, runs for time ranges, and events for zones of interest.[^nominal-data-model] [In Nominal](#in-nominal) above covers its datasets, units and file uploads. The client libraries, connectors and SQL queries all lead to one underlying data store.[^nominal-stack]
+Nominal's launch video describes it as "The Hardware Intelligence Platform. Powered by a purpose-built lakehouse for engineering data."[^nominal-launch] Nominal stores time-series data with the metadata that relates it to the physical world: assets for equipment, runs for time ranges, and events for zones of interest.[^nominal-data-model] [In Nominal](#in-nominal) above covers its datasets, units and file uploads. The client libraries, connectors and SQL queries all lead to one underlying data store.[^nominal-stack]
 
 - [Platform overview](https://dev.nominal.io/platform/), on how Nominal stores data and how you reach it.
 - [Data model core concepts](https://dev.nominal.io/platform/data-model/), on datasets, assets, runs and events.
@@ -381,7 +381,7 @@ Nominal stores time-series data with the metadata that relates it to the physica
 - [Telemetry ingestion](telemetry-ingestion.md), on moving values from their source to a store as they're measured.
 - [Test data file formats](test-data-file-formats.md), on choosing between CSV, TDMS, HDF5, Parquet and MCAP.
 - [Derived channels](derived-channels.md), on defining a calculated channel once and applying it to every run.
-- [Data lake or test data platform](data-lake-vs-test-data-platform.md), on what each layer owns and how to connect them.
+- [Legacy data lakehouse or purpose-built lakehouse](data-lake-vs-test-data-platform.md), on what engineering data needs from a lakehouse, and how to move to one built for it.
 - [Replacing a historian](replacing-a-historian.md), on what a deadband hides, and moving test data out of a historian.
 - [Self-serve telemetry access](self-serve-telemetry-access.md), on letting test engineers query telemetry themselves.
 
@@ -418,3 +418,4 @@ Nominal stores time-series data with the metadata that relates it to the physica
 [^nominal-channels]: Nominal, ["Channels and data types"](https://dev.nominal.io/python/guides/datasets/channels/), Python client guide. Retrieved 2026-11-24.
 [^nominal-decimate]: Nominal, ["Decimate data"](https://dev.nominal.io/python/guides/datasets/decimating-data/), Python client guide. Retrieved 2026-11-24.
 [^nominal-stack]: Nominal, ["The Nominal stack"](https://dev.nominal.io/platform/stack/). Retrieved 2026-12-03.
+[^nominal-launch]: Nominal, "The Hardware Intelligence Platform", launch video, on [nominal.io](https://nominal.io).

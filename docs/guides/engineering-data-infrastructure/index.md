@@ -4,7 +4,7 @@
 {.lead}
 Storing, organizing and analyzing engineering data at lab, fleet and manufacturing scale.
 
-This section is for engineers and developers who store data from tests and operations, and need to find it again. The guides cover file formats, historians, time-series databases and data lakes, how telemetry gets from its source to a store, and how to record where data came from. Some guides compare general-purpose data systems with a store built for test data, such as [Data lake or test data platform](../data-lake-vs-test-data-platform.md) and [Replacing a historian](../replacing-a-historian.md). Others work through a lakehouse and Nominal task by task, for MATLAB and LabVIEW users.
+This section is for engineers and developers who store data from tests and operations, and need to find it again. The guides cover file formats, historians, time-series databases and data lakes, how telemetry gets from its source to a store, and how to record where data came from. Some guides compare general-purpose data systems with a store built for test data, such as [Legacy data lakehouse or purpose-built lakehouse](../data-lake-vs-test-data-platform.md) and [Replacing a historian](../replacing-a-historian.md). Others work through a legacy data lakehouse and Nominal task by task, for MATLAB and LabVIEW users.
 
 ::::{grid} 1 2 4 4
 :gutter: 4
@@ -50,24 +50,24 @@ Channels, timestamps and values: lining up channels and drawing long recordings.
 Recording where data came from and what was done to it.
 :::
 
-:::{grid-item-card} A data lake for MATLAB users
+:::{grid-item-card} A lakehouse for MATLAB users
 :link: /guides/matlab-data-lake
 :link-type: doc
 :img-top: /_static/thumbnails/matlab-data-lake.svg
 :img-alt: A matrix with an arrow to a database
 :class-card: category-card
 
-Keeping hardware engineering data where MATLAB can reach it: a general-purpose lakehouse compared with Nominal, with MATLAB examples.
+Keeping hardware engineering data where MATLAB can reach it: a legacy data lakehouse compared with Nominal, with MATLAB examples.
 :::
 
-:::{grid-item-card} A data lake for LabVIEW users
+:::{grid-item-card} A lakehouse for LabVIEW users
 :link: /guides/labview-data-lake
 :link-type: doc
 :img-top: /_static/thumbnails/labview-data-lake.svg
 :img-alt: Two wired blocks with an arrow to a database
 :class-card: category-card
 
-Keeping hardware engineering data where a VI can write to it: a general-purpose lakehouse compared with Nominal, with LabVIEW block diagrams.
+Keeping hardware engineering data where a VI can write to it: a legacy data lakehouse compared with Nominal, with LabVIEW block diagrams.
 :::
 
 :::{grid-item-card} Test data file formats
@@ -80,7 +80,7 @@ Keeping hardware engineering data where a VI can write to it: a general-purpose 
 CSV, TDMS, HDF5, Parquet and MCAP compared: what each keeps, how it's written, and what you give up by choosing it.
 :::
 
-:::{grid-item-card} A scalable data lake for MCAP video
+:::{grid-item-card} A scalable lakehouse for MCAP video
 :link: /guides/mcap-video-data-lake
 :link-type: doc
 :img-top: /_static/thumbnails/mcap-video-data-lake.svg
@@ -90,14 +90,14 @@ CSV, TDMS, HDF5, Parquet and MCAP compared: what each keeps, how it's written, a
 What MCAP is, how it replaced ROS bags, and one clip from MCAP file to labeled video in Nominal, with OpenCV.
 :::
 
-:::{grid-item-card} Data lake or test data platform
+:::{grid-item-card} Legacy data lakehouse or purpose-built lakehouse
 :link: /guides/data-lake-vs-test-data-platform
 :link-type: doc
 :img-top: /_static/thumbnails/data-lake-vs-test-data-platform.svg
-:img-alt: Two layers, test data above a data lake, joined by arrows both ways
+:img-alt: Two layers, purpose-built above legacy lakehouse, joined by arrows both ways
 :class-card: category-card
 
-What a data lake and a test data layer each own, where the boundary sits, and three ways to connect them.
+What a lakehouse built for business tables provides, what engineering data needs that it lacks, and how to move to one built for it.
 :::
 
 :::{grid-item-card} Replacing a historian

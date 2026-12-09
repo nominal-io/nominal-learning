@@ -223,14 +223,14 @@ _SEARCH = {
         "Parquet and MCAP, and what you give up with each.",
     ),
     "guides/mcap-video-data-lake": (
-        "MCAP Video Data Lake: Store, Sync and Label Robot Video",
+        "MCAP Video Lakehouse: Store, Sync and Label Robot Video",
         "What is MCAP, and how did it replace ROS bags? Build an MCAP video file, upload it to Nominal, "
         "process it with OpenCV and label it with events.",
     ),
     "guides/data-lake-vs-test-data-platform": (
-        "Data Lake vs Test Data Platform: Layer or Replace?",
-        "Can a test data platform sit on top of a data lake instead of replacing it? What each layer owns, "
-        "where the boundary sits, and three ways to connect them.",
+        "Legacy Data Lakehouse vs Purpose-Built Lakehouse",
+        "What does a lakehouse built for business tables lack for engineering data? What each provides, "
+        "how the two compare, and three paths for moving to one built for it.",
     ),
     "guides/replacing-a-historian": (
         "Replacing a Historian for Engineering Test Data",
