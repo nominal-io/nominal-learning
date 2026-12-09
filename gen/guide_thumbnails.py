@@ -909,13 +909,19 @@ def mcap_video_data_lake(s: Svg) -> None:
 
 
 def data_lake_vs_test_data_platform(s: Svg) -> None:
-    """Two layers: purpose-built above legacy lakehouse, joined by arrows both ways."""
+    """A dimmed, dashed legacy lakehouse below, with one arrow up to the purpose-built lakehouse."""
     s.rect(120, 96, 560, 120, GREEN, "#10321c", 22, 5)
     s.text(400, 172, "Purpose-built", 46, INK, "middle", 500)
-    s.rect(120, 290, 560, 120, EDGE, "#14243a", 22, 5)
-    s.text(400, 366, "Legacy lakehouse", 46, INK, "middle", 500)
-    s.line(330, 226, 330, 278, INK, 6, arrow=True)
-    s.line(470, 280, 470, 228, INK, 6, arrow=True)
+    s.path(
+        "M142 290H658a22 22 0 0 1 22 22V388a22 22 0 0 1 -22 22H142a22 22 0 0 1 -22 -22V312a22 22 0 0 1 22 -22Z",
+        "#14243a",
+        EDGE,
+        4,
+        0.55,
+        'stroke-dasharray="16 12"',
+    )
+    s.text(400, 366, "Legacy lakehouse", 46, INK, "middle", 500, 0.55)
+    s.line(400, 280, 400, 228, INK, 6, arrow=True)
     _frame(s)
 
 

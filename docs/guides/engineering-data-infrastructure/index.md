@@ -94,7 +94,7 @@ What MCAP is, how it replaced ROS bags, and one clip from MCAP file to labeled v
 :link: /guides/data-lake-vs-test-data-platform
 :link-type: doc
 :img-top: /_static/thumbnails/data-lake-vs-test-data-platform.svg
-:img-alt: Two layers, purpose-built above legacy lakehouse, joined by arrows both ways
+:img-alt: A dashed legacy lakehouse with one arrow up to a purpose-built lakehouse
 :class-card: category-card
 
 What a lakehouse built for business tables provides, what engineering data needs that it lacks, and how to move to one built for it.
