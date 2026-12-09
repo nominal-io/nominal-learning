@@ -1152,7 +1152,7 @@ The carpets above come from formulas. A flight test measures the real thing, at 
 The code below makes up one flight's test points. Each is a steady, level run at one airspeed and one mass. Its "measured" drag is the predicted drag, pushed up by 5% and shaken by a small random error. The mass falls through the flight as fuel burns.
 
 ```{code-cell} ipython3
-rng = np.random.default_rng(7)
+rng = np.random.default_rng(44)
 start = pd.Timestamp("2026-01-01T12:00:00Z")  # the first test point
 
 target_speeds = np.tile([55, 65, 75, 85], 4)  # m/s
@@ -1261,6 +1261,8 @@ Every dot is above the carpet, and by about the same share of the drag. When eve
 ratio = (points["drag"] / points["predicted_drag"]).mean()
 print(f"Measured drag is {ratio - 1:.1%} above the prediction, on average")
 ```
+
+That's the 5% the code added, found again from the 16 test points. No single point says it: the random error moves each one up or down by a percent or two. The average over the flight does.
 
 ## Plot a carpet plot in Python
 
