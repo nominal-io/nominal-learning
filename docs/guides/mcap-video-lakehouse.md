@@ -15,7 +15,7 @@ MCAP is the file format that ROS 2 records to by default, and it can hold a came
 
 This guide is for robotics and test engineers who record video with their telemetry and need to find, replay and label it later. It assumes you've read [Test data file formats](test-data-file-formats.md#mcap), which covers the records inside an MCAP file.
 
-{download}`Download this page as a notebook <mcap-video-data-lake.md>` to run its code in JupyterLab. [Running the notebooks](notebooks/running.md) explains how to set it up.
+{download}`Download this page as a notebook <mcap-video-lakehouse.md>` to run its code in JupyterLab. [Running the notebooks](notebooks/running.md) explains how to set it up.
 
 ## What is MCAP?
 
@@ -324,7 +324,7 @@ The video plays in a workbook, in a panel beside the charts.[^nominal-video-inge
 
 ### Choosing
 
-Use Nominal when the video is evidence about hardware: it has to be found by asset and run, watched against telemetry, and labeled by the engineers who ran the test. A team that keeps video in a legacy data lakehouse builds the frame times, the tables and the joins itself. [Legacy data lakehouse or purpose-built lakehouse](data-lake-vs-test-data-platform.md) covers moving from one to the other.
+Use Nominal when the video is evidence about hardware: it has to be found by asset and run, watched against telemetry, and labeled by the engineers who ran the test. A team that keeps video in a legacy data lakehouse builds the frame times, the tables and the joins itself. [Legacy data lakehouse or purpose-built lakehouse](legacy-vs-purpose-built-lakehouse.md) covers moving from one to the other.
 
 ## Questions
 
@@ -371,7 +371,7 @@ Label spans of time with events. Create an event from code, or drag across a cha
 
 - [Test data file formats](test-data-file-formats.md) compares MCAP with CSV, TDMS, HDF5 and Parquet.
 - [Time-series data](time-series-data.md) covers lining up channels that don't share timestamps.
-- [Legacy data lakehouse or purpose-built lakehouse](data-lake-vs-test-data-platform.md) covers what engineering data needs from a lakehouse, and how to move to one built for it.
+- [Legacy data lakehouse or purpose-built lakehouse](legacy-vs-purpose-built-lakehouse.md) covers what engineering data needs from a lakehouse, and how to move to one built for it.
 
 ## References
 

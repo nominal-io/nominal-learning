@@ -381,7 +381,7 @@ Nominal's launch video describes it as "The Hardware Intelligence Platform. Powe
 - [Telemetry ingestion](telemetry-ingestion.md), on moving values from their source to a store as they're measured.
 - [Test data file formats](test-data-file-formats.md), on choosing between CSV, TDMS, HDF5, Parquet and MCAP.
 - [Derived channels](derived-channels.md), on defining a calculated channel once and applying it to every run.
-- [Legacy data lakehouse or purpose-built lakehouse](data-lake-vs-test-data-platform.md), on what engineering data needs from a lakehouse, and how to move to one built for it.
+- [Legacy data lakehouse or purpose-built lakehouse](legacy-vs-purpose-built-lakehouse.md), on what engineering data needs from a lakehouse, and how to move to one built for it.
 - [Replacing a historian](replacing-a-historian.md), on what a deadband hides, and moving test data out of a historian.
 - [Self-serve telemetry access](self-serve-telemetry-access.md), on letting test engineers query telemetry themselves.
 

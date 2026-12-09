@@ -3,7 +3,7 @@
 {.lead}
 Hardware engineering data comes from every stage of a machine's life: simulation, test, production and operation. A LabVIEW user needs a store that a VI can write to while it runs. This page compares two places to keep that data: a legacy data lakehouse, with Databricks as the example, and Nominal. It sets the two side by side for each task, and shows the task in Nominal as a LabVIEW block diagram.
 
-For the same comparison from MATLAB, see [A lakehouse for MATLAB users](matlab-data-lake.md).
+For the same comparison from MATLAB, see [A lakehouse for MATLAB users](matlab-lakehouse.md).
 
 ## Where LabVIEW is used
 
@@ -66,7 +66,7 @@ Each task below shows the legacy data lakehouse on the left and Nominal on the r
 
 A program opens a connection with **Create Nominal Client** and closes it with **Destroy Nominal Client**. The client takes your API token as a path to a text file or as a string.[^nominal-labview][^lv-connect]
 
-```{figure} ../assets/labview-data-lake/connect-and-disconnect.jpg
+```{figure} ../assets/labview-lakehouse/connect-and-disconnect.jpg
 :alt: A block diagram with three Create Nominal Client VIs, wired from a file path, a string and an empty string, and one Destroy Nominal Client VI
 
 The Connect and Disconnect example.[^lv-connect]
@@ -93,7 +93,7 @@ The Connect and Disconnect example.[^lv-connect]
 
 The Simple - Upload File example uploads a CSV file. It takes the file's path, the name of its timestamp column and a dataset name, with optional properties and labels, and can wait until the ingest completes.[^lv-upload]
 
-```{figure} ../assets/labview-data-lake/simple-upload-file.jpg
+```{figure} ../assets/labview-lakehouse/simple-upload-file.jpg
 :alt: A block diagram that wires a file path, a timestamp column name, properties, labels and a dataset name into an Upload CSV VI, then a Wait Until Done VI
 
 The Simple - Upload File example.[^lv-upload]
@@ -119,7 +119,7 @@ The Simple - Upload File example.[^lv-upload]
 
 The Test Centric Run Workflow example covers a whole test. It updates two assets' metadata, gets or creates a dataset on each, creates a stream for each dataset and a channel for each input, creates a run and adds the assets to it, sends data and an event, then sets the run's properties and end time.[^lv-run]
 
-```{figure} ../assets/labview-data-lake/test-centric-run-workflow.jpg
+```{figure} ../assets/labview-lakehouse/test-centric-run-workflow.jpg
 :alt: A block diagram that runs left to right: workspace, two assets with properties, datasets, streams and channels, a run with both assets, a loop that sends data and an event, then run properties and an end time
 
 The Test Centric Run Workflow example, with an engine test stand and a battery pack as its two assets.[^lv-run]
@@ -148,7 +148,7 @@ The Test Centric Run Workflow example, with an engine test stand and a battery p
 
 The Streaming - Write example runs two loops. One generates data, and the other takes that data from a queue, converts each timestamp to UNIX time and writes the batch to a dataset.[^lv-stream]
 
-```{figure} ../assets/labview-data-lake/streaming-write.jpg
+```{figure} ../assets/labview-lakehouse/streaming-write.jpg
 :alt: A block diagram with a data generation loop and a consumer loop that takes data from a queue, converts its timestamps and writes it to Nominal every 500 ms
 
 The Streaming - Write example.[^lv-stream]
@@ -156,7 +156,7 @@ The Streaming - Write example.[^lv-stream]
 
 For a single block of data, the Simple - Write Data example builds 100 points and writes them to a dataset in one call.[^lv-write]
 
-```{figure} ../assets/labview-data-lake/simple-write-data.jpg
+```{figure} ../assets/labview-lakehouse/simple-write-data.jpg
 :alt: A block diagram that builds 100 timestamped random values in a loop and wires them, with a channel name, into one write VI between Create and Destroy Nominal Client
 
 The Simple - Write Data example.[^lv-write]
@@ -211,7 +211,7 @@ Use Nominal when the data comes from hardware, whether in simulation, test, prod
 
 Building on a legacy data lakehouse means a data engineering team owns the schema, the decoders and the pipelines. Mercedes-Benz and Eclipse Aerospace both took this path on Databricks.[^dbx-mercedes][^dbx-eclipse] The video names Anduril, Shield AI, Antares, REGENT and Wisk as hardware companies that "build on Nominal instead of legacy data lakehouses".[^nominal-launch]
 
-Systems outside Nominal can still read hardware data from it, through SQL.[^nominal-stack] [Legacy data lakehouse or purpose-built lakehouse](data-lake-vs-test-data-platform.md) covers moving data from a legacy data lakehouse.
+Systems outside Nominal can still read hardware data from it, through SQL.[^nominal-stack] [Legacy data lakehouse or purpose-built lakehouse](legacy-vs-purpose-built-lakehouse.md) covers moving data from a legacy data lakehouse.
 
 ## Further reading
 

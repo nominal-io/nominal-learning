@@ -421,7 +421,7 @@ def engineering_data(s: Svg) -> None:
     _frame(s)
 
 
-def matlab_data_lake(s: Svg) -> None:
+def matlab_lakehouse(s: Svg) -> None:
     """A matrix, with an arrow to a database."""
     for d in ("M96 150H66V356H96", "M254 150H284V356H254"):
         s.path(d, stroke=INK, sw=10, extra='stroke-linecap="round" stroke-linejoin="round"')
@@ -439,7 +439,7 @@ def matlab_data_lake(s: Svg) -> None:
     _frame(s)
 
 
-def labview_data_lake(s: Svg) -> None:
+def labview_lakehouse(s: Svg) -> None:
     """Two wired blocks of a block diagram, with an arrow to a database."""
     s.rect(60, 150, 96, 96, CYAN, "#0f2a3a", 12, 6)
     s.rect(196, 260, 96, 96, AMBER, "#33260a", 12, 6)
@@ -897,7 +897,7 @@ def test_data_file_formats(s: Svg) -> None:
     _frame(s)
 
 
-def mcap_video_data_lake(s: Svg) -> None:
+def mcap_video_lakehouse(s: Svg) -> None:
     """A video frame with a play button, above a trace on the same time axis."""
     s.rect(150, 60, 500, 250, CYAN, "#0f2a3a", 18, 6)
     s.path("M365 135L465 185L365 235Z", fill=INK)
@@ -908,7 +908,7 @@ def mcap_video_data_lake(s: Svg) -> None:
     _frame(s)
 
 
-def data_lake_vs_test_data_platform(s: Svg) -> None:
+def legacy_vs_purpose_built_lakehouse(s: Svg) -> None:
     """A dimmed, dashed legacy lakehouse below, with one arrow up to the purpose-built lakehouse."""
     s.rect(120, 96, 560, 120, GREEN, "#10321c", 22, 5)
     s.text(400, 172, "Purpose-built", 46, INK, "middle", 500)
@@ -989,8 +989,8 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "data-provenance": (data_provenance, False, 1.0),
     "distributed-control": (distributed_control, False, 1.0),
     "engineering-data": (engineering_data, False, 1.0),
-    "matlab-data-lake": (matlab_data_lake, False, 1.0),
-    "labview-data-lake": (labview_data_lake, False, 1.0),
+    "matlab-lakehouse": (matlab_lakehouse, False, 1.0),
+    "labview-lakehouse": (labview_lakehouse, False, 1.0),
     "systems-engineering": (systems_engineering, False, 1.0),
     "communications": (communications, False, 1.0),
     "choosing-an-industrial-communication-protocol": (
@@ -1010,8 +1010,8 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "control": (control, True, 1.25),
     "statistical-analysis": (statistical_analysis, True, 1.25),
     "test-data-file-formats": (test_data_file_formats, False, 1.0),
-    "mcap-video-data-lake": (mcap_video_data_lake, False, 1.0),
-    "data-lake-vs-test-data-platform": (data_lake_vs_test_data_platform, False, 1.0),
+    "mcap-video-lakehouse": (mcap_video_lakehouse, False, 1.0),
+    "legacy-vs-purpose-built-lakehouse": (legacy_vs_purpose_built_lakehouse, False, 1.0),
     "replacing-a-historian": (replacing_a_historian, True, 1.0),
     "derived-channels": (derived_channels, False, 1.0),
     "self-serve-telemetry-access": (self_serve_telemetry_access, False, 1.0),

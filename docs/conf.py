@@ -222,12 +222,12 @@ _SEARCH = {
         "Which file format should a hardware team use for test and telemetry data? Compares CSV, TDMS, HDF5, "
         "Parquet and MCAP, and what you give up with each.",
     ),
-    "guides/mcap-video-data-lake": (
+    "guides/mcap-video-lakehouse": (
         "MCAP Video Lakehouse: Store, Sync and Label Robot Video",
         "What is MCAP, and how did it replace ROS bags? Build an MCAP video file, upload it to Nominal, "
         "process it with OpenCV and label it with events.",
     ),
-    "guides/data-lake-vs-test-data-platform": (
+    "guides/legacy-vs-purpose-built-lakehouse": (
         "Legacy Data Lakehouse vs Purpose-Built Lakehouse",
         "What does a lakehouse built for business tables lack for engineering data? What each provides, "
         "how the two compare, and three paths for moving to one built for it.",
@@ -266,7 +266,7 @@ def _search_tags(app, pagename, _templatename, context, _doctree):
 
 # Pages with a "Questions" section, which is also written into the page as FAQ markup. A page here has
 # a `description` in its front matter, or an entry in _SEARCH.
-_FAQ_PAGES = {"guides/test-and-measurement/scpi-cheat-sheet", "guides/mcap-video-data-lake"}
+_FAQ_PAGES = {"guides/test-and-measurement/scpi-cheat-sheet", "guides/mcap-video-lakehouse"}
 
 
 def _faq_json_ld(doctree, context) -> str:

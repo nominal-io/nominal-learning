@@ -28,7 +28,7 @@ A legacy data lakehouse stores tables and files. It leaves their meaning to whoe
 - **The run and the unit.** A recording has to say which {gloss}`run` it belongs to, and which unit was tested, so results can be compared across runs and traced to hardware.
 - **{gloss}`Provenance`.** The FAIR principles ask that data be "associated with detailed provenance".[^fair] [Data provenance](data-provenance.md) covers what to record.
 
-The video names three more gaps in legacy data lakehouses: no native support for engineering data types like TDMS, MCAP, frequency spectra, and IRIG Chapter 10 and 11, no concept of a unit under test, and a MATLAB connection that takes drivers, toolboxes and a Python environment.[^nominal-launch] You can check the first against a vendor's docs. Snowflake's supported file formats for loading are delimited text such as CSV, JSON, Avro, ORC, Parquet and XML.[^snowflake-formats] It treats files such as images, video and audio as unstructured data, which you read from your own Java or Python code.[^snowflake-unstructured] [A lakehouse for MATLAB users](matlab-data-lake.md) and [A lakehouse for LabVIEW users](labview-data-lake.md) check all three against Databricks.
+The video names three more gaps in legacy data lakehouses: no native support for engineering data types like TDMS, MCAP, frequency spectra, and IRIG Chapter 10 and 11, no concept of a unit under test, and a MATLAB connection that takes drivers, toolboxes and a Python environment.[^nominal-launch] You can check the first against a vendor's docs. Snowflake's supported file formats for loading are delimited text such as CSV, JSON, Avro, ORC, Parquet and XML.[^snowflake-formats] It treats files such as images, video and audio as unstructured data, which you read from your own Java or Python code.[^snowflake-unstructured] [A lakehouse for MATLAB users](matlab-lakehouse.md) and [A lakehouse for LabVIEW users](labview-lakehouse.md) check all three against Databricks.
 
 A team can build the missing parts on a legacy data lakehouse: columns for run and serial number, a table of units, and a library of alignment queries. The team then owns and maintains that layer, and every tool that reads the data has to use it.
 
@@ -94,7 +94,7 @@ The video names Anduril, Shield AI, Antares, REGENT and Wisk as hardware compani
 
 - M. Armbrust et al., [Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics](https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf), on warehouses, lakes and lakehouses.
 - M. D. Wilkinson et al., [The FAIR Guiding Principles for scientific data management and stewardship](https://www.nature.com/articles/sdata201618), the principles in full.
-- [A lakehouse for MATLAB users](matlab-data-lake.md) and [A lakehouse for LabVIEW users](labview-data-lake.md), which work through Databricks and Nominal task by task.
+- [A lakehouse for MATLAB users](matlab-lakehouse.md) and [A lakehouse for LabVIEW users](labview-lakehouse.md), which work through Databricks and Nominal task by task.
 
 ## Related guides
 

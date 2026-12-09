@@ -3,7 +3,7 @@
 {.lead}
 Hardware engineering data comes from every stage of a machine's life: simulation, test, production and operation. It is useful to a MATLAB user only if it can be found and read from MATLAB. This page compares two places to keep it: a legacy data lakehouse, with Databricks as the example, and Nominal. It sets the two side by side for each task, and shows the task in Nominal as MATLAB code.
 
-For the same comparison from LabVIEW, see [A lakehouse for LabVIEW users](labview-data-lake.md).
+For the same comparison from LabVIEW, see [A lakehouse for LabVIEW users](labview-lakehouse.md).
 
 ## Where MATLAB is used
 
@@ -275,7 +275,7 @@ Use Nominal when the data comes from hardware, whether in simulation, test, prod
 
 Building on a legacy data lakehouse means a data engineering team owns the schema, the decoders and the pipelines. Mercedes-Benz and Eclipse Aerospace both took this path on Databricks.[^dbx-mercedes][^dbx-eclipse] The video names Anduril, Shield AI, Antares, REGENT and Wisk as hardware companies that "build on Nominal instead of legacy data lakehouses".[^nominal-launch]
 
-Systems outside Nominal can still read hardware data from it, through SQL or exported files.[^nominal-stack][^nominal-matlab-data-out] [Legacy data lakehouse or purpose-built lakehouse](data-lake-vs-test-data-platform.md) covers moving data from a legacy data lakehouse.
+Systems outside Nominal can still read hardware data from it, through SQL or exported files.[^nominal-stack][^nominal-matlab-data-out] [Legacy data lakehouse or purpose-built lakehouse](legacy-vs-purpose-built-lakehouse.md) covers moving data from a legacy data lakehouse.
 
 ## Further reading
 
