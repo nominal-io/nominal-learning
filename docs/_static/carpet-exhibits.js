@@ -1017,6 +1017,187 @@ function morphExhibit(lab, data) {
   show();
 }
 
+// -- Bend an airfoil ----------------------------------------------------------------------------------
+function bendExhibit(lab, data) {
+  header(lab, data);
+  const last = data.cambers[data.cambers.length - 1];
+  const controls = html("div", { class: "carpet-controls" }, lab);
+  const play = html("button", { type: "button" }, controls, "▶ Add camber");
+  const camberIn = range(controls, "Camber", data.cambers[0], last, 0.1, 2);
+  const alphaIn = range(controls, "Angle of attack", data.alphas[0], data.alphas[data.alphas.length - 1], 0.5, 2);
+  const gauges = html("div", { class: "carpet-gauges" }, lab);
+  const camberOut = gauge(gauges, "Camber");
+  const alphaOut = gauge(gauges, "Angle of attack");
+  const liftOut = gauge(gauges, "Lift coefficient, read from the carpet");
+  const carryOut = gauge(gauges, data.carry_label);
+
+  const CHORD = 430;
+  const PIVOT = [300, 190];
+  const svg = el("svg", { viewBox: "0 0 800 300", role: "img", "aria-label": "An airfoil whose curve changes, with its lift as an arrow" }, lab);
+  const defs = el("defs", {}, svg);
+  sky(defs, "carpet-sky-bend");
+  arrowhead(defs, "carpet-bend-lift", data.colors.lift);
+  el("rect", { width: 800, height: 300, fill: "url(#carpet-sky-bend)" }, svg);
+  const stream = streaks(svg, [36, 270]);
+  const wing = el("g", {}, svg);
+  const draw = (points) => outlinePath(points.map(([x, y]) => [x - 0.25, -y]), CHORD, CHORD);
+  el("path", { class: "carpet-ghost", d: draw(data.outlines[0]) }, wing);
+  const foil = el("path", { class: "carpet-foil" }, wing);
+  const middle = el("path", { class: "carpet-ghost", stroke: data.colors.lift }, wing);
+  const lift = el("line", { x1: PIVOT[0], y1: PIVOT[1], x2: PIVOT[0], stroke: data.colors.lift, class: "carpet-force", "marker-end": "url(#carpet-bend-lift)" }, svg);
+  const liftText = el("text", { x: PIVOT[0] + 14, fill: data.colors.lift }, svg);
+  liftText.textContent = "Lift";
+  el("text", { x: 16, y: 290, class: "carpet-note" }, svg).textContent = data.note;
+
+  let plot = null;
+  let playing = false;
+  let clock = 0;
+
+  function show() {
+    const camber = Number(camberIn.value);
+    const alpha = Number(alphaIn.value);
+    // Blend the two outlines on either side of this camber, and the two rows of the carpet's table
+    const row = Math.min(Math.floor((camber - data.cambers[0]) / data.x.db), data.cambers.length - 2);
+    const share = (camber - data.cambers[row]) / data.x.db;
+    const blend = (a, b) => a + (b - a) * share;
+    const outline = data.outlines[row].map(([x, y], i) => [blend(x, data.outlines[row + 1][i][0]), blend(y, data.outlines[row + 1][i][1])]);
+    const cl = blend(interp(alpha, data.alphas, data.cl[row]), interp(alpha, data.alphas, data.cl[row + 1]));
+    foil.setAttribute("d", draw(outline));
+    // The camber line runs halfway between the top and the bottom of the airfoil
+    const half = Math.floor(outline.length / 2);
+    const line = Array.from({ length: half + 1 }, (_, i) => [(outline[i][0] + outline[outline.length - 1 - i][0]) / 2, (outline[i][1] + outline[outline.length - 1 - i][1]) / 2]);
+    middle.setAttribute("d", draw(line).slice(0, -1));
+    wing.setAttribute("transform", `translate(${PIVOT[0]} ${PIVOT[1]}) rotate(${alpha})`);
+    const top = PIVOT[1] - 95 * cl;
+    lift.setAttribute("y2", top);
+    liftText.setAttribute("y", Math.min(top + 6, PIVOT[1] - 14));
+    liftText.setAttribute("visibility", Math.abs(cl) < 0.3 ? "hidden" : "visible");
+    camberOut.textContent = `${camber.toFixed(1)}%`;
+    alphaOut.textContent = `${signed(alpha)}°`;
+    liftOut.textContent = cl.toFixed(2).replace("-", "−");
+    const carried = (cl * data.pressure * data.wing_area) / data.g;
+    carryOut.textContent = carried > 0 ? whole(Math.round(carried / 10) * 10, "kg") : "Nothing: the lift pushes down";
+    moveMarkers(plot, [[(alpha - data.x.a0) / data.x.da + (data.x.slope * camber) / data.x.db, cl]]);
+  }
+
+  everyFrame((dt) => {
+    stream(dt, 51);
+    if (!playing) return;
+    clock += dt;
+    const phase = ((clock / 8) % 1) * 2; // more camber for 4 s, then less
+    camberIn.value = data.cambers[0] + (last - data.cambers[0]) * (phase < 1 ? phase : 2 - phase);
+    show();
+  });
+  play.addEventListener("click", () => {
+    playing = !playing;
+    play.textContent = playing ? "❚❚ Pause" : "▶ Add camber";
+  });
+  for (const input of [camberIn, alphaIn]) {
+    input.addEventListener("input", () => {
+      if (input === camberIn) {
+        playing = false;
+        play.textContent = "▶ Add camber";
+      }
+      show();
+    });
+  }
+  whenPlotted(lab, (found) => {
+    plot = found;
+    show();
+  });
+  show();
+}
+
+// -- One flight, as a path across the carpet ----------------------------------------------------------
+function flightExhibit(lab, data) {
+  header(lab, data);
+  const end = data.minutes.length - 1;
+  const controls = html("div", { class: "carpet-controls" }, lab);
+  const play = html("button", { type: "button" }, controls, "▶ Fly the flight");
+  const timeIn = range(controls, "Time since takeoff", 0, end, 1, 0);
+  const gauges = html("div", { class: "carpet-gauges" }, lab);
+  const timeOut = gauge(gauges, "Time since takeoff");
+  const speedOut = gauge(gauges, "Airspeed");
+  const massOut = gauge(gauges, "Mass");
+  const dragOut = gauge(gauges, "Drag");
+
+  const LEFT = 70;
+  const RIGHT = 660;
+  const svg = el("svg", { viewBox: "0 0 800 170", role: "img", "aria-label": "An airplane flying from takeoff to landing, with a fuel gauge that empties" }, lab);
+  sky(el("defs", {}, svg), "carpet-sky-flight");
+  el("rect", { width: 800, height: 118, fill: "url(#carpet-sky-flight)" }, svg);
+  el("rect", { y: 118, width: 800, height: 52, class: "carpet-runway" }, svg);
+  const stream = streaks(svg, [22, 100]);
+  const trail = el("line", { x1: LEFT, y1: 62, y2: 62, stroke: data.colors.plane, class: "carpet-trail" }, svg);
+  const plane = el("path", { class: "carpet-plane", stroke: data.colors.plane, fill: data.colors.plane }, svg);
+  el("text", { x: LEFT, y: 112, "text-anchor": "middle", class: "carpet-note" }, svg).textContent = "Takeoff";
+  el("text", { x: RIGHT, y: 112, "text-anchor": "middle", class: "carpet-note" }, svg).textContent = "Landing";
+  el("text", { x: LEFT, y: 149, "text-anchor": "end", class: "carpet-note", dx: -10 }, svg).textContent = "Fuel";
+  el("rect", { x: LEFT, y: 136, width: RIGHT - LEFT, height: 18, fill: "none", class: "carpet-tick" }, svg);
+  const fuel = el("rect", { x: LEFT, y: 136, height: 18, fill: data.colors.fuel, "fill-opacity": 0.75 }, svg);
+  const fuelText = el("text", { x: RIGHT + 10, y: 149, class: "carpet-note" }, svg);
+  const story = html("p", { class: "carpet-story" }, lab);
+
+  let plot = null;
+  let playing = false;
+  let clock = 0;
+  const drags = data.minutes.map((_, i) => dragParts(data.airplane, data.airspeed[i], data.mass[i], data.density).total);
+  const xs = data.minutes.map((_, i) => cheaterX(data.x, data.airspeed[i], data.mass[i]));
+
+  function show() {
+    const i = Number(timeIn.value);
+    const x = LEFT + ((RIGHT - LEFT) * i) / end;
+    plane.setAttribute("d", planePath(data.airplane, planeSize(data.mass[i]) * 0.7));
+    plane.setAttribute("transform", `translate(${x} 62)`);
+    trail.setAttribute("x2", Math.max(x - 50, LEFT));
+    const left = (data.mass[i] - data.mass[end]) / (data.mass[0] - data.mass[end]);
+    fuel.setAttribute("width", (RIGHT - LEFT) * left);
+    fuelText.textContent = `${whole(data.mass[0] - data.mass[i], "kg")} burned`;
+    timeOut.textContent = `${Math.floor(data.minutes[i] / 60)} h ${String(data.minutes[i] % 60).padStart(2, "0")} min`;
+    speedOut.textContent = knots(data.airspeed[i]);
+    massOut.textContent = whole(data.mass[i], "kg");
+    dragOut.textContent = whole(drags[i], "N");
+    story.textContent = data.phases.find((phase) => data.minutes[i] <= phase.until).text;
+    if (!plot) return;
+    window.Plotly.relayout(plot, {
+      "shapes[0].path": "M" + xs.slice(0, Math.max(i, 1) + 1).map((px, k) => `${px.toFixed(4)},${drags[k].toFixed(1)}`).join("L"),
+      "shapes[1].xanchor": xs[i],
+      "shapes[1].yanchor": drags[i],
+    });
+  }
+
+  everyFrame((dt) => {
+    stream(dt, data.airspeed[Number(timeIn.value)]);
+    if (!playing) return;
+    clock += dt;
+    if (clock < 0.06) return;
+    clock = 0;
+    if (Number(timeIn.value) >= end) {
+      playing = false;
+      play.textContent = "↺ Fly it again";
+    } else {
+      timeIn.value = Number(timeIn.value) + 1;
+      show();
+    }
+  });
+  play.addEventListener("click", () => {
+    playing = !playing;
+    if (playing && Number(timeIn.value) >= end) timeIn.value = 0;
+    play.textContent = playing ? "❚❚ Pause" : "▶ Fly the flight";
+    show();
+  });
+  timeIn.addEventListener("input", () => {
+    playing = false;
+    play.textContent = "▶ Fly the flight";
+    show();
+  });
+  whenPlotted(lab, (found) => {
+    plot = found;
+    show();
+  });
+  show();
+}
+
 for (const lab of document.querySelectorAll(".carpet-lab[data-carpet-exhibit]")) {
   const data = JSON.parse(lab.querySelector("script[type='application/json']").textContent);
   lab.hidden = false;
@@ -1031,6 +1212,8 @@ for (const lab of document.querySelectorAll(".carpet-lab[data-carpet-exhibit]"))
     glide: glideExhibit,
     survey: surveyExhibit,
     morph: morphExhibit,
+    bend: bendExhibit,
+    flight: flightExhibit,
   };
   exhibits[lab.dataset.carpetExhibit](lab, data);
 }

@@ -229,7 +229,9 @@ Airspeed is easy to read from that chart, because airspeed has an axis. Mass is 
 
 A carpet plot makes room for mass by sliding each mass's curve sideways.
 
-Start with the animation: five airplanes, from 800 kg to 1,200 kg, flying side by side at one airspeed. Each has a purple dot on its own mass curve in the chart underneath. Then drag the slider under the chart. At the left end, the chart is the ordinary chart above. Each step to the right pushes every curve a little further over than the curve before it. Teal lines then join the points that share an airspeed.
+Start with the animation: five airplanes, from 800 kg to 1,200 kg, flying side by side at one airspeed. Each has a purple dot on its own mass curve in the chart underneath. The chart starts as the finished carpet plot.
+
+The slider under the chart sets how far the mass curves are slid apart. Drag it all the way left, and the carpet squashes back into the ordinary chart above, with the five curves on top of each other. Each step back to the right pushes every curve a little further over than the curve before it, until, at the right-hand end, none of them overlap. The teal lines join the points that share an airspeed.
 
 ```{code-cell} ipython3
 ---
@@ -273,11 +275,19 @@ def carpet(slope=SLOPE, values=D, **kwargs):
 
 
 def add_slider(
-    fig, labels, titles, static: int, per_step: int, prefix: str, layouts=None
+    fig,
+    labels,
+    titles,
+    static: int,
+    per_step: int,
+    prefix: str,
+    layouts=None,
+    active=0,
 ):
     """Add a full-width slider that shows `per_step` traces for each step, after `static` traces.
 
     `prefix` says what the slider changes. `layouts` can give each step its own layout changes.
+    `active` is the step the chart starts on.
     """
     steps = []
     for k, (label, title) in enumerate(zip(labels, titles, strict=True)):
@@ -289,18 +299,18 @@ def add_slider(
         steps.append(
             dict(label=label, method="update", args=[{"visible": visible}, layout])
         )
-        if k == 0:
+        if k == active:
             for trace, shown in zip(fig.data, visible, strict=True):
                 trace.visible = shown
             fig.update_layout(
                 title=dict(text=title, font=dict(size=14)),
-                **(layouts[0] if layouts else {}),
+                **(layouts[active] if layouts else {}),
             )
     fig.update_layout(
         sliders=[
             dict(
                 steps=steps,
-                active=0,
+                active=active,
                 x=0.04,
                 len=0.92,
                 pad=dict(t=30),
@@ -314,11 +324,14 @@ def add_slider(
     )
 
 
+LEFT_EDGE = (
+    -1.1
+)  # the chart's left side, with room for the labels at the carpet's corner
 # The bottom axis of a carpet: it has no numbers, and a title that says why
 CHEATER_AXIS = dict(
     showticklabels=False,
     showgrid=False,
-    range=[-0.5, cheater_x(90, 1200) + 0.5],
+    range=[LEFT_EDGE, cheater_x(90, 1200) + 0.5],
     title=dict(text="No scale along the bottom: each mass's curve is slid sideways"),
 )
 
@@ -346,24 +359,24 @@ exhibit(
 
 fig = go.Figure([carpet(slope) for slope in slopes])
 fig.update_layout(
-    height=440, yaxis=dict(title="Drag (N)", range=[700, 3100]), xaxis=CHEATER_AXIS
+    height=440, yaxis=dict(title="Drag (N)", range=[700, 2850]), xaxis=CHEATER_AXIS
 )
-fig.update_xaxes(range=[-0.5, cheater_x(90, 1200) + 2.2])
-titles = ["The ordinary chart: all five mass curves start at the same place"]
+spread = [f"{slope / SLOPE:.0%}" for slope in slopes]
+titles = [
+    "The ordinary chart: all five mass curves start at the same place, and overlap"
+]
 titles += [
-    f"Each mass's curve starts {slope:.2f} steps to the right of the one before"
-    for slope in slopes[1:]
+    f"The mass curves, slid {share} of the way apart" for share in spread[1:-1]
+]
+titles += [
+    "The carpet plot. Drag the slider left to squash it back into an ordinary chart"
 ]
 layouts = [
     dict(
-        # The animation's five dots come first, so it can find them. Then the airplanes.
+        # The five dots that the animation moves
         shapes=[
             marker(cheater_x(50, mass, slope), drag(50, mass), PURPLE)
             for mass in masses
-        ]
-        + [
-            plane_shape(cheater_x(90, mass, slope), row[-1] + 110, mass)
-            for mass, row in zip(masses, D, strict=True)
         ],
         **{
             "xaxis.title.text": "Airspeed, from 50 m/s on the left to 90 m/s on the right"
@@ -375,20 +388,21 @@ layouts = [
 ]
 add_slider(
     fig,
-    ["Ordinary chart", "1", "2", "3", "4", "5", "Carpet plot"],
+    ["Ordinary chart", *spread[1:-1], "Carpet plot"],
     titles,
     static=0,
     per_step=1,
-    prefix="Slide the mass curves apart: ",
+    prefix="How far the mass curves are slid apart: ",
     layouts=layouts,
+    active=len(slopes) - 1,  # start on the finished carpet
 )
 fig
 ```
 
 {.carpet-caption}
-**A carpet plot being made.** Drag the slider to push the five mass curves apart. The orange lines are the mass curves, each ending in its airplane. The teal lines join points with the same airspeed. The five purple dots are the airplanes in the animation above.
+**A carpet plot, and how it's made.** The orange lines are the five mass curves, and the teal lines join points with the same airspeed. The slider sets how far the mass curves are slid apart: the right-hand end is the carpet plot, and the left-hand end is the ordinary chart, with the curves on top of each other. The five purple dots are the airplanes in the animation above.
 
-With the slider at the right end, the chart is a carpet plot. An orange line is one mass. A teal line is one airspeed. Each input has its own set of lines, and the two sets cross in a grid. The five airplanes in the animation share an airspeed, so their five dots lie along a teal line.
+With the slider at the right-hand end, the chart is a carpet plot. An orange line is one mass. A teal line is one airspeed. Each input has its own set of lines, and the two sets cross in a grid. The five airplanes in the animation share an airspeed, so their five dots lie along a teal line.
 
 The animation splits each drag arrow in two, after the third rule: the drag the airplane has with no lift, and the extra drag that comes with making lift. The first part is the same for all five airplanes. The second part is bigger for a heavier airplane, and it shrinks as the airplanes speed up. That's why the orange lines are far apart on the left of the carpet and close together on the right.
 
@@ -476,7 +490,7 @@ fig.update_layout(
         carpet_line(np.linspace(50, 90, 21), mass, ORANGE),
         dict(
             type="line",
-            x0=-0.5,
+            x0=LEFT_EDGE,
             x1=x,
             y0=y,
             y1=y,
@@ -486,7 +500,7 @@ fig.update_layout(
     ],
     annotations=[
         dict(
-            x=-0.4,
+            x=LEFT_EDGE + 0.1,
             y=y,
             text=f"Read the drag here: {y:,.0f} N",
             xanchor="left",
@@ -731,12 +745,14 @@ pd.DataFrame(
 
 That table has two inputs, the airfoil's camber and its angle of attack, and one answer, the lift coefficient. So the table can be drawn as a carpet.
 
+The animation above the carpet bends one airfoil from no camber to 6%, and tilts it. Its lift coefficient is read from the carpet, between the lines. The last readout turns that number into a weight with the lift rule: the weight that a wing of 16.2 m², the Cessna 172's wing area, would hold up at 100 knots at sea level.[^nasa-lift][^wiki-172] It treats the whole wing as its airfoil, which is a simplification.
+
 ```{code-cell} ipython3
 ---
 mystnb:
   code_prompt_hide: Hide the code
-  code_prompt_show: 'Show the code: draw the table as a carpet, next to each airfoil''s
-    shape'
+  code_prompt_show: 'Show the code: hand the airfoils to the animation, and draw the
+    table as a carpet, next to each airfoil''s shape'
 tags: [hide-input]
 ---
 def section_x(alpha, camber, slope=4.0):
@@ -770,6 +786,29 @@ def section_carpet(**kwargs):
         **kwargs,
     )
 
+
+KNOTS_100 = 100 * 1852 / 3600  # m/s
+exhibit(
+    "bend",
+    dict(
+        title="Bend a wing, and watch its lift grow",
+        caption=(
+            "Top: an airfoil in moving air. Add camber to curve it, or tilt it into the air. "
+            "Bottom right: the same airfoil as a purple dot on the airfoil carpet."
+        ),
+        note="Dashed outline: the same airfoil with no camber. Dashed teal line: the camber line, halfway between top and bottom",
+        carry_label="At 100 knots, a wing the size of a Cessna 172's holds up",
+        cambers=cambers.tolist(),
+        alphas=alphas.tolist(),
+        cl=CL.round(4).tolist(),
+        outlines=[airfoils[c].coordinates[::6].round(4).tolist() for c in cambers],
+        pressure=float(density(0) * KNOTS_100**2 / 2),  # dynamic pressure, Pa
+        wing_area=S,
+        g=G,
+        x=dict(a0=float(alphas[0]), da=2, slope=4.0, db=2),
+        colors=dict(lift=TEAL),
+    ),
+)
 
 fig = make_subplots(
     rows=1, cols=2, column_widths=[0.36, 0.64], horizontal_spacing=0.14
@@ -817,6 +856,8 @@ fig.update_xaxes(
     showticklabels=False, showgrid=False, range=carpet_range, row=1, col=2
 )
 fig.update_yaxes(title_text="Lift coefficient", row=1, col=2)
+dot = marker(section_x(2, 2), np.interp(2, alphas, CL[1]), PURPLE)
+fig.add_shape(dot, xref="x2", yref="y2")  # the animation moves this dot
 add_slider(
     fig,
     [f"NACA {naca(c)}" for c in cambers],
@@ -829,7 +870,7 @@ fig
 ```
 
 {.carpet-caption}
-**One carpet for four wing shapes.** Left: the airfoil. Right: its lift coefficient. A teal line is one angle of attack, and an orange line is one airfoil. Drag the slider to change the airfoil, and its orange line lights up. Hover on a dot for its numbers.
+**One carpet for four wing shapes.** Left: the airfoil. Right: its lift coefficient. A teal line is one angle of attack, and an orange line is one airfoil. Drag the slider under the chart to change the airfoil, and its orange line lights up. The purple dot is the airfoil in the animation above. Hover on a dot for its numbers.
 
 The airfoil carpet shows two things at a glance. The teal lines are evenly spaced, because "the lift varies almost linearly for small angles of attack".[^nasa-incline] And the four orange lines are the same shape, each one higher than the last: more camber gives more lift at every angle. The airfoil with no camber, the NACA 0012, makes no lift at 0°. The cambered airfoils do.
 
@@ -1294,7 +1335,7 @@ exhibit(
 
 fig = go.Figure()
 fig.add_scatter(
-    x=[-0.5, cheater_x(90, 1200) + 0.5],
+    x=[LEFT_EDGE, cheater_x(90, 1200) + 0.5],
     y=[THRUST, THRUST],
     mode="lines",
     line=dict(color=PINK, dash="dash"),
@@ -1585,6 +1626,100 @@ fig
 **The shortest carpet plot.** The same drag carpet, drawn by Plotly's own cheater axis, with one point marked at 72 m/s and 950 kg.
 
 The other charts on this page pass `x` as well. That lets ordinary lines, such as the dotted line to the drag axis, share the carpet's page.
+
+### A flight is a path across the carpet
+
+An airplane doesn't stay at one point of its carpet. Its speed changes, and its mass falls as it burns fuel. The animation below flies a three-hour flight, made up for this page, across the carpet you just drew: slow after takeoff, 80 m/s in the cruise, and slow again to land, with 200 kg of fuel burned on the way.
+
+```{code-cell} ipython3
+---
+mystnb:
+  code_prompt_hide: Hide the code
+  code_prompt_show: 'Show the code: make up a three-hour flight, and hand it to the
+    animation'
+tags: [hide-input]
+---
+minutes = np.arange(0, 181, 2)
+flight_speed = np.interp(
+    minutes, [0, 10, 30, 150, 170, 180], [55, 55, 80, 80, 55, 55]
+)
+flight_mass = np.interp(minutes, [0, 180], [1200, 1000])  # kg, falling as fuel burns
+
+
+def own_x(airspeed, mass):
+    """Return where a point sits on Plotly's own cheater axis, which runs from 0 to 1 here."""
+    return cheater_x(airspeed, mass) / cheater_x(90, 1200)
+
+
+exhibit(
+    "flight",
+    dict(
+        title="One flight, drawn on the carpet",
+        caption=(
+            "Top: a three-hour flight, with the fuel gauge emptying. "
+            "Bottom: the same flight as a purple path across the drag carpet."
+        ),
+        airplane=AIRPLANE,
+        density=float(density(0)),
+        minutes=minutes.tolist(),
+        airspeed=flight_speed.round(2).tolist(),
+        mass=flight_mass.round(1).tolist(),
+        phases=[
+            dict(
+                until=10,
+                text="Just after takeoff: slow and heavy. The dot starts low on the line for 1,200 kg.",
+            ),
+            dict(
+                until=30,
+                text="Speeding up to cruise: the dot climbs across the airspeed lines, and the drag nearly doubles.",
+            ),
+            dict(
+                until=150,
+                text="Cruising at 80 m/s: the speed holds, so the dot stays on the line for 80 m/s. It drifts toward the lines for lighter masses as the fuel burns, and the drag falls a little.",
+            ),
+            dict(
+                until=170,
+                text="Slowing down to land: the dot drops back across the airspeed lines.",
+            ),
+            dict(
+                until=180,
+                text="Landing 200 kg lighter than at takeoff. The path doesn't close: the dot ends on the line for 1,000 kg, not the one it started on.",
+            ),
+        ],
+        x=dict(
+            v0=float(speeds[0]),
+            dv=5 * cheater_x(90, 1200),
+            m0=float(masses[0]),
+            dm=100 * cheater_x(90, 1200),
+            slope=SLOPE,
+        ),
+        colors=dict(plane=ORANGE, fuel=TEAL),
+    ),
+)
+
+fig.data = fig.data[:1]  # the carpet alone
+start_x, start_drag = (
+    own_x(flight_speed[0], flight_mass[0]),
+    drag(flight_speed[0], flight_mass[0]),
+)
+fig.update_layout(
+    margin=dict(t=20),
+    shapes=[
+        dict(  # the path flown so far, which the animation extends
+            type="path",
+            path=f"M{start_x:.4f},{start_drag:.1f}L{start_x:.4f},{start_drag:.1f}",
+            xref="x",
+            yref="y",
+            line=dict(color=PURPLE, width=3),
+        ),
+        marker(start_x, start_drag, PURPLE),
+    ],
+)
+fig
+```
+
+{.carpet-caption}
+**A flight across the drag carpet.** The purple dot is the airplane in the animation above, and the purple line is the path it has flown so far. The flight is made up for this page.
 
 ## Put a carpet plot in a Nominal workbook
 

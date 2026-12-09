@@ -186,6 +186,14 @@ html.dark .carpet-lab {
   opacity: .16;
 }
 
+.carpet-lab .carpet-ghost {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+  opacity: .6;
+}
+
 .carpet-lab .carpet-stem line { stroke-width: 3; }
 
 /* A wing that has run off the top of the carpet */
