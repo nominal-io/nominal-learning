@@ -601,6 +601,10 @@ pd.DataFrame(
 
 Each row of that table is one mass, and each column is one altitude: two inputs and one answer. Below, the same table is a carpet, with Helios climbing through it.
 
+The animation draws Helios in three dimensions, with [three.js](https://threejs.org/). Drag the airplane to look at it from any side. The model follows the real airplane: a wing in six sections, an underwing pod at each of the five joints between them, 14 motors, and solar cells "installed on the upper wing surface". In flight the wing bent upward into "a shallow crescent" when seen from the front.[^wiki-helios]
+
+Three things in the model are drawn to show an idea, and aren't measured. The wing bows further as you add payload, the propellers turn faster as the airspeed rises, and the sky darkens as the airplane climbs. The horizon is to scale: at the record altitude it sits about 5.5° below level, and you can see the Earth's curve.
+
 ```{code-cell} ipython3
 ---
 mystnb:
@@ -619,12 +623,16 @@ exhibit(
     dict(
         title="Climb with Helios to 96,863 feet",
         caption=(
-            "Top: Helios seen from in front, climbing into thinner air. "
+            "Top: Helios in three dimensions, climbing into thinner air. Drag it to look from any side. "
             "Bottom: the same airplane as a purple dot on its power carpet. Press the button, or drag the sliders."
         ),
         record=RECORD,
         record_label="The record: 96,863 feet, August 13, 2001",
         motors=14,
+        pods=5,
+        span=75,  # m
+        chord=2.4,  # m
+        hint="Drag to turn the view",
         masses=[float(helios_masses[0]), float(helios_masses[-1])],
         payload_label="Payload",
         altitudes=np.arange(0, 30_001, 500).tolist(),

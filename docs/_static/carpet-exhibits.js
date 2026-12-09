@@ -308,6 +308,256 @@ function flyExhibit(lab, data) {
   show(0);
 }
 
+// -- Helios in three dimensions -----------------------------------------------------------------------
+// three.js, loaded only when the Helios animation comes near the screen. The flat drawing stays if it
+// can't load, or if the browser has no WebGL.
+const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js";
+const EARTH = 6371; // km
+
+// A square picture drawn with the 2D canvas, as a repeating texture
+function painted(T, size, paint) {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  paint(canvas.getContext("2d"), size);
+  const texture = new T.CanvasTexture(canvas);
+  texture.wrapS = texture.wrapT = T.RepeatWrapping;
+  texture.colorSpace = T.SRGBColorSpace;
+  return texture;
+}
+
+// Returns { update(altitude, mass, airspeed) }, or throws if the scene can't be drawn
+async function heliosScene(stage, data) {
+  const T = await import(THREE_URL);
+  const canvas = html("canvas", { role: "img", "aria-label": "A three-dimensional model of Helios in flight, which you can turn by dragging" }, stage);
+  const renderer = new T.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.autoClear = false;
+
+  // The far scene, in kilometres: the sky, the sun and the sea, seen from the airplane's altitude
+  const far = new T.Scene();
+  const farCamera = new T.PerspectiveCamera(42, 2, 0.005, 6000);
+  const sky = new T.ShaderMaterial({
+    side: T.BackSide,
+    depthWrite: false,
+    uniforms: { zenith: { value: new T.Color() }, haze: { value: new T.Color() }, dip: { value: 0 }, band: { value: 1 } },
+    vertexShader: "varying vec3 vDir; void main() { vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader:
+      "uniform vec3 zenith; uniform vec3 haze; uniform float dip; uniform float band; varying vec3 vDir;" +
+      "void main() { float up = asin(normalize(vDir).y) + dip; gl_FragColor = vec4(mix(haze, zenith, pow(clamp(up / band, 0.0, 1.0), 0.55)), 1.0); }",
+  });
+  const dome = new T.Mesh(new T.SphereGeometry(3000, 48, 32), sky);
+  far.add(dome);
+  const sea = painted(T, 1024, (c, size) => {
+    c.fillStyle = "#1f5d8c";
+    c.fillRect(0, 0, size, size);
+    let seed = 7;
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 1100; i++) {
+      // Clouds, drawn at each edge too so the picture repeats without a seam
+      const [x, y, r] = [random() * size, random() * size, 3 + random() ** 4 * 60];
+      for (const dx of [-size, 0, size]) {
+        for (const dy of [-size, 0, size]) {
+          const puff = c.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, r);
+          puff.addColorStop(0, "rgba(255, 255, 255, 0.6)");
+          puff.addColorStop(1, "rgba(255, 255, 255, 0)");
+          c.fillStyle = puff;
+          c.fillRect(x + dx - r, y + dy - r, 2 * r, 2 * r);
+        }
+      }
+    }
+  });
+  sea.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const TILE = 70; // km of sea in one copy of the picture
+  const cap = new T.SphereGeometry(EARTH, 160, 160, 0, 2 * Math.PI, 0, 0.13); // the part of the Earth in view
+  const spot = cap.attributes.position;
+  for (let i = 0; i < spot.count; i++) cap.attributes.uv.setXY(i, spot.getX(i) / TILE, spot.getZ(i) / TILE);
+  far.add(new T.Mesh(cap, new T.MeshBasicMaterial({ map: sea })));
+  far.fog = new T.Fog(0xffffff, 1, 100);
+  const SUN = new T.Vector3(-0.45, 0.5, 0.74).normalize();
+  const glow = painted(T, 128, (c, size) => {
+    const light = c.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    light.addColorStop(0, "rgba(255, 255, 255, 1)");
+    light.addColorStop(0.12, "rgba(255, 244, 200, 1)");
+    light.addColorStop(0.3, "rgba(255, 220, 120, 0.35)");
+    light.addColorStop(1, "rgba(255, 220, 120, 0)");
+    c.fillStyle = light;
+    c.fillRect(0, 0, size, size);
+  });
+  const sun = new T.Sprite(new T.SpriteMaterial({ map: glow, fog: false, depthTest: false, blending: T.AdditiveBlending }));
+  sun.scale.setScalar(520);
+  far.add(sun);
+
+  // The near scene, in metres: the airplane
+  const near = new T.Scene();
+  const camera = new T.PerspectiveCamera(42, 2, 1, 2000);
+  const daylight = new T.DirectionalLight(0xffffff, 2.4);
+  daylight.position.copy(SUN);
+  const ambient = new T.HemisphereLight(0xcfe4fb, 0x2a5d8f, 1.5);
+  near.add(daylight, ambient);
+
+  const HALF = data.span / 2;
+  const cells = painted(T, 64, (c, size) => {
+    c.fillStyle = "#14254f";
+    c.fillRect(0, 0, size, size);
+    c.strokeStyle = "#3d5a9c";
+    c.lineWidth = 2;
+    c.strokeRect(0, 0, size, size);
+    c.strokeRect(0, 0, size / 2, size);
+  });
+  cells.repeat.set(2, 3);
+  const skin = new T.MeshStandardMaterial({ color: 0xf3f1ea, roughness: 0.7 });
+  const solar = new T.MeshStandardMaterial({ map: cells, roughness: 0.25, metalness: 0.4 });
+  const dark = new T.MeshStandardMaterial({ color: 0x30343c, roughness: 0.6 });
+  const airplane = new T.Group();
+  near.add(airplane);
+  // The wing is a row of short boxes, so it can bow. x is along the span, y is up, and z is forward.
+  const PIECES = 48;
+  const piece = new T.BoxGeometry(data.span / PIECES + 0.05, 0.28, data.chord);
+  const wing = Array.from({ length: PIECES }, (_, i) => {
+    const mesh = new T.Mesh(piece, [skin, skin, solar, skin, skin, skin]);
+    mesh.userData.x = -HALF + ((i + 0.5) * data.span) / PIECES;
+    airplane.add(mesh);
+    return mesh;
+  });
+  const blade = new T.BoxGeometry(2, 0.14, 0.04);
+  const disc = new T.CircleGeometry(1, 24);
+  const blur = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.1, side: T.DoubleSide, depthWrite: false });
+  const propellers = [];
+  const motors = Array.from({ length: data.motors }, (_, i) => {
+    const motor = new T.Group();
+    motor.userData.x = -HALF * 0.92 + (data.span * 0.92 * i) / (data.motors - 1);
+    const body = new T.Mesh(new T.CylinderGeometry(0.16, 0.1, 1.3, 10), skin);
+    body.rotation.x = Math.PI / 2;
+    body.position.z = data.chord / 2 + 0.3;
+    const propeller = new T.Group();
+    propeller.position.z = data.chord / 2 + 1;
+    propeller.add(new T.Mesh(blade, dark), new T.Mesh(disc, blur));
+    propeller.rotation.z = i; // so the blades don't all line up
+    propellers.push(propeller);
+    motor.add(body, propeller);
+    airplane.add(motor);
+    return motor;
+  });
+  const pods = Array.from({ length: data.pods }, (_, i) => {
+    const pod = new T.Group();
+    pod.userData.x = ((i - (data.pods - 1) / 2) * data.span) / (data.pods + 1); // at the joints of the six wing panels
+    const body = new T.Mesh(new T.BoxGeometry(0.45, 1.5, 2.8), skin);
+    body.position.y = -0.85;
+    pod.add(body);
+    for (const z of [-0.8, 0.9]) {
+      const wheel = new T.Mesh(new T.CylinderGeometry(0.28, 0.28, 0.16, 14), dark);
+      wheel.rotation.z = Math.PI / 2;
+      wheel.position.set(0, -1.75, z);
+      pod.add(wheel);
+    }
+    airplane.add(pod);
+    return pod;
+  });
+  const payload = new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshStandardMaterial({ color: 0x19d3f3, emissive: 0x0a5a68, roughness: 0.4 }));
+  airplane.add(payload);
+
+  // How far the wing tips rise above the middle, in metres. Drawn to show the idea, not measured.
+  let bow = 2;
+  function bend() {
+    const height = (x) => bow * (x / HALF) ** 2;
+    const slope = (x) => Math.atan((2 * bow * x) / HALF ** 2);
+    for (const part of [...wing, ...motors, ...pods]) {
+      part.position.set(part.userData.x, height(part.userData.x), 0);
+      part.rotation.z = slope(part.userData.x);
+    }
+  }
+
+  // Turning the view: drag sideways and up or down. Until then it turns slowly by itself.
+  const view = { around: 0.7, above: 0.2, touched: false, from: null };
+  canvas.addEventListener("pointerdown", (event) => {
+    view.from = [event.clientX, event.clientY];
+    view.touched = true;
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener("pointermove", (event) => {
+    if (!view.from) return;
+    view.around -= (event.clientX - view.from[0]) * 0.008;
+    view.above = Math.min(Math.max(view.above + (event.clientY - view.from[1]) * 0.006, -0.5), 1.4);
+    view.from = [event.clientX, event.clientY];
+  });
+  for (const type of ["pointerup", "pointercancel"]) canvas.addEventListener(type, () => (view.from = null));
+
+  const state = { altitude: 0, mass: data.masses[0], airspeed: 10 };
+  const LOW = new T.Color(0x5fa8ee);
+  const HIGH = new T.Color(0x02040c);
+  const HAZE = new T.Color(0xd8eaff);
+  const RIM = new T.Color(0x7fb6f5);
+  let visible = true;
+  let last = performance.now();
+  let time = 0;
+
+  function resize() {
+    const width = stage.clientWidth;
+    const height = Math.round(width * 0.5);
+    if (canvas.width !== Math.round(width * renderer.getPixelRatio())) renderer.setSize(width, height, false);
+    canvas.style.height = `${height}px`;
+    camera.aspect = farCamera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    farCamera.updateProjectionMatrix();
+  }
+
+  function draw(now) {
+    requestAnimationFrame(draw);
+    const dt = Math.min((now - last) / 1000, 0.1);
+    last = now;
+    if (!visible || !stage.clientWidth) return;
+    time += dt;
+    resize();
+    if (!view.touched) view.around += dt * 0.1;
+    // The airplane: its wing bows more with more payload, and it sways a little
+    const carried = (state.mass - data.masses[0]) / (data.masses[1] - data.masses[0]);
+    const wanted = 2 + 5 * carried;
+    if (Math.abs(wanted - bow) > 0.01 || time === dt) {
+      bow += (wanted - bow) * Math.min(dt * 6, 1);
+      bend();
+    }
+    const side = 0.35 + 1.5 * Math.sqrt(carried);
+    payload.visible = carried > 0;
+    payload.scale.setScalar(side);
+    payload.position.set(0, -1.7 - side / 2, 0.2);
+    airplane.rotation.z = Math.sin(time * 0.5) * 0.02;
+    airplane.rotation.x = Math.sin(time * 0.37) * 0.012;
+    for (const propeller of propellers) propeller.rotation.z += dt * (5 + state.airspeed * 0.6);
+
+    const distance = 56;
+    camera.position.set(Math.sin(view.around) * Math.cos(view.above) * distance, Math.sin(view.above) * distance, Math.cos(view.around) * Math.cos(view.above) * distance);
+    camera.lookAt(0, 1.5, 0);
+
+    // The far scene from the same angle, at the airplane's altitude
+    const km = Math.max(state.altitude / 1000 + 0.08 + camera.position.y / 1000, 0.01);
+    const share = Math.min(state.altitude / 30000, 1);
+    const horizon = Math.sqrt(2 * EARTH * km + km * km);
+    farCamera.position.set(0, EARTH + km, 0);
+    farCamera.quaternion.copy(camera.quaternion);
+    dome.position.copy(farCamera.position);
+    sky.uniforms.zenith.value.copy(LOW).lerp(HIGH, share ** 0.7);
+    sky.uniforms.haze.value.copy(HAZE).lerp(RIM, share);
+    sky.uniforms.dip.value = Math.acos(EARTH / (EARTH + km));
+    sky.uniforms.band.value = 1.3 - 1.12 * share ** 0.6;
+    far.fog.color.copy(sky.uniforms.haze.value);
+    far.fog.near = horizon * 0.12;
+    far.fog.far = horizon * 0.95;
+    sea.offset.y += (state.airspeed * dt) / 1000 / TILE; // the sea slides back at the airplane's true airspeed
+    sun.position.copy(farCamera.position).addScaledVector(SUN, 2500);
+    ambient.intensity = 1.5 - 0.9 * share; // less light from the sky, high up
+
+    renderer.clear();
+    renderer.render(far, farCamera);
+    renderer.clearDepth();
+    renderer.render(near, camera);
+  }
+
+  new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(stage);
+  bend();
+  requestAnimationFrame(draw);
+  return { update: (altitude, mass, airspeed) => Object.assign(state, { altitude, mass, airspeed }) };
+}
+
 // -- Climb with a solar airplane ---------------------------------------------------------------------
 function climbExhibit(lab, data) {
   header(lab, data);
@@ -316,7 +566,7 @@ function climbExhibit(lab, data) {
   const altitudeLabel = html("label", {}, controls, "Altitude ");
   const altitudeIn = html("input", { type: "range", min: 0, max: data.record, step: 100, value: 0 }, altitudeLabel);
   const massLabel = html("label", {}, controls, "Payload on board ");
-  const massIn = html("input", { type: "range", min: data.masses[0], max: data.masses[1], step: 10, value: data.masses[0] }, massLabel);
+  const massIn = html("input", { type: "range", min: data.masses[0], max: data.masses[1], step: 1, value: data.masses[0] }, massLabel);
   const gauges = html("div", { class: "carpet-gauges" }, lab);
   const altitudeOut = gauge(gauges, "Altitude");
   const airOut = gauge(gauges, "Air, compared with sea level");
@@ -349,6 +599,29 @@ function climbExhibit(lab, data) {
   const payloadText = el("text", { y: 16, "text-anchor": "start", class: "carpet-note" }, wing);
   const note = el("text", { x: 784, y: H - 12, "text-anchor": "end", class: "carpet-note" }, svg);
 
+  // The same airplane in three dimensions, which takes the drawing's place once it has loaded
+  const stage = html("div", { class: "carpet-stage", hidden: "" }, lab);
+  const stageNote = html("p", { class: "carpet-stage-note" }, stage);
+  html("p", { class: "carpet-stage-hint" }, stage, data.hint);
+  let model = null;
+  const watcher = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      watcher.disconnect();
+      stage.hidden = false;
+      heliosScene(stage, data).then(
+        (scene) => {
+          model = scene;
+          svg.remove();
+          show();
+        },
+        () => stage.remove(), // no WebGL, or no network: keep the flat drawing
+      );
+    },
+    { rootMargin: "600px" },
+  );
+  watcher.observe(lab);
+
   let plot = null;
   let playing = false;
 
@@ -374,6 +647,8 @@ function climbExhibit(lab, data) {
     speedOut.textContent = `${(speed / KNOT).toFixed(0)} knots (${speed.toFixed(0)} m/s)`;
     powerOut.textContent = `${power.toFixed(1)} kW`;
     note.textContent = `${Math.round(mass).toLocaleString("en-US")} kg, flying ${(speed / data.sea_level_speed).toFixed(1)}× as fast as it would at sea level`;
+    stageNote.textContent = `${Math.round(mass).toLocaleString("en-US")} kg${carried > 0 ? `, with ${Math.round(carried)} kg of payload in blue` : ", empty"} · ${(speed / data.sea_level_speed).toFixed(1)}× its sea-level airspeed`;
+    model?.update(altitude, mass, speed);
     moveMarkers(plot, [[altitude / data.x.da + (data.x.slope * (mass - data.x.b0)) / data.x.db, power]]);
   }
 
