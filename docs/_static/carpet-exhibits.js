@@ -3,8 +3,8 @@
 // airfoil and airplanes are drawn here, and the markers on the carpet are layout shapes, which
 // Plotly moves without redrawing the traces.
 //
-// Each <div class="carpet-lab" data-carpet-exhibit="pitch|fly|climb"> holds its data as JSON, written by
-// the notebook, and drives the first Plotly figure in the same cell's output. The words on screen
+// Each <div class="carpet-lab" data-carpet-exhibit="…"> holds its data as JSON, written by
+// the notebook, and drives the first Plotly figure in the same cell's output, if there is one. The words on screen
 // come from that data too, so the notebook is the one place to edit them.
 
 const NS = "http://www.w3.org/2000/svg";
@@ -407,10 +407,630 @@ function climbExhibit(lab, data) {
   show();
 }
 
+// -- The small airplane's drag carpet -----------------------------------------------------------------
+// Helpers for the animations of the small airplane. `airplane` holds the numbers of the notebook's
+// drag() function, so the animations and the carpets agree.
+function dragParts(airplane, airspeed, mass, density) {
+  const q = (density * airspeed ** 2) / 2;
+  const cl = (mass * airplane.g) / (q * airplane.wing_area);
+  const body = airplane.cd0 * q * airplane.wing_area;
+  const lift = (cl ** 2 / (Math.PI * airplane.aspect_ratio * airplane.efficiency)) * q * airplane.wing_area;
+  return { body, lift, total: body + lift };
+}
+
+const planeSize = (mass) => 44 * (mass / 1000) ** 1.3; // heavier is drawn bigger
+// The outline has its nose on the left and y upward. Flip both, so the airplane flies to the right.
+const planePath = (airplane, size) => airplane.outline.map((part) => outlinePath(part.map(([x, y]) => [-x, -y]), size, size)).join("");
+const knots = (airspeed) => `${(airspeed / KNOT).toFixed(0)} knots (${airspeed.toFixed(0)} m/s)`;
+const whole = (value, unit) => `${Math.round(value).toLocaleString("en-US")} ${unit}`;
+const cheaterX = (x, airspeed, mass, slope = x.slope) => (airspeed - x.v0) / x.dv + (slope * (mass - x.m0)) / x.dm;
+const sliderStep = (plot) => plot?.layout?.sliders?.[0]?.active ?? 0;
+
+function range(parent, text, min, max, step, value) {
+  const label = html("label", {}, parent, `${text} `);
+  return html("input", { type: "range", min, max, step, value }, label);
+}
+
+// Level dashes that stream past, faster at a higher airspeed
+function streaks(svg, heights) {
+  const lines = heights.map((y) => el("line", { x1: 0, x2: 800, y1: y, y2: y, class: "carpet-air" }, svg));
+  let travelled = 0;
+  return (dt, airspeed) => {
+    travelled += dt * airspeed * 3;
+    for (const line of lines) line.setAttribute("stroke-dashoffset", travelled);
+  };
+}
+
+// Run `step(dt)` on every frame, with dt in seconds
+function everyFrame(step) {
+  let last = performance.now();
+  const frame = (now) => {
+    step(Math.min((now - last) / 1000, 0.1));
+    last = now;
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+// -- Five airplanes at one airspeed -------------------------------------------------------------------
+function lineupExhibit(lab, data) {
+  header(lab, data);
+  const controls = html("div", { class: "carpet-controls" }, lab);
+  const play = html("button", { type: "button" }, controls, "▶ Speed up and slow down");
+  const speedIn = range(controls, "Airspeed", data.speeds[0], data.speeds[1], 0.5, data.speeds[0]);
+  const gauges = html("div", { class: "carpet-gauges" }, lab);
+  const speedOut = gauge(gauges, "Airspeed, the same for all five");
+  const lightOut = gauge(gauges, `Drag of the ${whole(data.masses[0], "kg")} airplane`);
+  const heavyOut = gauge(gauges, `Drag of the ${whole(data.masses[data.masses.length - 1], "kg")} airplane`);
+
+  const LANE = 60;
+  const NOSE = 620;
+  const H = LANE * data.masses.length + 34;
+  const svg = el("svg", { viewBox: `0 0 800 ${H}`, role: "img", "aria-label": "Five airplanes of different masses flying side by side, each with its drag as an arrow" }, lab);
+  const defs = el("defs", {}, svg);
+  sky(defs, "carpet-sky-lineup");
+  arrowhead(defs, "carpet-lineup-lift", data.colors.lift);
+  el("rect", { width: 800, height: H, fill: "url(#carpet-sky-lineup)" }, svg);
+  const stream = streaks(svg, data.masses.map((_, i) => LANE * i + 58));
+  const lanes = data.masses.map((mass, i) => {
+    const y = LANE * i + 34;
+    const size = planeSize(mass);
+    const tail = NOSE - size - 12;
+    el("path", { class: "carpet-plane", stroke: data.colors.plane, fill: data.colors.plane, d: planePath(data.airplane, size), transform: `translate(${NOSE} ${y})` }, svg);
+    el("text", { x: 786, y: y + 5, "text-anchor": "end", fill: data.colors.plane }, svg).textContent = whole(mass, "kg");
+    const body = el("line", { x1: tail, y1: y, y2: y, stroke: data.colors.body, class: "carpet-force" }, svg);
+    const lift = el("line", { y1: y, y2: y, stroke: data.colors.lift, class: "carpet-force", "marker-end": "url(#carpet-lineup-lift)" }, svg);
+    const text = el("text", { y: y + 5, "text-anchor": "end", class: "carpet-note" }, svg);
+    return { mass, tail, body, lift, text };
+  });
+  const key = el("text", { x: 16, y: H - 10, class: "carpet-note" }, svg);
+  el("tspan", { fill: data.colors.body, "font-weight": 600 }, key).textContent = "■ ";
+  el("tspan", {}, key).textContent = "drag the airplane has with no lift   ";
+  el("tspan", { fill: data.colors.lift, "font-weight": 600 }, key).textContent = "■ ";
+  el("tspan", {}, key).textContent = "extra drag from making lift";
+  const story = html("p", { class: "carpet-story" }, lab);
+
+  let plot = null;
+  let playing = false;
+  let clock = 0;
+  let step = 0;
+
+  function show() {
+    const airspeed = Number(speedIn.value);
+    const drags = lanes.map((lane) => {
+      const parts = dragParts(data.airplane, airspeed, lane.mass, data.density);
+      const split = lane.tail - parts.body / 11;
+      const tip = split - Math.max(parts.lift / 11, 4);
+      lane.body.setAttribute("x2", split);
+      lane.lift.setAttribute("x1", split);
+      lane.lift.setAttribute("x2", tip);
+      lane.text.setAttribute("x", tip - 16);
+      lane.text.textContent = whole(parts.total, "N");
+      return parts.total;
+    });
+    const extra = (drags[drags.length - 1] / drags[0] - 1) * 100;
+    speedOut.textContent = knots(airspeed);
+    lightOut.textContent = whole(drags[0], "N");
+    heavyOut.textContent = whole(drags[drags.length - 1], "N");
+    story.textContent =
+      `At ${airspeed.toFixed(0)} m/s, the heaviest airplane has ${extra.toFixed(0)}% more drag than the lightest. ` +
+      (extra > 12
+        ? "Flying slowly, a wing has to work hard to make lift, so the extra weight costs a lot, and the five dots on the carpet are spread apart."
+        : extra < 5
+          ? "Flying fast, almost none of the drag comes from making lift, so the extra weight costs little, and the five dots on the carpet are close together."
+          : "The faster the airplanes fly, the less the extra weight costs.");
+    step = sliderStep(plot);
+    moveMarkers(plot, lanes.map((lane, i) => [cheaterX(data.x, airspeed, lane.mass, data.slopes[step]), drags[i]]));
+  }
+
+  everyFrame((dt) => {
+    stream(dt, Number(speedIn.value));
+    if (playing) {
+      clock += dt;
+      const phase = ((clock / 10) % 1) * 2; // up in 5 s, and back down
+      speedIn.value = data.speeds[0] + (data.speeds[1] - data.speeds[0]) * (phase < 1 ? phase : 2 - phase);
+      show();
+    } else if (sliderStep(plot) !== step) show(); // the chart's own slider replaced the dots
+  });
+  play.addEventListener("click", () => {
+    playing = !playing;
+    play.textContent = playing ? "❚❚ Pause" : "▶ Speed up and slow down";
+  });
+  speedIn.addEventListener("input", () => {
+    playing = false;
+    play.textContent = "▶ Speed up and slow down";
+    show();
+  });
+  whenPlotted(lab, (found) => {
+    plot = found;
+    show();
+  });
+  show();
+}
+
+// -- Look up one airplane's drag ----------------------------------------------------------------------
+function cruiseExhibit(lab, data) {
+  header(lab, data);
+  const controls = html("div", { class: "carpet-controls" }, lab);
+  const play = html("button", { type: "button" }, controls, "▶ Look up five airplanes");
+  const speedIn = range(controls, "Airspeed", data.speeds[0], data.speeds[1], 0.5, data.queries[0][0]);
+  const massIn = range(controls, "Mass", data.masses[0], data.masses[1], 5, data.queries[0][1]);
+  const gauges = html("div", { class: "carpet-gauges" }, lab);
+  const speedOut = gauge(gauges, "Airspeed");
+  const massOut = gauge(gauges, "Mass");
+  const dragOut = gauge(gauges, "Drag, read from the carpet");
+
+  const CENTRE = [400, 96];
+  const svg = el("svg", { viewBox: "0 0 800 200", role: "img", "aria-label": "An airplane in level flight, with its drag and the thrust it needs as arrows" }, lab);
+  const defs = el("defs", {}, svg);
+  sky(defs, "carpet-sky-cruise");
+  arrowhead(defs, "carpet-cruise-drag", data.colors.drag);
+  arrowhead(defs, "carpet-cruise-thrust", data.colors.thrust);
+  el("rect", { width: 800, height: 200, fill: "url(#carpet-sky-cruise)" }, svg);
+  const stream = streaks(svg, [28, 150, 178]);
+  const plane = el("path", { class: "carpet-plane", stroke: data.colors.plane, fill: data.colors.plane, transform: `translate(${CENTRE[0]} ${CENTRE[1]})` }, svg);
+  const dragArrow = el("line", { y1: CENTRE[1], y2: CENTRE[1], stroke: data.colors.drag, class: "carpet-force", "marker-end": "url(#carpet-cruise-drag)" }, svg);
+  const thrustArrow = el("line", { y1: CENTRE[1], y2: CENTRE[1], stroke: data.colors.thrust, class: "carpet-force", "marker-end": "url(#carpet-cruise-thrust)" }, svg);
+  const dragText = el("text", { y: CENTRE[1] - 16, "text-anchor": "end", fill: data.colors.drag }, svg);
+  const thrustText = el("text", { y: CENTRE[1] - 16, fill: data.colors.thrust }, svg);
+  thrustText.textContent = "Thrust to hold this speed";
+  const massText = el("text", { x: CENTRE[0], y: 190, "text-anchor": "middle", class: "carpet-note" }, svg);
+
+  let plot = null;
+  let tour = null; // { index, from, clock } while the five airplanes are being looked up
+
+  // A line across the carpet, as the path of a layout shape
+  const across = (points) => "M" + points.map(([airspeed, mass]) => `${cheaterX(data.x, airspeed, mass).toFixed(3)},${dragParts(data.airplane, airspeed, mass, data.density).total.toFixed(1)}`).join("L");
+  const steps = (from, to) => Array.from({ length: 21 }, (_, i) => from + ((to - from) * i) / 20);
+
+  function show() {
+    const airspeed = Number(speedIn.value);
+    const mass = Number(massIn.value);
+    const drag = dragParts(data.airplane, airspeed, mass, data.density).total;
+    const size = planeSize(mass);
+    plane.setAttribute("d", planePath(data.airplane, size));
+    const reach = drag / 10;
+    dragArrow.setAttribute("x1", CENTRE[0] - size - 12);
+    dragArrow.setAttribute("x2", CENTRE[0] - size - 12 - reach);
+    thrustArrow.setAttribute("x1", CENTRE[0] + size + 12);
+    thrustArrow.setAttribute("x2", CENTRE[0] + size + 12 + reach);
+    dragText.setAttribute("x", CENTRE[0] - size - 12);
+    dragText.textContent = `Drag: ${whole(drag, "N")}`;
+    thrustText.setAttribute("x", CENTRE[0] + size + 12);
+    massText.textContent = `${whole(mass, "kg")}: the heavier the airplane, the bigger it's drawn`;
+    speedOut.textContent = knots(airspeed);
+    massOut.textContent = whole(mass, "kg");
+    dragOut.textContent = whole(drag, "N");
+    if (!plot) return;
+    const x = cheaterX(data.x, airspeed, mass);
+    window.Plotly.relayout(plot, {
+      "shapes[0].path": across(steps(data.masses[0], data.masses[1]).map((m) => [airspeed, m])),
+      "shapes[1].path": across(steps(data.speeds[0], data.speeds[1]).map((v) => [v, mass])),
+      "shapes[2].x1": x,
+      "shapes[2].y0": drag,
+      "shapes[2].y1": drag,
+      "shapes[3].xanchor": x,
+      "shapes[3].yanchor": drag,
+      "annotations[0].y": drag,
+      "annotations[0].text": `Read the drag here: ${whole(drag, "N")}`,
+      "annotations[1].x": x,
+      "annotations[1].y": drag,
+      "annotations[1].text": `${airspeed.toFixed(0)} m/s meets ${whole(mass, "kg")}`,
+    });
+  }
+
+  everyFrame((dt) => {
+    stream(dt, Number(speedIn.value));
+    if (!tour) return;
+    tour.clock += dt;
+    const target = data.queries[tour.index];
+    const t = Math.min(tour.clock / 1.2, 1);
+    const ease = t * t * (3 - 2 * t);
+    if (tour.clock <= 1.3) {
+      speedIn.value = tour.from[0] + (target[0] - tour.from[0]) * ease;
+      massIn.value = tour.from[1] + (target[1] - tour.from[1]) * ease;
+      show();
+    }
+    if (tour.clock > 3) {
+      if (tour.index + 1 < data.queries.length) tour = { index: tour.index + 1, from: target, clock: 0 };
+      else stop();
+    }
+  });
+  function stop() {
+    tour = null;
+    play.textContent = "▶ Look up five airplanes";
+  }
+  play.addEventListener("click", () => {
+    if (tour) return stop();
+    tour = { index: 0, from: [Number(speedIn.value), Number(massIn.value)], clock: 0 };
+    play.textContent = "❚❚ Stop";
+  });
+  for (const input of [speedIn, massIn]) {
+    input.addEventListener("input", () => {
+      stop();
+      show();
+    });
+  }
+  whenPlotted(lab, (found) => {
+    plot = found;
+    show();
+  });
+  show();
+}
+
+// -- Open the throttle until drag catches up with thrust ----------------------------------------------
+function throttleExhibit(lab, data) {
+  header(lab, data);
+  const controls = html("div", { class: "carpet-controls" }, lab);
+  const play = html("button", { type: "button" }, controls, "▶ Full throttle");
+  const massIn = range(controls, "Mass", data.masses[0], data.masses[1], 10, 1000);
+  const gauges = html("div", { class: "carpet-gauges" }, lab);
+  const altitudeOut = gauge(gauges, "Altitude");
+  const speedOut = gauge(gauges, "Airspeed");
+  const dragOut = gauge(gauges, "Drag");
+  const spareOut = gauge(gauges, "Thrust left over");
+
+  const CENTRE = [400, 96];
+  const svg = el("svg", { viewBox: "0 0 800 200", role: "img", "aria-label": "An airplane speeding up, with a fixed thrust arrow and a growing drag arrow" }, lab);
+  const defs = el("defs", {}, svg);
+  sky(defs, "carpet-sky-throttle");
+  arrowhead(defs, "carpet-throttle-drag", data.colors.drag);
+  arrowhead(defs, "carpet-throttle-thrust", data.colors.thrust);
+  el("rect", { width: 800, height: 200, fill: "url(#carpet-sky-throttle)" }, svg);
+  const stream = streaks(svg, [28, 150, 178]);
+  const plane = el("path", { class: "carpet-plane", stroke: data.colors.plane, fill: data.colors.plane, transform: `translate(${CENTRE[0]} ${CENTRE[1]})` }, svg);
+  const dragArrow = el("line", { y1: CENTRE[1], y2: CENTRE[1], stroke: data.colors.drag, class: "carpet-force", "marker-end": "url(#carpet-throttle-drag)" }, svg);
+  const thrustArrow = el("line", { y1: CENTRE[1], y2: CENTRE[1], stroke: data.colors.thrust, class: "carpet-force", "marker-end": "url(#carpet-throttle-thrust)" }, svg);
+  const dragText = el("text", { y: CENTRE[1] - 16, "text-anchor": "end", fill: data.colors.drag }, svg);
+  const thrustText = el("text", { y: CENTRE[1] - 16, fill: data.colors.thrust }, svg);
+  thrustText.textContent = `Thrust: ${whole(data.thrust, "N")}, the engine's limit`;
+  const story = html("p", { class: "carpet-story" }, lab, data.idle);
+
+  let plot = null;
+  let airspeed = data.speeds[0];
+  let running = false;
+  let level = 0;
+
+  function show() {
+    const mass = Number(massIn.value);
+    level = sliderStep(plot);
+    const drag = dragParts(data.airplane, airspeed, mass, data.density[level]).total;
+    const size = planeSize(mass);
+    plane.setAttribute("d", planePath(data.airplane, size));
+    dragArrow.setAttribute("x1", CENTRE[0] - size - 12);
+    dragArrow.setAttribute("x2", CENTRE[0] - size - 12 - drag / 10);
+    thrustArrow.setAttribute("x1", CENTRE[0] + size + 12);
+    thrustArrow.setAttribute("x2", CENTRE[0] + size + 12 + data.thrust / 10);
+    dragText.setAttribute("x", CENTRE[0] - size - 12);
+    dragText.textContent = `Drag: ${whole(drag, "N")}`;
+    thrustText.setAttribute("x", CENTRE[0] + size + 12);
+    altitudeOut.textContent = whole(data.altitudes[level], "m");
+    speedOut.textContent = knots(airspeed);
+    dragOut.textContent = whole(drag, "N");
+    spareOut.textContent = whole(Math.max(data.thrust - drag, 0), "N");
+    moveMarkers(plot, [[cheaterX(data.x, airspeed, mass), drag]]);
+    return drag;
+  }
+
+  function reset(text = data.idle) {
+    running = false;
+    airspeed = data.speeds[0];
+    play.textContent = "▶ Full throttle";
+    story.textContent = text;
+    show();
+  }
+
+  everyFrame((dt) => {
+    stream(dt, airspeed);
+    if (!running) {
+      if (sliderStep(plot) !== level) reset();
+      return;
+    }
+    const mass = Number(massIn.value);
+    const spare = data.thrust - show();
+    airspeed += (spare / mass) * dt * data.time_scale; // Newton's second law, run faster than life
+    const where = `at ${whole(data.altitudes[level], "m")} and ${whole(mass, "kg")}`;
+    if (airspeed >= data.speeds[1]) {
+      airspeed = data.speeds[1];
+      running = false;
+      story.textContent = `Still speeding up at ${knots(airspeed)}, the right-hand edge of the carpet. The dot never reached the pink line: ${where}, the top speed is off this chart.`;
+    } else if (spare < 12) {
+      running = false;
+      story.textContent = `Drag has caught up with thrust, so the airplane stops speeding up. Its top speed ${where} is ${knots(airspeed)}, where its orange line crosses the pink line.`;
+    }
+    if (!running) {
+      play.textContent = "↺ Again";
+      show();
+    }
+  });
+  play.addEventListener("click", () => {
+    reset(data.during);
+    running = true;
+    play.textContent = "❚❚ Stop";
+  });
+  massIn.addEventListener("input", () => reset());
+  whenPlotted(lab, (found) => {
+    plot = found;
+    show();
+  });
+  show();
+}
+
+// -- Glide with the engine off ------------------------------------------------------------------------
+function glideExhibit(lab, data) {
+  header(lab, data);
+  const controls = html("div", { class: "carpet-controls" }, lab);
+  const play = html("button", { type: "button" }, controls, "▶ Slow down from 90 to 50 m/s");
+  const speedIn = range(controls, "Airspeed", data.speeds[0], data.speeds[1], 0.5, 70);
+  const massIn = range(controls, "Mass", data.masses[0], data.masses[1], 10, 1000);
+  const gauges = html("div", { class: "carpet-gauges" }, lab);
+  const speedOut = gauge(gauges, "Airspeed");
+  const powerOut = gauge(gauges, "Engine on: power to fly level");
+  const ratioOut = gauge(gauges, "Lift-to-drag ratio");
+  const glideOut = gauge(gauges, "Engine off: glide from 1 km up");
+
+  const LEFT = 70;
+  const TOP = 40;
+  const GROUND = 196;
+  const KM = (800 - LEFT - 40) / data.reach; // pixels for each kilometre along the ground
+  const svg = el("svg", { viewBox: "0 0 800 236", role: "img", "aria-label": "An airplane gliding down to the ground from one kilometre up" }, lab);
+  sky(el("defs", {}, svg), "carpet-sky-glide");
+  el("rect", { width: 800, height: GROUND, fill: "url(#carpet-sky-glide)" }, svg);
+  el("rect", { y: GROUND, width: 800, height: 40, class: "carpet-runway" }, svg);
+  for (let km = 0; km <= data.reach; km += 2) {
+    el("line", { x1: LEFT + km * KM, x2: LEFT + km * KM, y1: GROUND, y2: GROUND + 8, class: "carpet-tick" }, svg);
+    el("text", { x: LEFT + km * KM, y: GROUND + 26, "text-anchor": "middle", class: "carpet-note" }, svg).textContent = `${km} km`;
+  }
+  el("line", { x1: LEFT, x2: LEFT, y1: TOP, y2: GROUND, class: "carpet-tick" }, svg);
+  el("text", { x: LEFT - 10, y: TOP + 4, "text-anchor": "end", class: "carpet-note" }, svg).textContent = "1 km up";
+  const path = el("line", { x1: LEFT, y1: TOP, y2: GROUND, stroke: data.colors.plane, class: "carpet-trail" }, svg);
+  const plane = el("path", { class: "carpet-plane", stroke: data.colors.plane, fill: data.colors.plane }, svg);
+  const landing = el("text", { x: 784, y: 30, "text-anchor": "end", fill: data.colors.plane }, svg);
+
+  let plot = null;
+  let along = 0;
+  let sweep = null;
+  let reach = LEFT;
+
+  function show() {
+    const airspeed = Number(speedIn.value);
+    const mass = Number(massIn.value);
+    const drag = dragParts(data.airplane, airspeed, mass, data.density).total;
+    const ratio = (mass * data.airplane.g) / drag;
+    const power = (drag * airspeed) / 1000;
+    reach = LEFT + ratio * KM;
+    path.setAttribute("x2", reach);
+    plane.setAttribute("d", planePath(data.airplane, planeSize(mass) * 0.6));
+    landing.textContent = `Glides ${ratio.toFixed(1)} km before it lands`;
+    speedOut.textContent = knots(airspeed);
+    powerOut.textContent = `${power.toFixed(0)} kW (${(power / 0.7457).toFixed(0)} hp)`;
+    ratioOut.textContent = ratio.toFixed(1);
+    glideOut.textContent = `${ratio.toFixed(1)} km`;
+    moveMarkers(plot, [[power, ratio]]);
+  }
+
+  everyFrame((dt) => {
+    if (sweep !== null) {
+      sweep += dt / 6;
+      speedIn.value = data.speeds[1] + (data.speeds[0] - data.speeds[1]) * Math.min(sweep, 1);
+      show();
+      if (sweep >= 1) {
+        sweep = null;
+        play.textContent = "↺ Again";
+      }
+    }
+    along = (along + dt / 5) % 1.15; // glide down in 5 s, then rest on the ground for a moment
+    const t = Math.min(along, 1);
+    const tilt = (Math.atan2(GROUND - TOP, reach - LEFT) * 180) / Math.PI;
+    plane.setAttribute("transform", `translate(${LEFT + (reach - LEFT) * t} ${TOP + (GROUND - TOP - 10) * t}) rotate(${t < 1 ? tilt : 0})`);
+  });
+  play.addEventListener("click", () => {
+    sweep = 0;
+    play.textContent = "Slowing down…";
+  });
+  for (const input of [speedIn, massIn]) {
+    input.addEventListener("input", () => {
+      sweep = null;
+      play.textContent = "▶ Slow down from 90 to 50 m/s";
+      show();
+    });
+  }
+  whenPlotted(lab, (found) => {
+    plot = found;
+    show();
+  });
+  show();
+}
+
+// -- Fly the test flight, one test point at a time ----------------------------------------------------
+function surveyExhibit(lab, data) {
+  header(lab, data);
+  const count = data.points.length;
+  const controls = html("div", { class: "carpet-controls" }, lab);
+  const play = html("button", { type: "button" }, controls, "▶ Fly the test flight");
+  const pointIn = range(controls, "Test point", 1, count, 1, 1);
+  const gauges = html("div", { class: "carpet-gauges" }, lab);
+  const timeOut = gauge(gauges, "Time (UTC)");
+  const speedOut = gauge(gauges, "Airspeed");
+  const massOut = gauge(gauges, "Mass, falling as fuel burns");
+  const measuredOut = gauge(gauges, "Measured drag");
+  const errorOut = gauge(gauges, "Above the prediction by");
+
+  const LEFT = 70;
+  const BASE = 190;
+  const STEP = (800 - LEFT - 50) / (count - 1);
+  const PIXELS = 100 / Math.max(...data.points.map((point) => point.error)); // the tallest stem is 100 px
+  const svg = el("svg", { viewBox: "0 0 800 228", role: "img", "aria-label": "An airplane flying along a timeline, leaving a bar for the error at each test point" }, lab);
+  sky(el("defs", {}, svg), "carpet-sky-survey");
+  el("rect", { width: 800, height: 228, fill: "url(#carpet-sky-survey)" }, svg);
+  el("line", { x1: LEFT - 20, x2: 780, y1: BASE, y2: BASE, class: "carpet-tick" }, svg);
+  el("text", { x: 16, y: 84, class: "carpet-note" }, svg).textContent = "Error";
+  const stems = data.points.map((point, i) => {
+    const x = LEFT + STEP * i;
+    el("line", { x1: x, x2: x, y1: BASE, y2: BASE + 7, class: "carpet-tick" }, svg);
+    if (i % 3 === 0) el("text", { x, y: BASE + 26, "text-anchor": "middle", class: "carpet-note" }, svg).textContent = point.time;
+    const stem = el("g", { class: "carpet-stem", stroke: data.colors.point, fill: data.colors.point }, svg);
+    el("line", { x1: x, x2: x, y1: BASE, y2: BASE - point.error * PIXELS }, stem);
+    el("circle", { cx: x, cy: BASE - point.error * PIXELS, r: 5 }, stem);
+    return stem;
+  });
+  const plane = el("path", { class: "carpet-plane", stroke: data.colors.plane, fill: data.colors.plane }, svg);
+  const tag = el("text", { y: 62, "text-anchor": "middle", class: "carpet-note" }, svg);
+
+  let plot = null;
+  let playing = false;
+  let clock = 0;
+  let x = LEFT;
+
+  function show() {
+    const index = Number(pointIn.value) - 1;
+    const point = data.points[index];
+    stems.forEach((stem, i) => stem.setAttribute("visibility", i <= index ? "visible" : "hidden"));
+    plane.setAttribute("d", planePath(data.airplane, planeSize(point.mass) * 0.62));
+    tag.textContent = `Point ${index + 1} of ${count}: ${point.airspeed.toFixed(0)} m/s`;
+    timeOut.textContent = point.time;
+    speedOut.textContent = knots(point.airspeed);
+    massOut.textContent = whole(point.mass, "kg");
+    measuredOut.textContent = whole(point.drag, "N");
+    errorOut.textContent = `${whole(point.error, "N")} (${((point.error / point.predicted) * 100).toFixed(1)}%)`;
+    moveMarkers(plot, [[point.x, point.drag]]);
+  }
+
+  everyFrame((dt) => {
+    const target = LEFT + STEP * (Number(pointIn.value) - 1);
+    x += (target - x) * Math.min(dt * 6, 1); // the airplane glides on to each test point
+    plane.setAttribute("transform", `translate(${x} 30)`);
+    tag.setAttribute("x", Math.min(Math.max(x, 110), 690));
+    if (!playing) return;
+    clock += dt;
+    if (clock < 0.9) return;
+    clock = 0;
+    if (Number(pointIn.value) >= count) {
+      playing = false;
+      play.textContent = "↺ Fly it again";
+    } else {
+      pointIn.value = Number(pointIn.value) + 1;
+      show();
+    }
+  });
+  play.addEventListener("click", () => {
+    playing = !playing;
+    if (playing && Number(pointIn.value) >= count) {
+      pointIn.value = 1;
+      show();
+    }
+    clock = 0;
+    play.textContent = playing ? "❚❚ Pause" : "▶ Fly the test flight";
+  });
+  pointIn.addEventListener("input", () => {
+    playing = false;
+    play.textContent = "▶ Fly the test flight";
+    show();
+  });
+  whenPlotted(lab, (found) => {
+    plot = found;
+    show();
+  });
+  show();
+}
+
+// -- Reshape a cylinder into an airfoil ---------------------------------------------------------------
+function morphExhibit(lab, data) {
+  header(lab, data);
+  const controls = html("div", { class: "carpet-controls" }, lab);
+  const play = html("button", { type: "button" }, controls, "▶ Reshape the cylinder");
+  const shapeIn = range(controls, "Cylinder → airfoil", 0, 1, 0.01, 0);
+  const gauges = html("div", { class: "carpet-gauges" }, lab);
+  const shapeOut = gauge(gauges, "The shape in the air");
+  const mapOut = gauge(gauges, "The mapping in use");
+
+  const W = 800;
+  const H = 380;
+  const UNIT = W / 9.2; // pixels for each unit of the mapped plane
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Air flowing around a cylinder that reshapes into an airfoil" }, lab);
+  sky(el("defs", {}, svg), "carpet-sky-morph");
+  el("rect", { width: W, height: H, fill: "url(#carpet-sky-morph)" }, svg);
+
+  // The net around the cylinder: rings and spokes, as points [re, im] before the mapping
+  const [cx, cy] = data.centre;
+  const ring = (radius) => Array.from({ length: 121 }, (_, i) => [cx + radius * Math.cos((i * Math.PI) / 60), cy + radius * Math.sin((i * Math.PI) / 60)]);
+  const radii = Array.from({ length: 9 }, (_, i) => data.radius * 4.6 ** (i / 8));
+  const spokes = Array.from({ length: 24 }, (_, i) => {
+    const angle = (i * Math.PI) / 12;
+    return Array.from({ length: 24 }, (_, j) => {
+      const r = data.radius * 4.6 ** (j / 23);
+      return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+    });
+  });
+  const net = [...radii.slice(1).map(ring), ...spokes].map((points) => ({ points, node: el("path", { class: "carpet-net" }, svg) }));
+  const air = data.flow.map((points) => ({ points, node: el("path", { class: "carpet-air" }, svg) }));
+  const body = { points: ring(data.radius), node: el("path", { class: "carpet-foil" }, svg) };
+  el("text", { x: 16, y: H - 12, class: "carpet-note" }, svg).textContent = data.note;
+
+  const turn = [Math.cos((-data.alpha * Math.PI) / 180), Math.sin((-data.alpha * Math.PI) / 180)];
+  // Joukowski's mapping, z + t/z, turned so that the oncoming air is level. t = 0 leaves the cylinder as it is.
+  function place([re, im], t) {
+    const size = re * re + im * im;
+    const x = re + (t * re) / size;
+    const y = im - (t * im) / size;
+    return `${(W / 2 + (x * turn[0] - y * turn[1]) * UNIT).toFixed(1)} ${(H / 2 - (x * turn[1] + y * turn[0]) * UNIT).toFixed(1)}`;
+  }
+
+  let playing = false;
+  let direction = 1;
+  let drawn = -1;
+
+  function show() {
+    const t = Number(shapeIn.value);
+    if (t === drawn) return;
+    drawn = t;
+    for (const { points, node } of [...net, ...air]) node.setAttribute("d", "M" + points.map((point) => place(point, t)).join("L"));
+    body.node.setAttribute("d", "M" + body.points.map((point) => place(point, t)).join("L") + "Z");
+    shapeOut.textContent = t === 0 ? "A spinning cylinder" : t === 1 ? "An airfoil" : "Part way between";
+    mapOut.textContent = `z + ${t.toFixed(2)} ÷ z`;
+  }
+
+  let drift = 0;
+  everyFrame((dt) => {
+    drift += dt * 80;
+    for (const { node } of air) node.setAttribute("stroke-dashoffset", -drift);
+    if (!playing) return;
+    const next = Math.min(Math.max(Number(shapeIn.value) + (direction * dt) / 3, 0), 1);
+    shapeIn.value = next;
+    show();
+    if (next === 0 || next === 1) {
+      playing = false;
+      direction = next === 1 ? -1 : 1;
+      play.textContent = next === 1 ? "▶ Back to a cylinder" : "▶ Reshape the cylinder";
+    }
+  });
+  play.addEventListener("click", () => {
+    playing = !playing;
+    if (playing) play.textContent = "❚❚ Pause";
+  });
+  shapeIn.addEventListener("input", () => {
+    playing = false;
+    direction = Number(shapeIn.value) === 1 ? -1 : 1;
+    play.textContent = direction === 1 ? "▶ Reshape the cylinder" : "▶ Back to a cylinder";
+    show();
+  });
+  show();
+}
+
 for (const lab of document.querySelectorAll(".carpet-lab[data-carpet-exhibit]")) {
   const data = JSON.parse(lab.querySelector("script[type='application/json']").textContent);
   lab.hidden = false;
   lab.parentElement.querySelector(".carpet-lab-fallback")?.remove();
-  const exhibits = { pitch: pitchExhibit, fly: flyExhibit, climb: climbExhibit };
+  const exhibits = {
+    pitch: pitchExhibit,
+    fly: flyExhibit,
+    climb: climbExhibit,
+    lineup: lineupExhibit,
+    cruise: cruiseExhibit,
+    throttle: throttleExhibit,
+    glide: glideExhibit,
+    survey: surveyExhibit,
+    morph: morphExhibit,
+  };
   exhibits[lab.dataset.carpetExhibit](lab, data);
 }

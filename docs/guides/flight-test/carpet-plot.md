@@ -99,6 +99,15 @@ def drag(airspeed, mass, altitude=0.0):
 FUSELAGE = [(-1.0, 0.0), (-0.85, 0.09), (-0.45, 0.17), (-0.2, 0.17), (0.2, 0.1), (1.0, 0.05), (1.0, 0.0), (0.2, -0.08), (-0.6, -0.1), (-0.9, -0.06)]  # fmt: skip
 FIN = [(0.72, 0.06), (0.95, 0.42), (1.08, 0.42), (1.0, 0.04)]
 WING = [(-0.42, -0.03), (0.02, -0.06), (0.02, -0.02), (-0.42, 0.02)]
+# What the page's animations need to draw the airplane and to work out its drag
+AIRPLANE = dict(
+    g=G,
+    wing_area=S,
+    aspect_ratio=AR,
+    efficiency=E,
+    cd0=CD0,
+    outline=[FUSELAGE, FIN, WING],
+)
 
 
 def plane_shape(x, y, mass, color=ORANGE, xref="x", yref="y"):
@@ -218,7 +227,9 @@ Airspeed is easy to read from that chart, because airspeed has an axis. Mass is 
 
 ## How a carpet plot is built
 
-A carpet plot makes room for mass by sliding each mass's curve sideways. Drag the slider under the chart below. At the left end, the chart is the ordinary chart above. Each step to the right pushes every curve a little further over than the curve before it. Teal lines then join the points that share an airspeed.
+A carpet plot makes room for mass by sliding each mass's curve sideways.
+
+Start with the animation: five airplanes, from 800 kg to 1,200 kg, flying side by side at one airspeed. Each has a purple dot on its own mass curve in the chart underneath. Then drag the slider under the chart. At the left end, the chart is the ordinary chart above. Each step to the right pushes every curve a little further over than the curve before it. Teal lines then join the points that share an airspeed.
 
 ```{code-cell} ipython3
 ---
@@ -311,10 +322,31 @@ CHEATER_AXIS = dict(
     title=dict(text="No scale along the bottom: each mass's curve is slid sideways"),
 )
 
+# How the animations turn an airspeed and a mass into a place along the bottom axis
+CHEATER = dict(v0=float(speeds[0]), dv=5, m0=float(masses[0]), dm=100, slope=SLOPE)
+
 slopes = np.linspace(0, SLOPE, 7)
+exhibit(
+    "lineup",
+    dict(
+        title="Five airplanes, one airspeed",
+        caption=(
+            "Top: five airplanes flying side by side, each with its drag as an arrow pointing backward. "
+            "Bottom: the same five airplanes as purple dots on the chart. Press the button, or drag the airspeed slider."
+        ),
+        airplane=AIRPLANE,
+        density=float(density(0)),
+        speeds=[float(speeds[0]), float(speeds[-1])],
+        masses=masses.tolist(),
+        slopes=slopes.tolist(),
+        x=CHEATER,
+        colors=dict(plane=ORANGE, body=PINK, lift=TEAL),
+    ),
+)
+
 fig = go.Figure([carpet(slope) for slope in slopes])
 fig.update_layout(
-    height=440, yaxis=dict(title="Drag (N)", range=[700, 2850]), xaxis=CHEATER_AXIS
+    height=440, yaxis=dict(title="Drag (N)", range=[700, 3100]), xaxis=CHEATER_AXIS
 )
 fig.update_xaxes(range=[-0.5, cheater_x(90, 1200) + 2.2])
 titles = ["The ordinary chart: all five mass curves start at the same place"]
@@ -324,7 +356,12 @@ titles += [
 ]
 layouts = [
     dict(
+        # The animation's five dots come first, so it can find them. Then the airplanes.
         shapes=[
+            marker(cheater_x(50, mass, slope), drag(50, mass), PURPLE)
+            for mass in masses
+        ]
+        + [
             plane_shape(cheater_x(90, mass, slope), row[-1] + 110, mass)
             for mass, row in zip(masses, D, strict=True)
         ],
@@ -349,9 +386,11 @@ fig
 ```
 
 {.carpet-caption}
-**A carpet plot being made.** Drag the slider to push the five mass curves apart. The orange lines are the mass curves, each ending in its airplane. The teal lines join points with the same airspeed.
+**A carpet plot being made.** Drag the slider to push the five mass curves apart. The orange lines are the mass curves, each ending in its airplane. The teal lines join points with the same airspeed. The five purple dots are the airplanes in the animation above.
 
-With the slider at the right end, the chart is a carpet plot. An orange line is one mass. A teal line is one airspeed. Each input has its own set of lines, and the two sets cross in a grid.
+With the slider at the right end, the chart is a carpet plot. An orange line is one mass. A teal line is one airspeed. Each input has its own set of lines, and the two sets cross in a grid. The five airplanes in the animation share an airspeed, so their five dots lie along a teal line.
+
+The animation splits each drag arrow in two, after the third rule: the drag the airplane has with no lift, and the extra drag that comes with making lift. The first part is the same for all five airplanes. The second part is bigger for a heavier airplane, and it shrinks as the airplanes speed up. That's why the orange lines are far apart on the left of the carpet and close together on the right.
 
 Sliding the curves has a price. Once a curve has moved, a spot along the bottom of the chart no longer means one airspeed. So the bottom axis has no numbers, and engineers call a carpet plot like this one a cheater plot, "for the use of a phantom 'cheater' axis".[^wiki-carpet] The axis up the side is untouched. It still reads drag in newtons.
 
@@ -366,16 +405,52 @@ To find the drag at an airspeed and a mass:
 3. Go to the place where your two lines cross.
 4. Read straight across to the drag axis on the left.
 
-Drag the slider to watch five readings. None of the five airspeeds and masses is on a line of the grid.
+Set an airspeed and a mass with the sliders below, and the chart does the four steps for you. Or press the button to watch five airplanes looked up in turn. None of the five is on a line of the grid.
+
+The animation draws the drag as an arrow pointing backward, and the thrust that holds the speed as an equal arrow pointing forward. In cruise, "thrust is equal to drag".[^nasa-ld]
 
 ```{code-cell} ipython3
 ---
 mystnb:
   code_prompt_hide: Hide the code
-  code_prompt_show: 'Show the code: mark five airspeeds and masses on the carpet'
+  code_prompt_show: 'Show the code: hand the airplane to the animation, and draw the
+    carpet with its moving lines'
 tags: [hide-input]
 ---
 queries = [(72, 950), (57, 1150), (83, 820), (65, 1050), (78, 1180)]  # (m/s, kg)
+airspeed, mass = queries[0]
+x, y = cheater_x(airspeed, mass), drag(airspeed, mass)
+
+exhibit(
+    "cruise",
+    dict(
+        title="Look up an airplane's drag",
+        caption=(
+            "Top: one airplane in level flight, with its drag and the thrust it needs. "
+            "Bottom: the same airplane on the carpet, where its airspeed line and its mass line cross."
+        ),
+        airplane=AIRPLANE,
+        density=float(density(0)),
+        speeds=[float(speeds[0]), float(speeds[-1])],
+        masses=[float(masses[0]), float(masses[-1])],
+        queries=queries,
+        x=CHEATER,
+        colors=dict(plane=ORANGE, drag=PINK, thrust=TEAL),
+    ),
+)
+
+
+def carpet_line(airspeeds, line_masses, color):
+    """Return a layout shape: a thick line across the carpet, which the animation moves."""
+    airspeeds, line_masses = np.broadcast_arrays(airspeeds, line_masses)
+    path = "M" + "L".join(
+        f"{cheater_x(v, m):.3f},{drag(v, m):.1f}"
+        for v, m in zip(airspeeds, line_masses, strict=True)
+    )
+    return dict(
+        type="path", path=path, xref="x", yref="y", line=dict(color=color, width=3)
+    )
+
 
 fig = go.Figure(carpet())
 # Invisible points across the carpet, so hovering anywhere shows a readout
@@ -387,80 +462,56 @@ fig.add_scattercarpet(
     marker=dict(size=9, opacity=0),
     customdata=drag(fine_v, fine_m).ravel(),
     hovertemplate="%{a:.0f} m/s, %{b:.0f} kg<br>%{customdata:.0f} N<extra></extra>",
-    showlegend=False,
 )
-titles, layouts = [], []
-for airspeed, mass in queries:
-    x, y = cheater_x(airspeed, mass), drag(airspeed, mass)
-    # The lines of constant airspeed and constant mass through the point
-    fig.add_scattercarpet(
-        a=[airspeed] * 21,
-        b=np.linspace(800, 1200, 21),
-        mode="lines",
-        line=dict(color=TEAL, width=3),
-    )
-    fig.add_scattercarpet(
-        a=np.linspace(50, 90, 21),
-        b=[mass] * 21,
-        mode="lines",
-        line=dict(color=ORANGE, width=3),
-    )
-    fig.add_scatter(
-        x=[-0.5, x], y=[y, y], mode="lines", line=dict(color=PURPLE, dash="dot")
-    )
-    fig.add_scattercarpet(
-        a=[airspeed], b=[mass], mode="markers", marker=dict(size=13, color=PURPLE)
-    )
-    titles.append(f"{airspeed} m/s and {mass:,} kg cross at {y:.0f} N")
-    layouts.append(
-        dict(
-            annotations=[
-                dict(
-                    x=-0.4,
-                    y=y,
-                    text=f"Read the drag here: {y:,.0f} N",
-                    xanchor="left",
-                    yshift=12,
-                    showarrow=False,
-                    font=dict(color=PURPLE),
-                ),
-                dict(
-                    x=x,
-                    y=y,
-                    text=f"{airspeed} m/s meets {mass:,} kg",
-                    ax=90,
-                    ay=55,
-                    arrowcolor=PURPLE,
-                    font=dict(color=PURPLE),
-                ),
-            ],
-            shapes=[plane_shape(0.72, 0.1, mass, ORANGE, "paper", "paper")],
-        )
-    )
-fig.update_traces(showlegend=False, hoverinfo="skip", selector=dict(mode="lines"))
 fig.update_layout(
     height=420,
     hovermode="closest",
     showlegend=False,
+    margin=dict(t=20),
     yaxis_title="Drag (N)",
     xaxis=CHEATER_AXIS,
-)
-add_slider(
-    fig,
-    [f"{v} m/s, {m:,} kg" for v, m in queries],
-    titles,
-    static=2,
-    per_step=4,
-    prefix="Airplane to look up: ",
-    layouts=layouts,
+    # The animation moves all of these: the two thick lines, the dotted line and the dot
+    shapes=[
+        carpet_line(airspeed, np.linspace(800, 1200, 21), TEAL),
+        carpet_line(np.linspace(50, 90, 21), mass, ORANGE),
+        dict(
+            type="line",
+            x0=-0.5,
+            x1=x,
+            y0=y,
+            y1=y,
+            line=dict(color=PURPLE, dash="dot"),
+        ),
+        marker(x, y, PURPLE),
+    ],
+    annotations=[
+        dict(
+            x=-0.4,
+            y=y,
+            text=f"Read the drag here: {y:,.0f} N",
+            xanchor="left",
+            yshift=12,
+            showarrow=False,
+            font=dict(color=PURPLE),
+        ),
+        dict(
+            x=x,
+            y=y,
+            text=f"{airspeed} m/s meets {mass:,} kg",
+            ax=90,
+            ay=55,
+            arrowcolor=PURPLE,
+            font=dict(color=PURPLE),
+        ),
+    ],
 )
 fig
 ```
 
 {.carpet-caption}
-**Reading a carpet plot.** Each step of the slider picks an airspeed (the thick teal line) and a mass (the thick orange line). The purple dot is where the two cross, and the dotted line carries the answer across to the drag axis. Hover anywhere on the carpet for a reading.
+**Reading a carpet plot.** The thick teal line is the airplane's airspeed, and the thick orange line is its mass. The purple dot is where the two cross, and the dotted line carries the answer across to the drag axis. The sliders above the chart move both lines. Hover anywhere on the carpet for a reading.
 
-Reading between the lines of a chart is called interpolation, and it's the job a carpet plot is made for: a carpet plot "can be used to more accurately interpolate data points" than separate curves can.[^wiki-carpet] The code below checks the first reading against the three rules. It does with numbers what your eye does on the chart: it takes the four corners of the grid square around the point, and works inward from them.
+Reading between the lines of a chart is called interpolation, and it's the job a carpet plot is made for: a carpet plot "can be used to more accurately interpolate data points" than separate curves can.[^wiki-carpet] The code below checks the first of the five airplanes, at 72 m/s and 950 kg, against the three rules. It does with numbers what your eye does on the chart: it takes the four corners of the grid square around the point, and works inward from them.
 
 ```{code-cell} ipython3
 def read_carpet(airspeed, mass):
@@ -1041,7 +1092,9 @@ Lorena Barba's AeroPython course builds up to that picture in Python: "we can ge
 3. Reshape the cylinder into an airfoil with Joukowski's mapping function, $z + 1/z$, which "converts a circular cylinder into a family of airfoil shapes".[^nasa-foilsim] The net and the flow are reshaped along with the cylinder.
 4. Choose the spin with the Kutta condition: the airfoil makes just enough circulation "to move the rear stagnation point on the airfoil to the trailing edge".[^nasa-foilsim]
 
-The rings and spokes, once reshaped, are the two sets of lines of a carpet that wraps around the airfoil. Plotly's `Contourcarpet` then draws the air's paths on that carpet.
+The animation below does step 3 slowly. Press the button, or drag its slider, to reshape the cylinder into the airfoil, along with its net and the air's paths.
+
+The rings and spokes, once reshaped, are the two sets of lines of a carpet that wraps around the airfoil. In the chart under the animation, Plotly's `Contourcarpet` draws the air's paths on that carpet.
 
 ```{code-cell} ipython3
 ---
@@ -1066,8 +1119,8 @@ mapped = zeta + 1 / zeta  # Joukowski's mapping
 chord = np.ptp(mapped[:, 0].real)
 
 
-def stream_function(alpha):
-    """Return the stream function on the grid, and the lift coefficient, at an angle in degrees."""
+def stream_function(alpha, zeta=zeta):
+    """Return the stream function on a grid, and the lift coefficient, at an angle in degrees."""
     a = np.radians(alpha)
     circulation = (
         4 * np.pi * RADIUS * np.sin(a + np.arcsin(CENTER.imag / RADIUS))
@@ -1083,6 +1136,42 @@ def stream_function(alpha):
         2 * circulation / chord,
     )  # lift is density × speed × circulation
 
+
+def flow_paths(alpha, levels):
+    """Return the air's paths around the cylinder, before the mapping, as lists of [real, imaginary]."""
+    from contourpy import contour_generator
+
+    wide = CENTER + RADIUS * np.geomspace(1, 4.6, 40)[None, :] * np.exp(
+        1j * spokes[:, None]
+    )
+    contours = contour_generator(
+        wide.real, wide.imag, stream_function(alpha, wide)[0]
+    )
+    paths = []
+    for level in levels:
+        for line in contours.lines(level):
+            along = line @ [np.cos(np.radians(alpha)), np.sin(np.radians(alpha))]
+            if along[0] > along[-1]:
+                line = line[::-1]  # every path runs the way the air does
+            paths.append(line[::2].round(3).tolist())
+    return paths
+
+
+exhibit(
+    "morph",
+    dict(
+        title="Reshape a spinning cylinder into a wing",
+        caption=(
+            "Air flowing around a cylinder, and the net of rings and spokes around it. "
+            "Press the button to reshape all three with Joukowski's mapping."
+        ),
+        note="The moving dashes are the air, coming from the left at 8° to the airfoil",
+        centre=[CENTER.real, CENTER.imag],
+        radius=float(RADIUS),
+        alpha=8,
+        flow=flow_paths(8, np.arange(-3, 3.01, 0.2)),
+    ),
+)
 
 fig = go.Figure()
 titles = []
@@ -1151,7 +1240,7 @@ fig
 ```
 
 {.carpet-caption}
-**Air flowing around an airfoil.** The teal lines are the paths the air follows, from left to right. The faint grey net is the carpet they're drawn on. Drag the slider to tilt the airfoil into the air, and watch the paths bend further.
+**Air flowing around an airfoil, as a chart.** The teal lines are the paths the air follows, from left to right. The faint grey net is the carpet they're drawn on. Drag the slider to tilt the airfoil into the air, and watch the paths bend further.
 
 The lift comes from the circulation. For the spinning cylinder, the lift is the air's density, times its speed, times the circulation.[^nasa-foilcyl] Plotly's own carpet tutorial ends with a picture of the same kind.[^plotly-carpet-contour]
 
@@ -1166,7 +1255,9 @@ The chart below adds two things to the drag carpet:
 - **The purple lines** join points with the same lift-to-drag ratio. In level flight that ratio is the airplane's weight divided by its drag.[^nasa-ld] The number on each purple line is its ratio.
 - **The dashed pink line** is a limit: an engine that can give 2,000 N of thrust. The drag axis is a real axis, so a limit on drag is a level line across the chart. The airplane can hold level flight only where the carpet is below the pink line.
 
-Drag the slider to climb. Higher up, the air is thinner, so the same airspeed gives less dynamic pressure, and the whole carpet changes shape.
+Press **Full throttle** to see the limit at work. The engine pushes with 2,000 N. While the drag is less than that, the airplane speeds up, and its dot climbs its orange line. When the drag reaches 2,000 N the dot is on the pink line, and the airplane is as fast as it can go.
+
+Drag the slider under the chart to climb. Higher up, the air is thinner, so the same airspeed gives less dynamic pressure, and the whole carpet changes shape.
 
 ```{code-cell} ipython3
 ---
@@ -1178,6 +1269,28 @@ tags: [hide-input]
 ---
 THRUST = 2000  # N, taken as the same at every altitude to keep the example short
 altitudes = [0, 1000, 2000, 3000]  # m
+
+exhibit(
+    "throttle",
+    dict(
+        title="Full throttle: how fast can it go?",
+        caption=(
+            "Top: an airplane speeding up, with its engine's thrust and its growing drag. "
+            "Bottom: the same airplane as a purple dot, climbing its mass line toward the thrust limit."
+        ),
+        idle="Flying at 50 m/s. Pick a mass, pick an altitude with the slider under the chart, and press the button.",
+        during="The thrust is bigger than the drag, so the airplane speeds up. The drag grows as it does. The animation runs 12 times faster than life.",
+        airplane=AIRPLANE,
+        altitudes=altitudes,
+        density=[float(density(h)) for h in altitudes],
+        thrust=THRUST,
+        speeds=[float(speeds[0]), float(speeds[-1])],
+        masses=[float(masses[0]), float(masses[-1])],
+        time_scale=12,
+        x=CHEATER,
+        colors=dict(plane=ORANGE, drag=PINK, thrust=TEAL),
+    ),
+)
 
 fig = go.Figure()
 fig.add_scatter(
@@ -1201,10 +1314,15 @@ for altitude in altitudes:
         line=dict(color=PURPLE, width=2),
         showscale=False,
     )
-    fastest = np.interp(THRUST, drag(speeds, 1000, altitude), speeds)
+    at_1000_kg = drag(speeds, 1000, altitude)
+    holds = (
+        f"{np.interp(THRUST, at_1000_kg, speeds):.1f}"
+        if at_1000_kg[-1] > THRUST
+        else "more than 90"  # the carpet stops before the drag reaches the thrust
+    )
     titles.append(
         f"{altitude:,} m: density {density(altitude):.3f} kg/m³,"
-        f" and 2,000 N holds {fastest:.1f} m/s at 1,000 kg"
+        f" and 2,000 N holds {holds} m/s at 1,000 kg"
     )
 fig.update_layout(
     height=420,
@@ -1212,6 +1330,7 @@ fig.update_layout(
     showlegend=False,
     yaxis=dict(title="Drag (N)", range=[700, 2900]),
     xaxis=CHEATER_AXIS,
+    shapes=[marker(cheater_x(50, 1000), drag(50, 1000), PURPLE)],
 )
 add_slider(
     fig,
@@ -1225,7 +1344,7 @@ fig
 ```
 
 {.carpet-caption}
-**The drag carpet with a limit on it.** Teal lines are airspeeds and orange lines are masses, as before. Purple lines join points with the same lift-to-drag ratio. The airplane can fly level only below the dashed pink line, the engine's thrust. Drag the slider to change the altitude.
+**The drag carpet with a limit on it.** Teal lines are airspeeds and orange lines are masses, as before. Purple lines join points with the same lift-to-drag ratio. The airplane can fly level only below the dashed pink line, the engine's thrust. The purple dot is the airplane in the animation above. Drag the slider to change the altitude.
 
 The speeds on this page are true airspeeds: how fast the airplane moves through the air. In thinner air, the same true airspeed takes less thrust at these speeds. So the fastest speed below the pink line goes up as the airplane climbs.
 
@@ -1235,6 +1354,8 @@ A cheater plot gives one answer, read off the axis up the side. If you want two 
 
 The chart below gives the lift-to-drag ratio up the side, and the power needed to fly along the bottom. The power is the drag times the airspeed.[^nasa-ld]
 
+Both answers mean something to a pilot. The power is what the engine has to give to hold the speed. The lift-to-drag ratio is how far the airplane glides with the engine off: it's the distance flown along the ground, divided by the height lost, so "the higher the L/D, the lower the glide angle".[^nasa-ld] The animation glides the airplane down from 1 km up.
+
 ```{code-cell} ipython3
 ---
 mystnb:
@@ -1243,6 +1364,23 @@ mystnb:
     as well'
 tags: [hide-input]
 ---
+exhibit(
+    "glide",
+    dict(
+        title="Engine off: how far does it glide?",
+        caption=(
+            "Top: the airplane gliding down from 1 km up, at the airspeed and mass you set. "
+            "Bottom: the same airplane as a purple dot. Its height on the chart is how far it glides, and its place along the bottom is the power it needs with the engine on."
+        ),
+        airplane=AIRPLANE,
+        density=float(density(0)),
+        speeds=[float(speeds[0]), float(speeds[-1])],
+        masses=[float(masses[0]), float(masses[-1])],
+        reach=12,  # km of ground in the drawing
+        colors=dict(plane=ORANGE),
+    ),
+)
+
 V, M = np.meshgrid(speeds, masses)
 power = D * V / 1000  # kW
 lift_to_drag = M * G / D
@@ -1288,14 +1426,15 @@ fig.update_layout(
     showlegend=False,
     xaxis_title="Power needed (kW)",
     yaxis_title="Lift-to-drag ratio",
+    shapes=[marker(drag(70, 1000) * 70 / 1000, 1000 * G / drag(70, 1000), PURPLE)],
 )
 fig
 ```
 
 {.carpet-caption}
-**Two answers from one carpet.** Pick an airspeed (teal) and a mass (orange). Where they cross, read the power needed along the bottom and the lift-to-drag ratio up the side. Hover for exact values.
+**Two answers from one carpet.** Pick an airspeed (teal) and a mass (orange). Where they cross, read the power needed along the bottom and the lift-to-drag ratio up the side. The purple dot is the airplane in the animation above. Hover for exact values.
 
-Both axes have numbers on this chart, so you can read either answer for any airspeed and mass.
+Both axes have numbers on this chart, so you can read either answer for any airspeed and mass. On this carpet, slowing down helps twice: the dot moves left, to less power, and up, to a longer glide.
 
 ## Flight test points on a carpet
 
@@ -1332,9 +1471,35 @@ points.round(1).head()
 ---
 mystnb:
   code_prompt_hide: Hide the code
-  code_prompt_show: 'Show the code: put the test points on the predicted carpet'
+  code_prompt_show: 'Show the code: hand the test points to the animation, and put
+    them on the predicted carpet'
 tags: [hide-input]
 ---
+exhibit(
+    "survey",
+    dict(
+        title="Fly the test flight again",
+        caption=(
+            "Top: the flight, one test point every four minutes. Each test point leaves a bar: how far its measured drag is above the prediction. "
+            "Bottom: the same test point, ringed in pink on the carpet."
+        ),
+        airplane=AIRPLANE,
+        points=[
+            dict(
+                time=f"{time:%H:%M}",
+                airspeed=round(point["airspeed"], 2),
+                mass=round(point["mass"], 1),
+                predicted=round(point["predicted_drag"], 1),
+                drag=round(point["drag"], 1),
+                error=round(point["error"], 1),
+                x=round(cheater_x(point["airspeed"], point["mass"]), 4),
+            )
+            for time, point in points.iterrows()
+        ],
+        colors=dict(plane=ORANGE, point=PURPLE),
+    ),
+)
+
 fig = go.Figure(carpet())
 for _, point in points.iterrows():
     x = cheater_x(point["airspeed"], point["mass"])
@@ -1364,12 +1529,22 @@ fig.update_layout(
     yaxis_title="Drag (N)",
     xaxis=CHEATER_AXIS,
 )
-flight_carpet = fig  # kept for the last section
+flight_carpet = go.Figure(fig)  # a copy, kept for the last section
+ring = marker(
+    cheater_x(points["airspeed"].iloc[0], points["mass"].iloc[0]),
+    points["drag"].iloc[0],
+    PINK,
+)
+ring.update(x0=-13, x1=13, y0=-13, y1=13, fillcolor="rgba(0, 0, 0, 0)")
+ring["line"]["width"] = 3
+fig.add_shape(ring)  # the animation moves this ring from one test point to the next
 fig
 ```
 
 {.carpet-caption}
-**Flight test against prediction.** The carpet is the predicted drag. Each purple dot is one test point, drawn at its airspeed, its mass and its measured drag. The stem under a dot reaches down to the prediction, so the stem's length is the error. Hover on a dot for its numbers.
+**Flight test against prediction.** The carpet is the predicted drag. Each purple dot is one test point, drawn at its airspeed, its mass and its measured drag. The stem under a dot reaches down to the prediction, so the stem's length is the error. The pink ring is the test point in the animation above. Hover on a dot for its numbers.
+
+Press the button to fly the flight again. The mass falls from one test point to the next, so the ring works its way down the carpet, from the heavy orange lines to the light ones.
 
 Every dot is above the carpet, and by about the same share of the drag. When every test point misses in the same direction, the measurements probably aren't the problem. The prediction is: this airplane has more drag than the three rules say.
 

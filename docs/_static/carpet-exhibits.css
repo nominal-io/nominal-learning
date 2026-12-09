@@ -179,6 +179,15 @@ html.dark .carpet-lab {
   opacity: .7;
 }
 
+.carpet-lab .carpet-net {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: .16;
+}
+
+.carpet-lab .carpet-stem line { stroke-width: 3; }
+
 /* A wing that has run off the top of the carpet */
 .carpet-lab svg.carpet-off .carpet-plane { fill: var(--carpet-warn); stroke: var(--carpet-warn); }
 .carpet-lab svg.carpet-off text:not(.carpet-note) { fill: var(--carpet-warn); }
