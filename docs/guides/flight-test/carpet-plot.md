@@ -523,7 +523,11 @@ fig.update_layout(
     scene=dict(
         # No axis titles: seen from the side they overlap, so the units are on the ticks
         xaxis=dict(
-            title="", ticksuffix=" m/s", showbackground=False, gridcolor=GRID
+            title="",
+            ticksuffix=" m/s",
+            dtick=10,
+            showbackground=False,
+            gridcolor=GRID,
         ),
         yaxis=dict(
             title="",
