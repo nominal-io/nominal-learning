@@ -65,9 +65,9 @@ GRID = "rgba(128, 128, 128, 0.35)"
 
 G = 9.81  # m/s², the acceleration of gravity
 S = 16.2  # m², wing area
-AR = 7.5  # aspect ratio
-E = 0.8  # efficiency factor
-CD0 = 0.03  # drag coefficient at zero lift
+AR = 6.0  # aspect ratio
+E = 0.75  # efficiency factor
+CD0 = 0.02  # drag coefficient at zero lift
 
 
 def density(altitude):
@@ -385,7 +385,7 @@ exhibit(
 
 fig = go.Figure([carpet(slope) for slope in slopes])
 fig.update_layout(
-    height=440, yaxis=dict(title="Drag (N)", range=[700, 2850]), xaxis=CHEATER_AXIS
+    height=440, yaxis=dict(title="Drag (N)", range=[520, 1950]), xaxis=CHEATER_AXIS
 )
 spread = [f"{slope / SLOPE:.0%}" for slope in slopes]
 titles = [
@@ -962,9 +962,9 @@ A carpet plot is more than a table to look numbers up in. Other things that depe
 The chart below adds two things to the drag carpet:
 
 - **The purple lines** join points with the same lift-to-drag ratio. In level flight that ratio is the airplane's weight divided by its drag.[^nasa-ld] The number on each purple line is its ratio.
-- **The dashed pink line** is a limit: an engine that can give 2,000 N of thrust. The drag axis is a real axis, so a limit on drag is a level line across the chart. The airplane can hold level flight only where the carpet is below the pink line.
+- **The dashed pink line** is a limit: an engine that can give 1,500 N of thrust. The drag axis is a real axis, so a limit on drag is a level line across the chart. The airplane can hold level flight only where the carpet is below the pink line.
 
-Press **Full throttle** to see the limit at work. The engine pushes with 2,000 N. While the drag is less than that, the airplane speeds up, and its dot climbs its orange line. When the drag reaches 2,000 N the dot is on the pink line, and the airplane is as fast as it can go.
+Press **Full throttle** to see the limit at work. The engine pushes with 1,500 N. While the drag is less than that, the airplane speeds up, and its dot climbs its orange line. When the drag reaches 1,500 N the dot is on the pink line, and the airplane is as fast as it can go.
 
 Drag the slider under the chart to climb. Higher up, the air is thinner, so the same airspeed gives less dynamic pressure, and the whole carpet changes shape.
 
@@ -976,7 +976,7 @@ mystnb:
     lift-to-drag contours and a thrust limit'
 tags: [hide-input]
 ---
-THRUST = 2000  # N, taken as the same at every altitude to keep the example short
+THRUST = 1500  # N, taken as the same at every altitude to keep the example short
 altitudes = [0, 1000, 2000, 3000]  # m
 
 exhibit(
@@ -988,7 +988,7 @@ exhibit(
             "Bottom: the same airplane as a purple dot, climbing its mass line toward the thrust limit."
         ),
         idle="Flying at 50 m/s. Pick a mass, pick an altitude with the slider under the chart, and press the button.",
-        during="The thrust is bigger than the drag, so the airplane speeds up. The drag grows as it does. The animation runs 12 times faster than life.",
+        during="The thrust is bigger than the drag, so the airplane speeds up. As it gets faster, its drag grows. The animation runs 12 times faster than life.",
         airplane=AIRPLANE,
         altitudes=altitudes,
         density=[float(density(h)) for h in altitudes],
@@ -1019,7 +1019,7 @@ for altitude in altitudes:
         b=masses,
         z=masses[:, None] * G / at_altitude,
         carpet=name,
-        contours=dict(start=6, end=16, size=2, coloring="none", showlabels=True),
+        contours=dict(start=5, end=13, size=2, coloring="none", showlabels=True),
         line=dict(color=PURPLE, width=2),
         showscale=False,
     )
@@ -1031,13 +1031,13 @@ for altitude in altitudes:
     )
     titles.append(
         f"{altitude:,} m: density {density(altitude):.3f} kg/m³,"
-        f" and 2,000 N holds {holds} m/s at 1,000 kg"
+        f" and {THRUST:,} N holds {holds} m/s at 1,000 kg"
     )
 fig.update_layout(
     height=420,
     hovermode="closest",
     showlegend=False,
-    yaxis=dict(title="Drag (N)", range=[700, 2900]),
+    yaxis=dict(title="Drag (N)", range=[500, 1950]),
     xaxis=CHEATER_AXIS,
     shapes=[marker(cheater_x(50, 1000), drag(50, 1000), PURPLE)],
 )
@@ -1055,7 +1055,7 @@ fig
 {.carpet-caption}
 **The drag carpet with a limit on it.** Teal lines are airspeeds and orange lines are masses, as before. Purple lines join points with the same lift-to-drag ratio. The airplane can fly level only below the dashed pink line, the engine's thrust. The purple dot is the airplane in the animation above. Drag the slider to change the altitude.
 
-The speeds on this page are true airspeeds: how fast the airplane moves through the air. In thinner air, the same true airspeed takes less thrust at these speeds. So the fastest speed below the pink line goes up as the airplane climbs.
+The speeds on this page are true airspeeds: how fast the airplane moves through the air. In thinner air, the same true airspeed takes less thrust over most of this carpet. So the fastest speed below the pink line goes up as the airplane climbs. The slow, heavy corner is the exception. There the drag that comes with making lift is the bigger part, and it grows as the air thins.
 
 ### Two answers at once
 
@@ -1085,7 +1085,7 @@ exhibit(
         density=float(density(0)),
         speeds=[float(speeds[0]), float(speeds[-1])],
         masses=[float(masses[0]), float(masses[-1])],
-        reach=12,  # km of ground in the drawing
+        reach=14,  # km of ground in the drawing
         colors=dict(plane=ORANGE),
     ),
 )
@@ -1339,7 +1339,7 @@ exhibit(
             ),
             dict(
                 until=30,
-                text="Speeding up to cruise: the dot climbs across the airspeed lines, and the drag nearly doubles.",
+                text="Speeding up to cruise: the dot climbs across the airspeed lines, and the drag rises by half.",
             ),
             dict(
                 until=150,
