@@ -21,7 +21,7 @@ Storing, organizing and analyzing engineering data at lab, fleet and manufacturi
 ::::{div} guides-cards sp-gallery
 [![Four files, labeled CSV, TDMS, HDF5 and MCAP](/_static/thumbnails/test-data-file-formats.svg)Test data file formats](guides/test-data-file-formats.md)
 
-[![Two layers, test data above a data lake, joined by arrows both ways](/_static/thumbnails/data-lake-vs-test-data-platform.svg)Data lake or test data platform](guides/data-lake-vs-test-data-platform.md)
+[![A dashed legacy lakehouse with one arrow up to a purpose-built lakehouse](/_static/thumbnails/legacy-vs-purpose-built-lakehouse.svg)Legacy or purpose-built lakehouse](guides/legacy-vs-purpose-built-lakehouse.md)
 
 [![A noisy trace with one spike, and the flat line a deadband stores](/_static/thumbnails/replacing-a-historian.svg)Replacing a historian](guides/replacing-a-historian.md)
 
@@ -149,16 +149,16 @@ guides/notebooks/notebook-display
 Overview <guides/engineering-data-infrastructure/index>
 guides/engineering-data
 guides/test-data-file-formats
-guides/data-lake-vs-test-data-platform
+guides/legacy-vs-purpose-built-lakehouse
 guides/replacing-a-historian
 guides/telemetry-ingestion
 guides/time-series-data
 guides/data-provenance
 guides/derived-channels
 guides/self-serve-telemetry-access
-guides/matlab-data-lake
-guides/labview-data-lake
-guides/mcap-video-data-lake
+guides/matlab-lakehouse
+guides/labview-lakehouse
+guides/mcap-video-lakehouse
 ```
 
 ```{toctree}

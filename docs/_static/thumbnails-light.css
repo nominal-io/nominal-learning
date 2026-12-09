@@ -22,9 +22,6 @@ html.light img[src$="/communications.svg"] {
 html.light img[src$="/control.svg"] {
   content: url("thumbnails/control-light.svg");
 }
-html.light img[src$="/data-lake-vs-test-data-platform.svg"] {
-  content: url("thumbnails/data-lake-vs-test-data-platform-light.svg");
-}
 html.light img[src$="/data-provenance.svg"] {
   content: url("thumbnails/data-provenance-light.svg");
 }
@@ -55,20 +52,23 @@ html.light img[src$="/introduction-to-measurement.svg"] {
 html.light img[src$="/kalman-filter-1d.svg"] {
   content: url("thumbnails/kalman-filter-1d-light.svg");
 }
-html.light img[src$="/labview-data-lake.svg"] {
-  content: url("thumbnails/labview-data-lake-light.svg");
+html.light img[src$="/labview-lakehouse.svg"] {
+  content: url("thumbnails/labview-lakehouse-light.svg");
 }
 html.light img[src$="/leak-check.png"] {
   content: url("thumbnails/leak-check-light.png");
 }
+html.light img[src$="/legacy-vs-purpose-built-lakehouse.svg"] {
+  content: url("thumbnails/legacy-vs-purpose-built-lakehouse-light.svg");
+}
 html.light img[src$="/live-monitoring-vs-post-test-review.svg"] {
   content: url("thumbnails/live-monitoring-vs-post-test-review-light.svg");
 }
-html.light img[src$="/matlab-data-lake.svg"] {
-  content: url("thumbnails/matlab-data-lake-light.svg");
+html.light img[src$="/matlab-lakehouse.svg"] {
+  content: url("thumbnails/matlab-lakehouse-light.svg");
 }
-html.light img[src$="/mcap-video-data-lake.svg"] {
-  content: url("thumbnails/mcap-video-data-lake-light.svg");
+html.light img[src$="/mcap-video-lakehouse.svg"] {
+  content: url("thumbnails/mcap-video-lakehouse-light.svg");
 }
 html.light img[src$="/measurement-quality.svg"] {
   content: url("thumbnails/measurement-quality-light.svg");
