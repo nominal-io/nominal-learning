@@ -1583,6 +1583,113 @@ function flightExhibit(lab, data) {
   show();
 }
 
+// -- Read the carpet: click where an airplane is --------------------------------------------------------
+function challengeExhibit(lab, data) {
+  header(lab, data);
+  const controls = html("div", { class: "carpet-controls" }, lab);
+  const next = html("button", { type: "button" }, controls, "Next airplane ▶");
+  const gauges = html("div", { class: "carpet-gauges" }, lab);
+  const targetOut = gauge(gauges, "Find this airplane");
+  const missOut = gauge(gauges, "Your miss");
+  const scoreOut = gauge(gauges, "Average miss so far");
+  const story = html("p", { class: "carpet-story" }, lab);
+  (lab.closest(".cell_output") || lab.parentElement).classList.add("carpet-challenge");
+
+  const dragOf = (airspeed, mass) => dragParts(data.airplane, airspeed, mass, data.density).total;
+  const across = (points) => "M" + points.map(([airspeed, mass]) => `${cheaterX(data.x, airspeed, mass).toFixed(3)},${dragOf(airspeed, mass).toFixed(1)}`).join("L");
+  const steps = (from, to) => Array.from({ length: 21 }, (_, i) => from + ((to - from) * i) / 20);
+
+  // The airspeed and mass at a place on the chart: follow the upright line through it until the drag matches
+  function locate(x, y) {
+    const massAt = (airspeed) => data.x.m0 + ((x - (airspeed - data.x.v0) / data.x.dv) * data.x.dm) / data.x.slope;
+    let [low, high] = [data.speeds[0] - 15, data.speeds[1] + 15];
+    const miss = (airspeed) => dragOf(airspeed, Math.max(massAt(airspeed), 100)) - y;
+    if (miss(low) > 0 || miss(high) < 0) return null;
+    for (let i = 0; i < 40; i++) {
+      const middle = (low + high) / 2;
+      if (miss(middle) > 0) high = middle;
+      else low = middle;
+    }
+    const airspeed = (low + high) / 2;
+    const mass = massAt(airspeed);
+    const inside = airspeed >= data.speeds[0] - 2 && airspeed <= data.speeds[1] + 2 && mass >= data.masses[0] - 40 && mass <= data.masses[1] + 40;
+    return inside ? { airspeed, mass } : null;
+  }
+
+  let plot = null;
+  let target = data.first;
+  let answered = false;
+  let total = 0;
+  let count = 0;
+
+  function ask() {
+    answered = false;
+    targetOut.textContent = `${target[0]} m/s, ${whole(target[1], "kg")}`;
+    missOut.textContent = "–";
+    story.textContent = `Where on the carpet is an airplane flying at ${target[0]} m/s with a mass of ${whole(target[1], "kg")}? Click the spot on the chart below.`;
+    if (!plot) return;
+    const hide = { "annotations[0].visible": false };
+    for (let i = 0; i < 5; i++) hide[`shapes[${i}].visible`] = false;
+    window.Plotly.relayout(plot, hide);
+  }
+
+  function answer(x, y) {
+    const where = locate(x, y);
+    if (!where) {
+      story.textContent = `That's off the carpet. Click inside the grid, where ${target[0]} m/s and ${whole(target[1], "kg")} cross.`;
+      return;
+    }
+    answered = true;
+    const truth = dragOf(...target);
+    const miss = Math.abs(y - truth);
+    const squares = Math.hypot((where.airspeed - target[0]) / 5, (where.mass - target[1]) / 100); // in squares of the grid
+    total += miss;
+    count += 1;
+    missOut.textContent = whole(miss, "N");
+    scoreOut.textContent = `${whole(total / count, "N")} over ${count}`;
+    story.textContent =
+      `You clicked ${where.airspeed.toFixed(0)} m/s and ${whole(Math.round(where.mass / 10) * 10, "kg")}, where the drag is ${whole(y, "N")}. ` +
+      `The answer is ${whole(truth, "N")}, so you missed by ${whole(miss, "N")}, or ${((miss / truth) * 100).toFixed(1)}%. ` +
+      (squares < 0.15 ? "Bullseye." : squares < 0.4 ? "Close: within half a square of the grid." : "Find the two lines either side of each value, and picture a line between them.");
+    const tx = cheaterX(data.x, ...target);
+    window.Plotly.relayout(plot, {
+      "shapes[0].path": across(steps(data.masses[0], data.masses[1]).map((mass) => [target[0], mass])),
+      "shapes[1].path": across(steps(data.speeds[0], data.speeds[1]).map((airspeed) => [airspeed, target[1]])),
+      "shapes[2].x1": tx,
+      "shapes[2].y0": truth,
+      "shapes[2].y1": truth,
+      "shapes[3].xanchor": tx,
+      "shapes[3].yanchor": truth,
+      "shapes[4].xanchor": x,
+      "shapes[4].yanchor": y,
+      "annotations[0].y": truth,
+      "annotations[0].text": `The answer: ${whole(truth, "N")}`,
+      "annotations[0].visible": true,
+      ...Object.fromEntries(Array.from({ length: 5 }, (_, i) => [`shapes[${i}].visible`, true])),
+    });
+  }
+
+  next.addEventListener("click", () => {
+    // An airspeed and a mass that aren't on a line of the grid
+    target = [data.speeds[0] + 5 * Math.floor(Math.random() * 8) + 1 + Math.floor(Math.random() * 4), data.masses[0] + 100 * Math.floor(Math.random() * 4) + 10 * (1 + Math.floor(Math.random() * 9))];
+    ask();
+  });
+  whenPlotted(lab, (found) => {
+    plot = found;
+    plot.addEventListener("click", (event) => {
+      if (answered) return;
+      const { xaxis, yaxis, _size: size } = plot._fullLayout;
+      const box = plot.getBoundingClientRect();
+      const [px, py] = [event.clientX - box.left - size.l, event.clientY - box.top - size.t];
+      if (px < 0 || py < 0 || px > size.w || py > size.h) return;
+      answer(xaxis.p2d(px), yaxis.p2d(py));
+    });
+    ask();
+  });
+  ask();
+  scoreOut.textContent = "–";
+}
+
 // -- A mock-up of a workbook --------------------------------------------------------------------------
 function workbookExhibit(lab, data) {
   header(lab, data);
@@ -1652,6 +1759,7 @@ for (const lab of document.querySelectorAll(".carpet-lab[data-carpet-exhibit]"))
     bend: bendExhibit,
     flight: flightExhibit,
     workbook: workbookExhibit,
+    challenge: challengeExhibit,
     hero: climbExhibit,
   };
   exhibits[lab.dataset.carpetExhibit](lab, data);

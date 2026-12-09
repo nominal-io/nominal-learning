@@ -706,6 +706,79 @@ print(f"Read from the grid: {read_carpet(airspeed, mass):.1f} N")
 print(f"From the equations: {drag(airspeed, mass):.1f} N")
 ```
 
+### Your turn: read the carpet
+
+Now try it without the thick lines. The animation names an airplane by its airspeed and its mass. Click the place on the carpet where you think that airplane is. It then shows where the airplane really is, and how far off your drag was, in newtons.
+
+```{code-cell} ipython3
+---
+mystnb:
+  code_prompt_hide: Hide the code
+  code_prompt_show: 'Show the code: draw a plain carpet for the challenge, with the
+    answer''s lines hidden'
+tags: [hide-input]
+---
+exhibit(
+    "challenge",
+    dict(
+        title="Read the carpet",
+        caption=(
+            "Click the chart where the named airplane is. Its airspeed and mass are never on a line of the grid, "
+            "so you have to read between the lines."
+        ),
+        airplane=AIRPLANE,
+        density=float(density(0)),
+        speeds=[float(speeds[0]), float(speeds[-1])],
+        masses=[float(masses[0]), float(masses[-1])],
+        first=[63, 1070],
+        x=CHEATER,
+    ),
+)
+
+fig = go.Figure(carpet())
+hidden = dict(visible=False)  # the animation shows these once you've clicked
+fig.update_layout(
+    height=440,
+    showlegend=False,
+    hovermode=False,  # no readouts: that would give the answer away
+    dragmode=False,
+    margin=dict(t=20),
+    yaxis_title="Drag (N)",
+    xaxis=CHEATER_AXIS,
+    shapes=[
+        carpet_line(63, np.linspace(800, 1200, 21), TEAL) | hidden,
+        carpet_line(np.linspace(50, 90, 21), 1070, ORANGE) | hidden,
+        dict(
+            type="line",
+            x0=LEFT_EDGE,
+            x1=0,
+            y0=1000,
+            y1=1000,
+            line=dict(color=PURPLE, dash="dot"),
+        )
+        | hidden,
+        marker(0, 1000, PURPLE) | hidden,  # where the airplane is
+        marker(0, 1000, PINK) | hidden,  # where you clicked
+    ],
+    annotations=[
+        dict(
+            x=LEFT_EDGE + 0.1,
+            y=1000,
+            text="",
+            xanchor="left",
+            yshift=12,
+            showarrow=False,
+            font=dict(color=PURPLE),
+            visible=False,
+        )
+    ],
+)
+fig
+```
+
+{.carpet-caption}
+**The challenge's carpet.** Click anywhere on it to answer. The pink dot is where you clicked. The purple dot, with its thick teal and orange lines, is where the airplane is.
+
 ## A real carpet: NASA's solar airplane
 
 Helios was a flying wing with no fuel on board. Solar cells on top of its wing made the electricity for its 14 motors. AeroVironment built it under a NASA program, and on August 13, 2001 it climbed to 96,863 feet (29,524 m), "a world record for sustained horizontal flight by a winged aircraft".[^wiki-helios]
