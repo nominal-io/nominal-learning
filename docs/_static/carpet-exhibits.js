@@ -1778,13 +1778,16 @@ function fitNarrow(plot) {
   if (layout.xaxis?.title?.text) update["xaxis.title.text"] = below(layout.xaxis.title.text);
   (layout.sliders || []).forEach((slider, i) => {
     // Each step of a slider sets the title again, so wrap those too, and keep the end labels on the chart
-    update[`sliders[${i}].steps`] = slider.steps.map((step) => {
-      const changes = step.args?.[1];
-      if (!changes || !("title.text" in changes)) return step;
-      const wrapped = { ...changes, "title.text": wrap(changes["title.text"]) };
-      if ("xaxis.title.text" in changes) wrapped["xaxis.title.text"] = below(changes["xaxis.title.text"]);
-      return { ...step, args: [step.args[0], wrapped, ...step.args.slice(2)] };
-    });
+    update[`sliders[${i}].steps`] = slider.steps.map((step) => ({
+      ...step,
+      args: (step.args || []).map((changes) => {
+        if (!changes || typeof changes !== "object" || Array.isArray(changes)) return changes;
+        const wrapped = { ...changes };
+        if ("title.text" in changes) wrapped["title.text"] = wrap(changes["title.text"]);
+        if ("xaxis.title.text" in changes) wrapped["xaxis.title.text"] = below(changes["xaxis.title.text"]);
+        return wrapped;
+      }),
+    }));
     update[`sliders[${i}].x`] = 0.16;
     update[`sliders[${i}].len`] = 0.68;
   });
