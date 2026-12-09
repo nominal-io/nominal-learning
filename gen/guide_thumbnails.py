@@ -914,6 +914,33 @@ def carpet_plot(s: Svg) -> None:
     _frame(s)
 
 
+def airfoil_carpet_plot(s: Svg) -> None:
+    """An airfoil tilted into the air, above a slanted grid of crossing lines with one point marked on it."""
+    u = np.linspace(0, 1, 4)
+
+    def at(a: float, b: float) -> tuple[float, float]:
+        return 250 + 130 * a + 260 * b, 440 - 170 * a - 40 * b
+
+    for b in u:  # one line for each camber
+        s.poly(*zip(at(0, b), at(1, b), strict=True), AMBER, 5)
+    for a in u:  # one line for each angle of attack
+        s.poly(*zip(at(a, 0), at(a, 1), strict=True), CYAN, 5)
+    x, y = at(0.6, 0.4)
+    s.circle(x, y, 13, fill=MAGENTA)
+    # A cambered airfoil, nose to the left and tilted up: thickness on a curved middle line
+    t = np.linspace(0, 1, 40)
+    half = 0.6 * (0.2969 * np.sqrt(t) - 0.126 * t - 0.3516 * t**2 + 0.2843 * t**3 - 0.1036 * t**4)
+    middle = 0.32 * t * (1 - t)
+    xs = np.concatenate([t, t[::-1]]) - 0.5
+    ys = np.concatenate([middle + half, (middle - half)[::-1]])
+    tilt = np.radians(-10)
+    px = 400 + 420 * (xs * np.cos(tilt) - ys * np.sin(tilt))
+    py = 150 - 420 * (xs * np.sin(tilt) + ys * np.cos(tilt))
+    s.poly(px, py, AMBER, 5, fill="#3a2a14")
+    s.line(400, 150, 400, 55, CYAN, 6, arrow=True)  # the lift
+    _frame(s)
+
+
 def mavlink(s: Svg) -> None:
     """A drone and a ground station joined by a row of bytes."""
     for cx, cy in ((95, 150), (205, 150), (95, 250), (205, 250)):  # the drone's four rotors
@@ -1036,6 +1063,7 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "test-data-file-formats": (test_data_file_formats, False, 1.0),
     "mcap-video-data-lake": (mcap_video_data_lake, False, 1.0),
     "carpet-plot": (carpet_plot, False, 1.0),
+    "airfoil-carpet-plot": (airfoil_carpet_plot, False, 1.0),
     "mavlink": (mavlink, False, 1.0),
     "chapter-10": (chapter_10, False, 1.0),
     "data-lake-vs-test-data-platform": (data_lake_vs_test_data_platform, False, 1.0),

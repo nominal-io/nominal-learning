@@ -4,7 +4,7 @@
 {.lead}
 Reading, decoding and plotting the data that aircraft and drones produce in flight.
 
-This section is for students and engineers who are new to flight test data. Each guide is a notebook that builds its subject from nothing in Python, with charts you can drag and hover on. Start with the carpet plot if you want to read performance charts. Read the MAVLink guide if you fly small drones, and the Chapter 10 guide if you work with the recorders on larger test aircraft.
+This section is for students and engineers who are new to flight test data. Each guide is a notebook that builds its subject from nothing in Python, with charts you can drag and hover on. Start with the carpet plot if you want to read performance charts, and go on to the airfoil carpet to see what the shape of a wing does. Read the MAVLink guide if you fly small drones, and the Chapter 10 guide if you work with the recorders on larger test aircraft.
 
 ::::{grid} 1 2 4 4
 :gutter: 4
@@ -18,6 +18,16 @@ This section is for students and engineers who are new to flight test data. Each
 :class-card: category-card
 
 One output against two inputs on a flat page: how a carpet plot is built, how to read one, and how to draw one with Plotly.
+:::
+
+:::{grid-item-card} A carpet plot for the shape of a wing
+:link: airfoil-carpet-plot
+:link-type: doc
+:img-top: /_static/thumbnails/airfoil-carpet-plot.svg
+:img-alt: An airfoil tilted into the air, above a slanted grid of crossing lines with one point marked on it
+:class-card: category-card
+
+How camber and angle of attack set a wing's lift: bend an airfoil, tilt it, and fly three wings across one carpet.
 :::
 
 :::{grid-item-card} Introduction to MAVLink for beginners

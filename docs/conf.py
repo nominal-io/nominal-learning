@@ -125,6 +125,7 @@ _PAGE_ASSETS = {
     "guides/test-and-measurement/scpi-cheat-sheet": ("scpi-cheat-sheet.css", "scpi-cheat-sheet.js"),
     "guides/signal-processing-and-analysis/smith-chart": ("smith-exhibits.css", "smith-exhibits.js"),
     "guides/flight-test/carpet-plot": ("carpet-exhibits.css", "carpet-exhibits.js"),
+    "guides/flight-test/airfoil-carpet-plot": ("carpet-exhibits.css", "carpet-exhibits.js"),
 }
 
 
@@ -219,6 +220,11 @@ _SEARCH = {
         "What is a carpet plot, and how do you read one? Build a cheater plot step by step with "
         "interactive Plotly charts, using an airplane's drag as the example.",
     ),
+    "guides/flight-test/airfoil-carpet-plot": (
+        "Camber and Angle of Attack: A Wing's Lift as a Carpet Plot",
+        "How do camber and angle of attack change a wing's lift? Draw an airfoil's lift as a carpet plot "
+        "with NeuralFoil and Plotly, then tilt, bend and fly the wing in interactive animations.",
+    ),
     "guides/flight-test/mavlink": (
         "MAVLink for Beginners: Packets and Messages in Python",
         "What is MAVLink, and how does a drone's telemetry work? Build, checksum and decode MAVLink 2 "
@@ -277,6 +283,7 @@ _FAQ_PAGES = {
     "guides/test-and-measurement/scpi-cheat-sheet",
     "guides/mcap-video-data-lake",
     "guides/flight-test/carpet-plot",
+    "guides/flight-test/airfoil-carpet-plot",
     "guides/flight-test/mavlink",
     "guides/flight-test/chapter-10",
 }
