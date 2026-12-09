@@ -267,7 +267,7 @@ mystnb:
     at each step of the slider'
 tags: [hide-input]
 ---
-SLOPE = 1.5  # how far each mass's curve slides, in steps of the airspeed grid
+SLOPE = 2.0  # how far each mass's curve slides, in steps of the airspeed grid
 
 
 def cheater_x(airspeed, mass, slope=SLOPE):
@@ -977,7 +977,7 @@ mystnb:
 tags: [hide-input]
 ---
 THRUST = 1500  # N, taken as the same at every altitude to keep the example short
-altitudes = [0, 1000, 2000, 3000]  # m
+altitudes = [0, 500, 1000, 1500]  # m
 
 exhibit(
     "throttle",
@@ -1037,7 +1037,7 @@ fig.update_layout(
     height=420,
     hovermode="closest",
     showlegend=False,
-    yaxis=dict(title="Drag (N)", range=[500, 1950]),
+    yaxis=dict(title="Drag (N)", range=[420, 1950]),
     xaxis=CHEATER_AXIS,
     shapes=[marker(cheater_x(50, 1000), drag(50, 1000), PURPLE)],
 )
@@ -1055,7 +1055,7 @@ fig
 {.carpet-caption}
 **The drag carpet with a limit on it.** Teal lines are airspeeds and orange lines are masses, as before. Purple lines join points with the same lift-to-drag ratio. The airplane can fly level only below the dashed pink line, the engine's thrust. The purple dot is the airplane in the animation above. Drag the slider to change the altitude.
 
-The speeds on this page are true airspeeds: how fast the airplane moves through the air. In thinner air, the same true airspeed takes less thrust over most of this carpet. So the fastest speed below the pink line goes up as the airplane climbs. The slow, heavy corner is the exception. There the drag that comes with making lift is the bigger part, and it grows as the air thins.
+The speeds on this page are true airspeeds: how fast the airplane moves through the air. In thinner air, the same true airspeed takes less thrust over most of this carpet. So the fastest speed below the pink line goes up as the airplane climbs. The slow, heavy corner hardly moves. There, much of the drag comes with making lift, and that part grows as the air thins.
 
 ### Two answers at once
 
@@ -1278,7 +1278,7 @@ fig = go.Figure(
         a=speeds,  # the first input: one value for each column of y
         b=masses,  # the second input: one value for each row of y
         y=D,  # the output, on the real vertical axis
-        cheaterslope=-1.5,
+        cheaterslope=-2.0,
         aaxis=dict(title=dict(text="Airspeed (m/s)"), cheatertype="index"),
         baxis=dict(title=dict(text="Mass (kg)"), cheatertype="index"),
     )

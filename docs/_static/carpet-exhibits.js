@@ -1599,21 +1599,26 @@ function challengeExhibit(lab, data) {
   const across = (points) => "M" + points.map(([airspeed, mass]) => `${cheaterX(data.x, airspeed, mass).toFixed(3)},${dragOf(airspeed, mass).toFixed(1)}`).join("L");
   const steps = (from, to) => Array.from({ length: 21 }, (_, i) => from + ((to - from) * i) / 20);
 
-  // The airspeed and mass at a place on the chart: follow the upright line through it until the drag matches
+  // The airspeed and mass at a place on the chart. Walk the upright line through it, across the carpet only,
+  // and stop where the drag matches. The drag can dip along that line, so look for a crossing step by step.
   function locate(x, y) {
     const massAt = (airspeed) => data.x.m0 + ((x - (airspeed - data.x.v0) / data.x.dv) * data.x.dm) / data.x.slope;
-    let [low, high] = [data.speeds[0] - 15, data.speeds[1] + 15];
-    const miss = (airspeed) => dragOf(airspeed, Math.max(massAt(airspeed), 100)) - y;
-    if (miss(low) > 0 || miss(high) < 0) return null;
-    for (let i = 0; i < 40; i++) {
-      const middle = (low + high) / 2;
-      if (miss(middle) > 0) high = middle;
-      else low = middle;
+    const onCarpet = (airspeed) => massAt(airspeed) >= data.masses[0] - 40 && massAt(airspeed) <= data.masses[1] + 40;
+    const miss = (airspeed) => dragOf(airspeed, massAt(airspeed)) - y;
+    const STEP = 0.25; // m/s
+    for (let low = data.speeds[0] - 2; low < data.speeds[1] + 2; low += STEP) {
+      let high = low + STEP;
+      if (!onCarpet(low) || !onCarpet(high) || miss(low) * miss(high) > 0) continue;
+      const rising = miss(high) > miss(low);
+      for (let i = 0; i < 30; i++) {
+        const middle = (low + high) / 2;
+        if (miss(middle) > 0 === rising) high = middle;
+        else low = middle;
+      }
+      const airspeed = (low + high) / 2;
+      return { airspeed, mass: massAt(airspeed) };
     }
-    const airspeed = (low + high) / 2;
-    const mass = massAt(airspeed);
-    const inside = airspeed >= data.speeds[0] - 2 && airspeed <= data.speeds[1] + 2 && mass >= data.masses[0] - 40 && mass <= data.masses[1] + 40;
-    return inside ? { airspeed, mass } : null;
+    return null;
   }
 
   let plot = null;
