@@ -4,6 +4,8 @@
   --carpet-sky-bottom: #f5f9fe;
   --carpet-runway: #d9dee7;
   --carpet-warn: #c2410c;
+  display: flex;
+  flex-direction: column;
   max-width: 100%;
   margin: 1rem 0 0;
   border: 1px solid var(--sy-c-border);
@@ -46,6 +48,31 @@ html.dark .carpet-lab {
 }
 
 .carpet-lab .carpet-controls { align-items: center; }
+
+/* The sliders and buttons sit at the bottom, next to the chart they move */
+.carpet-lab .carpet-controls,
+.carpet-lab .carpet-cards {
+  order: 5;
+  border-top: 1px solid var(--sy-c-border);
+  border-bottom: 0;
+}
+
+.carpet-lab .carpet-controls label { flex: 1 1 16rem; }
+.carpet-lab .carpet-controls input[type="range"] { flex: 1; width: auto; min-width: 8rem; }
+
+.carpet-lab .carpet-badge {
+  margin-right: .5rem;
+  padding: .1rem .4rem;
+  border: 1px solid currentColor;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+/* The mock-up of a workbook: one frame around its bar and its panels */
+.cell_output.carpet-workbook { border: 1px solid var(--sy-c-border); }
+.cell_output.carpet-workbook .carpet-lab { margin: 0; border-width: 0 0 1px; }
 
 .carpet-lab button {
   min-height: 1.9rem;

@@ -1582,6 +1582,52 @@ function flightExhibit(lab, data) {
   show();
 }
 
+// -- A mock-up of a workbook --------------------------------------------------------------------------
+function workbookExhibit(lab, data) {
+  header(lab, data);
+  lab.querySelector(".carpet-head strong").prepend(html("span", { class: "carpet-badge" }, null, data.badge));
+  const count = data.points.length;
+  const controls = html("div", { class: "carpet-controls" }, lab);
+  const cursorIn = range(controls, "Time cursor", 1, count, 1, 1);
+  const gauges = html("div", { class: "carpet-gauges" }, lab);
+  const timeOut = gauge(gauges, "Time (UTC)");
+  const speedOut = gauge(gauges, "airspeed");
+  const dragOut = gauge(gauges, "drag");
+  const errorOut = gauge(gauges, "error");
+  (lab.closest(".cell_output") || lab.parentElement).classList.add("carpet-workbook");
+
+  let plot = null;
+  function show() {
+    const point = data.points[Number(cursorIn.value) - 1];
+    timeOut.textContent = point.time.slice(11, 16);
+    speedOut.textContent = `${point.airspeed.toFixed(1)} m/s`;
+    dragOut.textContent = whole(point.drag, "N");
+    errorOut.textContent = `${signed(point.error, 0)} N`;
+    if (!plot) return;
+    window.Plotly.relayout(plot, {
+      "shapes[0].xanchor": point.x,
+      "shapes[0].yanchor": point.drag,
+      "shapes[1].x0": point.time,
+      "shapes[1].x1": point.time,
+      "shapes[2].x0": point.time,
+      "shapes[2].x1": point.time,
+    });
+  }
+  cursorIn.addEventListener("input", show);
+  whenPlotted(lab, (found) => {
+    plot = found;
+    // Hovering on a test point in any panel moves the time cursor to it
+    plot.on("plotly_hover", (event) => {
+      const hit = event.points[0];
+      if (hit.data.x?.length !== count || Number(cursorIn.value) === hit.pointIndex + 1) return;
+      cursorIn.value = hit.pointIndex + 1;
+      show();
+    });
+    show();
+  });
+  show();
+}
+
 for (const lab of document.querySelectorAll(".carpet-lab[data-carpet-exhibit]")) {
   const data = JSON.parse(lab.querySelector("script[type='application/json']").textContent);
   lab.hidden = false;
@@ -1598,6 +1644,7 @@ for (const lab of document.querySelectorAll(".carpet-lab[data-carpet-exhibit]"))
     morph: morphExhibit,
     bend: bendExhibit,
     flight: flightExhibit,
+    workbook: workbookExhibit,
   };
   exhibits[lab.dataset.carpetExhibit](lab, data);
 }

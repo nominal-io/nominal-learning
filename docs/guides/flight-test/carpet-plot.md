@@ -185,18 +185,30 @@ masses = np.arange(800, 1201, 100.0)  # kg
 D = drag(speeds[None, :], masses[:, None])  # one row for each mass
 
 fig = go.Figure()
+# A shaded band from the lightest airplane's curve up to the heaviest's
+fig.add_scatter(x=speeds, y=D[0], mode="lines", line=dict(width=0), hoverinfo="skip")
+fig.add_scatter(
+    x=speeds,
+    y=D[-1],
+    mode="lines",
+    line=dict(width=0),
+    fill="tonexty",
+    fillcolor="rgba(128, 128, 128, 0.25)",
+    hoverinfo="skip",
+)
 for mass, row, color in zip(masses, D, COLORS, strict=False):
     fig.add_scatter(
         x=speeds,
         y=row,
         name=f"{mass:,.0f} kg",
         mode="lines+markers",
-        line=dict(color=color),
+        line=dict(color=color, width=1.5),
+        marker=dict(size=5),
     )
 fig.update_layout(
     xaxis=dict(title="Airspeed (m/s)", domain=[0, 0.8]),
     yaxis_title="Drag (N)",
-    height=380,
+    height=500,
     showlegend=False,
     # A key made of airplanes: bigger means heavier
     shapes=[
@@ -215,13 +227,24 @@ fig.update_layout(
             font=dict(color=color),
         )
         for k, (mass, color) in enumerate(zip(masses, COLORS, strict=False))
+    ]
+    # How far apart the lightest and the heaviest airplanes are, at each end of the chart
+    + [
+        dict(
+            x=speeds[column],
+            y=D[edge, column],
+            text=f"{D[-1, column] - D[0, column]:.0f} N from lightest to heaviest",
+            ax=ax,
+            ay=ay,
+        )
+        for column, edge, ax, ay in ((0, 0, 110, 45), (-1, -1, -100, -40))
     ],
 )
 fig
 ```
 
 {.carpet-caption}
-**Drag against airspeed, with one curve for each mass.** Each curve ends in an airplane: the bigger the airplane, the heavier it is. Hover over a curve to read its drag.
+**Drag against airspeed, with one curve for each mass.** Each curve ends in an airplane: the bigger the airplane, the heavier it is. The grey band runs from the lightest airplane's curve to the heaviest's, and narrows as the airplanes speed up. Hover over a curve to read its drag.
 
 Airspeed is easy to read from that chart, because airspeed has an axis. Mass is hard. To find the drag of a 950 kg airplane, you have to guess a point between the 900 kg curve and the 1,000 kg curve, and near 90 m/s those two curves almost touch.
 
@@ -407,6 +430,143 @@ With the slider at the right-hand end, the chart is a carpet plot. An orange lin
 The animation splits each drag arrow in two, after the third rule: the drag the airplane has with no lift, and the extra drag that comes with making lift. The first part is the same for all five airplanes. The second part is bigger for a heavier airplane, and it shrinks as the airplanes speed up. That's why the orange lines are far apart on the left of the carpet and close together on the right.
 
 Sliding the curves has a price. Once a curve has moved, a spot along the bottom of the chart no longer means one airspeed. So the bottom axis has no numbers, and engineers call a carpet plot like this one a cheater plot, "for the use of a phantom 'cheater' axis".[^wiki-carpet] The axis up the side is untouched. It still reads drag in newtons.
+
+### A carpet plot is a surface, seen from the side
+
+There is another way to see what the slide does. Drag has two inputs, so its natural shape is a surface in three dimensions: airspeed along one edge of the floor, mass along the other, and drag as the height.
+
+The chart below draws that surface. Look at it from straight in front, along the mass axis, and the five mass curves line up behind each other: that's the ordinary chart. Turn it a little, and each curve moves sideways by an amount that grows with its mass: that's the carpet plot. Drag the slider to turn the surface, or drag the chart to look from anywhere.
+
+```{code-cell} ipython3
+---
+mystnb:
+  code_prompt_hide: Hide the code
+  code_prompt_show: 'Show the code: draw the drag as a surface in three dimensions,
+    with a slider that turns it'
+tags: [hide-input]
+---
+fig = go.Figure(
+    go.Surface(
+        x=speeds,
+        y=masses,
+        z=D,
+        opacity=0.3,
+        showscale=False,
+        colorscale=[[0, PURPLE], [1, PURPLE]],
+        hoverinfo="skip",
+    )
+)
+for mass, row in zip(masses, D, strict=True):  # the mass curves
+    fig.add_scatter3d(
+        x=speeds,
+        y=[mass] * speeds.size,
+        z=row,
+        mode="lines",
+        line=dict(color=ORANGE, width=5),
+        hovertemplate="%{x:.0f} m/s, %{y:.0f} kg<br>%{z:.0f} N<extra></extra>",
+    )
+for column, airspeed in enumerate(speeds):  # the airspeed lines
+    fig.add_scatter3d(
+        x=[airspeed] * masses.size,
+        y=masses,
+        z=D[:, column],
+        mode="lines",
+        line=dict(color=TEAL, width=5),
+        hoverinfo="skip",
+    )
+
+
+def view(turn, tilt=0.0):
+    """Return a camera that looks along the mass axis, turned and tilted by angles in degrees.
+
+    A few degrees of tilt keep the axis labels readable."""
+    turn, tilt = np.radians(turn), np.radians(tilt)
+    return dict(
+        eye=dict(
+            x=2 * np.sin(turn) * np.cos(tilt),
+            y=-2 * np.cos(turn) * np.cos(tilt),
+            z=2 * np.sin(tilt),
+        ),
+        up=dict(x=0, y=0, z=1),
+        projection=dict(type="orthographic"),
+    )
+
+
+views = [
+    (
+        "Ordinary chart",
+        view(0, 4),
+        "From straight in front, the mass curves line up behind each other",
+    ),
+    (
+        "10°",
+        view(10, 4),
+        "Turned 10°: each mass curve has moved a little to the right",
+    ),
+    (
+        "20°",
+        view(20, 4),
+        "Turned 20°: the heavier the airplane, the further its curve has moved",
+    ),
+    (
+        "Carpet plot",
+        view(32, 4),
+        "Turned 32°: the carpet plot. Drag the slider left to turn it back",
+    ),
+    ("From above", view(38, 28), "From above and to one side: the whole surface"),
+]
+fig.update_layout(
+    height=540,
+    showlegend=False,
+    margin=dict(l=0, r=0, t=40, b=0),
+    title=dict(text=views[3][2], font=dict(size=14)),
+    scene=dict(
+        # No axis titles: seen from the side they overlap, so the units are on the ticks
+        xaxis=dict(
+            title="", ticksuffix=" m/s", showbackground=False, gridcolor=GRID
+        ),
+        yaxis=dict(
+            title="",
+            ticksuffix=" kg",
+            showbackground=False,
+            gridcolor=GRID,
+            nticks=3,
+        ),
+        zaxis=dict(title="", ticksuffix=" N", showbackground=False, gridcolor=GRID),
+        aspectmode="manual",
+        aspectratio=dict(x=1.85, y=1.2, z=1.25),
+        camera=views[3][1],
+    ),
+    sliders=[
+        dict(
+            active=3,
+            x=0.04,
+            len=0.92,
+            pad=dict(t=20),
+            currentvalue=dict(
+                prefix="Where you're looking from: ", font=dict(size=13)
+            ),
+            bgcolor="rgba(128, 128, 128, 0.25)",
+            bordercolor=GRID,
+            tickcolor=GRID,
+            steps=[
+                dict(
+                    label=label,
+                    method="relayout",
+                    args=[{"scene.camera": camera, "title.text": title}],
+                )
+                for label, camera, title in views
+            ],
+        )
+    ],
+)
+fig
+```
+
+{.carpet-caption}
+**The drag surface in three dimensions.** Orange lines are the five mass curves, and teal lines join points with the same airspeed, as on the carpet. The slider turns the surface, from the ordinary chart's view to the carpet plot's. Drag the chart itself to look from any direction.
+
+So the slide isn't a trick. A carpet plot is the drag surface, seen from the side and turned just far enough that no curve hides another.
 
 How far to slide the curves is the chart maker's choice. A bigger slide opens the carpet wider. It doesn't change any drag you read from the carpet. The usual choice makes "the intersections line up vertically", so the corners of the grid sit on evenly spaced upright lines.[^wiki-carpet]
 
@@ -1747,6 +1907,102 @@ flight_carpet.write_json(
 text = carpet_file.read_text()
 print(f"{len(text):,} characters, starting {text[:70]} ...")
 ```
+
+The mock-up below shows the idea. It isn't a screenshot of Nominal: this page draws it, to show a carpet next to the channels it came from. Drag its time cursor, or hover on a test point, and all three panels move to the same moment of the flight.
+
+```{code-cell} ipython3
+---
+mystnb:
+  code_prompt_hide: Hide the code
+  code_prompt_show: 'Show the code: draw the mock-up, with the carpet in one panel
+    and two channels against time in the others'
+tags: [hide-input]
+---
+exhibit(
+    "workbook",
+    dict(
+        badge="Mock-up",
+        title="Trainer 001 drag carpet",
+        caption=(
+            "A workbook with three panels: the carpet, and the airspeed and error channels against time. "
+            "The pink ring and the two pink lines mark the same test point."
+        ),
+        points=[
+            dict(
+                time=f"{time:%Y-%m-%d %H:%M:%S}",
+                airspeed=round(point["airspeed"], 2),
+                drag=round(point["drag"], 1),
+                error=round(point["error"], 1),
+                x=round(cheater_x(point["airspeed"], point["mass"]), 4),
+            )
+            for time, point in points.iterrows()
+        ],
+    ),
+)
+
+fig = make_subplots(
+    rows=2,
+    cols=2,
+    specs=[[dict(rowspan=2), {}], [None, {}]],
+    column_widths=[0.5, 0.5],
+    horizontal_spacing=0.12,
+    vertical_spacing=0.16,
+    subplot_titles=(
+        "Plotly panel: drag (N)",
+        "Time series: airspeed (m/s)",
+        "Time series: error (N)",
+    ),
+)
+fig.add_trace(carpet(), row=1, col=1)
+fig.add_scatter(
+    x=cheater_x(points["airspeed"], points["mass"]),
+    y=points["drag"],
+    mode="markers",
+    marker=dict(size=9, color=PURPLE),
+    hovertemplate="%{y:.0f} N<extra></extra>",
+    row=1,
+    col=1,
+)
+for row, channel in enumerate(["airspeed", "error"], start=1):
+    fig.add_scatter(
+        x=points.index,
+        y=points[channel],
+        mode="lines+markers",
+        line=dict(color=BLUE if row == 1 else ORANGE),
+        hovertemplate="%{x|%H:%M}: %{y:.1f}<extra></extra>",
+        row=row,
+        col=2,
+    )
+first = points.index[0]
+ring = marker(
+    cheater_x(points["airspeed"].iloc[0], points["mass"].iloc[0]),
+    points["drag"].iloc[0],
+    PINK,
+)
+ring.update(x0=-12, x1=12, y0=-12, y1=12, fillcolor="rgba(0, 0, 0, 0)")
+ring["line"]["width"] = 3
+fig.add_shape(ring)
+for axis in (2, 3):  # the time cursor, in both time series panels
+    fig.add_shape(
+        type="line",
+        xref=f"x{axis}",
+        yref=f"y{axis} domain",
+        x0=first,
+        x1=first,
+        y0=0,
+        y1=1,
+        line=dict(color=PINK, width=2),
+    )
+fig.update_xaxes(showticklabels=False, showgrid=False, row=1, col=1)
+fig.update_xaxes(tickformat="%H:%M")
+fig.update_layout(
+    height=480, showlegend=False, hovermode="closest", margin=dict(t=50, b=30, l=10)
+)
+fig
+```
+
+{.carpet-caption}
+**A mock-up of a carpet in a workbook, not a screenshot.** Left: the carpet with the flight's test points, as a Plotly panel. Right: the same flight's airspeed and error channels against time. The pink ring and lines are the time cursor.
 
 In the workbook, add a panel, select **Plotly**, and give the panel that JSON. Nominal's documentation has the panel's settings, and says where Plotly panels are available.[^nominal-plotly] A carpet added by hand is a picture of the flight you exported. It doesn't change when new data arrives, so export it again after the next flight.
 
