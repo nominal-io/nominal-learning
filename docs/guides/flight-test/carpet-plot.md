@@ -603,7 +603,7 @@ Each row of that table is one mass, and each column is one altitude: two inputs 
 
 The animation draws Helios in three dimensions, with [three.js](https://threejs.org/). Drag the airplane to look at it from any side. The model follows the real airplane: a wing in six sections, an underwing pod at each of the five joints between them, 14 motors, and solar cells "installed on the upper wing surface". In flight the wing bent upward into "a shallow crescent" when seen from the front.[^wiki-helios]
 
-Three things in the model are drawn to show an idea, and aren't measured. The wing bows further as you add payload, the propellers turn faster as the airspeed rises, and the sky darkens as the airplane climbs. The horizon is to scale: at the record altitude it sits about 5.5° below level, and you can see the Earth's curve.
+The white streaks are the air going past, at the airplane's true airspeed. Three things in the model are drawn to show an idea, and aren't measured. The wing bows further as you add payload, the propellers turn faster as the airspeed rises, and the sky darkens as the airplane climbs. The sea and the two layers of cloud are scenery. The horizon is to scale: at the record altitude it sits about 5.5° below level, and you can see the Earth's curve.
 
 ```{code-cell} ipython3
 ---
