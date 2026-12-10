@@ -399,7 +399,7 @@ exhibit(
 fig = go.Figure([carpet(slope) for slope in slopes])
 # While the curves are close together, five mass labels would sit on top of each other.
 # Those steps name only the lightest and the heaviest curve, at the slow end, where the gap is widest.
-CROWDED = 4  # the number of steps that are too crowded for five labels
+CROWDED = 5  # the number of steps that are too crowded for five labels
 for trace in fig.data[:CROWDED]:
     trace.baxis.update(showticklabels="none", title=dict(text=""))
 fig.update_layout(
@@ -432,13 +432,13 @@ def mass_labels(step, slope):
             y=drag(50, light),
             text=f"{light:,.0f} kg",
             xanchor="right",
-            xshift=-11,
+            xshift=-15,
             **style,
         )
     ]
     # The heaviest curve's slow end is clear on the first two steps. After that the other
     # airplanes' dots are beside it, so its label moves to its fast end, the top-right corner.
-    speed, side, shift = (50, "right", -11) if step < 2 else (90, "left", 6)
+    speed, side, shift = (50, "right", -15) if step < 2 else (90, "left", 6)
     labels.append(
         dict(
             x=cheater_x(speed, heavy, slope),
