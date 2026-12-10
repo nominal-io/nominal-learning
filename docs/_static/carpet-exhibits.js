@@ -1819,6 +1819,8 @@ function fitNarrow(plot) {
     update[`${name}.range`] = [across[0] - 0.08 * span, across[1] + 0.08 * span];
   }
   const small = { "aaxis.tickfont.size": 10, "baxis.tickfont.size": 10, "aaxis.title.font.size": 11, "baxis.title.font.size": 11 };
+  // A chart can bring changes for its carpets too, in meta.narrow_carpet
+  Object.assign(small, layout.meta?.narrow_carpet);
   const done = (carpets.length ? window.Plotly.restyle(plot, small, carpets) : Promise.resolve()).then(() =>
     moved.length ? window.Plotly.restyle(plot, { "baxis.showticklabels": "end" }, moved) : null,
   );

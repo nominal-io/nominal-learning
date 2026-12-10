@@ -973,6 +973,15 @@ fig.update_layout(
             helios_x(0, helios_masses[0]), helios_power(helios_masses[0], 0), PURPLE
         )
     ],
+    # On a phone, shorter mass labels and a wider carpet keep the labels clear of the purple dot
+    meta=dict(
+        narrow={"xaxis.range": [-1.7, 12.7]},
+        narrow_carpet={
+            "baxis.ticksuffix": "",
+            "baxis.title.text": "Mass (kg)",
+            "baxis.labelpadding": 9,
+        },
+    ),
 )
 fig
 ```
