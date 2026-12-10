@@ -147,7 +147,7 @@ In a network-based editor like TwinCAT, you lay out blocks in numbered rows call
 [^graphics]: Beckhoff, [FBD/LD/IL](https://infosys.beckhoff.com/content/1033/tc3_plc_intro/2526631051.html), on signal flow in function block and ladder diagrams.
 [^ladder-monitor]: CODESYS, [Monitoring](https://content.helpme-codesys.com/en/CODESYS%20LD%20FBD/_cds_using_monitoring_in_pous.html), on displaying live ladder values.
 [^fbd-order]: Rockwell Automation, [*Logix 5000 Controllers Function Block Diagram*](https://literature.rockwellautomation.com/idc/groups/literature/documents/pm/1756-pm009_-en-p.pdf#page=13), on typed connections and block execution order.
-[^s7]: Siemens, [*S7-1200 Programmable Controller System Manual*](https://cache.industry.siemens.com/dl/files/302/109977302/att_1307432/v1/s71200_system_manual_en-US.pdf), on memory, cyclic program execution, hardware configuration and S7-1200 signal modules.
+[^s7]: Siemens, [*S7-1200 Programmable Controller System Manual*](https://support.industry.siemens.com/cs/ww/en/view/109977302), on memory, cyclic program execution, hardware configuration and S7-1200 signal modules.
 [^io]: AutomationDirect, [Sinking and Sourcing Concepts](https://library.automationdirect.com/sinking-sourcing-concepts/), on field wiring and power supplies.
 [^cx]: Beckhoff, [CX1020 and CX1030 System Overview](https://infosys.beckhoff.com/content/1033/cx1020_cx1030_hw/1489416715.html) and [CX1020 Technical Data](https://infosys.beckhoff.com/content/1033/cx1020_cx1030_hw/1489419659.html).
 [^logix]: Rockwell Automation, [Compact 5000 I/O Modules](https://www.rockwellautomation.com/en-us/products/hardware/i-o/5069-compact-5000-i-o.html), on local and distributed I/O for the CompactLogix 5380.
