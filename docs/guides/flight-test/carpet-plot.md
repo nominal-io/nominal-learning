@@ -928,6 +928,7 @@ fig = go.Figure(
         aaxis=dict(
             title=dict(text="Altitude"),
             ticksuffix=" km",
+            showticklabels="end",  # on the heavy edge, where the altitude lines are furthest apart
             color=TEAL,
             gridcolor=TEAL,
             smoothing=0,
@@ -936,7 +937,7 @@ fig = go.Figure(
         baxis=dict(
             title=dict(text="Mass"),
             ticksuffix=" kg",
-            showticklabels="start",  # kept here on a phone too: the far edge has the record's line
+            showticklabels="start",  # the far edge has the record's line
             color=ORANGE,
             gridcolor=ORANGE,
             smoothing=0,
