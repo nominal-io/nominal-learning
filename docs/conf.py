@@ -121,6 +121,10 @@ html_theme_options = theme_options(
 
 # Pages with interactive parts of their own, and the stylesheet and script each one loads.
 _PAGE_ASSETS = {
+    "guides/communications-and-networking/choosing-an-industrial-communication-protocol": (
+        "motor-demo.css",
+        "motor-demo.js",
+    ),
     "guides/control-and-automation/what-is-a-plc": ("plc-exhibits.css", "plc-exhibits.js"),
     "guides/test-and-measurement/scpi-cheat-sheet": ("scpi-cheat-sheet.css", "scpi-cheat-sheet.js"),
     "guides/signal-processing-and-analysis/smith-chart": ("smith-exhibits.css", "smith-exhibits.js"),
@@ -135,6 +139,11 @@ _PAGE_ASSETS = {
 # matter it doesn't know when it formats a notebook. README.md, "Search titles and descriptions", has
 # the rules.
 _SEARCH = {
+    "guides/communications-and-networking/choosing-an-industrial-communication-protocol": (
+        "Industrial protocols: EtherNet/IP, PROFINET, OPC UA, MQTT",
+        "Compare EtherNet/IP, PROFINET, ADS, OPC UA and MQTT for drive I/O, requests between controllers, "
+        "operator panels and plant-wide data collection.",
+    ),
     "guides/signal-processing-and-analysis/kalman/discrete-bayes": (
         "Discrete Bayes filter: belief, predict and update",
         "How a discrete Bayes filter tracks a state with a histogram belief: multiply by the measurement "
@@ -235,15 +244,15 @@ _SEARCH = {
         "What is an IRIG 106 Chapter 10 file? Read the 24-byte packet header, TMATS, time packets and "
         "MIL-STD-1553 messages in Python, with interactive charts.",
     ),
-    "guides/mcap-video-data-lake": (
-        "MCAP Video Data Lake: Store, Sync and Label Robot Video",
+    "guides/mcap-video-lakehouse": (
+        "MCAP Video Lakehouse: Store, Sync and Label Robot Video",
         "What is MCAP, and how did it replace ROS bags? Build an MCAP video file, upload it to Nominal, "
         "process it with OpenCV and label it with events.",
     ),
-    "guides/data-lake-vs-test-data-platform": (
-        "Data Lake vs Test Data Platform: Layer or Replace?",
-        "Can a test data platform sit on top of a data lake instead of replacing it? What each layer owns, "
-        "where the boundary sits, and three ways to connect them.",
+    "guides/legacy-vs-purpose-built-lakehouse": (
+        "Legacy Data Lakehouse vs Purpose-Built Lakehouse",
+        "What does a lakehouse built for business tables lack for engineering data? What each provides, "
+        "how the two compare, and three paths for moving to one built for it.",
     ),
     "guides/replacing-a-historian": (
         "Replacing a Historian for Engineering Test Data",
@@ -281,7 +290,7 @@ def _search_tags(app, pagename, _templatename, context, _doctree):
 # a `description` in its front matter, or an entry in _SEARCH.
 _FAQ_PAGES = {
     "guides/test-and-measurement/scpi-cheat-sheet",
-    "guides/mcap-video-data-lake",
+    "guides/mcap-video-lakehouse",
     "guides/flight-test/carpet-plot",
     "guides/flight-test/airfoil-carpet-plot",
     "guides/flight-test/mavlink",

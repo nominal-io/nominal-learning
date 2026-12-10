@@ -113,7 +113,7 @@ dataset.add_tabular_data("readings.csv", timestamp_column="timestamp", timestamp
 
 - [Derived channels](derived-channels.md), on defining a calculated channel once and applying it to every run.
 - [Replacing a historian](replacing-a-historian.md), on what a deadband hides, and moving test data out of a historian.
-- [Data lake or test data platform](data-lake-vs-test-data-platform.md), on what each layer owns and how to connect them.
+- [Legacy data lakehouse or purpose-built lakehouse](legacy-vs-purpose-built-lakehouse.md), on what engineering data needs from a lakehouse, and how to move to one built for it.
 - [Self-serve telemetry access](self-serve-telemetry-access.md), on letting test engineers query telemetry themselves.
 
 ## References

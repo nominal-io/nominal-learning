@@ -421,7 +421,7 @@ def engineering_data(s: Svg) -> None:
     _frame(s)
 
 
-def matlab_data_lake(s: Svg) -> None:
+def matlab_lakehouse(s: Svg) -> None:
     """A matrix, with an arrow to a database."""
     for d in ("M96 150H66V356H96", "M254 150H284V356H254"):
         s.path(d, stroke=INK, sw=10, extra='stroke-linecap="round" stroke-linejoin="round"')
@@ -439,7 +439,7 @@ def matlab_data_lake(s: Svg) -> None:
     _frame(s)
 
 
-def labview_data_lake(s: Svg) -> None:
+def labview_lakehouse(s: Svg) -> None:
     """Two wired blocks of a block diagram, with an arrow to a database."""
     s.rect(60, 150, 96, 96, CYAN, "#0f2a3a", 12, 6)
     s.rect(196, 260, 96, 96, AMBER, "#33260a", 12, 6)
@@ -470,6 +470,19 @@ def communications(s: Svg) -> None:
         s.rect(500, y, 270, 112, EDGE, "#161e2e", 16, 5)
         s.text(635, y + 56, proto, 36, INK, "middle", 500)
         s.text(635, y + 90, kind, 24, MUTE, "middle", 400)
+    _frame(s)
+
+
+def choosing_an_industrial_communication_protocol(s: Svg) -> None:
+    """A drive, a PLC, an HMI and a SCADA system in a chain, with the kind of exchange under each."""
+    stages = (("Drive", "cyclic I/O"), ("PLC", "setpoints"), ("HMI", "operator"), ("SCADA", "trends"))
+    for k, (name, job) in enumerate(stages):
+        x = 34 + k * 190
+        if k:
+            s.line(x - 34, 230, x - 8, 230, INK, 5, arrow=True)
+        s.rect(x, 170, 156, 120, CYAN if k == 0 else EDGE, "#0f2a33" if k == 0 else "#161e2e", 14, 5)
+        s.text(x + 78, 243, name, 36, INK, "middle", 600)
+        s.text(x + 78, 334, job, 24, MUTE, "middle", 400)
     _frame(s)
 
 
@@ -884,7 +897,7 @@ def test_data_file_formats(s: Svg) -> None:
     _frame(s)
 
 
-def mcap_video_data_lake(s: Svg) -> None:
+def mcap_video_lakehouse(s: Svg) -> None:
     """A video frame with a play button, above a trace on the same time axis."""
     s.rect(150, 60, 500, 250, CYAN, "#0f2a3a", 18, 6)
     s.path("M365 135L465 185L365 235Z", fill=INK)
@@ -970,14 +983,20 @@ def chapter_10(s: Svg) -> None:
     _frame(s)
 
 
-def data_lake_vs_test_data_platform(s: Svg) -> None:
-    """Two layers: test data above a data lake, joined by arrows both ways."""
+def legacy_vs_purpose_built_lakehouse(s: Svg) -> None:
+    """A dimmed, dashed legacy lakehouse below, with one arrow up to the purpose-built lakehouse."""
     s.rect(120, 96, 560, 120, GREEN, "#10321c", 22, 5)
-    s.text(400, 172, "Test data", 46, INK, "middle", 500)
-    s.rect(120, 290, 560, 120, EDGE, "#14243a", 22, 5)
-    s.text(400, 366, "Data lake", 46, INK, "middle", 500)
-    s.line(330, 226, 330, 278, INK, 6, arrow=True)
-    s.line(470, 280, 470, 228, INK, 6, arrow=True)
+    s.text(400, 172, "Purpose-built", 46, INK, "middle", 500)
+    s.path(
+        "M142 290H658a22 22 0 0 1 22 22V388a22 22 0 0 1 -22 22H142a22 22 0 0 1 -22 -22V312a22 22 0 0 1 22 -22Z",
+        "#14243a",
+        EDGE,
+        4,
+        0.55,
+        'stroke-dasharray="16 12"',
+    )
+    s.text(400, 366, "Legacy lakehouse", 46, INK, "middle", 500, 0.55)
+    s.line(400, 280, 400, 228, INK, 6, arrow=True)
     _frame(s)
 
 
@@ -1045,10 +1064,15 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "data-provenance": (data_provenance, False, 1.0),
     "distributed-control": (distributed_control, False, 1.0),
     "engineering-data": (engineering_data, False, 1.0),
-    "matlab-data-lake": (matlab_data_lake, False, 1.0),
-    "labview-data-lake": (labview_data_lake, False, 1.0),
+    "matlab-lakehouse": (matlab_lakehouse, False, 1.0),
+    "labview-lakehouse": (labview_lakehouse, False, 1.0),
     "systems-engineering": (systems_engineering, False, 1.0),
     "communications": (communications, False, 1.0),
+    "choosing-an-industrial-communication-protocol": (
+        choosing_an_industrial_communication_protocol,
+        False,
+        1.0,
+    ),
     "introduction-to-control": (introduction_to_control, False, 1.0),
     "opc-ua": (opc_ua, False, 1.0),
     "scpi-cheat-sheet": (scpi_cheat_sheet, False, 1.0),
@@ -1061,12 +1085,12 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "control": (control, True, 1.25),
     "statistical-analysis": (statistical_analysis, True, 1.25),
     "test-data-file-formats": (test_data_file_formats, False, 1.0),
-    "mcap-video-data-lake": (mcap_video_data_lake, False, 1.0),
+    "mcap-video-lakehouse": (mcap_video_lakehouse, False, 1.0),
     "carpet-plot": (carpet_plot, False, 1.0),
     "airfoil-carpet-plot": (airfoil_carpet_plot, False, 1.0),
     "mavlink": (mavlink, False, 1.0),
     "chapter-10": (chapter_10, False, 1.0),
-    "data-lake-vs-test-data-platform": (data_lake_vs_test_data_platform, False, 1.0),
+    "legacy-vs-purpose-built-lakehouse": (legacy_vs_purpose_built_lakehouse, False, 1.0),
     "replacing-a-historian": (replacing_a_historian, True, 1.0),
     "derived-channels": (derived_channels, False, 1.0),
     "self-serve-telemetry-access": (self_serve_telemetry_access, False, 1.0),

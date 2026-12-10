@@ -1,9 +1,9 @@
-# A data lake for MATLAB users
+# A lakehouse for MATLAB users
 
 {.lead}
-Hardware engineering data comes from every stage of a machine's life: simulation, test, production and operation. It is useful to a MATLAB user only if it can be found and read from MATLAB. This page compares two places to keep it: a general-purpose lakehouse, with Databricks as the example, and Nominal. It sets the two side by side for each task, and shows the task in Nominal as MATLAB code.
+Hardware engineering data comes from every stage of a machine's life: simulation, test, production and operation. It is useful to a MATLAB user only if it can be found and read from MATLAB. This page compares two places to keep it: a legacy data lakehouse, with Databricks as the example, and Nominal. It sets the two side by side for each task, and shows the task in Nominal as MATLAB code.
 
-For the same comparison from LabVIEW, see [A data lake for LabVIEW users](labview-data-lake.md).
+For the same comparison from LabVIEW, see [A lakehouse for LabVIEW users](labview-lakehouse.md).
 
 ## Where MATLAB is used
 
@@ -19,9 +19,9 @@ Rankings of programming languages in general place MATLAB lower. In the TIOBE in
 
 A Databricks article on automotive test benches describes the same habit from the other side. Measurement data, it says, "is traditionally analyzed with desktop tools such as NI DIAdem or MATLAB", and domain engineers like those tools because they can focus on the analysis.[^dbx-avl]
 
-## What the data lake has to do
+## What the lakehouse has to do
 
-A recording on one engineer's disk can't be searched by anyone else. A {gloss}`data lake` holds everyone's recordings in one store. [Engineering data and warehousing](engineering-data.md#warehouses-lakes-and-lakehouses) covers lakes, warehouses and lakehouses in general. For a team that works in MATLAB, compare candidates on five tasks:
+Nominal's launch video states the problem: "The most important data at your hardware company is stranded on engineer and test bench hard drives. Terabytes of simulation, analysis, test, and operations data, siloed on desktop computers and shared drives."[^nominal-launch] A recording on one engineer's disk can't be searched by anyone else. A {gloss}`lakehouse` holds everyone's recordings in one store. [Engineering data and warehousing](engineering-data.md#warehouses-lakes-and-lakehouses) covers lakes, warehouses and lakehouses in general. For a team that works in MATLAB, compare candidates on five tasks:
 
 1. Connecting from MATLAB, with what you have to install first.
 2. Loading the files your equipment writes.
@@ -31,18 +31,18 @@ A recording on one engineer's disk can't be searched by anyone else. A {gloss}`d
 
 ## Task by task
 
-A lakehouse stores tables in open file formats on object storage, and adds database features such as transactions over them.[^lakehouse] Databricks is built this way, for every kind of data a company has. Its manufacturing offering, for example, takes in data from historians, SCADA systems, MQTT and vision systems.[^dbx-mfg]
+A lakehouse stores tables in open file formats on object storage, and adds database features such as transactions over them.[^lakehouse] Databricks is built this way, for every kind of data a company has. Its manufacturing offering, for example, takes in data from historians, SCADA systems, MQTT and vision systems.[^dbx-mfg] Nominal's launch video calls Databricks and Snowflake legacy data lakehouses: lakehouses built for business tables.[^nominal-launch] This page uses that term, and checks each claim against Databricks.
 
-Nominal is built for hardware engineering data. It connects hardware data with the engineering context behind it,[^nominal-series-c] and is used for engineering and testing complex hardware, such as aircraft, nuclear reactors and smart factories.[^yahoo-series-c] Its investors describe it as a continuous test stack, in which testing, monitoring and analysis run in every phase: design, launch and live operations.[^lsvp] The same data model holds simulation executions, test campaigns and end-of-line production tests,[^nominal-data-model-overview] and satellite operators run the same limit checks on a live stream as on a run from three years ago.[^nominal-fleet]
+The video describes Nominal as "The Hardware Intelligence Platform. Powered by a purpose-built lakehouse for engineering data."[^nominal-launch] It connects hardware data with the engineering context behind it,[^nominal-series-c] and is used for engineering and testing complex hardware, such as aircraft, nuclear reactors and smart factories.[^yahoo-series-c] Its investors describe it as a continuous test stack, in which testing, monitoring and analysis run in every phase: design, launch and live operations.[^lsvp] The same data model holds simulation executions, test campaigns and end-of-line production tests,[^nominal-data-model-overview] and satellite operators run the same limit checks on a live stream as on a run from three years ago.[^nominal-fleet]
 
-Each task below shows the lakehouse on the left and Nominal on the right, then the MATLAB code for Nominal.
+Each task below shows the legacy data lakehouse on the left and Nominal on the right, then the MATLAB code for Nominal.
 
 ### Connecting from MATLAB
 
 ::::{grid} 1 1 2 2
 :gutter: 3
 
-:::{grid-item-card} General-purpose lakehouse (Databricks)
+:::{grid-item-card} Legacy data lakehouse (Databricks)
 - The MATLAB Interface for Databricks needs MATLAB R2024b or newer.[^mw-dbx-interface]
 - SQL queries need Database Toolbox and the Databricks JDBC or ODBC driver.[^mw-dbx-interface]
 - Spark commands go through Databricks Connect, which needs Python 3.10, 3.11 or 3.12.[^mw-dbx-interface]
@@ -70,7 +70,7 @@ disp(c.whoAmI())                           % prints your name once the toolbox c
 ::::{grid} 1 1 2 2
 :gutter: 3
 
-:::{grid-item-card} General-purpose lakehouse (Databricks)
+:::{grid-item-card} Legacy data lakehouse (Databricks)
 - Built-in readers cover Delta, Iceberg, Parquet, ORC, JSON, CSV, XML, text, Avro and binary files.[^dbx-formats]
 - Other formats need a decoder first. Eclipse Aerospace wrote a PySpark custom data source around its Rust decoder, and names HDF5 and ARINC 429 as formats that PySpark can't read directly.[^dbx-eclipse]
 - AVL loads MDF4 files with a Databricks solution accelerator, which it extended for its own measurement data.[^dbx-avl]
@@ -108,7 +108,7 @@ job.wait();                                % raises if the ingest fails
 ::::{grid} 1 1 2 2
 :gutter: 3
 
-:::{grid-item-card} General-purpose lakehouse (Databricks)
+:::{grid-item-card} Legacy data lakehouse (Databricks)
 - A lakehouse has tables, and you design the schema. Mercedes-Benz published the one it designed for vehicle measurement data: five tables, with a narrow `samples` table that identifies each time series by a `container_id` and a `channel_id`.[^dbx-mercedes]
 - Small files from frequent writes need upkeep. Databricks recommends running `OPTIMIZE` often to compact them, and `VACUUM` to remove the old files. On Unity Catalog managed tables, predictive optimization runs both for you.[^dbx-delta]
 :::
@@ -153,7 +153,7 @@ r    = c.runByRid(runs.Rid(1));
 ::::{grid} 1 1 2 2
 :gutter: 3
 
-:::{grid-item-card} General-purpose lakehouse (Databricks)
+:::{grid-item-card} Legacy data lakehouse (Databricks)
 - Structured Streaming processes data in micro-batches, so latency depends on how long each micro-batch takes.[^dbx-triggers]
 - Real-time mode, generally available since March 2026, targets sub-second latency.[^dbx-rtm] It reads from and writes to message buses such as Kafka, and doesn't support Delta tables as a source or a sink.[^dbx-rtm-ref]
 - Zerobus Ingest is a push API that writes records to Delta tables, where they land within seconds.[^dbx-zerobus]
@@ -190,7 +190,7 @@ delete(s);                                 % flushes and waits until the data la
 ::::{grid} 1 1 2 2
 :gutter: 3
 
-:::{grid-item-card} General-purpose lakehouse (Databricks)
+:::{grid-item-card} Legacy data lakehouse (Databricks)
 - A Unity Catalog volume stores files of any format, video included, and you reach them by path.[^dbx-volumes]
 - The `binaryFile` reader loads each file as one record of raw bytes and file metadata, and previews images.[^dbx-binary]
 :::
@@ -261,21 +261,21 @@ rows = c.query("SELECT ts, channel, value FROM points_double " + ...
 rows.ts = nominal.fromNanos(rows.ts);      % timestamps come back as int64 nanoseconds
 ```
 
-## Five reasons to choose a purpose-built engineering data lake
+## Five reasons to choose a purpose-built lakehouse for engineering data
 
-1. **The data model is already built**: channels with units, assets, runs and events exist from the first write, where a lakehouse starts from tables in a schema you design.[^nominal-data-model][^dbx-mercedes] Designing that schema takes time and carries risk: Mercedes-Benz benchmarked several table layouts on production data before choosing one, because the layout sets storage cost and query speed at petabyte scale,[^dbx-mercedes] and satellite operators describe engineers who "manually piece together tables to get a fleet-wide picture" once subsystems add different schemas to the same data lake.[^nominal-fleet]
+1. **The data model is already built**: channels with units, assets, runs and events exist from the first write, where a legacy data lakehouse starts from tables in a schema you design.[^nominal-data-model][^dbx-mercedes] Designing that schema takes time and carries risk: Mercedes-Benz benchmarked several table layouts on production data before choosing one, because the layout sets storage cost and query speed at petabyte scale,[^dbx-mercedes] and satellite operators describe engineers who "manually piece together tables to get a fleet-wide picture" once subsystems add different schemas to the same data lake.[^nominal-fleet]
 2. **Nominal publishes its own libraries and connectors for engineering tools**: MATLAB, Simulink, NI LabVIEW, NI TestStand, NI VeriStand, NI FlexLogger, Grafana and Jama Connect each have one, documented on one developer hub,[^nominal-stack][^nominal-jama] where the MATLAB interface for Databricks comes from MathWorks and needs R2024b, Database Toolbox and a JDBC or ODBC driver for SQL.[^mw-dbx-interface]
-3. **Streaming is live without a pipeline**: a block pushed from MATLAB or Simulink shows in a live workbook, where a lakehouse stream is a micro-batch job, a message bus or a separate ingest API.[^nominal-matlab-streaming][^nominal-workbooks][^dbx-triggers][^dbx-rtm-ref][^dbx-zerobus]
-4. **Engineering files and video are understood**: Nominal parses NI TDMS, HDF5, MCAP with ROS 1, ROS 2 or protobuf messages, ArduPilot DataFlash, MAVLink and PX4 ULog flight logs, Chapter 10 and ROS bag files, as well as CSV, Parquet and Avro,[^nominal-file-ingestion][^nominal-arch] and plays MP4, MKV, AVI and MPEG-TS video in step with the channels,[^nominal-video] where a lakehouse needs a decoder for those formats and stores video as files.[^dbx-eclipse][^dbx-volumes]
+3. **Streaming is live without a pipeline**: a block pushed from MATLAB or Simulink shows in a live workbook, where a Databricks stream is a micro-batch job, a message bus or a separate ingest API.[^nominal-matlab-streaming][^nominal-workbooks][^dbx-triggers][^dbx-rtm-ref][^dbx-zerobus]
+4. **Engineering file types and video are supported natively**: Nominal parses NI TDMS, MCAP with ROS 1, ROS 2 or protobuf messages, ROS bag files, IRIG 106 Chapter 10, HDF5, Parquet, CSV and Avro, and PX4 ULog, ArduPilot DataFlash and MAVLink flight logs,[^nominal-file-ingestion][^nominal-arch] and plays MP4, MKV, AVI and MPEG-TS video in step with the channels.[^nominal-video] The video adds IRIG 106 Chapter 11 and `.mat` files to that list.[^nominal-launch] Databricks needs a decoder for those formats and stores video as files.[^dbx-eclipse][^dbx-volumes] Snowflake's supported file formats for loading are delimited text such as CSV, JSON, Avro, ORC, Parquet and XML,[^snowflake-formats] and it treats files such as images, video and audio as unstructured data, which you read from your own Java or Python code.[^snowflake-unstructured]
 5. **One record covers the machine's whole life**: in Nominal you register each physical unit as an asset, and the datasets, runs and events from its test, production and field life attach to that asset, in the same data model that holds simulation executions, so bench and flight data overlay and take the same checks.[^nominal-data-model][^nominal-data-model-overview][^nominal-fleet] Databricks has no object for a physical unit: the assets that Unity Catalog registers are data and AI objects, such as tables, views, volumes, functions and models,[^dbx-unity] so a unit's identity lives in columns and tag tables that you define, as in Mercedes-Benz's key-value `container_tags` table.[^dbx-mercedes] Following one unit from stage to stage then depends on every team writing those columns the same way, and satellite operators describe a channel search that "turns into a scavenger hunt" when subsystems add different schemas.[^nominal-fleet]
 
 ## Choosing
 
 Use Nominal when the data comes from hardware, whether in simulation, test, production or operation, and the people who read it work in MATLAB, Simulink or the Nominal app. The setup is a toolbox and an API key, and the data model already has assets, runs and events.
 
-Use a lakehouse when hardware data is one input among many to company-wide analytics, and a data engineering team owns the schema, the decoders and the pipelines. Mercedes-Benz and Eclipse Aerospace both took this path.[^dbx-mercedes][^dbx-eclipse]
+Building on a legacy data lakehouse means a data engineering team owns the schema, the decoders and the pipelines. Mercedes-Benz and Eclipse Aerospace both took this path on Databricks.[^dbx-mercedes][^dbx-eclipse] The video names Anduril, Shield AI, Antares, REGENT and Wisk as hardware companies that "build on Nominal instead of legacy data lakehouses".[^nominal-launch]
 
-The two also work together. Keep hardware data in Nominal, where engineers stream, review and search it, and have the lakehouse read what it needs through SQL or exported files.[^nominal-stack][^nominal-matlab-data-out]
+Systems outside Nominal can still read hardware data from it, through SQL or exported files.[^nominal-stack][^nominal-matlab-data-out] [Legacy data lakehouse or purpose-built lakehouse](legacy-vs-purpose-built-lakehouse.md) covers moving data from a legacy data lakehouse.
 
 ## Further reading
 
@@ -335,3 +335,6 @@ The two also work together. Keep hardware data in Nominal, where engineers strea
 [^nominal-stack]: Nominal, ["The Nominal stack"](https://dev.nominal.io/platform/stack/). Retrieved 2026-12-02.
 [^nominal-jama]: Nominal, ["Nominal checks from Jama"](https://dev.nominal.io/jama/). Retrieved 2026-12-02.
 [^nominal-security]: Nominal, ["Security"](https://nominal.io/security). Retrieved 2026-12-02.
+[^nominal-launch]: Nominal, "The Hardware Intelligence Platform", launch video, on [nominal.io](https://nominal.io).
+[^snowflake-formats]: Snowflake, ["Preparing to load data"](https://docs.snowflake.com/en/user-guide/data-load-prepare), "Supported file formats", Snowflake documentation. Retrieved 2026-12-09.
+[^snowflake-unstructured]: Snowflake, ["Introduction to unstructured data"](https://docs.snowflake.com/en/user-guide/unstructured-intro), Snowflake documentation. Retrieved 2026-12-09.
