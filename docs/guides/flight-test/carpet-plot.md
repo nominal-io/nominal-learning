@@ -402,13 +402,16 @@ fig = go.Figure([carpet(slope) for slope in slopes])
 CROWDED = 5  # the number of steps that are too crowded for five labels
 for trace in fig.data[:CROWDED]:
     trace.baxis.update(showticklabels="none", title=dict(text=""))
-# Once the curves are slid, the five dots sit where the chart would put the airspeed labels.
-# Those steps get airspeed labels placed by `speed_labels` below instead.
-# The axis title moves out to make room for them, furthest on the step where the labels are pushed furthest.
-for step, trace in enumerate(fig.data[1:], start=1):
+# The animation's dots travel along the edge where the chart would put the airspeed labels,
+# so `speed_labels` below places those labels instead.
+# The axis title moves out to make room for them, furthest on the steps where the labels are pushed furthest.
+for step, trace in enumerate(fig.data):
     trace.aaxis.update(
-        showticklabels="none", title=dict(offset=44 if step == 1 else 28)
+        showticklabels="none", title=dict(offset=52 if step < 2 else 40)
     )
+# On the last steps, the mass labels and title sit a dot's width off the carpet
+for trace in fig.data[CROWDED:]:
+    trace.baxis.update(labelpadding=17, title=dict(offset=22))
 fig.update_layout(
     height=440,
     yaxis=dict(title="Drag (N)", range=[520, 1950]),
@@ -461,7 +464,7 @@ def mass_labels(step, slope):
             y=drag(90, heavy),
             text=f"{heavy:,.0f} kg",
             xanchor="left",
-            xshift=6,
+            xshift=12,
             **style,
         ),
     ]
@@ -474,11 +477,12 @@ SCALES = [(26, 0.27), (11, 0.24)]
 
 def speed_labels(step, slope):
     """Return the airspeed labels for a step, each one pushed off the carpet's edge until it clears the dots."""
-    if step == 0:
-        return []  # the ordinary chart keeps the labels the chart draws
     light = masses[0]
     edge_x, edge_y = cheater_x(speeds, light, slope), drag(speeds, light)
-    dots_x, dots_y = cheater_x(50, masses, slope), drag(50, masses)
+    # Everywhere the animation can put a dot: any airspeed, on each of the five mass curves
+    sweep = np.linspace(speeds[0], speeds[-1], 161)[None, :]
+    dots_x = cheater_x(sweep, masses[:, None], slope).ravel()
+    dots_y = drag(sweep, masses[:, None]).ravel()
     half_width, half_height = 9, 8  # half of a label's box, with a margin, in pixels
 
     def clear(i, push, direction, boxes, scale):
@@ -499,20 +503,34 @@ def speed_labels(step, slope):
     labels = []
     boxes = [[] for _ in SCALES]  # where the labels placed so far are, at each scale
     for i, speed in enumerate(speeds):
-        # Push the label straight out from the edge: up and to the left
+        # Push the label out from the edge, up and to the left. Try straight out and a few
+        # angles either side, and keep the one that clears the dots soonest.
+        # On the ordinary chart the other curves are up and to the left, so push the other way.
         j = min(max(i, 1), len(speeds) - 1)
         sx, sy = SCALES[0]
         along = np.array(
             [(edge_x[j] - edge_x[j - 1]) * sx, -(edge_y[j] - edge_y[j - 1]) * sy]
         )
-        direction = np.array([along[1], -along[0]]) / np.hypot(*along)
-        push = next(
-            push
-            for push in range(13, 80)
-            if all(
-                clear(i, push, direction, boxes[k], scale)
-                for k, scale in enumerate(SCALES)
+        out = np.arctan2(-along[0], along[1]) + (np.pi if step == 0 else 0)
+        push, direction = min(
+            (
+                next(
+                    push
+                    for push in range(13, 200)
+                    if all(
+                        clear(i, push, direction, boxes[k], scale)
+                        for k, scale in enumerate(SCALES)
+                    )
+                ),
+                direction,
             )
+            # The mass labels are above the fast end, so the last label only goes left
+            for turn in (
+                [np.pi - out]
+                if speed == speeds[-1] and step > 0
+                else np.radians([0, 25, -25, 50, -50])
+            )
+            for direction in [(np.cos(out + turn), np.sin(out + turn))]
         )
         for k, (sx, sy) in enumerate(SCALES):
             boxes[k].append(
