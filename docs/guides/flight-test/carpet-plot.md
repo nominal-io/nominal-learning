@@ -496,16 +496,22 @@ def speed_labels(step, slope):
         if (np.hypot(dx, dy) < DOT).any():
             return False
         return all(
-            abs(x - bx) > 2 * half_width or abs(y - by) > 2 * half_height - 3
-            for bx, by in boxes
+            abs(x - bx) > half_width + other or abs(y - by) > 2 * half_height - 3
+            for bx, by, other in boxes
         )
 
     labels = []
-    boxes = [[] for _ in SCALES]  # where the labels placed so far are, at each scale
+    # Where the labels placed so far are, at each scale: a centre and half a width.
+    # From the second step on, the first one is the lightest curve's label, under its slow end.
+    boxes = [
+        [(edge_x[0] * sx, -edge_y[0] * sy + 19, 22)] if step > 0 else []
+        for sx, sy in SCALES
+    ]
     for i, speed in enumerate(speeds):
         # Push the label out from the edge, up and to the left. Try straight out and a few
         # angles either side, and keep the one that clears the dots soonest.
         # On the ordinary chart the other curves are up and to the left, so push the other way.
+        # On the step after it, the curves cross part-way along, so try both ways.
         j = min(max(i, 1), len(speeds) - 1)
         sx, sy = SCALES[0]
         along = np.array(
@@ -528,7 +534,9 @@ def speed_labels(step, slope):
             for turn in (
                 [np.pi - out]
                 if speed == speeds[-1] and step > 0
-                else np.radians([0, 25, -25, 50, -50])
+                else np.radians(
+                    [0, 25, -25, 50, -50] + [180, 155, 205, 130, 230] * (step == 1)
+                )
             )
             for direction in [(np.cos(out + turn), np.sin(out + turn))]
         )
@@ -537,6 +545,7 @@ def speed_labels(step, slope):
                 (
                     edge_x[i] * sx + direction[0] * push,
                     -edge_y[i] * sy + direction[1] * push,
+                    half_width,
                 )
             )
         labels.append(
