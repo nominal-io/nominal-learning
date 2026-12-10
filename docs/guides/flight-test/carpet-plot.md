@@ -936,6 +936,7 @@ fig = go.Figure(
         baxis=dict(
             title=dict(text="Mass"),
             ticksuffix=" kg",
+            showticklabels="start",  # kept here on a phone too: the far edge has the record's line
             color=ORANGE,
             gridcolor=ORANGE,
             smoothing=0,
@@ -1140,6 +1141,7 @@ fig = go.Figure(
             gridcolor=ORANGE,
             smoothing=0,
             minorgridcount=0,
+            showticklabels="end",  # at the fast end, where the mass lines are furthest apart
         ),
     )
 )

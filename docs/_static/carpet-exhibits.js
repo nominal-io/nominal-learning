@@ -1807,9 +1807,21 @@ function fitNarrow(plot) {
     update["scene.aspectratio"] = { x: ratio.x * scale, y: ratio.y * scale, z: ratio.z * scale };
   }
   const carpets = plot.data.map((trace, i) => (trace.type === "carpet" ? i : -1)).filter((i) => i >= 0);
-  const done = carpets.length
-    ? window.Plotly.restyle(plot, { "aaxis.tickfont.size": 10, "baxis.tickfont.size": 10, "aaxis.title.font.size": 11, "baxis.title.font.size": 11 }, carpets)
-    : Promise.resolve();
+  // Both sets of a carpet's labels start at the same corner, and collide on a small carpet. Move the second
+  // set to the carpet's far edge, unless the chart says where its labels go.
+  const moved = carpets.filter((i) => !plot.data[i].aaxis?.showticklabels && !plot.data[i].baxis?.showticklabels);
+  for (const i of moved) {
+    // Room at the sides for the labels at the carpet's corners
+    const name = `xaxis${(plot.data[i].xaxis || "x").slice(1)}`;
+    const across = plot._fullLayout[name]?.range;
+    if (!across || `${name}.range` in update) continue;
+    const span = across[1] - across[0];
+    update[`${name}.range`] = [across[0] - 0.08 * span, across[1] + 0.08 * span];
+  }
+  const small = { "aaxis.tickfont.size": 10, "baxis.tickfont.size": 10, "aaxis.title.font.size": 11, "baxis.title.font.size": 11 };
+  const done = (carpets.length ? window.Plotly.restyle(plot, small, carpets) : Promise.resolve()).then(() =>
+    moved.length ? window.Plotly.restyle(plot, { "baxis.showticklabels": "end" }, moved) : null,
+  );
   if (update.height) {
     // The chart's box and the box around it each have a fixed height of their own
     plot.style.height = `${update.height}px`;
