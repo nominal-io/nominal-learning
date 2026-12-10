@@ -2,8 +2,17 @@
 
 from __future__ import annotations
 
+import os
+from typing import Any
+
 TEMPLATE = "learning"
 """Name the style is registered under in ``plotly.io.templates``."""
+
+DOCS_RENDERER = "learning_docs"
+"""Name the docs build's renderer is registered under in ``plotly.io.renderers``."""
+
+DOCS_BUILD_VAR = "LEARNING_DOCS_BUILD"
+"""Environment variable the docs build sets, so figures are drawn for a docs page."""
 
 _GRID = "rgba(128, 128, 128, 0.2)"
 _TEXT = "#8a8a8a"
@@ -93,3 +102,31 @@ def set_plotly_style() -> None:
         )
     )
     pio.templates.default = f"plotly_white+{TEMPLATE}"
+    if os.environ.get(DOCS_BUILD_VAR):
+        _use_docs_renderer()
+
+
+def _use_docs_renderer() -> None:
+    """Draw plotly figures as HTML for a docs page: plotly.js from its CDN, and no MathJax.
+
+    plotly's own ``notebook_connected`` renderer also loads MathJax 3 with every figure, for LaTeX in a
+    figure's text. The figures here use none, and the page loads its own MathJax for the prose.
+    """
+    import plotly.io as pio
+    from plotly.io.base_renderers import MimetypeRenderer
+
+    class DocsRenderer(MimetypeRenderer):  # type: ignore[misc]
+        def to_mimebundle(self, fig_dict: dict[str, Any]) -> dict[str, str]:
+            html = pio.to_html(
+                fig_dict,
+                include_plotlyjs="cdn",
+                include_mathjax=False,
+                full_html=False,
+                default_width="100%",
+                default_height=525,
+                validate=False,
+            )
+            return {"text/html": html}
+
+    pio.renderers[DOCS_RENDERER] = DocsRenderer()
+    pio.renderers.default = DOCS_RENDERER
