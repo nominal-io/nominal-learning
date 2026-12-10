@@ -397,8 +397,15 @@ exhibit(
 )
 
 fig = go.Figure([carpet(slope) for slope in slopes])
+# While the curves are close together, five mass labels would sit on top of each other.
+# Those steps name only the lightest and the heaviest curve, at the slow end, where the gap is widest.
+CROWDED = 4  # the number of steps that are too crowded for five labels
+for trace in fig.data[:CROWDED]:
+    trace.baxis.update(showticklabels="none", title=dict(text=""))
 fig.update_layout(
-    height=440, yaxis=dict(title="Drag (N)", range=[520, 1950]), xaxis=CHEATER_AXIS
+    height=440,
+    yaxis=dict(title="Drag (N)", range=[520, 1950]),
+    xaxis={**CHEATER_AXIS, "range": [LEFT_EDGE - 1.6, RIGHT_EDGE]},
 )
 spread = [f"{slope / SLOPE:.0%}" for slope in slopes]
 titles = [
@@ -410,6 +417,41 @@ titles += [
 titles += [
     "The carpet plot. Drag the slider left to squash it back into an ordinary chart"
 ]
+
+
+def mass_labels(step, slope):
+    """Return labels for the lightest and the heaviest curve, on a step too crowded for all five."""
+    if step >= CROWDED:
+        return []
+    style = dict(showarrow=False, font=dict(color=ORANGE, size=11))
+    light, heavy = masses[0], masses[-1]
+    # The lightest curve's slow end is the chart's bottom-left corner, with nothing to its left
+    labels = [
+        dict(
+            x=cheater_x(50, light, slope),
+            y=drag(50, light),
+            text=f"{light:,.0f} kg",
+            xanchor="right",
+            xshift=-11,
+            **style,
+        )
+    ]
+    # The heaviest curve's slow end is clear on the first two steps. After that the other
+    # airplanes' dots are beside it, so its label moves to its fast end, the top-right corner.
+    speed, side, shift = (50, "right", -11) if step < 2 else (90, "left", 6)
+    labels.append(
+        dict(
+            x=cheater_x(speed, heavy, slope),
+            y=drag(speed, heavy),
+            text=f"{heavy:,.0f} kg",
+            xanchor=side,
+            xshift=shift,
+            **style,
+        )
+    )
+    return labels
+
+
 layouts = [
     dict(
         # The five dots that the animation moves
@@ -417,13 +459,14 @@ layouts = [
             marker(cheater_x(50, mass, slope), drag(50, mass), PURPLE)
             for mass in masses
         ],
+        annotations=mass_labels(step, slope),
         **{
             "xaxis.title.text": "Airspeed, from 50 m/s on the left to 90 m/s on the right"
             if slope == 0
             else CHEATER_AXIS["title"]["text"]
         },
     )
-    for slope in slopes
+    for step, slope in enumerate(slopes)
 ]
 add_slider(
     fig,
