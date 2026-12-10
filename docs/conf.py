@@ -139,8 +139,8 @@ _PAGE_ASSETS = {
 _SEARCH = {
     "guides/test-and-measurement/live-dashboard-dash": (
         "Live instrument dashboard in Python with Plotly Dash",
-        "How to plot a power supply and a multimeter live in a browser with Plotly Dash, using instro's "
-        "simulated instruments, with the full app to download.",
+        "How to build a browser front panel for a power supply and a multimeter with Plotly Dash and "
+        "Dash DAQ, on instro's simulated instruments, with the app's code.",
     ),
     "guides/communications-and-networking/choosing-an-industrial-communication-protocol": (
         "Industrial protocols: EtherNet/IP, PROFINET, OPC UA, MQTT",

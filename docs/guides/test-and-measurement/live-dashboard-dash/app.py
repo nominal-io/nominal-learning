@@ -1,18 +1,25 @@
-"""A live dashboard for a power supply and a DMM, with Plotly Dash and instro."""
+"""A live front panel for a power supply and a DMM, with Dash DAQ and instro."""
 
 import atexit
 from collections import deque
 from datetime import datetime
 
+import dash_daq as daq
 import plotly.graph_objects as go
 from dash import Dash, Input, Output, State, dcc, html
 from instruments import MODE, build_instruments
 
-START_VOLTS = 5.0
+# The settings that the panel starts with, and the supply's output 1 gets.
+START = {"on": True, "volts": 5.0, "limit": 1.0}
 
 psu, dmm = build_instruments()
-# Limit output 1 to 1 A, set its voltage, and turn it on.
-psu.apply(current_limit=1.0, voltage=START_VOLTS, enable=True, channel=1)
+psu.apply(
+    current_limit=START["limit"],
+    voltage=START["volts"],
+    enable=START["on"],
+    channel=1,
+)
+applied = dict(START)  # the settings last sent to the supply
 
 
 def shutdown() -> None:
@@ -27,57 +34,171 @@ atexit.register(shutdown)
 # The last 300 samples: 2.5 minutes at one sample every 500 ms.
 samples: deque[dict] = deque(maxlen=300)
 
+# The colors of the chart and the displays. assets/panel.css has the rest of the
+# look: Dash serves every file in the assets folder next to app.py.
+PAPER, GRID, INK = "#efeee8", "#d4d3cb", "#1d1d1b"
+ORANGE, GREEN = "#e2531f", "#3f7d4e"
+LCD, LCD_INK = "#c9cdbd", "#20231d"
+SANS = "Helvetica Neue, Helvetica, Arial, sans-serif"
+
+
+def cell(label: str, widget, *, kind: str = "") -> html.Div:
+    """One control or display on the panel, above its printed label."""
+    return html.Div(
+        [widget, html.Div(label, className="cap")],
+        className=f"cell {kind}",
+    )
+
+
+def readout(component_id: str, size: int = 30) -> daq.LEDDisplay:
+    """A seven-segment display, colored like an LCD."""
+    return daq.LEDDisplay(
+        id=component_id,
+        value="0.000",
+        color=LCD_INK,
+        backgroundColor=LCD,
+        size=size,
+    )
+
+
+def lamp(component_id: str, color: str) -> daq.Indicator:
+    """A round lamp, lit when its value is true."""
+    return daq.Indicator(id=component_id, value=False, color=color, size=14)
+
+
 app = Dash(__name__)
+app.title = "Bench panel"
 app.layout = html.Div(
-    [
-        html.H2("Bench dashboard"),
-        html.P(f"Instruments: {MODE}"),
-        html.Label("Power supply setpoint (V)"),
-        dcc.Slider(
-            id="setpoint",
-            min=0,
-            max=12,
-            step=0.5,
-            value=START_VOLTS,
-            marks={v: str(v) for v in range(0, 13, 2)},
-        ),
-        dcc.Graph(id="live", style={"height": "420px"}),
-        dcc.Interval(id="tick", interval=500),  # milliseconds
-    ],
-    style={
-        "maxWidth": "960px",
-        "margin": "0 auto",
-        "fontFamily": "system-ui, sans-serif",
-    },
+    html.Div(
+        [
+            html.Div(
+                [
+                    html.Span("bench panel", className="model"),
+                    html.Span("BP 1"),
+                    html.Span(f"{MODE} instruments", className="chip"),
+                ],
+                className="strip",
+            ),
+            html.Div(
+                dcc.Graph(id="chart", config={"displayModeBar": False}),
+                className="screen",
+            ),
+            html.Div(
+                [
+                    cell("supply / volts", readout("psu-volts")),
+                    cell("supply / amps", readout("psu-amps")),
+                    cell("dmm / volts dc", readout("dmm-volts")),
+                ],
+                className="meters",
+            ),
+            html.Div(
+                [
+                    cell(
+                        "output",
+                        daq.PowerButton(
+                            id="output",
+                            on=START["on"],
+                            color=ORANGE,
+                            size=56,
+                        ),
+                    ),
+                    cell(
+                        "voltage",
+                        daq.Knob(
+                            id="volts",
+                            min=0,
+                            max=12,
+                            value=START["volts"],
+                            scale={"start": 0, "labelInterval": 2, "interval": 1},
+                            size=92,
+                        ),
+                        kind="dark",
+                    ),
+                    cell("set / volts", readout("set-volts", 20)),
+                    html.Div(
+                        [
+                            cell("cv", lamp("cv", GREEN)),
+                            cell("cc", lamp("cc", ORANGE)),
+                        ],
+                        className="lamps",
+                    ),
+                    cell(
+                        "current limit",
+                        daq.Knob(
+                            id="limit",
+                            min=0,
+                            max=2,
+                            value=START["limit"],
+                            scale={"start": 0, "labelInterval": 5, "interval": 0.1},
+                            size=92,
+                        ),
+                        kind="light",
+                    ),
+                    cell("limit / amps", readout("set-limit", 20)),
+                    html.Div(className="grille"),
+                ],
+                className="controls",
+            ),
+            html.Div(
+                [
+                    html.Span("output 1"),
+                    html.Span("sample 500 ms"),
+                    html.Span(f"buffer {samples.maxlen}"),
+                ],
+                className="strip foot",
+            ),
+            dcc.Interval(id="tick", interval=500),  # milliseconds
+        ],
+        className="device",
+    ),
+    className="page",
 )
 
 
 @app.callback(
-    Output("live", "figure"),
+    Output("set-volts", "value"),
+    Output("set-limit", "value"),
+    Output("psu-volts", "value"),
+    Output("psu-amps", "value"),
+    Output("dmm-volts", "value"),
+    Output("cv", "value"),
+    Output("cc", "value"),
+    Output("chart", "figure"),
     Input("tick", "n_intervals"),  # the interval runs the callback
-    State("setpoint", "value"),  # the slider's value comes along, without running it
+    State("output", "on"),  # the controls' values come along, without running it
+    State("volts", "value"),
+    State("limit", "value"),
 )
-def update(_: int, setpoint: float) -> go.Figure:
-    """Apply the slider's setpoint, read both instruments, and redraw the chart."""
-    setpoint = float(setpoint)
-    last = samples[-1]["setpoint"] if samples else START_VOLTS
-    if setpoint != last:
-        psu.set_voltage(setpoint, channel=1)
+def update(_: int, on: bool, volts: float, limit: float) -> tuple:
+    """Send the settings that changed, read both instruments, and redraw."""
+    wanted = {"on": bool(on), "volts": round(volts, 1), "limit": round(limit, 2)}
+    if wanted["limit"] != applied["limit"]:
+        psu.set_current_limit(wanted["limit"], channel=1)
+    if wanted["volts"] != applied["volts"]:
+        psu.set_voltage(wanted["volts"], channel=1)
+    if wanted["on"] != applied["on"]:
+        psu.output_enable(wanted["on"], channel=1)
+    applied.update(wanted)
+
+    psu_volts = psu.get_voltage(channel=1).latest
+    psu_amps = psu.get_current(channel=1).latest
+    dmm_volts = dmm.read_dc_voltage().latest
+    mode = psu.get_operating_mode(channel=1).latest  # "CV", "CC" or "OFF"
     samples.append(
         {
             "time": datetime.now(),
-            "setpoint": setpoint,
-            "psu": psu.get_voltage(channel=1).latest,
-            "dmm": dmm.read_dc_voltage().latest,
+            "setpoint": wanted["volts"],
+            "psu": psu_volts,
+            "dmm": dmm_volts,
         }
     )
 
     times = [sample["time"] for sample in samples]
     fig = go.Figure()
     for key, name, line in [
-        ("psu", "Power supply", {}),
-        ("dmm", "DMM, 5 V rail", {}),
-        ("setpoint", "Setpoint", {"dash": "dash"}),
+        ("psu", "supply", {"color": INK, "width": 2}),
+        ("dmm", "dmm", {"color": GREEN, "width": 2}),
+        ("setpoint", "setpoint", {"color": ORANGE, "width": 1.5, "dash": "dot"}),
     ]:
         fig.add_scatter(
             x=times,
@@ -85,16 +206,27 @@ def update(_: int, setpoint: float) -> go.Figure:
             name=name,
             line=line,
         )
+    axis = {"gridcolor": GRID, "linecolor": GRID, "zeroline": False}
     fig.update_layout(
-        template="plotly_white",
-        xaxis_title="Time",
-        yaxis_title="Volts",
-        yaxis_range=[0, 13],
-        legend={"orientation": "h", "y": 1.15},
-        margin={"t": 40},
+        paper_bgcolor=PAPER,
+        plot_bgcolor=PAPER,
+        font={"color": "#6f6e68", "family": SANS, "size": 10},
+        xaxis=axis | {"tickformat": "%H:%M:%S", "nticks": 6},
+        yaxis=axis | {"range": [0, 13], "dtick": 2, "ticksuffix": " V"},
+        legend={"orientation": "h", "y": 1.12, "x": 0},
+        margin={"l": 44, "r": 14, "t": 30, "b": 28},
         uirevision="live",  # keep the reader's zoom and pan across updates
     )
-    return fig
+    return (
+        f"{wanted['volts']:.1f}",
+        f"{wanted['limit']:.2f}",
+        f"{psu_volts:.3f}",
+        f"{psu_amps:.3f}",
+        f"{dmm_volts:.3f}",
+        mode == "CV",
+        mode == "CC",
+        fig,
+    )
 
 
 if __name__ == "__main__":

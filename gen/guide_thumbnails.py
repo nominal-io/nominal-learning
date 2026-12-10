@@ -555,19 +555,23 @@ def scpi_cheat_sheet(s: Svg) -> None:
 
 
 def live_dashboard_dash(s: Svg) -> None:
-    """A dashboard: a slider above a chart, where a trace follows a dashed setpoint until it limits."""
-    s.line(70, 78, 730, 78, MUTE, 8, op=0.5)
-    s.line(70, 78, 430, 78, CYAN, 8)
-    s.circle(430, 78, 17, CYAN, INK, 4)
+    """A front panel: a chart where a trace follows a dashed setpoint until it limits, above two knobs."""
     # (time, volts): the setpoint steps, and the supply follows it up to its 10 V limit.
     steps = [(0, 5), (2, 5), (2, 8), (4.5, 8), (4.5, 12), (7, 12), (7, 3), (8.8, 3), (8.8, 6), (10, 6)]
     t = np.array([p[0] for p in steps], dtype=float)
     v = np.array([p[1] for p in steps], dtype=float)
-    x = _map(t, 0, 10, 70, 730)
-    s.line(70, 440, 730, 440, MUTE, 2.5)
-    s.poly([70, 730], _map(np.array([5.0, 5.0]), 0, 13, 440, 150), GREEN, 6)
-    s.poly(x, _map(v, 0, 13, 440, 150), YELLOW, 5, dash="14 12")
-    s.poly(x, _map(np.minimum(v, 10), 0, 13, 440, 150), CYAN, 8)
+    x = _map(t, 0, 10, 80, 720)
+    s.rect(60, 50, 680, 250, MUTE, "#0f1a30", 12, 2.5)
+    s.poly([80, 720], _map(np.array([5.0, 5.0]), 0, 13, 285, 65), GREEN, 5)
+    s.poly(x, _map(v, 0, 13, 285, 65), YELLOW, 4, dash="12 10")
+    s.poly(x, _map(np.minimum(v, 10), 0, 13, 285, 65), CYAN, 7)
+    # Two knobs, each with its pointer dot, and a lit lamp.
+    for cx, color, angle in ((170, CYAN, -0.6), (350, MUTE, -1.9)):
+        s.circle(cx, 385, 52, "none", MUTE, 3)
+        s.circle(cx, 385, 38, color)
+        s.circle(cx + 24 * np.cos(angle), 385 + 24 * np.sin(angle), 6, "#0e1626")
+    s.rect(480, 355, 150, 60, MUTE, "#0f1a30", 8, 2.5)
+    s.circle(690, 385, 12, YELLOW)
     _frame(s)
 
 
