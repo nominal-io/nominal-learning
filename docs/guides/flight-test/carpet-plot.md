@@ -694,11 +694,14 @@ fig.update_layout(
     ],
     annotations=[
         dict(
-            x=LEFT_EDGE + 0.1,
-            y=y,
-            text=f"Read the drag here: {y:,.0f} N",
+            # Pinned to the top of the chart, clear of the carpet and its labels
+            xref="paper",
+            yref="paper",
+            x=0,
+            y=1,
+            text=f"Drag at the dotted line: {y:,.0f} N",
             xanchor="left",
-            yshift=12,
+            yanchor="top",
             showarrow=False,
             font=dict(color=PURPLE),
         ),
