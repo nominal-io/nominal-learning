@@ -137,6 +137,11 @@ _PAGE_ASSETS = {
 # matter it doesn't know when it formats a notebook. README.md, "Search titles and descriptions", has
 # the rules.
 _SEARCH = {
+    "guides/test-and-measurement/live-dashboard-dash": (
+        "Live instrument dashboard in Python with Plotly Dash",
+        "How to plot a power supply and a multimeter live in a browser with Plotly Dash, using instro's "
+        "simulated instruments, with the full app to download.",
+    ),
     "guides/communications-and-networking/choosing-an-industrial-communication-protocol": (
         "Industrial protocols: EtherNet/IP, PROFINET, OPC UA, MQTT",
         "Compare EtherNet/IP, PROFINET, ADS, OPC UA and MQTT for drive I/O, requests between controllers, "
@@ -266,7 +271,11 @@ def _search_tags(app, pagename, _templatename, context, _doctree):
 
 # Pages with a "Questions" section, which is also written into the page as FAQ markup. A page here has
 # a `description` in its front matter, or an entry in _SEARCH.
-_FAQ_PAGES = {"guides/test-and-measurement/scpi-cheat-sheet", "guides/mcap-video-lakehouse"}
+_FAQ_PAGES = {
+    "guides/test-and-measurement/scpi-cheat-sheet",
+    "guides/test-and-measurement/live-dashboard-dash",
+    "guides/mcap-video-lakehouse",
+}
 
 
 def _faq_json_ld(doctree, context) -> str:

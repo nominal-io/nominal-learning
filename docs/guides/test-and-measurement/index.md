@@ -4,7 +4,7 @@
 {.lead}
 Acquiring, measuring and validating real-world data from physical systems.
 
-This section is for test engineers and technicians, and for anyone who needs a number they can trust from a physical system. The guides cover how a measurement gets from a sensor to stored data, how to judge its accuracy, how to design a test, and how to command instruments with SCPI. The bench bring-up, leak check and SCPI guides use simulated instruments, so you can follow them without hardware.
+This section is for test engineers and technicians, and for anyone who needs a number they can trust from a physical system. The guides cover how a measurement gets from a sensor to stored data, how to judge its accuracy, how to design a test, how to command instruments with SCPI, and how to plot their data live. The bench bring-up, leak check, SCPI and live dashboard guides use simulated instruments, so you can follow them without hardware.
 
 ::::{grid} 1 2 4 4
 :gutter: 4
@@ -48,6 +48,16 @@ Simulate leak checks on a batch of vessels, pass or fail each one, and catch a s
 :class-card: category-card
 
 Search SCPI commands by instrument, each with its Python line, and try them on a simulated power supply.
+:::
+
+:::{grid-item-card} Live dashboard with Dash
+:link: live-dashboard-dash
+:link-type: doc
+:img-top: /_static/thumbnails/live-dashboard-dash.svg
+:img-alt: A slider above a chart, where a trace follows a dashed setpoint
+:class-card: category-card
+
+Plot a simulated power supply and DMM live in a browser with Plotly Dash, and set the voltage from a slider.
 :::
 
 :::{grid-item-card} Measurement quality

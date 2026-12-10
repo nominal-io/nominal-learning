@@ -79,6 +79,8 @@ Acquiring, measuring and validating real-world data from physical systems.
 
 [![SCPI commands sent to an instrument, and its answers](/_static/thumbnails/scpi-cheat-sheet.svg)SCPI cheat sheet](guides/test-and-measurement/scpi-cheat-sheet.md)
 
+[![A slider above a chart, where a trace follows a dashed setpoint](/_static/thumbnails/live-dashboard-dash.svg)Live dashboard with Dash](guides/test-and-measurement/live-dashboard-dash.md)
+
 ::::
 :::::
 
@@ -184,6 +186,7 @@ guides/introduction-to-measurement
 guides/test-and-measurement/bench-bringup
 guides/test-and-measurement/leak-test
 guides/test-and-measurement/scpi-cheat-sheet
+guides/test-and-measurement/live-dashboard-dash
 guides/measurement-quality
 guides/sensors-and-instrumentation
 guides/test-design
