@@ -303,6 +303,7 @@ def carpet(slope=SLOPE, values=D, **kwargs):
         ),
         baxis=dict(
             title=dict(text="Mass (kg)"),
+            showticklabels="end",  # at the fast end, so the two sets of labels don't share a corner
             color=ORANGE,
             gridcolor=ORANGE,
             smoothing=0,
@@ -362,14 +363,14 @@ def add_slider(
     )
 
 
-LEFT_EDGE = (
-    -1.1
-)  # the chart's left side, with room for the labels at the carpet's corner
+# The chart's left and right sides, with room for the labels at the carpet's corners
+LEFT_EDGE = -1.1
+RIGHT_EDGE = cheater_x(90, 1200) + 1.4
 # The bottom axis of a carpet: it has no numbers, and a title that says why
 CHEATER_AXIS = dict(
     showticklabels=False,
     showgrid=False,
-    range=[LEFT_EDGE, cheater_x(90, 1200) + 0.5],
+    range=[LEFT_EDGE, RIGHT_EDGE],
     title=dict(text="No scale along the bottom: each mass's curve is slid sideways"),
 )
 
@@ -535,14 +536,15 @@ views = [
     ("From above", view(38, 28), "From above and to one side: the whole surface"),
 ]
 fig.update_layout(
-    height=540,
+    height=580,
     showlegend=False,
-    margin=dict(l=0, r=0, t=40, b=0),
+    margin=dict(l=0, r=0, t=40, b=90),  # the bottom margin holds the slider
     title=dict(text=views[3][2], font=dict(size=14)),
-    # On a phone-sized screen, the page's script applies these: fewer, smaller tick labels
+    # On a phone-sized screen, the page's script applies these: a shorter chart, so the
+    # surface fits the screen's width, and smaller tick labels
     meta=dict(
         narrow={
-            "scene.xaxis.dtick": 20,
+            "height": 510,
             "scene.xaxis.tickfont.size": 10,
             "scene.yaxis.tickfont.size": 10,
             "scene.zaxis.tickfont.size": 10,
@@ -553,7 +555,7 @@ fig.update_layout(
         xaxis=dict(
             title="",
             ticksuffix=" m/s",
-            dtick=10,
+            dtick=20,  # few enough that the labels don't run into the mass labels
             showbackground=False,
             gridcolor=GRID,
         ),
@@ -572,8 +574,8 @@ fig.update_layout(
     sliders=[
         dict(
             active=3,
-            x=0.04,
-            len=0.92,
+            x=0.1,
+            len=0.8,
             pad=dict(t=20),
             currentvalue=dict(
                 prefix="Where you're looking from: ", font=dict(size=13)
@@ -585,7 +587,14 @@ fig.update_layout(
                 dict(
                     label=label,
                     method="relayout",
-                    args=[{"scene.camera": camera, "title.text": title}],
+                    args=[
+                        {
+                            "scene.camera": camera,
+                            "title.text": title,
+                            # From straight in front, the mass labels would sit on top of each other
+                            "scene.yaxis.showticklabels": label != "Ordinary chart",
+                        }
+                    ],
                 )
                 for label, camera, title in views
             ],
@@ -1044,7 +1053,7 @@ exhibit(
 
 fig = go.Figure()
 fig.add_scatter(
-    x=[LEFT_EDGE, cheater_x(90, 1200) + 0.5],
+    x=[LEFT_EDGE, RIGHT_EDGE],
     y=[THRUST, THRUST],
     mode="lines",
     line=dict(color=PINK, dash="dash"),
@@ -1324,7 +1333,9 @@ fig = go.Figure(
         y=D,  # the output, on the real vertical axis
         cheaterslope=-2.0,
         aaxis=dict(title=dict(text="Airspeed (m/s)"), cheatertype="index"),
-        baxis=dict(title=dict(text="Mass (kg)"), cheatertype="index"),
+        baxis=dict(
+            title=dict(text="Mass (kg)"), cheatertype="index", showticklabels="end"
+        ),
     )
 )
 fig.add_scattercarpet(a=[72], b=[950], marker=dict(size=12, color=PURPLE))

@@ -211,6 +211,10 @@ def section_x(alpha, camber, slope=4.0):
     return (alpha - alphas[0]) / 2 + slope * camber / 2
 
 
+# The lift axis of a carpet, with room under the carpet for the label at its lowest corner
+LIFT_RANGE = [-0.8, 2.05]
+
+
 def section_carpet(**kwargs):
     """Return a carpet trace of lift coefficient against angle of attack and camber."""
     return go.Carpet(
@@ -229,6 +233,7 @@ def section_carpet(**kwargs):
         baxis=dict(
             title=dict(text="Camber"),
             ticksuffix="%",
+            showticklabels="end",  # at the far end, so the two sets of labels don't share a corner
             color=ORANGE,
             gridcolor=ORANGE,
             smoothing=0,
@@ -317,12 +322,12 @@ fig.update_xaxes(visible=False, range=[-0.03, 1.03], row=1, col=1)
 fig.update_yaxes(visible=False, scaleanchor="x", range=[-0.25, 0.25], row=1, col=1)
 carpet_range = [
     section_x(alphas[0], 0) - 2.5,
-    section_x(alphas[-1], cambers[-1]) + 1,
+    section_x(alphas[-1], cambers[-1]) + 2,
 ]
 fig.update_xaxes(
     showticklabels=False, showgrid=False, range=carpet_range, row=1, col=2
 )
-fig.update_yaxes(title_text="Lift coefficient", row=1, col=2)
+fig.update_yaxes(title_text="Lift coefficient", range=LIFT_RANGE, row=1, col=2)
 dot = marker(section_x(2, 2), np.interp(2, alphas, CL[1]), PURPLE)
 fig.add_shape(dot, xref="x2", yref="y2")  # the animation moves this dot
 add_slider(
@@ -402,7 +407,7 @@ def airflow(outline, alpha, x, y, pivot=(0.25, 0.0)):
 
 CARPET_RANGE = [
     section_x(alphas[0], 0) - 2.5,
-    section_x(alphas[-1], cambers[-1]) + 1,
+    section_x(alphas[-1], cambers[-1]) + 2,
 ]
 SECTION_AXIS = dict(
     showticklabels=False,
@@ -446,7 +451,7 @@ fig.update_layout(
     hovermode=False,
     margin=dict(t=20),
     xaxis=SECTION_AXIS,
-    yaxis_title="Lift coefficient",
+    yaxis=dict(title="Lift coefficient", range=LIFT_RANGE),
     shapes=[marker(section_x(4, 2), np.interp(4, sweep, swept["CL"]), PURPLE)],
 )
 fig
@@ -551,7 +556,7 @@ fig.update_layout(
     hovermode=False,
     margin=dict(t=20),
     xaxis=SECTION_AXIS,
-    yaxis_title="Lift coefficient",
+    yaxis=dict(title="Lift coefficient", range=LIFT_RANGE),
     shapes=[
         marker(
             section_x(np.interp(start_cl, fine_cl[camber], fine_alphas), camber),

@@ -988,6 +988,9 @@ function cruiseExhibit(lab, data) {
     dragOut.textContent = whole(drag, "N");
     if (!plot) return;
     const x = cheaterX(data.x, airspeed, mass);
+    // The second label sits to the dot's right, and moves to its left where the chart's edge would cut it off
+    const bottom = plot._fullLayout?.xaxis;
+    const roomRight = !bottom?._length || bottom.l2p(x) + 170 < bottom._length;
     window.Plotly.relayout(plot, {
       "shapes[0].path": across(steps(data.masses[0], data.masses[1]).map((m) => [airspeed, m])),
       "shapes[1].path": across(steps(data.speeds[0], data.speeds[1]).map((v) => [v, mass])),
@@ -1000,6 +1003,7 @@ function cruiseExhibit(lab, data) {
       "annotations[1].x": x,
       "annotations[1].y": drag,
       "annotations[1].text": `${airspeed.toFixed(0)} m/s meets ${whole(mass, "kg")}`,
+      "annotations[1].ax": roomRight ? 90 : -90,
     });
   }
 
@@ -1802,27 +1806,24 @@ function fitNarrow(plot) {
   }
   const ratio = layout.scene?.aspectratio;
   if (ratio) {
-    const scale = Math.min(width / 540, 1); // a scene is sized by the chart's height, so shrink it to the width
+    const scale = Math.min(width / 600, 1); // a scene is sized by the chart's height, so shrink it to the width
     update["scene.aspectratio"] = { x: ratio.x * scale, y: ratio.y * scale, z: ratio.z * scale };
   }
   const carpets = plot.data.map((trace, i) => (trace.type === "carpet" ? i : -1)).filter((i) => i >= 0);
-  // Both sets of a carpet's labels start at the same corner, and collide on a small carpet. Move the second
-  // set to the carpet's far edge, unless the chart says where its labels go.
-  const moved = carpets.filter((i) => !plot.data[i].aaxis?.showticklabels && !plot.data[i].baxis?.showticklabels);
-  for (const i of moved) {
-    // Room at the sides for the labels at the carpet's corners
+  // A carpet with labels along its far edge needs room at the sides for the ones at its corners
+  const wide = carpets.filter((i) => plot.data[i].baxis?.showticklabels === "end" && !plot.data[i].aaxis?.showticklabels);
+  for (const i of wide) {
     const name = `xaxis${(plot.data[i].xaxis || "x").slice(1)}`;
-    const across = plot._fullLayout[name]?.range;
-    if (!across || `${name}.range` in update) continue;
-    const span = across[1] - across[0];
-    update[`${name}.range`] = [across[0] - 0.08 * span, across[1] + 0.08 * span];
+    const bottom = plot._fullLayout[name];
+    // Only on a cheater axis, which has no scale to keep
+    if (!bottom?.range || bottom.showticklabels || `${name}.range` in update) continue;
+    const span = bottom.range[1] - bottom.range[0];
+    update[`${name}.range`] = [bottom.range[0] - 0.05 * span, bottom.range[1] + 0.05 * span];
   }
   const small = { "aaxis.tickfont.size": 10, "baxis.tickfont.size": 10, "aaxis.title.font.size": 11, "baxis.title.font.size": 11 };
   // A chart can bring changes for its carpets too, in meta.narrow_carpet
   Object.assign(small, layout.meta?.narrow_carpet);
-  const done = (carpets.length ? window.Plotly.restyle(plot, small, carpets) : Promise.resolve()).then(() =>
-    moved.length ? window.Plotly.restyle(plot, { "baxis.showticklabels": "end" }, moved) : null,
-  );
+  const done = carpets.length ? window.Plotly.restyle(plot, small, carpets) : Promise.resolve();
   if (update.height) {
     // The chart's box and the box around it each have a fixed height of their own
     plot.style.height = `${update.height}px`;
