@@ -402,6 +402,13 @@ fig = go.Figure([carpet(slope) for slope in slopes])
 CROWDED = 5  # the number of steps that are too crowded for five labels
 for trace in fig.data[:CROWDED]:
     trace.baxis.update(showticklabels="none", title=dict(text=""))
+# Once the curves are slid, the five dots sit where the chart would put the airspeed labels.
+# Those steps get airspeed labels placed by `speed_labels` below instead.
+# The axis title moves out to make room for them, furthest on the step where the labels are pushed furthest.
+for step, trace in enumerate(fig.data[1:], start=1):
+    trace.aaxis.update(
+        showticklabels="none", title=dict(offset=44 if step == 1 else 28)
+    )
 fig.update_layout(
     height=440,
     yaxis=dict(title="Drag (N)", range=[520, 1950]),
@@ -425,30 +432,106 @@ def mass_labels(step, slope):
         return []
     style = dict(showarrow=False, font=dict(color=ORANGE, size=11))
     light, heavy = masses[0], masses[-1]
-    # The lightest curve's slow end is the chart's bottom-left corner, with nothing to its left
-    labels = [
+    if step == 0:
+        # On the ordinary chart, both curves' slow ends have nothing to their left
+        return [
+            dict(
+                x=cheater_x(50, mass, slope),
+                y=drag(50, mass),
+                text=f"{mass:,.0f} kg",
+                xanchor="right",
+                xshift=-15,
+                **style,
+            )
+            for mass in (light, heavy)
+        ]
+    # After that, the airspeed labels are on the left. The lightest curve's label goes under
+    # its slow end, and the heaviest curve's label goes beside its fast end, the top-right corner.
+    return [
         dict(
             x=cheater_x(50, light, slope),
             y=drag(50, light),
             text=f"{light:,.0f} kg",
-            xanchor="right",
-            xshift=-15,
+            yanchor="top",
+            yshift=-12,
             **style,
-        )
-    ]
-    # The heaviest curve's slow end is clear on the first two steps. After that the other
-    # airplanes' dots are beside it, so its label moves to its fast end, the top-right corner.
-    speed, side, shift = (50, "right", -15) if step < 2 else (90, "left", 6)
-    labels.append(
+        ),
         dict(
-            x=cheater_x(speed, heavy, slope),
-            y=drag(speed, heavy),
+            x=cheater_x(90, heavy, slope),
+            y=drag(90, heavy),
             text=f"{heavy:,.0f} kg",
-            xanchor=side,
-            xshift=shift,
+            xanchor="left",
+            xshift=6,
             **style,
+        ),
+    ]
+
+
+DOT = 8  # the radius of a dot, in pixels
+# How many pixels one step along the bottom axis and one newton cover, on a desktop and on a phone
+SCALES = [(26, 0.27), (11, 0.24)]
+
+
+def speed_labels(step, slope):
+    """Return the airspeed labels for a step, each one pushed off the carpet's edge until it clears the dots."""
+    if step == 0:
+        return []  # the ordinary chart keeps the labels the chart draws
+    light = masses[0]
+    edge_x, edge_y = cheater_x(speeds, light, slope), drag(speeds, light)
+    dots_x, dots_y = cheater_x(50, masses, slope), drag(50, masses)
+    half_width, half_height = 9, 8  # half of a label's box, with a margin, in pixels
+
+    def clear(i, push, direction, boxes, scale):
+        """Return whether label `i`, pushed `push` pixels off the edge, misses the dots and the other labels."""
+        sx, sy = scale
+        x = edge_x[i] * sx + direction[0] * push
+        y = -edge_y[i] * sy + direction[1] * push
+        # The distance from each dot's centre to the nearest point of the label's box
+        dx = np.maximum(np.abs(dots_x * sx - x) - half_width, 0)
+        dy = np.maximum(np.abs(-dots_y * sy - y) - half_height, 0)
+        if (np.hypot(dx, dy) < DOT).any():
+            return False
+        return all(
+            abs(x - bx) > 2 * half_width or abs(y - by) > 2 * half_height - 3
+            for bx, by in boxes
         )
-    )
+
+    labels = []
+    boxes = [[] for _ in SCALES]  # where the labels placed so far are, at each scale
+    for i, speed in enumerate(speeds):
+        # Push the label straight out from the edge: up and to the left
+        j = min(max(i, 1), len(speeds) - 1)
+        sx, sy = SCALES[0]
+        along = np.array(
+            [(edge_x[j] - edge_x[j - 1]) * sx, -(edge_y[j] - edge_y[j - 1]) * sy]
+        )
+        direction = np.array([along[1], -along[0]]) / np.hypot(*along)
+        push = next(
+            push
+            for push in range(13, 80)
+            if all(
+                clear(i, push, direction, boxes[k], scale)
+                for k, scale in enumerate(SCALES)
+            )
+        )
+        for k, (sx, sy) in enumerate(SCALES):
+            boxes[k].append(
+                (
+                    edge_x[i] * sx + direction[0] * push,
+                    -edge_y[i] * sy + direction[1] * push,
+                )
+            )
+        labels.append(
+            dict(
+                x=edge_x[i],
+                y=edge_y[i],
+                text=f"{speed:.0f}",
+                xshift=direction[0] * push,
+                yshift=-direction[1] * push,
+                showarrow=False,
+                font=dict(color=TEAL, size=11),
+            )
+        )
     return labels
 
 
@@ -459,7 +542,7 @@ layouts = [
             marker(cheater_x(50, mass, slope), drag(50, mass), PURPLE)
             for mass in masses
         ],
-        annotations=mass_labels(step, slope),
+        annotations=mass_labels(step, slope) + speed_labels(step, slope),
         **{
             "xaxis.title.text": "Airspeed, from 50 m/s on the left to 90 m/s on the right"
             if slope == 0
