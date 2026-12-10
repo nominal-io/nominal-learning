@@ -79,8 +79,11 @@ if not os.environ.get("LEARNING_RUN_NOTEBOOKS"):
 # would otherwise win, and it can point at another project's environment.
 os.environ["JUPYTER_PATH"] = str(Path(sys.prefix) / "share" / "jupyter")
 # Plotly figures as HTML (plotly.js from its CDN), so they render on the page and stay interactive.
-# The kernels that run the notebooks inherit this; interactive Jupyter is unaffected.
+# The kernels that run the notebooks inherit both; interactive Jupyter is unaffected.
 os.environ["PLOTLY_RENDERER"] = "notebook_connected"
+# plotly's renderer also loads MathJax 3 (2 MB) with every figure. With this set, set_plotly_style()
+# switches to a renderer without it. A notebook that doesn't call it keeps the line above.
+os.environ["LEARNING_DOCS_BUILD"] = "1"
 # The sample data pages download into a folder of their own, so a build never depends on what is cached.
 os.environ["LEARNING_CACHE"] = str(HERE / "_build" / "samples-cache")
 
