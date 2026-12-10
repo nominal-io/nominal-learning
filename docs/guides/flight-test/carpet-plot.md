@@ -407,7 +407,7 @@ for trace in fig.data[:CROWDED]:
 # The axis title moves out to make room for them, furthest on the steps where the labels are pushed furthest.
 for step, trace in enumerate(fig.data):
     trace.aaxis.update(
-        showticklabels="none", title=dict(offset=52 if step < 2 else 40)
+        showticklabels="none", title=dict(offset={0: 52, 1: 68}.get(step, 40))
     )
 # On the last steps, the mass labels and title sit a dot's width off the carpet
 for trace in fig.data[CROWDED:]:
@@ -596,6 +596,8 @@ add_slider(
 fig.update_layout(
     meta=dict(
         narrow={"sliders[0].currentvalue.prefix": "Slid apart: "},
+        # The phone's labels are closer in, so the airspeed title can be too: one offset for each step
+        narrow_carpet={"aaxis.title.offset": [52, 44, 40, 40, 40, 40, 40]},
         narrow_steps=[
             dict(
                 annotations=mass_labels(step, slope)
