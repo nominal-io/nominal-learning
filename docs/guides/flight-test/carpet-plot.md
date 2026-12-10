@@ -475,8 +475,11 @@ DOT = 8  # the radius of a dot, in pixels
 SCALES = [(26, 0.27), (11, 0.24)]
 
 
-def speed_labels(step, slope):
-    """Return the airspeed labels for a step, each one pushed off the carpet's edge until it clears the dots."""
+def speed_labels(step, slope, scales=SCALES):
+    """Return the airspeed labels for a step, each one pushed off the carpet's edge until it clears the dots.
+
+    The labels clear the dots at every scale in `scales`.
+    """
     light = masses[0]
     edge_x, edge_y = cheater_x(speeds, light, slope), drag(speeds, light)
     # Everywhere the animation can put a dot: any airspeed, on each of the five mass curves
@@ -505,7 +508,7 @@ def speed_labels(step, slope):
     # From the second step on, the first one is the lightest curve's label, under its slow end.
     boxes = [
         [(edge_x[0] * sx, -edge_y[0] * sy + 19, 22)] if step > 0 else []
-        for sx, sy in SCALES
+        for sx, sy in scales
     ]
     for i, speed in enumerate(speeds):
         # Push the label out from the edge, up and to the left. Try straight out and a few
@@ -513,7 +516,7 @@ def speed_labels(step, slope):
         # On the ordinary chart the other curves are up and to the left, so push the other way.
         # On the step after it, the curves cross part-way along, so try both ways.
         j = min(max(i, 1), len(speeds) - 1)
-        sx, sy = SCALES[0]
+        sx, sy = scales[0]
         along = np.array(
             [(edge_x[j] - edge_x[j - 1]) * sx, -(edge_y[j] - edge_y[j - 1]) * sy]
         )
@@ -525,7 +528,7 @@ def speed_labels(step, slope):
                     for push in range(13, 200)
                     if all(
                         clear(i, push, direction, boxes[k], scale)
-                        for k, scale in enumerate(SCALES)
+                        for k, scale in enumerate(scales)
                     )
                 ),
                 direction,
@@ -540,7 +543,7 @@ def speed_labels(step, slope):
             )
             for direction in [(np.cos(out + turn), np.sin(out + turn))]
         )
-        for k, (sx, sy) in enumerate(SCALES):
+        for k, (sx, sy) in enumerate(scales):
             boxes[k].append(
                 (
                     edge_x[i] * sx + direction[0] * push,
@@ -588,9 +591,19 @@ add_slider(
     layouts=layouts,
     active=len(slopes) - 1,  # start on the finished carpet
 )
-# On a phone-sized screen, the page's script shortens the slider's label to fit
+# On a phone-sized screen, the page's script shortens the slider's label to fit.
+# It also gives each step airspeed labels placed for the phone's scale alone, which sit closer to the carpet.
 fig.update_layout(
-    meta=dict(narrow={"sliders[0].currentvalue.prefix": "Slid apart: "})
+    meta=dict(
+        narrow={"sliders[0].currentvalue.prefix": "Slid apart: "},
+        narrow_steps=[
+            dict(
+                annotations=mass_labels(step, slope)
+                + speed_labels(step, slope, SCALES[1:])
+            )
+            for step, slope in enumerate(slopes)
+        ],
+    )
 )
 fig
 ```

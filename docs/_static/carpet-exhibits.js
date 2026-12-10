@@ -1781,11 +1781,14 @@ function fitNarrow(plot) {
   if (layout.xaxis?.title?.text) update["xaxis.title.text"] = below(layout.xaxis.title.text);
   (layout.sliders || []).forEach((slider, i) => {
     // Each step of a slider sets the title again, so wrap those too, and keep the end labels on the chart
-    update[`sliders[${i}].steps`] = slider.steps.map((step) => ({
+    // A chart can bring layout changes for each step of its first slider too, in meta.narrow_steps
+    const own = (i === 0 && layout.meta?.narrow_steps) || [];
+    Object.assign(update, own[slider.active ?? 0]);
+    update[`sliders[${i}].steps`] = slider.steps.map((step, k) => ({
       ...step,
-      args: (step.args || []).map((changes) => {
+      args: (step.args || []).map((changes, place) => {
         if (!changes || typeof changes !== "object" || Array.isArray(changes)) return changes;
-        const wrapped = { ...changes };
+        const wrapped = { ...changes, ...(place === 1 ? own[k] : {}) };
         if ("title.text" in changes) wrapped["title.text"] = wrap(changes["title.text"]);
         if ("xaxis.title.text" in changes) wrapped["xaxis.title.text"] = below(changes["xaxis.title.text"]);
         return wrapped;
