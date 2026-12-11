@@ -554,6 +554,27 @@ def scpi_cheat_sheet(s: Svg) -> None:
         )
 
 
+def live_dashboard_dash(s: Svg) -> None:
+    """A front panel: a chart where a trace follows a dashed setpoint until it limits, above two knobs."""
+    # (time, volts): the setpoint steps, and the supply follows it up to its 10 V limit.
+    steps = [(0, 5), (2, 5), (2, 8), (4.5, 8), (4.5, 12), (7, 12), (7, 3), (8.8, 3), (8.8, 6), (10, 6)]
+    t = np.array([p[0] for p in steps], dtype=float)
+    v = np.array([p[1] for p in steps], dtype=float)
+    x = _map(t, 0, 10, 80, 720)
+    s.rect(60, 50, 680, 250, MUTE, "#0f1a30", 12, 2.5)
+    s.poly([80, 720], _map(np.array([5.0, 5.0]), 0, 13, 285, 65), GREEN, 5)
+    s.poly(x, _map(v, 0, 13, 285, 65), YELLOW, 4, dash="12 10")
+    s.poly(x, _map(np.minimum(v, 10), 0, 13, 285, 65), CYAN, 7)
+    # Two knobs, each with its pointer dot, and a lit lamp.
+    for cx, color, angle in ((170, CYAN, -0.6), (350, MUTE, -1.9)):
+        s.circle(cx, 385, 52, "none", MUTE, 3)
+        s.circle(cx, 385, 38, color)
+        s.circle(cx + 24 * np.cos(angle), 385 + 24 * np.sin(angle), 6, "#0e1626")
+    s.rect(480, 355, 150, 60, MUTE, "#0f1a30", 8, 2.5)
+    s.circle(690, 385, 12, YELLOW)
+    _frame(s)
+
+
 # -- Spectrograms, with traces over them ------------------------------------------------------------
 def _spectrogram(
     rows: int, cols: int, floor: float, bands: list[tuple[float, float, float, float]], name: str
@@ -1076,6 +1097,7 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "introduction-to-control": (introduction_to_control, False, 1.0),
     "opc-ua": (opc_ua, False, 1.0),
     "scpi-cheat-sheet": (scpi_cheat_sheet, False, 1.0),
+    "live-dashboard-dash": (live_dashboard_dash, False, 1.0),
     "flight-sdr": (flight_sdr, False, 1.0),
     "sigmf-stream": (sigmf_stream, False, 1.0),
     "rf-radio": (rf_radio, False, 1.0),
