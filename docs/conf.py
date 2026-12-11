@@ -3,6 +3,7 @@
 import json
 import os
 import re
+import shutil
 import sys
 from html import escape
 from pathlib import Path
@@ -140,6 +141,11 @@ _PAGE_ASSETS = {
 # matter it doesn't know when it formats a notebook. README.md, "Search titles and descriptions", has
 # the rules.
 _SEARCH = {
+    "guides/test-and-measurement/live-dashboard-dash": (
+        "Live instrument dashboard in Python with Plotly Dash",
+        "How to build a browser front panel for a power supply and a multimeter with Plotly Dash and "
+        "Dash DAQ, on instro's simulated instruments, with the app's code.",
+    ),
     "guides/communications-and-networking/choosing-an-industrial-communication-protocol": (
         "Industrial protocols: EtherNet/IP, PROFINET, OPC UA, MQTT",
         "Compare EtherNet/IP, PROFINET, ADS, OPC UA and MQTT for drive I/O, requests between controllers, "
@@ -269,7 +275,11 @@ def _search_tags(app, pagename, _templatename, context, _doctree):
 
 # Pages with a "Questions" section, which is also written into the page as FAQ markup. A page here has
 # a `description` in its front matter, or an entry in _SEARCH.
-_FAQ_PAGES = {"guides/test-and-measurement/scpi-cheat-sheet", "guides/mcap-video-lakehouse"}
+_FAQ_PAGES = {
+    "guides/test-and-measurement/scpi-cheat-sheet",
+    "guides/test-and-measurement/live-dashboard-dash",
+    "guides/mcap-video-lakehouse",
+}
 
 
 def _faq_json_ld(doctree, context) -> str:
@@ -398,7 +408,23 @@ def _trail_and_series(app, pagename, _templatename, context, _doctree):
         context["body"] += f'<nav class="nominal-series" aria-label="{title(series)}">{items}</nav>'
 
 
+# The bench panel of the live dashboard guide, as a page that runs without a server. Its own files are in
+# the guide's `browser` folder, and it uses the Dash app's stylesheet and sounds, from the app's `assets`
+# folder. The build publishes them together, under the guide's page.
+_PANEL = "guides/test-and-measurement/live-dashboard-dash"
+
+
+def _publish_panel(app, exception):
+    if exception or app.builder.name != "dirhtml":
+        return
+    out = Path(app.outdir) / _PANEL / "panel"
+    shutil.copytree(HERE / _PANEL / "browser", out, dirs_exist_ok=True)
+    for name in ("panel.css", "panel.js"):
+        shutil.copy(HERE / _PANEL / "assets" / name, out)
+
+
 def setup(app):
     app.connect("html-page-context", _trail_and_series)
     app.connect("html-page-context", _page_assets)
     app.connect("html-page-context", _search_tags)
+    app.connect("build-finished", _publish_panel)

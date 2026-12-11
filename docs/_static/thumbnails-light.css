@@ -61,6 +61,9 @@ html.light img[src$="/leak-check.png"] {
 html.light img[src$="/legacy-vs-purpose-built-lakehouse.svg"] {
   content: url("thumbnails/legacy-vs-purpose-built-lakehouse-light.svg");
 }
+html.light img[src$="/live-dashboard-dash.svg"] {
+  content: url("thumbnails/live-dashboard-dash-light.svg");
+}
 html.light img[src$="/live-monitoring-vs-post-test-review.svg"] {
   content: url("thumbnails/live-monitoring-vs-post-test-review-light.svg");
 }

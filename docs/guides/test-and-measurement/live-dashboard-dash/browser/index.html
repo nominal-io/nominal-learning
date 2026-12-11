@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bench panel</title>
+    <meta
+      name="description"
+      content="A power supply's front panel in your browser: set its voltage, current limit and load, and watch it change between constant voltage and constant current."
+    />
+    <!-- panel.css and panel.js are the Dash app's own stylesheet and sounds. -->
+    <link rel="stylesheet" href="widgets.css" />
+    <link rel="stylesheet" href="panel.css" />
+    <script src="https://cdn.plot.ly/plotly-4.1.1.min.js" defer></script>
+    <script src="bench.js" defer></script>
+    <script src="panel.js" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <div class="device" id="panel">
+        <div class="strip">
+          <span class="model">bench panel</span>
+          <span>BP 1</span>
+          <span class="chip">simulated in your browser</span>
+          <span id="sound">sound on</span>
+        </div>
+
+        <div class="screen"><div class="dash-graph" id="chart"></div></div>
+
+        <div class="meters">
+          <div class="cell">
+            <div class="readout"><div id="psu-volts" data-size="30"></div><span>V</span></div>
+            <div class="cap">supply</div>
+          </div>
+          <div class="cell">
+            <div class="readout"><div id="psu-amps" data-size="30"></div><span>A</span></div>
+            <div class="cap">supply</div>
+          </div>
+          <div class="cell">
+            <div class="readout"><div id="dmm-volts" data-size="30"></div><span>V</span></div>
+            <div class="cap">dmm</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="cell">
+            <div id="output"></div>
+            <div class="cap">output</div>
+          </div>
+          <div class="cell dark">
+            <div id="volts" data-max="12" data-step="1" data-labels="2"></div>
+            <div class="readout"><div id="set-volts" data-size="20"></div><span>V</span></div>
+            <div class="cap">voltage</div>
+          </div>
+          <div class="cell light">
+            <div id="limit" data-max="2" data-step="0.1" data-labels="5"></div>
+            <div class="readout"><div id="set-limit" data-size="20"></div><span>A</span></div>
+            <div class="cap">current limit</div>
+          </div>
+          <div class="cell light">
+            <div id="load" data-max="20" data-step="1" data-labels="5"></div>
+            <div class="readout"><div id="set-load" data-size="20"></div><span>Ω</span></div>
+            <div class="cap">load</div>
+          </div>
+          <div class="lamps">
+            <div class="cell"><div id="off"></div><div class="cap">off</div></div>
+            <div class="cell"><div id="cv"></div><div class="cap">cv</div></div>
+            <div class="cell"><div id="cc"></div><div class="cap">cc</div></div>
+          </div>
+        </div>
+
+        <div class="strip foot">
+          <span>output 1</span>
+          <span>sample 500 ms</span>
+          <span>chart 60 s</span>
+        </div>
+      </div>
+
+      <p class="about">
+        This panel runs in your browser, on a simulation of a bench power supply and a DMM.
+        <a href="../" target="_top">Build it with Plotly Dash and instro</a>
+      </p>
+    </div>
+  </body>
+</html>
