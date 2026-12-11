@@ -75,6 +75,7 @@ body {
   padding: 2px 0;
   border-bottom: 1px solid currentColor;
   cursor: pointer;
+  -webkit-user-select: none; /* Safari */
   user-select: none;
 }
 
@@ -193,8 +194,10 @@ body {
   overflow: visible;
 }
 
-[class*="daq-knob"] .base {
-  filter: drop-shadow(0 1px 0 #0008) drop-shadow(0 5px 4px #0004);
+/* The cap's shadow is a gradient on the box behind the SVG. A CSS filter on the cap
+   would do, but Safari doesn't apply one to a shape inside an SVG. */
+[class*="daq-knob"] [class*="__container"] {
+  background: radial-gradient(circle at 50% calc(50% + 5px), #0005 27px, #0000 36px);
 }
 
 .cell.dark .base {

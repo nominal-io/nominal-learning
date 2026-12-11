@@ -9,8 +9,7 @@
 
   // Play a short burst of noise. `hz` sets its pitch, and `ms` its length.
   function burst(hz, ms, gain) {
-    if (!enabled) return;
-    audio ??= new AudioContext();
+    if (!enabled || !audio) return;
     const length = Math.ceil((audio.sampleRate * ms) / 1000);
     const buffer = audio.createBuffer(1, length, audio.sampleRate);
     const data = buffer.getChannelData(0);
@@ -51,6 +50,17 @@
     attributes: true,
     attributeFilter: ["transform"],
   });
+
+  // A browser lets a page play sound only once the reader has used the page, so
+  // start the audio at the first press. The knobs' ticks come later, from the observer.
+  document.addEventListener(
+    "pointerdown",
+    () => {
+      audio ??= new AudioContext();
+      if (audio.state !== "running") audio.resume();
+    },
+    true,
+  );
 
   document.addEventListener("click", (event) => {
     if (event.target.closest('[class*="daq-powerbutton"] button')) click();

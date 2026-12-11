@@ -94,8 +94,10 @@
     }
 
     let last = null; // the pointer's last angle while it turns the knob
+    let turned = 0; // the knob's rotation during a turn, before the value is rounded
     grip.addEventListener("pointerdown", (event) => {
       last = angleOf(event);
+      turned = rotation(value);
       event.preventDefault();
     });
     grip.addEventListener("pointerenter", (event) => {
@@ -106,7 +108,7 @@
       const angle = angleOf(event);
       // The knob's rotation runs from -225 (0) to 45 (max). Between 45 and 135 is the
       // gap under the scale, which the knob doesn't stop in.
-      let turned = rotation(value) + ((((angle - last) % 360) + 540) % 360) - 180;
+      turned += ((((angle - last) % 360) + 540) % 360) - 180;
       turned = ((((turned + 225) % 360) + 360) % 360) - 225;
       if (turned > 45) turned = turned < 90 ? 45 : -225;
       last = angle;

@@ -22,6 +22,7 @@
 /* Knobs */
 .daq-knob--light svg {
   display: block;
+  -webkit-user-select: none; /* Safari */
   user-select: none;
 }
 
