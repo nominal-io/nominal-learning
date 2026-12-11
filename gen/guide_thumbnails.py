@@ -929,6 +929,81 @@ def mcap_video_lakehouse(s: Svg) -> None:
     _frame(s)
 
 
+def carpet_plot(s: Svg) -> None:
+    """Two families of crossing lines that form a slanted grid, with one point marked on it."""
+    u = np.linspace(0, 1, 5)
+
+    def at(a: float, b: float) -> tuple[float, float]:
+        return 150 + 170 * a + 400 * b, 420 - 250 * a**1.4 - 50 * b - 50 * a * b
+
+    for b in u:  # lines along the first input
+        xs, ys = zip(*(at(a, b) for a in np.linspace(0, 1, 30)), strict=True)
+        s.poly(xs, ys, AMBER, 5)
+    for a in u:  # lines along the second input
+        xs, ys = zip(*(at(a, b) for b in np.linspace(0, 1, 30)), strict=True)
+        s.poly(xs, ys, CYAN, 5)
+    x, y = at(0.62, 0.38)
+    s.line(70, y, x, y, MAGENTA, 4, dash="10 8")
+    s.circle(x, y, 13, fill=MAGENTA)
+    _frame(s)
+
+
+def airfoil_carpet_plot(s: Svg) -> None:
+    """An airfoil tilted into the air, above a slanted grid of crossing lines with one point marked on it."""
+    u = np.linspace(0, 1, 4)
+
+    def at(a: float, b: float) -> tuple[float, float]:
+        return 250 + 130 * a + 260 * b, 440 - 170 * a - 40 * b
+
+    for b in u:  # one line for each camber
+        s.poly(*zip(at(0, b), at(1, b), strict=True), AMBER, 5)
+    for a in u:  # one line for each angle of attack
+        s.poly(*zip(at(a, 0), at(a, 1), strict=True), CYAN, 5)
+    x, y = at(0.6, 0.4)
+    s.circle(x, y, 13, fill=MAGENTA)
+    # A cambered airfoil, nose to the left and tilted up: thickness on a curved middle line
+    t = np.linspace(0, 1, 40)
+    half = 0.6 * (0.2969 * np.sqrt(t) - 0.126 * t - 0.3516 * t**2 + 0.2843 * t**3 - 0.1036 * t**4)
+    middle = 0.32 * t * (1 - t)
+    xs = np.concatenate([t, t[::-1]]) - 0.5
+    ys = np.concatenate([middle + half, (middle - half)[::-1]])
+    tilt = np.radians(-10)
+    px = 400 + 420 * (xs * np.cos(tilt) - ys * np.sin(tilt))
+    py = 150 - 420 * (xs * np.sin(tilt) + ys * np.cos(tilt))
+    s.poly(px, py, AMBER, 5, fill="#3a2a14")
+    s.line(400, 150, 400, 55, CYAN, 6, arrow=True)  # the lift
+    _frame(s)
+
+
+def mavlink(s: Svg) -> None:
+    """A drone and a ground station joined by a row of bytes."""
+    for cx, cy in ((95, 150), (205, 150), (95, 250), (205, 250)):  # the drone's four rotors
+        s.circle(cx, cy, 34, stroke=CYAN, sw=5)
+        s.line(cx, cy, 150, 200, CYAN, 5)
+    s.rect(125, 180, 50, 40, CYAN, "#0f2a3a", 8, 5)
+    s.rect(590, 150, 150, 100, EDGE, "#14243a", 10, 5)  # the ground station's screen
+    s.line(620, 280, 710, 280, EDGE, 6)
+    s.line(665, 250, 665, 280, EDGE, 6)
+    for k, color in enumerate((GREEN, MAGENTA, AMBER, AMBER, AMBER, BLUE)):  # one packet
+        s.rect(268 + k * 50, 180, 40, 40, color, "#14243a", 6, 5)
+    s.text(400, 390, "FD 09 00 00 2A 01", 40, MUTE, "middle", 500)
+    _frame(s)
+
+
+def chapter_10(s: Svg) -> None:
+    """A file drawn as a row of packets of different sizes, each starting with a header."""
+    y = 110
+    for row in ((90, 230, 150, 190), (310, 120, 230), (160, 280, 220)):
+        x = 60
+        for k, w in enumerate(row):
+            color = (CYAN, AMBER, MAGENTA, GREEN)[(k + len(row)) % 4]
+            s.rect(x, y, w - 14, 76, color, "#14243a", 8, 5)
+            s.rect(x, y, 34, 76, color, color, 8, 5)  # the packet's header
+            x += w
+        y += 104
+    _frame(s)
+
+
 def legacy_vs_purpose_built_lakehouse(s: Svg) -> None:
     """A dimmed, dashed legacy lakehouse below, with one arrow up to the purpose-built lakehouse."""
     s.rect(120, 96, 560, 120, GREEN, "#10321c", 22, 5)
@@ -1033,6 +1108,10 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "statistical-analysis": (statistical_analysis, True, 1.25),
     "test-data-file-formats": (test_data_file_formats, False, 1.0),
     "mcap-video-lakehouse": (mcap_video_lakehouse, False, 1.0),
+    "carpet-plot": (carpet_plot, False, 1.0),
+    "airfoil-carpet-plot": (airfoil_carpet_plot, False, 1.0),
+    "mavlink": (mavlink, False, 1.0),
+    "chapter-10": (chapter_10, False, 1.0),
     "legacy-vs-purpose-built-lakehouse": (legacy_vs_purpose_built_lakehouse, False, 1.0),
     "replacing-a-historian": (replacing_a_historian, True, 1.0),
     "derived-channels": (derived_channels, False, 1.0),

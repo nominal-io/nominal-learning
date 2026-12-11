@@ -132,6 +132,8 @@ _PAGE_ASSETS = {
     "guides/control-and-automation/what-is-a-plc": ("plc-exhibits.css", "plc-exhibits.js"),
     "guides/test-and-measurement/scpi-cheat-sheet": ("scpi-cheat-sheet.css", "scpi-cheat-sheet.js"),
     "guides/signal-processing-and-analysis/smith-chart": ("smith-exhibits.css", "smith-exhibits.js"),
+    "guides/flight-test/carpet-plot": ("carpet-exhibits.css", "carpet-exhibits.js"),
+    "guides/flight-test/airfoil-carpet-plot": ("carpet-exhibits.css", "carpet-exhibits.js"),
 }
 
 
@@ -231,6 +233,26 @@ _SEARCH = {
         "Which file format should a hardware team use for test and telemetry data? Compares CSV, TDMS, HDF5, "
         "Parquet and MCAP, and what you give up with each.",
     ),
+    "guides/flight-test/carpet-plot": (
+        "What Is a Carpet Plot? How to Read and Plot One in Python",
+        "What is a carpet plot, and how do you read one? Build a cheater plot step by step with "
+        "interactive Plotly charts, using an airplane's drag as the example.",
+    ),
+    "guides/flight-test/airfoil-carpet-plot": (
+        "Camber and Angle of Attack: A Wing's Lift as a Carpet Plot",
+        "How do camber and angle of attack change a wing's lift? Draw an airfoil's lift as a carpet plot "
+        "with NeuralFoil and Plotly, then tilt, bend and fly the wing in interactive animations.",
+    ),
+    "guides/flight-test/mavlink": (
+        "MAVLink for Beginners: Packets and Messages in Python",
+        "What is MAVLink, and how does a drone's telemetry work? Build, checksum and decode MAVLink 2 "
+        "packets with pymavlink, with interactive charts.",
+    ),
+    "guides/flight-test/chapter-10": (
+        "What Is IRIG 106 Chapter 10? File Format, with Python",
+        "What is an IRIG 106 Chapter 10 file? Read the 24-byte packet header, TMATS, time packets and "
+        "MIL-STD-1553 messages in Python, with interactive charts.",
+    ),
     "guides/mcap-video-lakehouse": (
         "MCAP Video Lakehouse: Store, Sync and Label Robot Video",
         "What is MCAP, and how did it replace ROS bags? Build an MCAP video file, upload it to Nominal, "
@@ -279,6 +301,10 @@ _FAQ_PAGES = {
     "guides/test-and-measurement/scpi-cheat-sheet",
     "guides/test-and-measurement/live-dashboard-dash",
     "guides/mcap-video-lakehouse",
+    "guides/flight-test/carpet-plot",
+    "guides/flight-test/airfoil-carpet-plot",
+    "guides/flight-test/mavlink",
+    "guides/flight-test/chapter-10",
 }
 
 

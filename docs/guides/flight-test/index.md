@@ -1,0 +1,52 @@
+{.category-title .category-paper-airplane}
+# Flight Test
+
+{.lead}
+Reading, decoding and plotting the data that aircraft and drones produce in flight.
+
+This section is for students and engineers who are new to flight test data. Each guide is a notebook that builds its subject from nothing in Python, with charts you can drag and hover on. Start with the carpet plot if you want to read performance charts, and go on to the airfoil carpet to see what the shape of a wing does. Read the MAVLink guide if you fly small drones, and the Chapter 10 guide if you work with the recorders on larger test aircraft.
+
+::::{grid} 1 2 4 4
+:gutter: 4
+:margin: 4 0 0 0
+
+:::{grid-item-card} What is a carpet plot?
+:link: carpet-plot
+:link-type: doc
+:img-top: /_static/thumbnails/carpet-plot.svg
+:img-alt: Two families of crossing lines that form a slanted grid, with one point marked on it
+:class-card: category-card
+
+One output against two inputs on a flat page: how a carpet plot is built, how to read one, and how to draw one with Plotly.
+:::
+
+:::{grid-item-card} A carpet plot for the shape of a wing
+:link: airfoil-carpet-plot
+:link-type: doc
+:img-top: /_static/thumbnails/airfoil-carpet-plot.svg
+:img-alt: An airfoil tilted into the air, above a slanted grid of crossing lines with one point marked on it
+:class-card: category-card
+
+How camber and angle of attack set a wing's lift: bend an airfoil, tilt it, and fly three wings across one carpet.
+:::
+
+:::{grid-item-card} Introduction to MAVLink for beginners
+:link: mavlink
+:link-type: doc
+:img-top: /_static/thumbnails/mavlink.svg
+:img-alt: A drone and a ground station joined by a row of bytes
+:class-card: category-card
+
+The protocol small drones speak: build a message in Python, take its bytes apart, check its checksum, and decode a flight.
+:::
+
+:::{grid-item-card} What is IRIG 106 Chapter 10?
+:link: chapter-10
+:link-type: doc
+:img-top: /_static/thumbnails/chapter-10.svg
+:img-alt: A file drawn as a row of packets of different sizes, each starting with a header
+:class-card: category-card
+
+The file format of flight data recorders: read the 24-byte packet header by hand, name the channels, and decode a 1553 bus.
+:::
+::::
