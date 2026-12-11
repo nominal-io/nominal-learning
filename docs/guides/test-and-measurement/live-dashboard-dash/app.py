@@ -187,7 +187,7 @@ def draw_chart() -> go.Figure:
     times = [sample["time"] for sample in samples]
     for key, label, row, line, shift in TRACES:
         values = [sample[key] for sample in samples]
-        fig.add_scatter(x=times, y=values, line=line, row=row, col=1)
+        fig.add_scatter(x=times, y=values, mode="lines", line=line, row=row, col=1)
         fig.add_annotation(
             x=times[-1],
             y=values[-1],
@@ -210,6 +210,7 @@ def draw_chart() -> go.Figure:
         paper_bgcolor=CLEAR,  # the stylesheet colors the screen behind the chart
         plot_bgcolor=CLEAR,
         font={"color": "#6f6e68", "family": SANS, "size": 10},
+        template="none",  # only the settings here, not Plotly's default theme
         showlegend=False,
         margin={"l": 44, "r": 62, "t": 14, "b": 28},
         uirevision="live",  # keep the reader's zoom and pan across updates

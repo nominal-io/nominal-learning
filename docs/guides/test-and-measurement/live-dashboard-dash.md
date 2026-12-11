@@ -5,6 +5,12 @@ Build a front panel for a power supply and a DMM in a browser
 
 Set a power supply's voltage, its current limit and its load with knobs, and watch the supply's readings and a DMM's on displays and a live chart, with Plotly Dash and Dash DAQ. instro's virtual drivers simulate both instruments, so the panel needs no hardware, and the same app runs on instro's SCPI simulators or on real instruments.
 
+Try the panel here. Turn the voltage knob up past 10 V, and watch the supply stop following its setpoint:
+
+<iframe src="panel/" title="The bench panel: a chart, three displays, an output button, and knobs for voltage, current limit and load" loading="lazy" style="width: 100%; height: 640px; border: 0; border-radius: 10px;"></iframe>
+
+The panel above runs in your browser, without a server, and you can [open it in its own tab](panel/){.external}. [Run the panel without a server](#run-the-panel-without-a-server) explains how it differs from the Dash app that this guide builds.
+
 This guide is for test engineers who run bench scripts and want to see the data while a script runs. It builds on [Bench bring-up with instro](bench-bringup.md) and [Live monitoring and post-test review](../live-monitoring-vs-post-test-review.md).
 
 To run the panel, download {download}`instruments.py <live-dashboard-dash/instruments.py>` and {download}`app.py <live-dashboard-dash/app.py>` into one folder, and {download}`panel.css <live-dashboard-dash/assets/panel.css>` and {download}`panel.js <live-dashboard-dash/assets/panel.js>` into a folder named `assets` inside it.
@@ -13,12 +19,6 @@ To run the panel, download {download}`instruments.py <live-dashboard-dash/instru
 
 ```bash
 pip install dash dash_daq instro
-```
-
-```{figure} ../../assets/live-dashboard-dash/dashboard.png
-:alt: An off-white panel in a browser. Its chart has two plots. In the upper one, the supply's voltage follows a dotted setpoint, except while the setpoint is 12 V, where the supply stays lower. In the lower one, the supply's current runs along a dotted limit during the same time. Beside the chart, three displays show the supply's volts and amps and the DMM's volts. Below are an orange output button, knobs for voltage, current limit and load, each above a display, and three lamps, of which CV is lit.
-
-The panel on the virtual instruments. While the setpoint is 12 V, the supply's current runs along its limit, and its voltage follows the limit and the load, not the setpoint.
 ```
 
 ## The bench
@@ -67,7 +67,15 @@ Run the app:
 python app.py
 ```
 
-Dash prints the address it serves on, `http://127.0.0.1:8050` unless you change it.[^dash-minimal] Open the address, and try each control:
+Dash prints the address it serves on, `http://127.0.0.1:8050` unless you change it.[^dash-minimal] Open the address.
+
+```{figure} ../../assets/live-dashboard-dash/dashboard.png
+:alt: An off-white panel in a browser. Its chart has two plots. In the upper one, the supply's voltage follows a dotted setpoint, except while the setpoint is 12 V, where the supply stays lower. In the lower one, the supply's current runs along a dotted limit during the same time. Beside the chart, three displays show the supply's volts and amps and the DMM's volts. Below are an orange output button, knobs for voltage, current limit and load, each above a display, and three lamps, of which CV is lit.
+
+The Dash app on the virtual instruments. While the setpoint is 12 V, the supply's current runs along its limit, and its voltage follows the limit and the load, not the setpoint.
+```
+
+Try each control:
 
 1. Turn the voltage knob up past 10 V. The supply's voltage follows the setpoint to 10 V and stops there. In the lower plot, its current reaches the 1 A limit, and the CC lamp lights.
 2. Leave the voltage there, and turn the current limit down to 0.5 A. The voltage falls to 5 V: the limit times the 10 Ω load.
@@ -106,6 +114,32 @@ A second callback, `show_output()`, does this. It runs when the button changes, 
 ### Add sound
 
 {download}`panel.js <live-dashboard-dash/assets/panel.js>` gives the controls sounds: a tick for each step of a knob, and a click for the output button. It makes them with the Web Audio API from short bursts of filtered noise, so the app has no sound files.[^mdn-webaudio] **sound on** in the panel's header turns them off.
+
+## Run the panel without a server
+
+A Dash app needs its Python server, because its callbacks are Python functions.[^dash-callbacks] That suits a bench, where the server is also what talks to the instruments. It is more than a demo needs. The panel at the top of this page is a second version, which is only a web page: {download}`index.html <live-dashboard-dash/browser/index.html>`, {download}`bench.js <live-dashboard-dash/browser/bench.js>` and {download}`widgets.css <live-dashboard-dash/browser/widgets.css>`, beside the Dash app's `panel.css` and `panel.js`. Any static site can host it.
+
+The two versions share what the reader sees and hears, and differ in where the readings come from:
+
+| | Dash app | Web page |
+|---|---|---|
+| Instruments | instro's drivers, in Python | A simulation, in `bench.js` |
+| Every 500 ms | The `update()` callback | A timer that calls `update()` in `bench.js` |
+| Widgets | Dash DAQ | `bench.js`, with Dash DAQ's markup and class names |
+| Chart | A Plotly figure, from `draw_chart()` | [Plotly.js](https://plotly.com/javascript/), with the same traces and layout |
+| Look and sounds | `panel.css` and `panel.js` | The same two files |
+
+`bench.js` simulates the supply with the rule from [The bench](#the-bench), which is the rule that instro's virtual supply follows:
+
+```{literalinclude} live-dashboard-dash/browser/bench.js
+:language: javascript
+:start-at: function operatingPoint
+:end-before: // A reading with
+```
+
+Because `bench.js` draws its widgets with the markup and the class names that Dash DAQ 0.6.0 renders, the stylesheet and the sound script work on both versions unchanged. `widgets.css` adds only the shapes that Dash DAQ's own styles give its widgets.
+
+The web page can't become a real bench's panel: a page in a browser can't open a VISA connection to an instrument. To move from the demo to hardware, use the Dash app, and replace its drivers as [Switch to simulated or real instruments](#switch-to-simulated-or-real-instruments) describes.
 
 ## Read the instruments in the background
 
@@ -187,6 +221,10 @@ Read the instrument at a fixed interval, keep the last few hundred readings in a
 ### How do I make a Dash app look like an instrument's front panel?
 
 Use Dash DAQ for the controls: it has knobs, seven-segment displays, indicator lamps and a power button.[^dash-daq] Then style the page with a CSS file in the app's `assets` folder, which Dash loads into the page.[^dash-assets]
+
+### Can I host a Dash app on a static site?
+
+No. A Dash app's callbacks are Python functions, so it needs a server that runs Python.[^dash-callbacks] For a demo that reads no real instruments, you can rebuild the page in JavaScript, as [Run the panel without a server](#run-the-panel-without-a-server) does, and host that.
 
 ### What do CV and CC mean on a power supply?
 

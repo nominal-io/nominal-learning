@@ -1,0 +1,101 @@
+/* The shapes that Dash DAQ gives its widgets in the Dash app. bench.js draws the same
+   widgets here, with the same class names, so the Dash app's panel.css styles both. */
+
+/* Dash DAQ wraps each widget in a column, under a label that the panel leaves empty. */
+.daq-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.daq-wrap > label {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+/* Seven-segment displays */
+.daq-leddisplay--light .daq-wrap > div {
+  display: flex;
+}
+
+/* Knobs */
+.daq-knob--light svg {
+  display: block;
+  user-select: none;
+}
+
+.daq-knob--light .knob {
+  cursor: pointer;
+  touch-action: none; /* a touch on the knob turns it, and doesn't scroll the page */
+}
+
+.daq-knob--light__container {
+  text-align: center;
+}
+
+.daq-knob--light .knob .base,
+.daq-knob--light .knob .indent {
+  stroke: #e6e6e6;
+  stroke-width: 2;
+}
+
+.daq-knob--light .scale .tick {
+  stroke: #d3d3d3;
+  stroke-width: 2;
+}
+
+/* The output button */
+.daq-powerbutton--light__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.daq-powerbutton--light__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 0 3.5px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.daq-powerbutton--light__indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e6e6e6;
+}
+
+.daq-powerbutton--light__indicator.is-lit {
+  background: #e2531f;
+}
+
+/* Lamps */
+[class*="daq-indicator--light__indicator"] {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+/* In a frame on another page, bench.js sizes the frame to the panel. */
+.framed .page {
+  min-height: 0;
+}
+
+/* The line under the panel, which the Dash app doesn't have. */
+.about {
+  max-width: 1080px;
+  margin: 18px auto 0;
+  color: #6f6e68;
+  text-align: center;
+  text-transform: none;
+}
+
+.about a {
+  color: inherit;
+}

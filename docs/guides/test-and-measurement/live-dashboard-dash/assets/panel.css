@@ -207,7 +207,6 @@ body {
 
 [class*="daq-knob"] .indent {
   fill: #fff;
-  stroke: none;
   transform-box: fill-box;
   transform-origin: center;
   transform: scale(0.6);
@@ -224,10 +223,6 @@ body {
 
 [class*="daq-knob"] .track.progress {
   stroke: var(--ink) !important;
-}
-
-[class*="daq-knob"] .tick {
-  stroke: var(--muted);
 }
 
 [class*="daq-knob"] text {
