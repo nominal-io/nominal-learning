@@ -102,8 +102,8 @@ app.layout = html.Div(
             ),
             html.Div(
                 [
-                    cell("supply", readout("psu-volts", "V"), kind="supply"),
-                    cell("supply", readout("psu-amps", "A"), kind="supply"),
+                    cell("supply", readout("psu-volts", "V")),
+                    cell("supply", readout("psu-amps", "A")),
                     cell("dmm", readout("dmm-volts", "V")),
                 ],
                 className="meters",

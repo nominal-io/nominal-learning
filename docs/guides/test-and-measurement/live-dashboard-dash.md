@@ -73,7 +73,7 @@ Dash prints the address it serves on, `http://127.0.0.1:8050` unless you change 
 2. Leave the voltage there, and turn the current limit down to 0.5 A. The voltage falls to 5 V: the limit times the 10 Ω load.
 3. Turn the load up to 20 Ω. The voltage rises to 10 V, because the same 0.5 A now drops more across the load.
 4. Turn the voltage down to 6 V. The load draws 0.3 A, which is under the limit, so the supply holds its setpoint again and the CV lamp lights.
-5. Press the output button. The supply's voltage and current go to zero, and the off lamp lights. The DMM still reads 5 V.
+5. Press the output button. The off lamp lights, and the chart and the meters go dark.
 
 Stop the app with Ctrl+C, which turns the output off and closes both instruments.
 
@@ -93,14 +93,14 @@ Dash DAQ 0.6.0 gives its widgets class names such as `daq-knob--light`, and draw
 
 ### Show that the output is off
 
-With the output off, the supply reads 0 V and 0 A, which looks the same as a fault. So the panel shows the state three ways: the off lamp lights, the output button turns gray, and the chart and the supply's displays go dark. The DMM's display stays on, because the DMM still measures.
+With the output off, the supply reads 0 V and 0 A, which looks the same as a fault. So the panel shows the state three ways: the off lamp lights, the output button turns gray, and the chart and the three meters go dark.
 
 A second callback, `show_output()`, does this. It runs when the button changes, and only sets a class on the panel, so it never talks to the instruments. The stylesheet does the rest with transitions:
 
 ```{literalinclude} live-dashboard-dash/assets/panel.css
 :language: css
 :start-at: .screen {
-:end-before: .supply [class*="daq-leddisplay"] svg {
+:end-before: .meters [class*="daq-leddisplay"] svg {
 ```
 
 ### Add sound
