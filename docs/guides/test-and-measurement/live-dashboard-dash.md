@@ -3,11 +3,11 @@
 {.lead}
 Build a front panel for a power supply and a DMM in a browser
 
-Set a power supply's voltage and current limit with knobs, and watch its readings and a DMM's on displays and a live chart, with Plotly Dash and Dash DAQ. instro's virtual drivers simulate both instruments, so the panel needs no hardware, and the same app runs on instro's SCPI simulators or on real instruments.
+Set a power supply's voltage, its current limit and its load with knobs, and watch the supply's readings and a DMM's on displays and a live chart, with Plotly Dash and Dash DAQ. instro's virtual drivers simulate both instruments, so the panel needs no hardware, and the same app runs on instro's SCPI simulators or on real instruments.
 
 This guide is for test engineers who run bench scripts and want to see the data while a script runs. It builds on [Bench bring-up with instro](bench-bringup.md) and [Live monitoring and post-test review](../live-monitoring-vs-post-test-review.md).
 
-To run the panel, download {download}`instruments.py <live-dashboard-dash/instruments.py>` and {download}`app.py <live-dashboard-dash/app.py>` into one folder, and {download}`panel.css <live-dashboard-dash/assets/panel.css>` into a folder named `assets` inside it.
+To run the panel, download {download}`instruments.py <live-dashboard-dash/instruments.py>` and {download}`app.py <live-dashboard-dash/app.py>` into one folder, and {download}`panel.css <live-dashboard-dash/assets/panel.css>` and {download}`panel.js <live-dashboard-dash/assets/panel.js>` into a folder named `assets` inside it.
 
 **Requirements:** Python 3.11 or later, [Dash](https://dash.plotly.com), [Dash DAQ](https://dash.plotly.com/dash-daq) and [instro](https://instro.nominal.io):
 
@@ -16,16 +16,18 @@ pip install dash dash_daq instro
 ```
 
 ```{figure} ../../assets/live-dashboard-dash/dashboard.png
-:alt: An off-white panel in a browser. A chart shows the supply's voltage following a dotted setpoint through steps, except where the setpoint is above 10 V and the supply stays at 10 V. Three displays show the supply's volts and amps and the DMM's volts. Below are an orange output button, a voltage knob, a current limit knob, and two lamps, of which CC is lit.
+:alt: An off-white panel in a browser. Its chart has two plots. In the upper one, the supply's voltage follows a dotted setpoint, except while the setpoint is 12 V, where the supply stays lower. In the lower one, the supply's current runs along a dotted limit during the same time. Beside the chart, three displays show the supply's volts and amps and the DMM's volts. Below are an orange output button, knobs for voltage, current limit and load, each above a display, and three lamps, of which CV is lit.
 
-The panel on the virtual instruments, after the setpoint steps through 8 V, 12 V, 3 V and 11 V. The CC lamp is lit, because the supply is at its current limit.
+The panel on the virtual instruments. While the setpoint is 12 V, the supply's current runs along its limit, and its voltage follows the limit and the load, not the setpoint.
 ```
 
 ## The bench
 
-The bench is a power supply and a DMM. The power supply's output 1 drives a 10 Ω load, and its current limit starts at 1 A. The DMM measures a 5 V rail that a different supply holds, so its reading doesn't move with the knobs.
+The bench is a power supply and a DMM. The power supply's output 1 drives a load, which starts at 10 Ω, and its current limit starts at 1 A. The DMM measures a 5 V rail that a different supply holds, so its reading doesn't move with the knobs.
 
-The chart plots three traces: the setpoint from the voltage knob, the voltage the power supply measures at its output, and the DMM's reading. The setpoint and the measured voltage are separate traces because they can differ. At 1 A, the 10 Ω load drops 10 V, so above a 10 V setpoint the current limit holds the output at 10 V. The supply reports which of the two it is holding: constant voltage (CV) or constant current (CC).
+A bench supply holds its setpoint voltage as long as the load draws less than the current limit. That is constant voltage (CV). When the load would draw more, the supply holds the current at the limit and lowers its voltage to do so. That is constant current (CC).[^bk-cvcc] By Ohm's law, the voltage is then the limit times the load's resistance. With a 1 A limit, the 10 Ω load drops 10 V, so above a 10 V setpoint the output stays at 10 V.
+
+The chart has two plots, so that both sides of that rule show. The upper one plots the setpoint, the voltage the supply measures at its output, and the DMM's reading. The lower one plots the supply's current and its limit. The lamps show which of the two the supply is holding.
 
 A Dash app is a Python script that serves a web page.[^dash-minimal] A callback is a function that Dash calls whenever an input component's property changes.[^dash-callbacks] A `dcc.Interval` component fires a callback periodically, so the page updates without anyone clicking.[^dash-interval] Dash DAQ adds the controls of an instrument's front panel, such as knobs, seven-segment displays and indicator lamps.[^dash-daq]
 
@@ -40,11 +42,11 @@ Keep the instrument code in its own module. The panel then doesn't depend on whi
 :caption: instruments.py
 ```
 
-An instro instrument wraps a driver, and `open()` connects to the instrument.[^instro-psu]
+An instro instrument wraps a driver, and `open()` connects to the instrument.[^instro-psu] The third value that `build_instruments()` returns sets the virtual supply's load. A real load isn't the supply's to set, so in the other modes it's `None`, and the panel disables its load knob.
 
 ## Build the panel
 
-The app connects the instruments once, when it starts. Its one callback runs every 500 ms. It sends the supply the settings that changed on the panel, reads both instruments, and updates the displays, the lamps and the chart. The chart draws a buffer of the last 300 samples.
+The app connects the instruments once, when it starts. Its main callback, `update()`, runs every 500 ms. It sends the settings that changed on the panel, reads both instruments, and updates the displays, the lamps and the chart. The chart draws a buffer of the last 120 samples, which is one minute.
 
 ```{literalinclude} live-dashboard-dash/app.py
 :language: python
@@ -65,13 +67,21 @@ Run the app:
 python app.py
 ```
 
-Dash prints the address it serves on, `http://127.0.0.1:8050` unless you change it.[^dash-minimal] Open the address and turn the voltage knob. The supply's trace follows the setpoint up to 10 V, where the CC lamp lights. Turn the current limit down, and the supply's voltage falls with it. Stop the app with Ctrl+C, which turns the output off and closes both instruments.
+Dash prints the address it serves on, `http://127.0.0.1:8050` unless you change it.[^dash-minimal] Open the address, and try each control:
+
+1. Turn the voltage knob up past 10 V. The supply's voltage follows the setpoint to 10 V and stops there. In the lower plot, its current reaches the 1 A limit, and the CC lamp lights.
+2. Leave the voltage there, and turn the current limit down to 0.5 A. The voltage falls to 5 V: the limit times the 10 Ω load.
+3. Turn the load up to 20 Ω. The voltage rises to 10 V, because the same 0.5 A now drops more across the load.
+4. Turn the voltage down to 6 V. The load draws 0.3 A, which is under the limit, so the supply holds its setpoint again and the CV lamp lights.
+5. Press the output button. The supply's voltage and current go to zero, and the off lamp lights. The DMM still reads 5 V.
+
+Stop the app with Ctrl+C, which turns the output off and closes both instruments.
 
 ## Style the panel
 
-Dash serves every file in a folder named `assets` in the app's folder, and loads its CSS files into the page.[^dash-assets] The panel's look is in one such file, {download}`panel.css <live-dashboard-dash/assets/panel.css>`. `app.py` only gives each part a class name, and sets the colors of the chart and the displays, which Plotly and Dash DAQ draw.
+Dash serves every file in a folder named `assets` in the app's folder, and loads its CSS and JavaScript files into the page.[^dash-assets] The panel's look is in {download}`panel.css <live-dashboard-dash/assets/panel.css>`. `app.py` only gives each part a class name, and sets the colors of the chart and the displays, which Plotly and Dash DAQ draw.
 
-The stylesheet lays the panel out as a CSS grid: the chart beside the meters, above one row of controls. Below 980 px wide, the meters move under the chart and the controls become two rows of three.
+The stylesheet lays the panel out as a CSS grid: the chart beside the meters, above one row of controls. Below 980 px wide, the meters move under the chart, and the output button and the lamps move under the knobs.
 
 Dash DAQ 0.6.0 gives its widgets class names such as `daq-knob--light`, and draws a knob as an SVG whose parts have the classes `base`, `indent`, `track` and `tick`. A stylesheet can restyle the widgets through those names. These rules turn the knobs into flat caps with a dot:
 
@@ -80,6 +90,22 @@ Dash DAQ 0.6.0 gives its widgets class names such as `daq-knob--light`, and draw
 :start-at: /* Knobs
 :end-before: /* The output button
 ```
+
+### Show that the output is off
+
+With the output off, the supply reads 0 V and 0 A, which looks the same as a fault. So the panel shows the state three ways: the off lamp lights, the output button turns gray, and the chart and the supply's displays go dark. The DMM's display stays on, because the DMM still measures.
+
+A second callback, `show_output()`, does this. It runs when the button changes, and only sets a class on the panel, so it never talks to the instruments. The stylesheet does the rest with transitions:
+
+```{literalinclude} live-dashboard-dash/assets/panel.css
+:language: css
+:start-at: .screen {
+:end-before: .supply [class*="daq-leddisplay"] svg {
+```
+
+### Add sound
+
+{download}`panel.js <live-dashboard-dash/assets/panel.js>` gives the controls sounds: a tick for each step of a knob, and a click for the output button. It makes them with the Web Audio API from short bursts of filtered noise, so the app has no sound files.[^mdn-webaudio] **sound on** in the panel's header turns them off.
 
 ## Read the instruments in the background
 
@@ -135,7 +161,7 @@ For real instruments, replace the two drivers with the drivers for your models, 
 
 ## Record the same data
 
-The panel keeps only its last 300 samples. To keep every reading for review, give each instrument a publisher. instro sends every command and measurement to the instrument's publishers.[^instro-quickstart] A `FilePublisher` writes them to a local file:[^instro-publishers]
+The panel keeps only its last 120 samples. To keep every reading for review, give each instrument a publisher. instro sends every command and measurement to the instrument's publishers.[^instro-quickstart] A `FilePublisher` writes them to a local file:[^instro-publishers]
 
 ```python
 from instro.lib import FilePublisher
@@ -162,6 +188,10 @@ Read the instrument at a fixed interval, keep the last few hundred readings in a
 
 Use Dash DAQ for the controls: it has knobs, seven-segment displays, indicator lamps and a power button.[^dash-daq] Then style the page with a CSS file in the app's `assets` folder, which Dash loads into the page.[^dash-assets]
 
+### What do CV and CC mean on a power supply?
+
+Constant voltage (CV) and constant current (CC). In CV, the supply holds its setpoint voltage and the load sets the current. When the load would draw more than the current limit, the supply changes to CC: it holds the current at the limit, and the voltage falls below the setpoint.[^bk-cvcc]
+
 ### How do I run a Dash app without lab hardware?
 
 Use instro's virtual drivers. `VirtualPSU` and `VirtualDMM` simulate readings in your Python process, with no hardware and no server.[^instro-sim] The same app runs on real instruments when you replace the drivers.
@@ -176,7 +206,7 @@ Dash's debug mode runs the app's code twice when starting, once in a parent proc
 
 ### How do I update a Dash chart without redrawing every point?
 
-The callback in this guide returns the whole figure on every update, which suits a buffer of a few hundred points. To send only the new points, write to the graph's `extendData` property, which appends data to the traces the chart already has.[^dash-graph]
+The callback in this guide returns the whole figure on every update, which suits a buffer of about a hundred points. To send only the new points, write to the graph's `extendData` property, which appends data to the traces the chart already has.[^dash-graph]
 
 ### Which instro instruments does the panel work with?
 
@@ -200,6 +230,8 @@ Any power supply and DMM that instro has a driver for. The panel uses instro's v
 [^dash-assets]: Plotly, ["Adding CSS & JS and Overriding the Page-Load Template"](https://dash.plotly.com/external-resources). Retrieved 2026-12-10.
 [^dash-graph]: Plotly, ["Graph"](https://dash.plotly.com/dash-core-components/graph), "Graph Properties". Retrieved 2026-12-10.
 [^plotly-uirevision]: Plotly, ["plotly.graph_objects.Layout"](https://plotly.com/python-api-reference/generated/plotly.graph_objects.Layout.html), `uirevision`. Retrieved 2026-12-10.
+[^bk-cvcc]: B&K Precision, ["Understanding Constant Voltage (CV) and Constant Current (CC) Modes in Regulated Power Supplies"](https://www.bkprecision.com/knowledge/technical-notes/163/understanding-constant-voltage-cv-and-constant-current-cc-modes-in-regulated-power-supplies), 2025-06-05. Retrieved 2026-12-10.
+[^mdn-webaudio]: MDN Web Docs, ["Web Audio API"](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API). Retrieved 2026-12-10.
 [^instro-quickstart]: Nominal, instro documentation, ["Quickstart"](https://instro.nominal.io/quickstart/). Retrieved 2026-12-10.
 [^instro-using]: Nominal, instro documentation, ["Using instro"](https://instro.nominal.io/using-instro/), "Two ways to get data". Retrieved 2026-12-10.
 [^instro-sim]: Nominal, instro documentation, ["Simulated Instruments"](https://instro.nominal.io/library/simulated-instruments/). Retrieved 2026-12-10.

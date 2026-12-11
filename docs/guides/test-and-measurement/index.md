@@ -57,7 +57,7 @@ Search SCPI commands by instrument, each with its Python line, and try them on a
 :img-alt: A chart where a trace follows a dashed setpoint, above two knobs, a display and a lamp
 :class-card: category-card
 
-Build a front panel for a simulated power supply and DMM in a browser, with knobs, displays and a live chart.
+Build a front panel for a simulated power supply and DMM in a browser, and watch the supply change between constant voltage and constant current.
 :::
 
 :::{grid-item-card} Measurement quality
