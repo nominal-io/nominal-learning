@@ -3,20 +3,20 @@
 {.lead}
 A temperature sensor turns heat into a resistance, a voltage, a pressure or a light intensity. The range, the accuracy and the wiring each sensor needs decide where it fits.
 
-This page covers the main contact and non-contact methods, how to wire an {gloss}`RTD` and read a {gloss}`thermocouple`, and why a thermowell changes how fast a sensor responds. [Sensors and instrumentation](../sensors-and-instrumentation.md) covers how a DAQ reads these signals.
+Contact methods include the {gloss}`RTD` and the {gloss}`thermocouple`, and a thermowell changes how fast a contact sensor responds. [Sensors and instrumentation](../sensors-and-instrumentation.md) covers how a DAQ reads these signals.
 
 ## What each sensor measures
 
 Mechanical sensors turn expansion into motion. A bimetal strip bends because its two metals expand by different amounts, and that bending moves a pointer or a switch.[^bimetal] A filled-bulb system seals a fluid in a bulb and measures the pressure or volume change as the bulb warms. Filled-bulb sensors are seldom used in industry now because electrical sensors work better.[^bulb]
 
-Electrical sensors are what you meet in most plants:
+The electrical and non-contact sensors differ in what changes and where they fit:
 
 | Sensor | What changes | Fits where |
 |---|---|---|
 | Thermistor | Resistance, strongly and nonlinearly | Narrow ranges where high accuracy isn't needed |
 | RTD | Resistance, slightly and nearly linearly | Wide ranges that need good accuracy |
 | Thermocouple | A voltage from two dissimilar metals | Rugged service and very wide ranges |
-| Non-contact sensor | Radiated infrared energy | Surfaces you can't or shouldn't touch |
+| Non-contact sensor | Radiated infrared energy | Surfaces that cannot or should not be touched |
 
 ## RTDs and thermistors
 
@@ -26,7 +26,7 @@ The linear approximation is $R_T = R_{ref}[1 + \alpha(T - T_{ref})]$. For a 100 
 
 $$R_T = 100\ \Omega \times [1 + 0.00392 \times (35 - 0)] = 113.72\ \Omega$$
 
-The Callendar-van Dusen equation fits the curve better, and published tables for each RTD type capture the nonlinearity without any math. Interpolate between two table entries when a value falls between them.[^rtdvalues]
+The Callendar-van Dusen equation fits the curve better, and published tables for each RTD type capture the nonlinearity without any math. A value that falls between two table entries is found by interpolation.[^rtdvalues]
 
 Measuring an RTD means passing current through it, which heats it by $P = I^2R$ and reads high. Lower current reduces the error but also reduces the signal. Some instruments pulse the current and sample only while it flows, which works when the temperature changes slowly.[^selfheat]
 
@@ -52,7 +52,7 @@ Two-, three- and four-wire RTD connections. Sense wires carry no current.
 
 A four-wire connection removes the error. Two wires carry a known current and two other wires sense the voltage across the RTD, so lead resistance doesn't enter the reading. A three-wire connection saves a wire by assuming the two current-carrying wires have equal resistance. If they don't, the reading is off.[^wiring]
 
-The sense wires must run all the way to the RTD. A jumper between a transmitter's sense and current terminals makes a three-wire or four-wire transmitter act like a two-wire one. A four-wire cable on a three-wire RTD should not have two of its wires paralleled, because that unbalances the current path.[^wiring]
+The sense wires must run all the way to the RTD. A jumper between a transmitter's sense and current terminals makes a three-wire or four-wire transmitter act like a two-wire one. Paralleling two wires of a four-wire cable on a three-wire RTD unbalances the current path.[^wiring]
 
 ## Thermocouples
 
@@ -76,11 +76,11 @@ A thermocouple circuit. The meter reads the voltage of J1 minus the voltage of J
 
 The meter therefore reads $V_{J1} - V_{J2}$, so a thermocouple measures a temperature difference. The reference junction is also called the cold junction, though it can be warmer than the measurement junction.[^tc] Extra metals in the circuit, such as terminal screws, solder and circuit-board traces, add junctions. If the junctions at the instrument are all at one temperature, they act together as a single reference junction of the thermocouple's two wire metals.[^imm]
 
-Thermocouple types differ in wire metals, range and the atmospheres they survive. The book lists type T from about −300 to 700 °F, type J from 32 to 1400 °F and type K from 32 to 2300 °F. These ranges are approximate and shrink if you need higher accuracy. In the US and Canada the negative wire is always red, but other countries use other color codes.[^types]
+Thermocouple types differ in wire metals, range and the atmospheres they survive. The book lists type T from about −300 to 700 °F, type J from 32 to 1400 °F and type K from 32 to 2300 °F. These ranges are approximate and shrink when higher accuracy is required. In the US and Canada the negative wire is always red, but other countries use other color codes.[^types]
 
 ### Reading a thermocouple with cold-junction compensation
 
-To read a type K thermocouple by hand, add the reference junction's voltage to the meter reading, then look up the total. With 14.30 mV on the meter and 73 °F at the instrument:
+Reading a type K thermocouple by hand adds the reference junction's voltage to the meter reading and looks up the total. With 14.30 mV on the meter and 73 °F at the instrument:
 
 1. A type K junction at 73 °F produces 0.910 mV.
 2. The measurement junction produced 14.30 + 0.910 = 15.21 mV.
@@ -92,11 +92,11 @@ Instruments do this automatically. A hardware circuit inserts an equal and oppos
 
 Every object above absolute zero radiates energy, and the radiated power is proportional to the fourth power of absolute temperature. Doubling the absolute temperature of a target gives 16 times the energy at the sensor.[^ir] That nonlinearity limits good accuracy to narrow ranges.
 
-Non-contact sensors read only surface temperature. The reading also depends on the surface's emittance, so you must calibrate for the target. Reflective surfaces and transparent materials give wrong readings, because the sensor sees what they reflect or what lies behind them. If the target fills the sensor's field of view, the reading doesn't change with distance. Thermal imagers use an array of such sensors to show hot spots on equipment you can't touch.[^ir]
+Non-contact sensors read only surface temperature. The reading also depends on the surface's emittance, so the sensor must be calibrated for the target. Reflective surfaces and transparent materials give wrong readings, because the sensor sees what they reflect or what lies behind them. If the target fills the sensor's field of view, the reading doesn't change with distance. Thermal imagers use an array of such sensors to show hot spots on equipment that cannot be touched.[^ir]
 
 ## Thermowells
 
-A thermowell is a pressure-tight sheath that extends into a pipe or vessel. You can replace the sensor without depressurizing the process.[^well]
+A thermowell is a pressure-tight sheath that extends into a pipe or vessel. The sensor can be replaced without depressurizing the process.[^well]
 
 ```{figure} figures/temperature-measurement-thermowell.svg
 :class: fig-dark
@@ -118,7 +118,7 @@ The well's mass slows the sensor's response. An air gap between the sensor tip a
 
 ## Choosing a sensor
 
-Start with the temperature range. Bimetal and filled-bulb sensors suit low temperatures and short distances. Thermocouples are the most rugged and cover the widest range. RTDs are more fragile but more linear, and need no reference junction. Optical sensors are the only practical choice for live electrical equipment. For contact sensors in a corrosive process, choose the thermowell and thermocouple metals to resist the chemistry.[^suit]
+The temperature range narrows the choice first. Bimetal and filled-bulb sensors suit low temperatures and short distances. Thermocouples are the most rugged and cover the widest range. RTDs are more fragile but more linear, and need no reference junction. Optical sensors are the only practical choice for live electrical equipment. For contact sensors in a corrosive process, the thermowell and thermocouple metals are chosen to resist the chemistry.[^suit]
 
 ## Further reading
 

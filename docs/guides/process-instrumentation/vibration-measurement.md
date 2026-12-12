@@ -31,7 +31,7 @@ In the United States, displacement is customarily in mils (0.001 inch) and veloc
 
 ### Example: 3 mils at two speeds
 
-A shaft vibrates with a peak displacement of 3 mils (0.003 inch) at 3,600 RPM. That is 60 Hz, so $\omega = 2\pi \times 60 = 376.99$ rad/s. The peak velocity is $\omega D = 1.131$ in/s. The peak acceleration is $\omega^2 D = 426.4$ in/s², which is $426.4 / 386 = 1.10$ G. The second row doubles the speed with the same displacement:
+A shaft vibrates with a peak displacement of 3 mils (0.003 inch) at 3,600 RPM. That is 60 Hz, so $\omega = 2\pi \times 60 = 376.99$ rad/s. The peak velocity is $\omega D = 1.131$ in/s. The peak acceleration is $\omega^2 D = 426.4$ in/s², which is $426.4 / 386 = 1.10$ G. Doubling the speed at the same displacement doubles the peak velocity and quadruples the peak acceleration:
 
 | Speed (RPM) | Frequency (Hz) | Peak velocity (in/s) | Peak acceleration (in/s²) | Peak acceleration (G) |
 |---:|---:|---:|---:|---:|
@@ -46,7 +46,7 @@ Machine vibration is periodic but rarely a pure sinusoid. Any periodic waveform 
 
 Harmonics also guide balancing. A mass placed opposite an unbalance, with the right size and exactly 180° out of phase, cancels that harmonic. A weight on a crankshaft produces only a first-order vibration, so an inline four-cylinder engine needs balance shafts at twice crankshaft speed to cancel its second harmonic.[^nonsinus]
 
-A spectrum alone doesn't show whether a machine is healthy, because some machines have rich spectra when normal. You can record the spectra of a new machine at each measuring point and compare later spectra against them. Changed amplitudes or new harmonics can point to a specific problem, though interpreting them takes expertise.[^nonsinus]
+A spectrum alone doesn't show whether a machine is healthy, because some machines have rich spectra when normal. Spectra recorded from a new machine at each measuring point serve as a baseline for later spectra. Changed amplitudes or new harmonics can point to a specific problem, though interpreting them takes expertise.[^nonsinus]
 
 ## Sensors
 
@@ -70,7 +70,7 @@ The proximitor converts the probe-to-shaft gap into a voltage.
 The proximitor converts the probe-to-shaft gap into a voltage.
 ```
 
-The 3 mil vibration in the example above therefore appears as a 0.6 V peak waveform. You can analyze the output with any equipment that reads voltage, such as an oscilloscope, a spectrum analyzer, or a peak or RMS voltmeter.[^ch24-sensors]
+The 3 mil vibration in the example above therefore appears as a 0.6 V peak waveform. Any equipment that reads voltage can analyze the output, such as an oscilloscope, a spectrum analyzer, or a peak or RMS voltmeter.[^ch24-sensors]
 
 A shaft usually has three displacement probes: two radial probes at right angles to each other, and one axial probe for thrust. A fourth probe, the keyphasor, detects a keyway or other mark on the shaft and gives one pulse per revolution. The pulse is a phase reference and a measure of shaft speed. The delay between a vibration peak and the pulse shows where on the shaft the imbalance is.[^ch24-sensors]
 
@@ -92,7 +92,7 @@ Probes around a shaft, and a sensor on the frame.
 
 ## Monitoring and protection
 
-A monitoring rack holds cards that each process vibration, thrust, temperature or speed signals. A card has front-panel bar graphs and BNC connectors for test equipment, so you can take diagnostic measurements without disconnecting wires. Each card sets an "alert" and a "danger" level. When a measurement passes one, the card closes a contact that can feed an automatic shutdown system. That is an {gloss}`alarm` at the alert level and a {gloss}`trip` at the danger level.[^monitor] [Alarms](../alarms.md) and [Safety](../safety.md) cover alarms and protective shutdowns in general.
+A monitoring rack holds cards that each process vibration, thrust, temperature or speed signals. A card has front-panel bar graphs and BNC connectors for test equipment, which allow diagnostic measurements without disconnecting wires. Each card sets an "alert" and a "danger" level. When a measurement passes one, the card closes a contact that can feed an automatic shutdown system. That is an {gloss}`alarm` at the alert level and a {gloss}`trip` at the danger level.[^monitor] [Alarms](../alarms.md) and [Safety](../safety.md) cover alarms and protective shutdowns in general.
 
 Other monitors send vibration data in digital form to a programmable logic controller. This lets a human-machine interface display it remotely, and lets the controller's trip logic shut the machine down.[^monitor]
 

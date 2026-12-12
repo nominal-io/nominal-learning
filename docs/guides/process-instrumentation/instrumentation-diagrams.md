@@ -1,17 +1,17 @@
 # Instrumentation diagrams and tags
 
 {.lead}
-Four kinds of diagram describe an instrumented process, each at a different level of detail. The tag on every instrument tells you what it measures and what it does.
+Four kinds of diagram describe an instrumented process, each at a different level of detail. The tag on every instrument states what it measures and what it does.
 
 ## Four diagrams, four levels of detail
 
 A process flow diagram (PFD) shows vessels, pipes and flow paths, with few instruments. A process and instrument diagram (P&ID) adds the {gloss}`instruments <instrument>` that measure and control the process. A loop diagram shows the devices, wires, terminals and calibration ranges of one instrument loop, and little of the process. A functional diagram shows the algorithms of a control strategy, and ignores piping and wiring.[^ch7-intro]
 
-When you troubleshoot, you move from the broad diagrams to the detailed ones. A PFD or P&ID shows which loop to investigate. The loop diagram then shows where to connect test equipment and what signals to expect.[^ch7-intro]
+Troubleshooting moves from the broad diagrams to the detailed ones. A PFD or P&ID shows which loop to investigate. The loop diagram then shows where to connect test equipment and what signals to expect.[^ch7-intro]
 
 ## Reading a P&ID
 
-A P&ID shows the process equipment with the instruments drawn on it. You see what is measured and what is controlled, and how information passes between instruments.[^pid] It typically spans several sheets, each covering one part of the process.[^pid]
+A P&ID shows the process equipment with the instruments drawn on it. It shows what is measured and what is controlled, and how information passes between instruments.[^pid] A P&ID typically spans several sheets, each covering one part of the process.[^pid]
 
 ```{figure} figures/instrumentation-diagrams-pid.svg
 :class: fig-dark
@@ -111,7 +111,7 @@ Loop diagram for loop 204. The loop has a converter, LY-204, that the P&ID doesn
 
 The loop diagram can show instruments that the P&ID leaves out. In the book's compressor example, the P&ID shows transmitters, a controller and a valve, and the loop diagram adds two signal converters: a square root extractor and a current-to-pressure converter.[^loop]
 
-Every instrument has an input and an output with a known relation between them, so the table lists an input and an output calibration for each tag. To find a faulty instrument, you apply known inputs and check the outputs. In the book's example, a transmitter with a range of 0 to 100 inches of water column should output 4 mA at 0, 12 mA at 50 and 20 mA at 100.[^loop-cal] The same scaling puts 8 mA at 25 inches. [Sensors and instrumentation](../sensors-and-instrumentation.md) explains 4–20 mA loops, and [measurement quality](../measurement-quality.md) covers calibration.
+Every instrument has an input and an output with a known relation between them, so the table lists an input and an output calibration for each tag. Finding a faulty instrument involves applying known inputs and checking the outputs. In the book's example, a transmitter with a range of 0 to 100 inches of water column should output 4 mA at 0, 12 mA at 50 and 20 mA at 100.[^loop-cal] The same scaling puts 8 mA at 25 inches. [Sensors and instrumentation](../sensors-and-instrumentation.md) explains 4–20 mA loops, and [measurement quality](../measurement-quality.md) covers calibration.
 
 Next to each bubble, an arrow marks the direction of action. An up arrow is direct acting, so the output rises with the input. A down arrow is reverse acting, so the output falls.[^direction] In the book's compressor loop, the pressure differential transmitter PDT-42 is reverse acting over 0 to 200 psid. It outputs 20 mA at 0 psid, 16 mA at 50 psid and 4 mA at 200 psid. A broken wire reads 0 mA, which the controller sees as an over-range pressure difference. The controller then opens the recycle valve, which is the safe state for the compressor.[^direction]
 

@@ -3,9 +3,9 @@
 {.lead}
 A level instrument infers the height of a liquid or solid in a vessel from pressure, buoyancy, weight, capacitance, radiation or the travel time of a wave. Each method depends on a different property of the process, and that property decides where the method fits.
 
-## Choose by what the method depends on
+## What each method depends on
 
-Pick the method whose dependency you can control. A hydrostatic instrument needs a known liquid density, and an echo instrument needs a known wave speed above the liquid. Weight measurement needs neither, but it needs a vessel that can sit on load cells.
+A method fits a process when the property it depends on stays controlled. A hydrostatic instrument needs a known liquid density, and an echo instrument needs a known wave speed above the liquid. Weight measurement needs neither, but it needs a vessel that can sit on load cells.
 
 | Method | What it senses | What it depends on |
 |---|---|---|
@@ -30,15 +30,15 @@ The reading is proportional to level only if the density is known and constant. 
 
 ### Suppression and elevation
 
-The transmitter is often not level with the 0% point. A transmitter below the 0% level sees the liquid in its impulse line, so its lower range value (LRV) is a positive pressure. This is zero suppression. A transmitter above the 0% level usually sees a negative pressure when the vessel is empty, which is zero elevation. Sources disagree on which term means which, so draw the installation when you discuss it.[^k-suppress]
+The transmitter is often not level with the 0% point. A transmitter below the 0% level sees the liquid in its impulse line, so its lower range value (LRV) is a positive pressure. This is zero suppression. A transmitter above the 0% level usually sees a negative pressure when the vessel is empty, which is zero elevation. Sources disagree on which term means which, so a drawing of the installation removes the ambiguity.[^k-suppress]
 
-If the transmitter sits above the process connection, use a remote seal. An open impulse line can drain, and the calibration depends on that line staying full.[^k-suppress]
+A transmitter above the process connection uses a remote seal. An open impulse line can drain, and the calibration depends on that line staying full.[^k-suppress]
 
 ### Closed vessels
 
-Gas pressure above the liquid adds to the pressure at the bottom, and it changes over time, so you can't calibrate it out. Connect a second impulse line, the compensating leg, from the top of the vessel to the transmitter's low port. The gas pressure then acts on both ports and cancels.[^k-comp]
+Gas pressure above the liquid adds to the pressure at the bottom, and it changes over time, so it can't be calibrated out. A second impulse line, the compensating leg, runs from the top of the vessel to the transmitter's low port. The gas pressure then acts on both ports and cancels.[^k-comp]
 
-Condensing vapor can fill the leg and make it a wet leg. Its hydrostatic pressure is constant if the fluid in it has a constant density, so you can calibrate it out with a zero shift.[^k-comp]
+Condensing vapor can fill the leg and make it a wet leg. Its hydrostatic pressure is constant if the fluid in it has a constant density, so a zero shift calibrates it out.[^k-comp]
 
 ## Worked example: a vented tank
 
@@ -59,7 +59,7 @@ The span is 47.088 kPa. Pressure and output are linear in level, so the midpoint
 | 3.0 | 35.316 | 12.0 |
 | 6.0 | 58.860 | 20.0 |
 
-Configure the transmitter with the LRV and URV above. If the real density differs from 800 kg/m³, every pressure scales by the same ratio, which shifts the level reading. [Sensors and instrumentation](../sensors-and-instrumentation.md) shows how to scale a 4–20 mA reading to engineering units.
+The transmitter is configured with the LRV and URV above. If the real density differs from 800 kg/m³, every pressure scales by the same ratio, which shifts the level reading. [Sensors and instrumentation](../sensors-and-instrumentation.md) covers scaling a 4–20 mA reading to engineering units.
 
 ```{figure} figures/level-measurement-dp.svg
 :class: fig-dark
@@ -133,7 +133,7 @@ Ullage, fillage and the timing of a radar echo.
 
 ## Weight, capacitance and radiation
 
-A weight-based instrument subtracts the vessel's tare weight from the total weight on its load cells. It measures true mass, for liquids and solids, and needs no conversion from height. Sum the signals of all the load cells, because the weight isn't always shared equally between the supports.[^k-weight]
+A weight-based instrument subtracts the vessel's tare weight from the total weight on its load cells. It measures true mass, for liquids and solids, and needs no conversion from height. The signals of all the load cells are summed, because the weight isn't always shared equally between the supports.[^k-weight]
 
 A capacitive probe uses the capacitance $C = \varepsilon A / d$ between a rod and the vessel wall. A conductive liquid needs a probe with an insulating sheath. The reading depends on the material's permittivity, and the source describes the method as generally used where precision isn't important.[^k-cap]
 

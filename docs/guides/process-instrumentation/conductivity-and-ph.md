@@ -61,13 +61,13 @@ A combination pH electrode in cross section.
 A combination pH electrode in cross section.
 ```
 
-The glass works only while it is hydrated, so keep it wet. Hydration also wears the glass away, so a probe ages whether it sits in a process or on a shelf.[^ph-wet] Sodium ions at high concentration also produce a voltage across the glass. This sodium error shows up mainly at high pH.[^ph-sodium]
+The glass works only while it is hydrated, so it has to be kept wet. Hydration also wears the glass away, so a probe ages whether it sits in a process or on a shelf.[^ph-wet] Sodium ions at high concentration also produce a voltage across the glass. This sodium error shows up mainly at high pH.[^ph-sodium]
 
 ## Temperature changes the slope
 
 The slope is the only part of the equation that depends on temperature. At 70 °C it is about 68.1 mV per pH unit, not 59.2.[^ph-temp] A pH instrument must know the liquid temperature to convert millivolts to pH, so many probes include an {gloss}`RTD` and many instruments have an RTD input.[^ph-rtd] [Temperature measurement](temperature-measurement.md) covers the sensor.
 
-Take a reading of +100 mV between the glass and reference electrodes:
+A reading of +100 mV between the glass and reference electrodes converts as follows:
 
 - At 25 °C: pH = 7 − 100 / 59.2 = 5.31.
 - At 70 °C: pH = 7 − 100 / 68.1 = 5.53.
@@ -94,15 +94,15 @@ Electrode voltage against pH. The slope grows with temperature.
 
 Glass insulates, so a glass electrode has a resistance of hundreds of megohms. The instrument's input impedance must be orders of magnitude higher, or it loads the probe and doesn't register its voltage accurately.[^ph-impedance]
 
-The cable adds a second problem. Its capacitance and the electrode resistance form an RC delay. With 700 MΩ and 30 ft of RG-58U coaxial cable at 28.5 pF/ft, the time constant is $700\times10^{6}\ \Omega \times 855\ \mathrm{pF} \approx 0.6$ s, and the reading takes about 3 s to settle after a step. Keep the cable short, or put a unity-gain preamplifier near the probe. It lowers the output impedance and makes the delay negligible.[^ph-cable]
+The cable adds a second problem. Its capacitance and the electrode resistance form an RC delay. With 700 MΩ and 30 ft of RG-58U coaxial cable at 28.5 pF/ft, the time constant is $700\times10^{6}\ \Omega \times 855\ \mathrm{pF} \approx 0.6$ s, and the reading takes about 3 s to settle after a step. A short cable limits the delay, and a unity-gain preamplifier near the probe lowers the output impedance and makes the delay negligible.[^ph-cable]
 
 ## Calibration and care
 
-A pH instrument calibrates against two buffers of known pH. The two points define the line from probe voltage to pH. Choose buffers that bracket the expected process range. The usual values are 4, 7 and 10.[^ph-cal] See [Measurement quality](../measurement-quality.md) for how {gloss}`calibration` fits into an error budget.
+A pH instrument calibrates against two buffers of known pH. The two points define the line from probe voltage to pH. The buffers are chosen to bracket the expected process range, and the usual values are 4, 7 and 10.[^ph-cal] [Measurement quality](../measurement-quality.md) covers how {gloss}`calibration` fits into an error budget.
 
 Most instruments display the slope after calibration. The source's example uses 4.02 pH at 172 mV and 10.06 pH at −165 mV. That gives a slope of 337 / 6.04 = 55.8 mV per pH, about 94% of the 25 °C value. A glass electrode loses output with age, so a low slope can mean the probe needs replacing.[^ph-slope]
 
-Clean fouled probes with the solution matched to the deposit, such as a surfactant for oils and an acid solution for minerals. Never wipe the glass with an abrasive or a towel. Rinse with deionized water afterwards.[^ph-clean]
+Fouled probes are cleaned with a solution matched to the deposit, such as a surfactant for oils and an acid solution for minerals. The glass is never wiped with an abrasive or a towel, and the probe is rinsed with deionized water afterwards.[^ph-clean]
 
 ## Further reading
 

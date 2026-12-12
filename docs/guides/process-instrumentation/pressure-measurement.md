@@ -1,19 +1,19 @@
 # Pressure measurement
 
 {.lead}
-Pressure is the force a fluid exerts on each unit of area. You measure it directly with gauges and transmitters, and you infer flow, liquid level, density and weight from it.[^ch19-intro]
+Pressure is the force a fluid exerts on each unit of area. Gauges and transmitters measure it directly, and flow, liquid level, density and weight are inferred from it.[^ch19-intro]
 
-This page covers how the common pressure sensors work and where each one fits. The [level](level-measurement.md) and [flow](flow-measurement.md) pages use the same sensors to measure those quantities.
+The [level](level-measurement.md) and [flow](flow-measurement.md) pages use the same sensors to measure those quantities.
 
 ## Gauge, absolute and differential pressure
 
 A pressure value always has a reference. {gloss}`Gauge pressure` is measured against the surrounding air, so 0 PSIG is atmospheric pressure. Absolute pressure is measured against a perfect vacuum, so it is larger by about 14.7 PSI at sea level. Differential pressure is the difference between two applied pressures.[^ch2-systems]
 
-A manometer, a mechanical sensing element or a DP transmitter can measure any of the three. Each has two sides. Vent one side to the atmosphere for gauge pressure, seal one side as a vacuum for absolute pressure, or connect both sides to the process for differential pressure.[^ch19-manometers][^ch19-mechanical]
+A manometer, a mechanical sensing element or a DP transmitter can measure any of the three. Each has two sides. Venting one side to the atmosphere gives gauge pressure, sealing one side as a vacuum gives absolute pressure, and connecting both sides to the process gives differential pressure.[^ch19-manometers][^ch19-mechanical]
 
 ## Manometers
 
-A manometer is a liquid-filled tube. Applied pressure moves the liquid, and the height of the column shows the pressure. This is why pressure is often given in units of liquid height, such as inches of water or inches of mercury.[^ch19-manometers] The height difference between the two columns in a U-tube is the differential pressure. Vent one tube and you have a gauge pressure instrument.
+A manometer is a liquid-filled tube. Applied pressure moves the liquid, and the height of the column shows the pressure. This is why pressure is often given in units of liquid height, such as inches of water or inches of mercury.[^ch19-manometers] The height difference between the two columns in a U-tube is the differential pressure. Venting one tube makes it a gauge pressure instrument.
 
 ```{figure} figures/pressure-measurement-manometer.svg
 :class: fig-dark
@@ -31,9 +31,9 @@ In a U-tube manometer, the height difference $h$ between the two liquid levels s
 In a U-tube manometer, the height difference $h$ between the two liquid levels shows the pressure difference.
 ```
 
-A well manometer has one wide reservoir and one narrow tube. The liquid level in the reservoir barely moves, so you read one column instead of two. An inclined tube spreads the same vertical change over a longer length of tube, which gives finer resolution at low pressures. Read the liquid at the centerline of the column, whatever the shape of the meniscus.[^ch19-manometers]
+A well manometer has one wide reservoir and one narrow tube. The liquid level in the reservoir barely moves, so only one column needs reading instead of two. An inclined tube spreads the same vertical change over a longer length of tube, which gives finer resolution at low pressures. The liquid is read at the centerline of the column, whatever the shape of the meniscus.[^ch19-manometers]
 
-**Worked example.** A water manometer reads 30 inches of water column. One PSI is about 27.68 inches of water, so the pressure is $30 / 27.68 = 1.084$ PSI. One PSI is also about 2.036 inches of mercury, so the same pressure reads $1.084 \times 2.036 = 2.207$ inches of mercury on a mercury manometer.[^ch2-hydrostatic] You can check the water figure with $P = \gamma h$. Water has a weight density of 62.4 lb/ft³ and 30 inches is 2.5 ft, so $P = 62.4 \times 2.5 = 156$ lb/ft². Dividing by 144 in²/ft² gives 1.083 PSI.[^ch2-hydrostatic][^ch2-density]
+**Worked example.** A water manometer reads 30 inches of water column. One PSI is about 27.68 inches of water, so the pressure is $30 / 27.68 = 1.084$ PSI. One PSI is also about 2.036 inches of mercury, so the same pressure reads $1.084 \times 2.036 = 2.207$ inches of mercury on a mercury manometer.[^ch2-hydrostatic] The water figure can be checked with $P = \gamma h$. Water has a weight density of 62.4 lb/ft³ and 30 inches is 2.5 ft, so $P = 62.4 \times 2.5 = 156$ lb/ft². Dividing by 144 in²/ft² gives 1.083 PSI.[^ch2-hydrostatic][^ch2-density]
 
 ## Mechanical sensing elements
 
@@ -61,7 +61,7 @@ A transmitter can also pair a Bourdon tube or bellows with a potentiometer, LVDT
 
 An electrical element converts a very small diaphragm motion into a signal. A transmitter then sends that signal as 4–20 mA or as a digital value, as [Sensors and instrumentation](../sensors-and-instrumentation.md) describes.[^ch19-electrical]
 
-**Piezoresistive.** A strain gauge bonded to a diaphragm changes resistance as the diaphragm bends, and a bridge circuit converts the change into a voltage proportional to the pressure. Silicon gauges are more linear and fatigue less than metal ones. An over-stressed silicon gauge fails completely, so you notice it. An over-stressed metal gauge loses accuracy and can look as if it still works.[^ch19-piezo]
+**Piezoresistive.** A strain gauge bonded to a diaphragm changes resistance as the diaphragm bends, and a bridge circuit converts the change into a voltage proportional to the pressure. Silicon gauges are more linear and fatigue less than metal ones. An over-stressed silicon gauge fails completely, so the failure is evident. An over-stressed metal gauge loses accuracy and can look as if it still works.[^ch19-piezo]
 
 **Differential capacitance.** A taut sensing diaphragm sits between two stationary plates. Pressure moves it toward the low-pressure side, which narrows one gap and widens the other. Capacitance is inversely proportional to the gap, so a detector circuit reads the difference between the two capacitances as differential pressure.[^ch19-capacitance]
 
@@ -89,9 +89,9 @@ The two isolating diaphragms pass pressure to the sensing diaphragm through a li
 
 A differential pressure (DP) transmitter has a high port (H) and a low port (L). Its output depends only on the difference between them. Tubes called impulse lines connect the ports to the process.[^ch19-dp]
 
-To measure the pressure drop across a filter, connect H upstream and L downstream. A clogged filter then raises the output. The line pressure does not matter: a drop of 1 PSI reads the same at 10 PSI as at 10,000 PSI. Connect H to a vessel and vent L to the atmosphere, and the transmitter reads gauge pressure.[^ch19-dp]
+Connecting H upstream and L downstream of a filter measures the pressure drop across it, and a clogged filter raises the output. The line pressure does not matter: a drop of 1 PSI reads the same at 10 PSI as at 10,000 PSI. Connecting H to a vessel and venting L to the atmosphere makes the transmitter read gauge pressure.[^ch19-dp]
 
-A three-valve manifold sits between the impulse lines and the transmitter. It has two block valves and an equalizing valve. In normal operation the block valves are open and the equalizing valve is shut. To isolate the transmitter, close the high-side block valve, open the equalizing valve, close the low-side block valve, and open the bleed valve last. This order keeps a high differential pressure from reaching the sensor.[^ch19-manifold]
+A three-valve manifold sits between the impulse lines and the transmitter. It has two block valves and an equalizing valve. In normal operation the block valves are open and the equalizing valve is shut. Isolating the transmitter follows a fixed order: the high-side block valve closes, the equalizing valve opens, the low-side block valve closes, and the bleed valve opens last. This order keeps a high differential pressure from reaching the sensor.[^ch19-manifold]
 
 ## Pulsation
 

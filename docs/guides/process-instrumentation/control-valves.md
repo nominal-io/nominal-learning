@@ -31,7 +31,7 @@ A globe valve with a pneumatic diaphragm actuator. Air pressure lifts the stem a
 
 A control valve uses a pneumatic, hydraulic, electric or hand actuator. A pneumatic actuator pushes air pressure against a diaphragm or piston, and a spring pushes back. The force is pressure times area, so a larger diaphragm generates more force from the same signal.[^pneumatic] An I/P converter turns a 4–20 mA signal into a 3–15 psi air signal for the actuator. [Sensors and instrumentation](../sensors-and-instrumentation.md) covers the current loop.[^pneumatic]
 
-The spring also sets the position the valve takes when the air is lost. That position depends on the body and the actuator together. A direct-acting body with an actuator that pulls the stem up as pressure rises is air-to-open and fails closed. The same body with an actuator that pushes the stem down is air-to-close and fails open.[^failure] Electric actuators usually stay in their last position when power is lost.[^failure] P&IDs show the failure mode as FO (fail open) or FC (fail closed), or as FL for a valve that fails locked in place.[^failure] For the safe state, see {gloss}`fail-safe`.
+The spring also sets the position the valve takes when the air is lost. That position depends on the body and the actuator together. A direct-acting body with an actuator that pulls the stem up as pressure rises is air-to-open and fails closed. The same body with an actuator that pushes the stem down is air-to-close and fails open.[^failure] Electric actuators usually stay in their last position when power is lost.[^failure] P&IDs show the failure mode as FO (fail open) or FC (fail closed), or as FL for a valve that fails locked in place.[^failure] The safe state of a system is described under {gloss}`fail-safe`.
 
 ## Positioner
 
@@ -63,7 +63,7 @@ $$Q = C_v \sqrt{\frac{P_1 - P_2}{G_f}}$$
 
 $Q$ is the flow in GPM, $P_1 - P_2$ is the pressure drop in psi, and $G_f$ is the specific gravity of the liquid.[^cv] Cv works like an electrical conductance: it relates flow to pressure drop, and it doesn't cap the flow.[^sizing] Cv also changes with stem position, from the rated value fully open to zero when shut.[^sizing] The formula gives approximate values, and manufacturers' sizing software accounts for more factors.[^cv]
 
-Take a water line that must pass 60 GPM with 9 psi across the valve. Then $C_v = 60 / \sqrt{9 / 1} = 20$. For a liquid with $G_f$ = 0.8 at the same flow and drop, $C_v = 60 / \sqrt{9 / 0.8} = 17.9$. The result is the minimum full-open Cv, and a much larger valve causes its own problems. It runs mostly near closed, where friction and positioning errors are a larger share of the valve's travel.[^sizing]
+A water line that must pass 60 GPM with 9 psi across the valve needs $C_v = 60 / \sqrt{9 / 1} = 20$. For a liquid with $G_f$ = 0.8 at the same flow and drop, $C_v = 60 / \sqrt{9 / 0.8} = 17.9$. The result is the minimum full-open Cv, and a much larger valve causes its own problems. It runs mostly near closed, where friction and positioning errors are a larger share of the valve's travel.[^sizing]
 
 ## Characteristics
 
@@ -87,13 +87,13 @@ Inherent characteristics. The equal-percentage curve uses R = 50 for illustratio
 
 With $R$ = 50, an equal-percentage valve passes 14% of its full-open Cv at half travel and 46% at 80% travel.
 
-The installed characteristic is the flow you get in the pipe. The pressure drop across the valve usually falls as the flow rises, so the flow droops below the inherent curve at wide openings.[^characterization] Equal-percentage trim is built to counter that droop and make the installed response more even.[^characterization] The equal-percentage formula never reaches zero, so it isn't reliable at small openings.[^characterization]
+The installed characteristic is the flow obtained in the pipe. The pressure drop across the valve usually falls as the flow rises, so the flow droops below the inherent curve at wide openings.[^characterization] Equal-percentage trim is built to counter that droop and make the installed response more even.[^characterization] The equal-percentage formula never reaches zero, so it isn't reliable at small openings.[^characterization]
 
 ## Friction, deadband and damage
 
 Static friction in the packing exceeds the friction once the stem moves. A pneumatic actuator then moves in steps, which is called stiction: the stem holds, the pressure builds, the stem jumps, and the cycle repeats.[^friction] The friction also gives {gloss}`deadband`. To reverse direction, the pressure must change by twice the friction's equivalent pressure.[^friction] A valve with 80 lb of static friction and a 10-inch diaphragm (78.5 in²) needs 80 / 78.5 = 1.02 psi to overcome it, and 2.04 psi to reverse. That is 17% of the 12 psi span of a 3–15 psi signal. A common source of excess friction is packing nuts that are tightened too far.[^friction]
 
-You can measure the friction. If you log actuator pressure and stem position, plotting one against the other gives the valve signature. The opening and closing branches are offset by twice the friction, so the friction force is half the pressure difference at one position times the diaphragm area.[^ch27-positioners] The offset between the branches is a form of {gloss}`hysteresis`.
+Friction can be measured from the valve signature, a plot of logged actuator pressure against stem position. The opening and closing branches are offset by twice the friction, so the friction force is half the pressure difference at one position times the diaphragm area.[^ch27-positioners] The offset between the branches is a form of {gloss}`hysteresis`.
 
 Liquid damage comes from vapor. If the pressure inside the valve falls below the liquid's vapor pressure, the liquid boils. This is flashing. It chokes the flow and erodes the trim.[^flashing] If the pressure then recovers above the vapor pressure, the bubbles collapse and pit the metal, which is cavitation.[^flashing]
 

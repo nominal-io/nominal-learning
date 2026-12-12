@@ -1,13 +1,13 @@
 # Flow measurement
 
 {.lead}
-A {gloss}`flow meter` can report volume, mass or standardized volume per unit time, and each meter family measures one of them directly. This page covers the families you meet most often, how to read a differential pressure signal as flow, and how to choose a meter.
+A {gloss}`flow meter` can report volume, mass or standardized volume per unit time, and each meter family measures one of them directly. The main families are differential pressure meters, meters with a linear output, and mass flow meters.
 
 ## Three kinds of flow
 
 Volumetric flow is the volume of fluid passing per unit time. Mass flow is the mass passing per unit time. Standardized volumetric flow is the volume a gas would occupy at a reference pressure and temperature, not the line's.[^intro]
 
-Mass flow is mass density times volumetric flow, $W = \rho Q$. For example, 1000 ft³/min of water at 62.4 lbm/ft³ is 62,400 lbm/min.[^mass] If you record density with volumetric flow, you can calculate mass flow as a [derived channel](../derived-channels.md).
+Mass flow is mass density times volumetric flow, $W = \rho Q$. For example, 1000 ft³/min of water at 62.4 lbm/ft³ is 62,400 lbm/min.[^mass] Recording density alongside volumetric flow allows mass flow to be calculated as a [derived channel](../derived-channels.md).
 
 Liquids are incompressible, so a volumetric meter reads the same flow before and after a pressure-reducing valve. A gas expands. The book's example reads 430 ft³/min at 250 psig and 736 ft³/min at 140 psig for the same gas flow. A gas flow in volume units means little without its pressure and temperature.[^std]
 
@@ -17,7 +17,7 @@ A differential pressure (DP) meter forces the fluid to speed up or slow down, th
 
 $$Q = k \sqrt{\frac{\Delta P}{\rho}}$$
 
-Here $k$ condenses the element's geometry, and you choose its value for the units you use.[^vol]
+Here $k$ condenses the element's geometry, and its value depends on the units used.[^vol]
 
 The orifice plate is the most common element. It is a metal plate with a hole, clamped between two pipe flanges. The fluid narrows to a minimum cross-section just past the plate, the vena contracta, where the pressure is lowest.[^orifice] Flange taps are the most popular tap location on large pipes in the United States, because the flanges can be made with the tap holes already drilled. Small pipes need corner taps, because the vena contracta is too close to the plate for a downstream flange tap.[^taps]
 
@@ -37,11 +37,11 @@ An orifice plate with flange taps. The fluid is at its lowest pressure at the ve
 An orifice plate with flange taps. The fluid is at its lowest pressure at the vena contracta.
 ```
 
-Installation sets the accuracy. Elbows, tees, valves and pumps distort the velocity profile, so place a DP element upstream of them where you can, and leave straight pipe on both sides. One gas-metering standard calls for upward of 145 pipe diameters upstream of an orifice plate.[^install]
+Installation sets the accuracy. Elbows, tees, valves and pumps distort the velocity profile, so a DP element is best placed upstream of them where possible, with straight pipe on both sides. One gas-metering standard calls for upward of 145 pipe diameters upstream of an orifice plate.[^install]
 
 ## Reading a DP signal as flow
 
-Doubling the flow quadruples the pressure drop, so a DP transmitter's signal follows flow squared. Something in the loop must take the square root. A transmitter with square-root output does it, or the receiving instrument does. Do it once. The book describes installations where both did, which makes the signal a fourth root of the pressure and is as wrong as no correction.[^sqrt]
+Doubling the flow quadruples the pressure drop, so a DP transmitter's signal follows flow squared. Something in the loop must take the square root, either a transmitter with square-root output or the receiving instrument, but only one of them. The book describes installations where both did, which makes the signal a fourth root of the pressure and is as wrong as no correction.[^sqrt]
 
 ```{figure} figures/flow-measurement-square-root.svg
 :class: fig-dark
@@ -59,7 +59,7 @@ The flow element squares the flow. The square-root function undoes it.
 The flow element squares the flow. The square-root function undoes it.
 ```
 
-As an example, take a DP transmitter ranged 0 to 150 in. W.C. on an orifice that passes 300 GPM at full range. The table shows its 4–20 mA output with and without square-root output. [Sensors and instrumentation](../sensors-and-instrumentation.md) covers the current loop.
+In an example, a DP transmitter ranged 0 to 150 in. W.C. on an orifice that passes 300 GPM at full range has the 4–20 mA output in the table, with and without square-root output. [Sensors and instrumentation](../sensors-and-instrumentation.md) covers the current loop.
 
 | Flow (GPM) | ΔP (in. W.C.) | With square root (mA) | Without (mA) |
 |---:|---:|---:|---:|
@@ -71,7 +71,7 @@ As an example, take a DP transmitter ranged 0 to 150 in. W.C. on an orifice that
 
 With square-root output, 12 mA means 150 GPM. Without it, 150 GPM gives 8 mA, which a receiver ranged 0 to 300 GPM reads as 75 GPM.[^sqrt]
 
-The same square law limits the low end. At 100 GPM the pressure drop is 16.7 in. W.C. A 0.25 in. W.C. error, such as a worn plate edge or uneven liquid in the impulse tubes, changes the flow reading by about 0.75%. At 300 GPM the same error changes it by about 0.08%. Because of this, the book puts the practical turndown of a DP meter at about 3:1, or up to 10:1 on a good installation with a modern DP transmitter.[^turndown] See [Measurement quality](../measurement-quality.md) for how errors combine.
+The same square law limits the low end. At 100 GPM the pressure drop is 16.7 in. W.C. A 0.25 in. W.C. error, such as a worn plate edge or uneven liquid in the impulse tubes, changes the flow reading by about 0.75%. At 300 GPM the same error changes it by about 0.08%. Because of this, the book puts the practical turndown of a DP meter at about 3:1, or up to 10:1 on a good installation with a modern DP transmitter.[^turndown] [Measurement quality](../measurement-quality.md) covers how errors combine.
 
 ## Meters with a linear output
 
@@ -111,7 +111,7 @@ A Coriolis meter vibrates the flow tubes at their resonant frequency. That frequ
 
 A thermal meter places a heated element in the flow and measures how much heat the moving fluid carries away, which depends on mass flow.[^thermal]
 
-Instead of buying a mass flow meter, you can compensate a DP, turbine or ultrasonic meter with pressure and temperature measurements. The book notes that this takes more calibration effort to keep accurate.[^mass]
+A DP, turbine or ultrasonic meter can be compensated with pressure and temperature measurements instead of a mass flow meter being bought. The book notes that this takes more calibration effort to keep accurate.[^mass]
 
 ## Choosing a meter
 
