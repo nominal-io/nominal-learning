@@ -1,7 +1,7 @@
 # AC circuits and phasors
 
 {.lead}
-Alternating current reverses direction many times a second. You describe it with a frequency and an amplitude, and you treat capacitors and inductors as opposition to current that depends on frequency.
+Alternating current reverses direction many times a second. A frequency and an amplitude describe it, and capacitors and inductors oppose it by an amount that depends on frequency.
 
 ## Frequency and period
 
@@ -11,7 +11,7 @@ A 60 Hz supply has a period of 1/60 s, or 16.67 ms. [Introduction to frequency d
 
 ## Amplitude: peak, peak-to-peak and RMS
 
-You can state the size of a sine wave in three ways:
+The size of a sine wave is stated in three ways:
 
 - **Peak** is the largest value from zero.
 - **Peak-to-peak** is the distance between the highest and lowest points.
@@ -35,7 +35,7 @@ Peak, peak-to-peak, RMS and period of one sine wave cycle.
 
 For a sine wave, RMS is 0.707 times the peak, and peak-to-peak is twice the peak.[^ac1] A nominal 120 V supply is an RMS value. Its peak is 120 × 1.414 = 169.7 V, and its peak-to-peak value is 339.4 V.
 
-Those ratios hold only for a pure sine wave. A square or distorted wave has different ratios, and a meter calibrated for sine waves reads it wrongly. Use a true-RMS meter for other shapes.[^ac1] [Introduction to measurement](../introduction-to-measurement.md) covers how an instrument samples a signal.
+Those ratios hold only for a pure sine wave. A square or distorted wave has different ratios, and a meter calibrated for sine waves reads it wrongly. A true-RMS meter reads other shapes correctly.[^ac1] [Introduction to measurement](../introduction-to-measurement.md) covers how an instrument samples a signal.
 
 ## Phase
 
@@ -75,14 +75,14 @@ At 600 Hz the inductor's reactance is ten times larger, 376.99 Ω, and the capac
 
 ## Complex numbers and phasors
 
-Reactance has a 90° phase shift that resistance lacks, so one number can't hold both. A complex number can. You write it as a real part plus an imaginary part, with $j$ marking the imaginary part, $j = \sqrt{-1}$.[^ac2] The same number in polar form is a magnitude and an angle. A quantity written this way, with a magnitude and a phase angle, is a phasor. Convert between the forms with the right triangle that the two parts make:[^ac2]
+Reactance has a 90° phase shift that resistance lacks, so one number can't hold both. A complex number can. It is written as a real part plus an imaginary part, with $j$ marking the imaginary part, $j = \sqrt{-1}$.[^ac2] The same number in polar form is a magnitude and an angle. A quantity written this way, with a magnitude and a phase angle, is a phasor. The right triangle that the two parts make converts between the forms:[^ac2]
 
 - Magnitude: $\sqrt{a^2 + b^2}$ for $a + jb$.
 - Angle: $\arctan(b / a)$.
 
 Resistance is a real number with an angle of 0°. Inductive reactance is $+jX_L$, with an angle of +90°. Capacitive reactance is $-jX_C$, with an angle of −90°.[^ac3][^ac4] The sum of resistance and reactance is the impedance $Z$, and Ohm's law becomes $I = V / Z$.[^ac3]
 
-As an example, take a 5 Ω resistor in series with a 10 mH inductor at 60 Hz. The reactance is $X_L = 2\pi \times 60 \times 0.010 = 3.77$ Ω, so:
+In an example, a 5 Ω resistor is in series with a 10 mH inductor at 60 Hz. The reactance is $X_L = 2\pi \times 60 \times 0.010 = 3.77$ Ω, so:
 
 $Z = 5 + j3.77\ \Omega = 6.26\ \Omega \angle 37.0°$
 

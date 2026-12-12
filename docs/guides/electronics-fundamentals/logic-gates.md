@@ -1,9 +1,9 @@
 # Logic gates and Boolean algebra
 
 {.lead}
-A logic gate turns input voltages into one output voltage that stands for a 1 or a 0. Boolean algebra describes what a combination of gates does, so you can check and simplify it on paper.
+A logic gate turns input voltages into one output voltage that stands for a 1 or a 0. Boolean algebra describes what a combination of gates does, so a circuit can be checked and simplified on paper.
 
-Digital circuits, from a controller's interlocks to the transceiver that puts a frame on a {gloss}`CAN bus`, are built from gates. This page covers the basic gates, the algebra that describes them, and the latch, which is how gates store a bit.
+Digital circuits, from a controller's interlocks to the transceiver that puts a frame on a {gloss}`CAN bus`, are built from gates. Gates also combine into a latch, which stores a bit.
 
 ## Logic levels and truth tables
 
@@ -31,7 +31,7 @@ Six gates with their Boolean expressions and truth tables. A prime (′) means N
 Six gates with their Boolean expressions and truth tables. A prime (′) means NOT.
 ```
 
-Don't leave a gate input unconnected. A floating input on a transistor-to-transistor logic (TTL) gate reads as high, but other gate families don't behave that way, so tie unused inputs to a defined level.[^floating]
+A gate input is not left unconnected. A floating input on a transistor-to-transistor logic (TTL) gate reads as high, but other gate families behave differently, so unused inputs are tied to a defined level.[^floating]
 
 ## Boolean algebra
 
@@ -41,7 +41,7 @@ The identities differ from ordinary algebra in a few places. Adding 1 to anythin
 
 $$A + 1 = 1 \qquad A + A = A \qquad A + A' = 1 \qquad A \cdot A' = 0$$
 
-These identities hold when $A$ stands for a whole expression, so $ABC + 1 = 1$ as well.[^identities] Use them to remove gates from a circuit that does more than it needs to.
+These identities hold when $A$ stands for a whole expression, so $ABC + 1 = 1$ as well.[^identities] The identities remove gates from a circuit that does more than it needs to.
 
 ## De Morgan's theorems
 
@@ -49,7 +49,7 @@ De Morgan's theorems give the complement of a group of terms. The complement of 
 
 $$(A + B)' = A' \cdot B' \qquad (A \cdot B)' = A' + B'$$
 
-In gate terms, a NAND gate behaves like an OR gate with both inputs inverted, and a NOR gate behaves like an AND gate with both inputs inverted. To apply the theorems to a longer expression, break one bar at a time, starting with the longest.[^demorgan]
+In gate terms, a NAND gate behaves like an OR gate with both inputs inverted, and a NOR gate behaves like an AND gate with both inputs inverted. In a longer expression, the theorems apply to one bar at a time, starting with the longest.[^demorgan]
 
 ## Example: a run interlock
 
@@ -71,7 +71,7 @@ RUN is 1 only when START is 1 and FAULT is 0.
 RUN is 1 only when START is 1 and FAULT is 0.
 ```
 
-The truth table in the figure has RUN at 1 in one row of four. De Morgan's theorems give an equal form, $\text{RUN} = (\text{START}' + \text{FAULT})'$, which is a NOR gate with START inverted instead of an AND gate with FAULT inverted. Both forms give the same four outputs, so you can use whichever gates you have.
+The truth table in the figure has RUN at 1 in one row of four. De Morgan's theorems give an equal form, $\text{RUN} = (\text{START}' + \text{FAULT})'$, which is a NOR gate with START inverted instead of an AND gate with FAULT inverted. Both forms give the same four outputs, so either set of gates implements the function.
 
 ## Memory: the S-R latch
 
@@ -95,7 +95,7 @@ An S-R latch. Q and Q′ hold their last values while S and R are both 0.
 
 Setting S to 1 with R at 0 sets Q to 1. Setting R to 1 with S at 0 resets Q to 0. With both inputs at 0, the outputs keep their previous values. With both at 1, both outputs go to 0, which the book calls an invalid state.[^latch]
 
-A relay circuit does the same job in motor control. A start pushbutton energizes a relay, a contact of that relay in parallel with the pushbutton keeps it energized after you release it, and the stop pushbutton breaks the circuit.[^latch] A flip-flop is a latch that changes state only on a clock edge, and flip-flops wired to toggle are the building block of binary counters.[^flipflop][^counters]
+A relay circuit does the same job in motor control. A start pushbutton energizes a relay, a contact of that relay in parallel with the pushbutton keeps it energized after the pushbutton is released, and the stop pushbutton breaks the circuit.[^latch] A flip-flop is a latch that changes state only on a clock edge, and flip-flops wired to toggle are the building block of binary counters.[^flipflop][^counters]
 
 ## Further reading
 

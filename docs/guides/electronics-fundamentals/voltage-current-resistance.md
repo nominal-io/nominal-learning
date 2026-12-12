@@ -15,7 +15,7 @@ Resistance is the opposition to that movement, measured in ohms (Ω).[^ch2-units
 
 Benjamin Franklin guessed the direction of charge flow before electrons were known. His guess was wrong: electrons move from the negative terminal toward the positive one. *Conventional flow* notation keeps his direction and draws current from positive to negative. *Electron flow* notation draws the actual electron motion.[^ch1-flow]
 
-Either notation gives the same results in analysis, if you stay with one. Most electrical engineers use conventional flow, and the diagrams on this page do too.[^ch1-flow]
+Either notation gives the same results in analysis, provided one is used throughout. Most electrical engineers use conventional flow, and the diagrams on this page do too.[^ch1-flow]
 
 ```{figure} figures/voltage-current-resistance-circuit.svg
 :class: fig-dark
@@ -35,11 +35,11 @@ A 24 V battery drives 0.2 A through a 120 Ω resistor. Conventional current and 
 
 ## Ohm's law
 
-In a metal conductor at a fixed temperature, current is proportional to the voltage across it.[^ch2-ohm] Ohm's law writes this as V = I × R, which you can rearrange to I = V / R or R = V / I.[^ch2-ohm]
+In a metal conductor at a fixed temperature, current is proportional to the voltage across it.[^ch2-ohm] Ohm's law writes this as V = I × R, which rearranges to I = V / R or R = V / I.[^ch2-ohm]
 
 The three quantities move together predictably. With resistance fixed, more voltage means more current. With voltage fixed, more resistance means less current.[^ch2-analogy]
 
-For example, a 24 V supply across a 120 Ω resistor gives I = 24 V / 120 Ω = 0.2 A. The plot shows that each resistor traces a straight line, and a larger resistance gives a shallower slope.
+For example, a 24 V supply across a 120 Ω resistor gives I = 24 V / 120 Ω = 0.2 A. On a plot of current against voltage, each resistor traces a straight line, and a larger resistance gives a shallower slope.
 
 ```{figure} figures/voltage-current-resistance-ohms-law.svg
 :class: fig-dark
@@ -59,9 +59,9 @@ Current against voltage for a 120 Ω and a 240 Ω resistor.
 
 ## Power
 
-Power is the rate at which a circuit does work, measured in watts. In a resistor it is P = V × I.[^ch2-power] Substituting Ohm's law gives two more forms, P = I² × R and P = V² / R, so you can find power from any two of the three quantities.[^ch2-joule]
+Power is the rate at which a circuit does work, measured in watts. In a resistor it is P = V × I.[^ch2-power] Substituting Ohm's law gives two more forms, P = I² × R and P = V² / R, so power follows from any two of the three quantities.[^ch2-joule]
 
-The 24 V example dissipates P = 24 V × 0.2 A = 4.8 W, and you get the same result from 0.2² × 120 or from 24² / 120. Doubling the supply to 48 V doubles the current to 0.4 A. Power rises by a factor of four, to 19.2 W, because both voltage and current doubled.[^ch2-power]
+The 24 V example dissipates P = 24 V × 0.2 A = 4.8 W, and 0.2² × 120 or 24² / 120 gives the same result. Doubling the supply to 48 V doubles the current to 0.4 A. Power rises by a factor of four, to 19.2 W, because both voltage and current doubled.[^ch2-power]
 
 An open circuit has voltage across its terminals but no current, so it dissipates no power. A path with zero resistance carries current with no voltage across it, and also dissipates none.[^ch2-power]
 
@@ -69,7 +69,7 @@ An open circuit has voltage across its terminals but no current, so it dissipate
 
 A resistor is a component made to supply a specific resistance. Schematics draw it as a zigzag line, or a small rectangle, labeled with its value in ohms and an identifier such as R1.[^ch2-resistors]
 
-A resistor turns the power it dissipates into heat, so it also has a power rating in watts. Resistors in small electronic devices are typically rated at ¼ W or less. The rating grows with the resistor's physical size, and the resistance does not.[^ch2-resistors] The 4.8 W in the example above is far past that, so the circuit needs a resistor rated above 4.8 W.
+A resistor turns the power it dissipates into heat, so it also has a power rating in watts. Resistors in small electronic devices are typically rated at ¼ W or less. The rating grows with the resistor's physical size, and the resistance does not.[^ch2-resistors] The 4.8 W in the example above is far past that, so a resistor in that circuit must be rated above 4.8 W.
 
 ## Further reading
 

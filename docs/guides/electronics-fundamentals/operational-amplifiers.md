@@ -36,11 +36,11 @@ The gain of the circuit then depends on the feedback resistors, not on the op-am
 
 ## Voltage follower
 
-Wire the output straight to the inverting input, and the output copies the voltage at the noninverting input. The gain is 1, the input impedance is high and the output impedance is low. A follower, also called a buffer, lets a weak signal source drive a load that would otherwise pull its voltage down.[^neg-fb]
+With the output wired straight to the inverting input, the output copies the voltage at the noninverting input. The gain is 1, the input impedance is high and the output impedance is low. A follower, also called a buffer, lets a weak signal source drive a load that would otherwise pull its voltage down.[^neg-fb]
 
 ## Noninverting amplifier
 
-Feed the input to the noninverting input, and connect R2 from the output to the inverting input, with R1 from that input to ground. The gain is 1 + R2 / R1, so it is never below 1, and the output has the same polarity as the input.[^div-fb]
+In a noninverting amplifier, the input goes to the noninverting input, R2 connects the output to the inverting input, and R1 connects that input to ground. The gain is 1 + R2 / R1, so it is never below 1, and the output has the same polarity as the input.[^div-fb]
 
 ```{figure} figures/operational-amplifiers-noninverting.svg
 :class: fig-dark
@@ -58,11 +58,11 @@ A noninverting amplifier. The gain is 1 + R2 / R1.
 A noninverting amplifier. The gain is 1 + R2 / R1.
 ```
 
-To [condition a sensor signal](../sensors-and-instrumentation.md) that spans 0 to 50 mV so that it spans 0 to 5 V, you need a gain of 5 V / 50 mV = 100. Then R2 / R1 = 99, so R1 = 1 kΩ and R2 = 99 kΩ work. A 50 mV input gives 50 mV × 100 = 5 V at the output. The supply must be higher than 5 V, with allowance for the op-amp's output limits, described below.
+To [condition a sensor signal](../sensors-and-instrumentation.md) that spans 0 to 50 mV so that it spans 0 to 5 V, the gain must be 5 V / 50 mV = 100. Then R2 / R1 = 99, so R1 = 1 kΩ and R2 = 99 kΩ work. A 50 mV input gives 50 mV × 100 = 5 V at the output. The supply must be higher than 5 V, with allowance for the op-amp's output limits, described below.
 
 ## Inverting amplifier
 
-Feed the input through R1 to the inverting input, ground the noninverting input, and connect R2 from the output to the inverting input. Feedback holds the inverting input at 0 V, so it is called a *virtual ground*. The gain is −R2 / R1: the output has the opposite polarity, and the gain can be below 1.[^div-fb]
+In an inverting amplifier, the input reaches the inverting input through R1, the noninverting input is grounded, and R2 connects the output to the inverting input. Feedback holds the inverting input at 0 V, so it is called a *virtual ground*. The gain is −R2 / R1: the output has the opposite polarity, and the gain can be below 1.[^div-fb]
 
 ```{figure} figures/operational-amplifiers-inverting.svg
 :class: fig-dark
@@ -80,7 +80,7 @@ An inverting amplifier. The gain is −R2 / R1.
 An inverting amplifier. The gain is −R2 / R1.
 ```
 
-The same layout, with several input resistors into the virtual ground, makes a *summer*, whose output is the sum of its inputs.[^summer] One op-amp and four resistors make a *differential amplifier* that amplifies the difference between two signals. Buffering each input with a follower raises its input impedance, and linking the two buffers through one more resistor makes an *instrumentation amplifier*, whose gain you set by changing that single resistor.[^diff][^inamp]
+The same layout, with several input resistors into the virtual ground, makes a *summer*, whose output is the sum of its inputs.[^summer] One op-amp and four resistors make a *differential amplifier* that amplifies the difference between two signals. Buffering each input with a follower raises its input impedance, and linking the two buffers through one more resistor makes an *instrumentation amplifier*, whose gain is set by changing that single resistor.[^diff][^inamp]
 
 ## Practical limits
 

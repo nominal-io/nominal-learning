@@ -9,7 +9,7 @@ Resistance, reactance and impedance are all measured in ohms. A resistor's volta
 
 Capacitive reactance falls as frequency rises: $X_C = 1/(2\pi f C)$.[^ac4-xc] Inductive reactance rises with frequency.[^ac4-xl]
 
-Impedances add in series and combine like resistances in parallel, and Ohm's law and Kirchhoff's laws still hold. You work with complex numbers instead of plain ones, so each value carries a phase.[^ac5-review] An inductor's reactance counts as positive and a capacitor's as negative, so in series they partly cancel.[^ac5-series] Resistance and reactance are 90° apart, so a resistor and a capacitor in series have a total impedance of $\sqrt{R^2 + X_C^2}$.[^ac5-series]
+Impedances add in series and combine like resistances in parallel, and Ohm's law and Kirchhoff's laws still hold. Complex numbers replace plain ones, so each value carries a phase.[^ac5-review] An inductor's reactance counts as positive and a capacitor's as negative, so in series they partly cancel.[^ac5-series] Resistance and reactance are 90° apart, so a resistor and a capacitor in series have a total impedance of $\sqrt{R^2 + X_C^2}$.[^ac5-series]
 
 ## Resonance
 
@@ -26,7 +26,7 @@ In a series circuit, adding resistance does not move $f_0$. In most other arrang
 
 The quality factor $Q = X/R$ compares the energy a circuit stores with the energy its resistance dissipates. At resonance in a series circuit, the voltage across the inductor or the capacitor is $Q$ times the source voltage.[^ac6-q] The bandwidth is the range between the two frequencies where the response falls to 70.7% of its peak, the half-power points. It equals $f_0/Q$. A high $Q$ means a narrow peak.[^ac6-bw]
 
-For example, take a series circuit with $L$ = 100 mH, $C$ = 10 µF and $R$ = 10 Ω. Then $f_0$ is 159 Hz. At that frequency $X_L = 2\pi f_0 L$ = 100 Ω, so $Q$ = 100 Ω / 10 Ω = 10. The bandwidth is 159 Hz / 10 = 15.9 Hz, and a 1 V source puts 10 V across the inductor. Raising $R$ to 50 Ω lowers $Q$ to 2 and widens the peak to about 80 Hz.
+In an example series circuit with $L$ = 100 mH, $C$ = 10 µF and $R$ = 10 Ω, $f_0$ is 159 Hz. At that frequency $X_L = 2\pi f_0 L$ = 100 Ω, so $Q$ = 100 Ω / 10 Ω = 10. The bandwidth is 159 Hz / 10 = 15.9 Hz, and a 1 V source puts 10 V across the inductor. Raising $R$ to 50 Ω lowers $Q$ to 2 and widens the peak to about 80 Hz.
 
 ```{figure} figures/impedance-and-resonance-series-resonance.svg
 :class: fig-dark
@@ -50,8 +50,8 @@ A filter is a circuit that separates some frequencies from others in a mixed sig
 
 - **Low-pass**: passes low frequencies and blocks high ones.[^ac8-lp]
 - **High-pass**: the opposite.[^ac8-hp]
-- **Band-pass**: passes one band. You can build it from a low-pass and a high-pass filter in series.[^ac8-bp]
-- **Band-stop** (notch): blocks one band. You can build it from a low-pass and a high-pass filter in parallel.[^ac8-bs]
+- **Band-pass**: passes one band. A low-pass and a high-pass filter in series build it.[^ac8-bp]
+- **Band-stop** (notch): blocks one band. A low-pass and a high-pass filter in parallel build it.[^ac8-bs]
 
 Series or parallel LC circuits also make band-pass and band-stop filters, because of their resonance.[^ac8-res]
 
@@ -101,7 +101,7 @@ The filter's response. The cutoff is where the output is 70.7% of the input.
 The filter's response. The cutoff is where the output is 70.7% of the input.
 ```
 
-These numbers assume nothing is connected to the output. A load resistance shifts the response, so include it when you calculate a real filter's cutoff.[^ac8-lp] [Introduction to measurement](../introduction-to-measurement.md) uses a low-pass filter ahead of an analog-to-digital converter.
+These numbers assume nothing is connected to the output. A load resistance shifts the response, so a real filter's cutoff calculation includes it.[^ac8-lp] [Introduction to measurement](../introduction-to-measurement.md) uses a low-pass filter ahead of an analog-to-digital converter.
 
 ## Further reading
 

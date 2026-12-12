@@ -5,15 +5,15 @@ Kirchhoff's two laws hold in every circuit, however it's wired. Network analysis
 
 ## Kirchhoff's laws
 
-Kirchhoff's voltage law (KVL) says the voltages around any closed loop add up to zero. You count each source and each resistor drop with its sign.[^kvl] Kirchhoff's current law (KCL) says the currents into a node, a point where components join, equal the currents out of it.[^kcl]
+Kirchhoff's voltage law (KVL) says the voltages around any closed loop add up to zero. Each source and each resistor drop counts with its sign.[^kvl] Kirchhoff's current law (KCL) says the currents into a node, a point where components join, equal the currents out of it.[^kcl]
 
-The two laws let you check any solution. If the drops around a loop don't cancel, or the currents at a node don't balance, a value is wrong.
+The two laws test any solution: if the drops around a loop don't cancel, or the currents at a node don't balance, a value is wrong.
 
 ## When series and parallel rules fail
 
-A circuit with one source reduces step by step: combine parallel resistors, add series ones, then find the current from Ohm's law. A second source in a branch breaks this, because the resistors on either side of it are no longer in parallel.[^network] You then write equations from the two laws and solve them.
+A circuit with one source reduces step by step: combine parallel resistors, add series ones, then find the current from Ohm's law. A second source in a branch breaks this, because the resistors on either side of it are no longer in parallel.[^network] Equations written from the two laws then solve the circuit.
 
-The circuit below has two sources and three resistors. This page solves it three ways.
+The circuit below has two sources and three resistors.
 
 ```{figure} figures/circuit-analysis-two-source.svg
 :class: fig-dark
@@ -33,7 +33,7 @@ Two sources and three resistors. Node A sits at 8 V, and the currents are the so
 
 ## Node voltage method
 
-The node voltage method solves for the voltages at nodes from KCL equations.[^nodal] Take the bottom wire as the reference node, and call the voltage at node A $V$. KCL at A says the current arriving through R1 equals the current leaving through R2 and R3:
+The node voltage method solves for the voltages at nodes from KCL equations.[^nodal] The bottom wire is the reference node, and the voltage at node A is called $V$. KCL at A says the current arriving through R1 equals the current leaving through R2 and R3:
 
 $$\frac{12 - V}{2} = \frac{V - 6}{3} + \frac{V}{6}$$
 
@@ -49,7 +49,7 @@ The branch current method solves for every branch current at once, using KCL and
 
 ## Superposition
 
-The superposition theorem analyzes one source at a time and adds the results. To switch a source off, replace a voltage source with a wire and a current source with a break.[^super]
+The superposition theorem analyzes one source at a time and adds the results. A source is switched off by replacing a voltage source with a wire and a current source with a break.[^super]
 
 With only the 12 V source on, R2 and R3 in parallel make 2 Ω. The total is 4 Ω, so 3 A flows from the source, and node A is at 12 − 3 × 2 = 6 V. With only the 6 V source on, R1 and R3 in parallel make 1.5 Ω. The total is 4.5 Ω, so 1.33 A flows, and node A is at 2 V. Together, node A is at 6 V + 2 V = 8 V, which matches.
 
@@ -57,9 +57,9 @@ Superposition works only on linear circuits. It gives voltages and currents but 
 
 ## Thevenin and Norton equivalents
 
-Thevenin's theorem reduces any linear network, seen from two terminals, to one voltage source in series with one resistance.[^thev] To find it, remove the load, measure the open-circuit voltage across its terminals, and switch off the sources to find the resistance between them.
+Thevenin's theorem reduces any linear network, seen from two terminals, to one voltage source in series with one resistance.[^thev] The equivalent comes from removing the load, taking the open-circuit voltage across its terminals as the source voltage, and switching off the sources to find the resistance between them.
 
-Remove R3 from the example. The open-circuit voltage is 9.6 V: the two sources and the 2 Ω and 3 Ω resistors form one loop with 6 V net across 5 Ω, so 1.2 A flows, and the voltage at the terminals is 12 − 1.2 × 2 = 9.6 V. Switched off, the 2 Ω and 3 Ω resistors are in parallel, which makes 1.2 Ω. Reconnect R3, and the current is 9.6 / (1.2 + 6) = 1.33 A, the same as before.
+With R3 removed from the example, the open-circuit voltage is 9.6 V: the two sources and the 2 Ω and 3 Ω resistors form one loop with 6 V net across 5 Ω, so 1.2 A flows, and the voltage at the terminals is 12 − 1.2 × 2 = 9.6 V. Switched off, the 2 Ω and 3 Ω resistors are in parallel, which makes 1.2 Ω. With R3 reconnected, the current is 9.6 / (1.2 + 6) = 1.33 A, the same as before.
 
 ```{figure} figures/circuit-analysis-thevenin.svg
 :class: fig-dark
@@ -77,9 +77,9 @@ The network seen by R3, reduced to 9.6 V in series with 1.2 Ω.
 The network seen by R3, reduced to 9.6 V in series with 1.2 Ω.
 ```
 
-The result is useful when the load changes and everything else stays fixed. You solve the network once, then re-solve only the simple series circuit for each new load.[^thev]
+The result is useful when the load changes and everything else stays fixed. The network is solved once, and only the simple series circuit is re-solved for each new load.[^thev]
 
-Norton's theorem is the same idea with a current source in parallel with the resistance. You convert between the two forms with Ohm's law.[^norton] Here the Norton current is 9.6 V / 1.2 Ω = 8 A, which is also the current you get by shorting R3.
+Norton's theorem is the same idea with a current source in parallel with the resistance. Ohm's law converts between the two forms.[^norton] Here the Norton current is 9.6 V / 1.2 Ω = 8 A, which is also the current through a short in place of R3.
 
 ## Maximum power transfer
 

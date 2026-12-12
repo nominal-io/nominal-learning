@@ -30,7 +30,7 @@ Two 100 µF capacitors in series give 50 µF. In parallel they give 200 µF.
 
 ## Charging through a resistor
 
-When you close the switch in the circuit below, a discharged capacitor acts like a short circuit, so the current starts at its maximum. As the capacitor voltage rises toward the battery voltage, the current falls toward zero. A fully charged capacitor acts like an open circuit.[^c16]
+When the switch in the circuit below closes, a discharged capacitor acts like a short circuit, so the current starts at its maximum. As the capacitor voltage rises toward the battery voltage, the current falls toward zero. A fully charged capacitor acts like an open circuit.[^c16]
 
 ```{figure} figures/capacitors-and-inductors-rc-circuit.svg
 :class: fig-dark
@@ -70,11 +70,11 @@ A series L/R circuit.
 
 The *time constant*, τ (tau), sets how fast these changes happen. In a series RC circuit, τ is the resistance in ohms times the capacitance in farads. In a series L/R circuit, τ is the inductance in henrys divided by the resistance in ohms. Either way, τ is in seconds.[^c16-tau]
 
-After one time constant, a value has moved about 63% of the way from its starting value to its final value. Each further time constant moves it about 63% of the remaining distance.[^c16-tau] The general formula is:
+After one time constant, a value has moved about 63% of the way from its starting value to its final value. Each further time constant moves it about 63% of the remaining distance.[^c16-tau] The change after time $t$ follows:
 
 $$\text{change} = (\text{final} - \text{start}) \times \left(1 - e^{-t/\tau}\right)$$
 
-After 5τ, the value has covered more than 99% of the distance, and you can treat the transient as over.
+After 5τ, the value has covered more than 99% of the distance, and the transient is effectively over.
 
 ```{figure} figures/capacitors-and-inductors-rc-curves.svg
 :class: fig-dark
@@ -94,7 +94,7 @@ Capacitor voltage and current while a capacitor charges. After one time constant
 
 ## Worked example
 
-Take the circuit in the first figure: 15 V, 10 kΩ and 100 µF. The time constant is 10,000 Ω × 0.0001 F = 1 s. The capacitor starts at 0 V, so the current starts at 15 V ÷ 10 kΩ = 1.5 mA. Applying the formula gives the capacitor voltage and the current:[^c16-tau]
+The circuit in the first figure has 15 V, 10 kΩ and 100 µF. Its time constant is 10,000 Ω × 0.0001 F = 1 s. The capacitor starts at 0 V, so the current starts at 15 V ÷ 10 kΩ = 1.5 mA. Applying the formula gives the capacitor voltage and the current:[^c16-tau]
 
 | Time (s) | Capacitor voltage (V) | Current (µA) |
 |---:|---:|---:|
@@ -108,7 +108,7 @@ For an L/R circuit, 100 mH and 10 Ω give τ = 0.1 H ÷ 10 Ω = 10 ms. The curre
 
 Resistance has opposite effects in the two circuits. A larger resistor slows an RC circuit and speeds up an L/R circuit.[^c16-r] A resistor converts the stored energy to heat. A capacitor holds its energy as voltage, so a larger resistance passes less current and the capacitor discharges more slowly. An inductor holds its energy as current, so a larger resistance dissipates that energy faster.[^c16-r]
 
-To find how long a circuit takes to reach a given value, solve the formula for t, which needs the natural logarithm.[^c16-t] If other resistors surround the capacitor or inductor, replace them with a Thevenin equivalent, and use its resistance in τ.[^c16-complex]
+The time to reach a given value follows from solving the formula for $t$, which requires the natural logarithm.[^c16-t] When other resistors surround the capacitor or inductor, a Thevenin equivalent replaces them, and its resistance enters τ.[^c16-complex]
 
 ## Further reading
 

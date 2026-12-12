@@ -5,7 +5,7 @@ A diode passes current in one direction and blocks it in the other. Rectifiers u
 
 ## Forward and reverse bias
 
-A diode is a semiconductor junction. When the supply pushes current the way the symbol's triangle points, the diode is forward biased and conducts. When the supply is reversed, the diode is reverse biased and blocks. You can treat it as a switch that closes on forward bias and opens on reverse bias.[^lice-intro]
+A diode is a semiconductor junction. When the supply pushes current the way the symbol's triangle points, the diode is forward biased and conducts. When the supply is reversed, the diode is reverse biased and blocks. A diode can be treated as a switch that closes on forward bias and opens on reverse bias.[^lice-intro]
 
 Unlike a mechanical switch, a conducting diode drops voltage. A silicon diode needs about 0.7 V before it conducts, and a germanium diode about 0.3 V. The drop stays close to that value over a wide range of current, so most circuit analysis treats it as constant.[^lice-junction]
 
@@ -63,9 +63,9 @@ A transformer secondary gives 12 V RMS. For a sine wave, the RMS value is about 
 
 ## Zener regulator
 
-A zener diode is built to survive reverse breakdown. In reverse it stays off until the voltage reaches its zener voltage. Above that, it conducts and holds its voltage near that value. You connect it in reverse, in parallel with the load, behind a series resistor.[^lice-zener]
+A zener diode is built to survive reverse breakdown. In reverse it stays off until the voltage reaches its zener voltage. Above that, it conducts and holds its voltage near that value. It is connected in reverse, in parallel with the load, behind a series resistor.[^lice-zener]
 
-Take a 12.6 V zener, a 45 V supply and a 1 kΩ resistor. The resistor drops 45 V − 12.6 V = 32.4 V, so it carries 32.4 mA. With a 500 Ω load, the load takes 12.6 V ÷ 500 Ω = 25.2 mA, and the zener carries the remaining 7.2 mA.[^lice-zener]
+A 12.6 V zener fed from a 45 V supply through a 1 kΩ resistor illustrates the arithmetic. The resistor drops 45 V − 12.6 V = 32.4 V, so it carries 32.4 mA. With a 500 Ω load, the load takes 12.6 V ÷ 500 Ω = 25.2 mA, and the zener carries the remaining 7.2 mA.[^lice-zener]
 
 ```{figure} figures/diodes-and-rectifiers-zener-regulator.svg
 :class: fig-dark
@@ -87,7 +87,7 @@ The zener only regulates while the load leaves it enough current. With a 100 kΩ
 
 ## LEDs and inductive loads
 
-A light-emitting diode (LED) emits light when forward biased. Its forward voltage is higher than a rectifier's, from about 1.6 V to over 3 V depending on color, and a typical LED runs at about 20 mA. Add a series resistor: from a 6 V source, a 1.6 V LED at 20 mA needs (6 V − 1.6 V) ÷ 20 mA = 220 Ω.[^lice-led]
+A light-emitting diode (LED) emits light when forward biased. Its forward voltage is higher than a rectifier's, from about 1.6 V to over 3 V depending on color, and a typical LED runs at about 20 mA. An LED needs a series resistor to set that current. From a 6 V source, a 1.6 V LED at 20 mA needs (6 V − 1.6 V) ÷ 20 mA = 220 Ω.[^lice-led]
 
 A diode also protects against inductive kickback. When a switch interrupts current in a coil such as a relay, the coil produces a high-voltage spike. A diode across the coil, reverse biased in normal operation, conducts when the voltage reverses, and the spike drops to about one diode drop. The coil's field then decays more slowly, which delays a relay's release.[^lice-kickback]
 

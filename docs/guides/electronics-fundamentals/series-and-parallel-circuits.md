@@ -1,9 +1,9 @@
 # Series and parallel circuits
 
 {.lead}
-Components in series share one current, and components in parallel share one voltage. Those two rules give you the voltage divider, the current divider and the equivalent resistance of any resistor network.
+Components in series share one current, and components in parallel share one voltage. Those two rules give the voltage divider, the current divider and the equivalent resistance of any resistor network.
 
-This page assumes you know [Ohm's law](voltage-current-resistance.md). It summarizes Kuphaldt's chapters on series and parallel circuits and on divider circuits.[^dc5][^dc6]
+The analysis builds on [Ohm's law](voltage-current-resistance.md). Kuphaldt's chapters on series and parallel circuits and on divider circuits cover the same material.[^dc5][^dc6]
 
 ## Series and parallel
 
@@ -17,7 +17,7 @@ In a series circuit, the components connect end to end, so the circuit has a sin
 
 Resistors in parallel have a total resistance smaller than the smallest branch, because each branch adds another path for current.[^dc5] Conductance, $G = 1/R$, makes the parallel rule a plain sum: $G = G_1 + G_2 + \dots$.[^dc5]
 
-Apply Ohm's law to one component, or to one group of components, at a time. The voltage, the current and the resistance in the equation must all belong to the same two points.[^dc5]
+Ohm's law applies to one component, or to one group of components, at a time. The voltage, the current and the resistance in the equation must all belong to the same two points.[^dc5]
 
 ## Voltage divider
 
@@ -25,7 +25,7 @@ Resistors in series split the supply voltage in proportion to their resistances.
 
 $$V_n = V_\text{supply} \times \frac{R_n}{R_\text{total}}$$
 
-A divider scales a sensor's output down to the input range of an {gloss}`analog-to-digital converter (ADC) <analog-to-digital converter>`. For a 10 V signal and a 5 V input, use two equal resistors. Two 10 kΩ resistors total 20 kΩ and pass 0.5 mA. Each drops 5 V and dissipates 2.5 mW.
+A divider scales a sensor's output down to the input range of an {gloss}`analog-to-digital converter (ADC) <analog-to-digital converter>`. A 10 V signal and a 5 V input call for two equal resistors. Two 10 kΩ resistors total 20 kΩ and pass 0.5 mA. Each drops 5 V and dissipates 2.5 mW.
 
 ```{figure} figures/series-and-parallel-circuits-divider.svg
 :class: fig-dark
@@ -69,13 +69,13 @@ Three resistors in parallel. The branch currents add to the 22 mA that the sourc
 Three resistors in parallel. The branch currents add to the 22 mA that the source supplies.
 ```
 
-Check the 1 kΩ branch with the divider formula: 22 mA × 545 Ω / 1 kΩ = 12 mA. Meters use the same idea: a shunt resistor in parallel routes most of the current around a sensitive detector.[^dc6]
+The divider formula confirms the 1 kΩ branch: 22 mA × 545 Ω / 1 kΩ = 12 mA. Meters apply the same idea: a shunt resistor in parallel routes most of the current around a sensitive detector.[^dc6]
 
 ## Series-parallel circuits
 
-Most networks mix both. Find the groups that are purely series or purely parallel, replace each group with its equivalent resistance, and repeat until one resistor is left. Then work back out, applying the series or parallel rules to each group.[^dc7]
+Most networks mix both. Reduction replaces each purely series or purely parallel group with its equivalent resistance, and repeats until one resistor is left. Working back out then applies the series or parallel rules to each group.[^dc7]
 
-A load on a divider's output is the common case. Connect a 100 kΩ load across the lower 10 kΩ resistor of the divider above. The two are in parallel, so they act as 9.09 kΩ. The divider now totals 19.09 kΩ, so the output is 10 V × 9.09 / 19.09 = 4.76 V, not 5 V.
+A load on a divider's output is the common case. A 100 kΩ load across the lower 10 kΩ resistor of the divider above is in parallel with it, so the pair acts as 9.09 kΩ. The divider now totals 19.09 kΩ, so the output is 10 V × 9.09 / 19.09 = 4.76 V, not 5 V.
 
 ```{figure} figures/series-and-parallel-circuits-loaded-divider.svg
 :class: fig-dark
@@ -93,15 +93,15 @@ The divider with a 100 kΩ load on its output.
 The divider with a 100 kΩ load on its output.
 ```
 
-Keep the load resistance much larger than the divider's resistors to hold the ratio. The load draws only 48 µA here, against 476 µA through the lower resistor.
+The ratio holds when the load resistance is much larger than the divider's resistors. The load draws only 48 µA here, against 476 µA through the lower resistor.
 
 ## Power
 
-Power adds in every configuration. The total that the source delivers equals the sum of what each resistor dissipates.[^dc5] In the parallel example, 144 mW + 72 mW + 48 mW = 264 mW, which is 12 V × 22 mA. Use this sum to check your calculations.[^dc5]
+Power adds in every configuration. The total that the source delivers equals the sum of what each resistor dissipates.[^dc5] In the parallel example, 144 mW + 72 mW + 48 mW = 264 mW, which is 12 V × 22 mA. The sum serves as a check on a calculation.[^dc5]
 
 ## When a component fails
 
-A failed resistor behaves as a much larger resistance (open) or a much smaller one (shorted). Redraw the circuit with that value and recalculate. Resistors fail open more often than shorted, usually after electrical or thermal overstress.[^dc5]
+A failed resistor behaves as a much larger resistance (open) or a much smaller one (shorted). Redrawing the circuit with that value and recalculating gives the effect. Resistors fail open more often than shorted, usually after electrical or thermal overstress.[^dc5]
 
 In a series circuit, an open component stops the current everywhere. In a parallel circuit, an open branch only removes that branch's current, and the other branches keep their voltage and current. In the divider, an open R2 raises the output to the full 10 V, and a shorted R2 drops it to 0 V.[^dc5][^dc6]
 

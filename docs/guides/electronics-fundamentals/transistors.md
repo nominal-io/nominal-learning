@@ -1,7 +1,7 @@
 # Transistors
 
 {.lead}
-A transistor uses a small current or voltage at one terminal to control a larger current between two others. You use it as a switch that a logic pin can drive, or as an amplifier.
+A transistor uses a small current or voltage at one terminal to control a larger current between two others. It serves as a switch that a logic pin can drive, or as an amplifier.
 
 ## Two families
 
@@ -53,15 +53,15 @@ Each curve is one base current. The collector current stays flat in the active r
 
 A saturated transistor never reaches zero volts between collector and emitter. The drop is typically a few tenths of a volt, depending on the transistor.[^bjt-amp]
 
-## Switch a load with a logic pin
+## Switching a load with a logic pin
 
-A small source such as a logic pin can drive the base, and the transistor carries the load current.[^bjt-switch] Take a 12 V lamp that draws 50 mA, switched by a 3.3 V pin.
+A small source such as a logic pin can drive the base, and the transistor carries the load current.[^bjt-switch] A 12 V lamp that draws 50 mA, switched by a 3.3 V pin, serves as the example.
 
-1. Size the base current for the worst case. β can fall to about 30, so the base needs at least 50 mA ÷ 30 = 1.7 mA to hold the transistor in saturation. This example drives it with about twice that.
+1. The base current is sized for the worst case. β can fall to about 30, so the base needs at least 50 mA ÷ 30 = 1.7 mA to hold the transistor in saturation. This example drives it with about twice that.
 2. A conducting silicon base-emitter junction drops about 0.7 V.[^bjt-follower] The resistor drops the rest: 3.3 V − 0.7 V = 2.6 V.
 3. For a base current of 3.5 mA, the resistor is 2.6 V ÷ 3.5 mA = 743 Ω. The next standard value, 750 Ω, gives 2.6 V ÷ 750 Ω = 3.47 mA.
 
-At 3.47 mA, the base current is about twice the minimum, so the transistor saturates even at β = 30. With the pin low, the base current is zero and the lamp is off. Confirm that your logic pin can source 3.5 mA before you rely on this.
+At 3.47 mA, the base current is about twice the minimum, so the transistor saturates even at β = 30. With the pin low, the base current is zero and the lamp is off. The circuit works only if the logic pin can source 3.5 mA.
 
 ```{figure} figures/transistors-lamp-switch.svg
 :class: fig-dark
@@ -85,7 +85,7 @@ The lamp's power comes from the 12 V supply. The base current only controls it.[
 
 A FET passes current from source to drain, and a voltage between gate and source controls it. The current doesn't cross a PN junction on the way, so FETs are unipolar.[^jfet-intro]
 
-A junction FET (JFET) is normally on. A reverse-biasing voltage at the gate pinches off the channel. The gate junction is reverse-biased, so the JFET draws almost no gate current. Its junction capacitance can hold a charge after you remove the control voltage and keep the JFET off. A bleed resistor from gate to source discharges it.[^jfet-switch]
+A junction FET (JFET) is normally on. A reverse-biasing voltage at the gate pinches off the channel. The gate junction is reverse-biased, so the JFET draws almost no gate current. Its junction capacitance can hold a charge after the control voltage is removed and keep the JFET off. A bleed resistor from gate to source discharges it.[^jfet-switch]
 
 An insulated-gate FET (IGFET), also called a MOSFET, separates the gate from the channel with a thin layer of insulator. The gate draws no sustained current, and either polarity of gate voltage is safe, because no junction can be forward-biased.[^igfet-depl][^igfet-gain]
 
