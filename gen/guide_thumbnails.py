@@ -31,7 +31,20 @@ import numpy as np
 
 OUT = Path(__file__).parent.parent / "docs" / "_static" / "thumbnails"
 LIGHT_CSS = OUT.parent / "thumbnails-light.css"
-HAND_DRAWN = ("bus-protocols", "what-is-a-plc")  # SVGs drawn by hand, not by this script; it only lightens them
+HAND_DRAWN = (
+    "bus-protocols",
+    "what-is-a-plc",
+    "voltage-current-resistance",
+    "series-and-parallel-circuits",
+    "circuit-analysis",
+    "capacitors-and-inductors",
+    "ac-circuits-and-phasors",
+    "impedance-and-resonance",
+    "diodes-and-rectifiers",
+    "transistors",
+    "operational-amplifiers",
+    "logic-gates",
+)  # SVGs drawn by hand, not by this script; it only lightens them
 PHOTOS = ("bench-bringup", "leak-check", "telemetry-ingestion")
 W, H = 800, 500  # 16:10
 

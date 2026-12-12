@@ -157,6 +157,40 @@ Reading, decoding and plotting the data that aircraft and drones produce in flig
 ::::
 :::::
 
+:::::{div} guides-row
+::::{div} guides-head
+{octicon}`zap;1.1em` [Electronics Fundamentals](guides/electronics-fundamentals/index.md)
+
+[View all →](guides/electronics-fundamentals/index.md)
+::::
+
+::::{div} guides-desc
+Voltage, current and resistance, and the circuits, transistors, amplifiers and logic built from them.
+::::
+
+::::{div} guides-cards sp-gallery
+[![A battery and a resistor joined in a loop, with an arrow showing current along the top wire](/_static/thumbnails/voltage-current-resistance.svg)Voltage, current and resistance](guides/electronics-fundamentals/voltage-current-resistance.md)
+
+[![A battery drives two resistors in series, with a tap between them leading to an output terminal](/_static/thumbnails/series-and-parallel-circuits.svg)Series and parallel circuits](guides/electronics-fundamentals/series-and-parallel-circuits.md)
+
+[![Two batteries and a resistor on a shared circuit, with arrows showing current flowing in each branch](/_static/thumbnails/circuit-analysis.svg)Kirchhoff's laws and circuit analysis](guides/electronics-fundamentals/circuit-analysis.md)
+
+[![A rising capacitor-voltage curve and a falling current curve crossing at a marked point](/_static/thumbnails/capacitors-and-inductors.svg)Capacitors and inductors](guides/electronics-fundamentals/capacitors-and-inductors.md)
+
+[![Two sine waves, one shifted a quarter cycle behind the other](/_static/thumbnails/ac-circuits-and-phasors.svg)AC circuits and phasors](guides/electronics-fundamentals/ac-circuits-and-phasors.md)
+
+[![A yellow low-pass roll-off curve crossing a green band-pass peak on one frequency axis](/_static/thumbnails/impedance-and-resonance.svg)Impedance, resonance and filters](guides/electronics-fundamentals/impedance-and-resonance.md)
+
+[![A sine wave entering a diode, and the pulses of rectified current coming out](/_static/thumbnails/diodes-and-rectifiers.svg)Diodes and rectifiers](guides/electronics-fundamentals/diodes-and-rectifiers.md)
+
+[![An NPN transistor symbol with a lamp on its collector](/_static/thumbnails/transistors.svg)Transistors](guides/electronics-fundamentals/transistors.md)
+
+[![An op-amp triangle with a feedback wire from its output back to the inverting input](/_static/thumbnails/operational-amplifiers.svg)Operational amplifiers](guides/electronics-fundamentals/operational-amplifiers.md)
+
+[![An AND gate with two inputs on the left and one output on the right](/_static/thumbnails/logic-gates.svg)Logic gates and Boolean algebra](guides/electronics-fundamentals/logic-gates.md)
+::::
+:::::
+
 ::::::
 
 ```{toctree}
@@ -253,6 +287,23 @@ Carpet plot <guides/flight-test/carpet-plot>
 Airfoil carpet plot <guides/flight-test/airfoil-carpet-plot>
 MAVLink <guides/flight-test/mavlink>
 IRIG 106 Chapter 10 <guides/flight-test/chapter-10>
+```
+
+```{toctree}
+:hidden:
+:caption: Electronics Fundamentals
+
+Overview <guides/electronics-fundamentals/index>
+Voltage, current and resistance <guides/electronics-fundamentals/voltage-current-resistance>
+Series and parallel circuits <guides/electronics-fundamentals/series-and-parallel-circuits>
+Kirchhoff's laws and circuit analysis <guides/electronics-fundamentals/circuit-analysis>
+Capacitors and inductors <guides/electronics-fundamentals/capacitors-and-inductors>
+AC circuits and phasors <guides/electronics-fundamentals/ac-circuits-and-phasors>
+Impedance, resonance and filters <guides/electronics-fundamentals/impedance-and-resonance>
+Diodes and rectifiers <guides/electronics-fundamentals/diodes-and-rectifiers>
+Transistors <guides/electronics-fundamentals/transistors>
+Operational amplifiers <guides/electronics-fundamentals/operational-amplifiers>
+Logic gates and Boolean algebra <guides/electronics-fundamentals/logic-gates>
 ```
 
 ```{toctree}
