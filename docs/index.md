@@ -86,6 +86,37 @@ Acquiring, measuring and validating real-world data from physical systems.
 
 :::::{div} guides-row
 ::::{div} guides-head
+{octicon}`beaker;1.1em` [Process Instrumentation](guides/process-instrumentation/index.md)
+
+[View all →](guides/process-instrumentation/index.md)
+::::
+
+::::{div} guides-desc
+How sensors and valves measure and manipulate pressure, level, temperature, flow and chemistry in a process.
+::::
+
+::::{div} guides-cards sp-gallery
+[![Two instrument bubbles, LT 204 and LIC 204, joined by a dashed signal line, with a dashed line to a control valve below](/_static/thumbnails/instrumentation-diagrams.svg)Instrumentation diagrams and tags](guides/process-instrumentation/instrumentation-diagrams.md)
+
+[![A round dial gauge with a yellow needle and a short pipe below it](/_static/thumbnails/pressure-measurement.svg)Pressure measurement](guides/process-instrumentation/pressure-measurement.md)
+
+[![A tank with a wavy liquid surface and an upward arrow marking the level span](/_static/thumbnails/level-measurement.svg)Level measurement](guides/process-instrumentation/level-measurement.md)
+
+[![A thermometer beside a rising curve with three marked points](/_static/thumbnails/temperature-measurement.svg)Temperature measurement](guides/process-instrumentation/temperature-measurement.md)
+
+[![An orifice plate in a pipe, with streamlines narrowing at the plate and taps leading to a transmitter above](/_static/thumbnails/flow-measurement.svg)Flow measurement](guides/process-instrumentation/flow-measurement.md)
+
+[![A valve symbol with a diaphragm actuator on top, a green flow arrow on the pipe and a cyan air-supply arrow](/_static/thumbnails/control-valves.svg)Control valves](guides/process-instrumentation/control-valves.md)
+
+[![A shaft's cross-section with a probe beside it, next to a sine wave around a dashed line](/_static/thumbnails/vibration-measurement.svg)Vibration measurement](guides/process-instrumentation/vibration-measurement.md)
+
+[![A glass pH probe next to a falling line on a chart axis](/_static/thumbnails/conductivity-and-ph.svg)Conductivity and pH measurement](guides/process-instrumentation/conductivity-and-ph.md)
+
+::::
+:::::
+
+:::::{div} guides-row
+::::{div} guides-head
 {octicon}`stack;1.1em` [Communications & Networking](guides/communications-and-networking/index.md)
 
 [View all →](guides/communications-and-networking/index.md)
@@ -304,6 +335,21 @@ Diodes and rectifiers <guides/electronics-fundamentals/diodes-and-rectifiers>
 Transistors <guides/electronics-fundamentals/transistors>
 Operational amplifiers <guides/electronics-fundamentals/operational-amplifiers>
 Logic gates and Boolean algebra <guides/electronics-fundamentals/logic-gates>
+```
+
+```{toctree}
+:hidden:
+:caption: Process Instrumentation
+
+Overview <guides/process-instrumentation/index>
+guides/process-instrumentation/instrumentation-diagrams
+guides/process-instrumentation/pressure-measurement
+guides/process-instrumentation/level-measurement
+guides/process-instrumentation/temperature-measurement
+guides/process-instrumentation/flow-measurement
+guides/process-instrumentation/control-valves
+guides/process-instrumentation/vibration-measurement
+guides/process-instrumentation/conductivity-and-ph
 ```
 
 ```{toctree}

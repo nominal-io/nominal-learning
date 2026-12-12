@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 280" width="780" height="280" role="img" aria-labelledby="t d" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Thermocouple circuit with a reference junction</title>
+<desc id="d">An iron wire and a copper wire meet at junction J1 in the process. At the instrument the iron wire meets copper at junction J2, which opposes J1, and the copper wire meets copper at J3, which makes no voltage. An optional compensation source cancels J2.</desc>
+<rect x="20" y="40" width="150" height="190" rx="8" fill="none" stroke="#a7afbd" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="95" y="62" fill="#eeeeee" text-anchor="middle" font-size="14" font-weight="bold">Process</text>
+<circle cx="110" cy="135" r="6" fill="#52d9b1" stroke="#52d9b1" stroke-width="2"/>
+<text x="40" y="118" fill="#eeeeee" text-anchor="start" font-size="15" font-weight="bold">J1</text>
+<text x="40" y="138" fill="#a7afbd" text-anchor="start" font-size="13" font-weight="normal">Fe–Cu</text>
+<path d="M110 135L240 80L470 80" fill="none" stroke="#52d9b1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M110 135L240 190L470 190" fill="none" stroke="#ffb000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="300" y="68" fill="#52d9b1" text-anchor="middle" font-size="13" font-weight="normal">iron (Fe) wire</text>
+<text x="300" y="214" fill="#ffb000" text-anchor="middle" font-size="13" font-weight="normal">copper (Cu) wire</text>
+<rect x="430" y="40" width="330" height="190" rx="8" fill="none" stroke="#a7afbd" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="595" y="62" fill="#eeeeee" text-anchor="middle" font-size="14" font-weight="bold">Instrument terminals (one temperature)</text>
+<circle cx="470" cy="80" r="6" fill="#52d9b1" stroke="#52d9b1" stroke-width="2"/>
+<text x="470" y="104" fill="#eeeeee" text-anchor="middle" font-size="15" font-weight="bold">J2</text>
+<text x="470" y="122" fill="#a7afbd" text-anchor="middle" font-size="13" font-weight="normal">Fe–Cu</text>
+<circle cx="470" cy="190" r="6" fill="none" stroke="#ffb000" stroke-width="2"/>
+<text x="470" y="168" fill="#eeeeee" text-anchor="middle" font-size="15" font-weight="bold">J3</text>
+<text x="470" y="214" fill="#a7afbd" text-anchor="middle" font-size="13" font-weight="normal">Cu–Cu: no voltage</text>
+<path d="M470 80L540 80" fill="none" stroke="#ffb000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M470 80L560 80" fill="none" stroke="#ffb000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M560 66L560 94" fill="none" stroke="#eeeeee" stroke-width="3" stroke-linecap="round"/>
+<path d="M574 74L574 86" fill="none" stroke="#eeeeee" stroke-width="3" stroke-linecap="round"/>
+<path d="M574 80L690 80L690 104" fill="none" stroke="#ffb000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="567" y="124" fill="#eeeeee" text-anchor="middle" font-size="14">V<tspan dy="4" font-size="11">rjc</tspan></text>
+<text x="567" y="144" fill="#a7afbd" text-anchor="middle" font-size="12" font-weight="normal">(optional)</text>
+<path d="M470 190L690 190L690 148" fill="none" stroke="#ffb000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="690" cy="126" r="22" fill="none" stroke="#eeeeee" stroke-width="2.5"/>
+<text x="690" y="132" fill="#eeeeee" text-anchor="middle" font-size="18" font-weight="bold">V</text>
+<text x="395" y="258" fill="#eeeeee" text-anchor="middle" font-size="16" font-weight="bold">V<tspan dy="4" font-size="12">meter</tspan><tspan dy="-4" dx="4"> = V</tspan><tspan dy="4" font-size="12">J1</tspan><tspan dy="-4" dx="3"> − V</tspan><tspan dy="4" font-size="12">J2</tspan><tspan dy="-4" dx="3"> + V</tspan><tspan dy="4" font-size="12">rjc</tspan></text>
+</svg>

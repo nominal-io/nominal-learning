@@ -44,6 +44,14 @@ HAND_DRAWN = (
     "transistors",
     "operational-amplifiers",
     "logic-gates",
+    "instrumentation-diagrams",
+    "pressure-measurement",
+    "level-measurement",
+    "temperature-measurement",
+    "flow-measurement",
+    "control-valves",
+    "vibration-measurement",
+    "conductivity-and-ph",
 )  # SVGs drawn by hand, not by this script; it only lightens them
 PHOTOS = ("bench-bringup", "leak-check", "telemetry-ingestion")
 W, H = 800, 500  # 16:10

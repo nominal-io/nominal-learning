@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="720" height="190" role="img" aria-labelledby="t d">
+<title id="t">Instrument bubble symbols by location</title>
+<desc id="d">Five circles: field mounted with no line, main panel front with a solid line, main panel rear with a dashed line, auxiliary panel front with a double line and auxiliary panel rear with a double dashed line.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#646970" stroke-width="1.6"/></marker></defs>
+<circle cx="72" cy="70" r="34" fill="none" stroke="#333333" stroke-width="2"/>
+<text x="72" y="134" font-size="15" text-anchor="middle" fill="#333333" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Field</text>
+<text x="72" y="154" font-size="15" text-anchor="middle" fill="#333333" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">mounted</text>
+<circle cx="216" cy="70" r="34" fill="none" stroke="#333333" stroke-width="2"/>
+<line x1="182" y1="70" x2="250" y2="70" stroke="#333333" stroke-width="2" stroke-linecap="round"/>
+<text x="216" y="134" font-size="15" text-anchor="middle" fill="#333333" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Main panel</text>
+<text x="216" y="154" font-size="15" text-anchor="middle" fill="#333333" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">front</text>
+<circle cx="360" cy="70" r="34" fill="none" stroke="#333333" stroke-width="2"/>
+<line x1="326" y1="70" x2="394" y2="70" stroke="#333333" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="360" y="134" font-size="15" text-anchor="middle" fill="#333333" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Main panel</text>
+<text x="360" y="154" font-size="15" text-anchor="middle" fill="#333333" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">rear</text>
+<circle cx="504" cy="70" r="34" fill="none" stroke="#333333" stroke-width="2"/>
+<line x1="471" y1="67" x2="537" y2="67" stroke="#333333" stroke-width="2" stroke-linecap="round"/>
+<line x1="471" y1="73" x2="537" y2="73" stroke="#333333" stroke-width="2" stroke-linecap="round"/>
+<text x="504" y="134" font-size="15" text-anchor="middle" fill="#333333" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Auxiliary panel</text>
+<text x="504" y="154" font-size="15" text-anchor="middle" fill="#333333" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">front</text>
+<circle cx="648" cy="70" r="34" fill="none" stroke="#333333" stroke-width="2"/>
+<line x1="615" y1="67" x2="681" y2="67" stroke="#333333" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="615" y1="73" x2="681" y2="73" stroke="#333333" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="648" y="134" font-size="15" text-anchor="middle" fill="#333333" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Auxiliary panel</text>
+<text x="648" y="154" font-size="15" text-anchor="middle" fill="#333333" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">rear</text>
+</svg>
