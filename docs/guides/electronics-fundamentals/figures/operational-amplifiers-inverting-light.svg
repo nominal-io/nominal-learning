@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" width="520" height="270" role="img" aria-labelledby="t d">
+<title id="t">Inverting amplifier</title>
+<desc id="d">An op-amp with its plus input grounded. The input signal reaches the minus input through R1, and R2 feeds the output back to the same point, a virtual ground.</desc>
+<circle cx="24" cy="160" r="4" fill="none" stroke="#646970" stroke-width="2"/>
+<text x="14" y="140" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="start">Vin</text>
+<path d="M28 160 L40 160" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M40.0 160.0 L50.0 160.0 L55.8 168.0 L67.5 152.0 L79.2 168.0 L90.8 152.0 L102.5 168.0 L114.2 152.0 L120.0 160.0 L130.0 160.0" fill="none" stroke="#b45f00" stroke-width="2" stroke-linejoin="round"/>
+<path d="M130 160 L140 160" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="85" y="142" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">R1</text>
+<path d="M170 80 L150 80 L150 100" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M150 100 V108 M138 108 H162 M142 114 H158 M146 120 H154" fill="none" stroke="#646970" stroke-width="2" stroke-linecap="round"/>
+<path d="M170 40 L310 120 L170 200 Z" fill="none" stroke="#087258" stroke-width="2.5" stroke-linejoin="round"/><path d="M140 160 L170 160" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="180" y="86" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">+</text><text x="180" y="166" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">−</text>
+<path d="M310 120 L440 120" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="440" cy="120" r="4" fill="none" stroke="#646970" stroke-width="2"/>
+<text x="452" y="125" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="start">Vout</text>
+<path d="M380 120 L380 230 L300 230" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M220.0 230.0 L230.0 230.0 L235.0 238.0 L245.0 222.0 L255.0 238.0 L265.0 222.0 L275.0 238.0 L285.0 222.0 L290.0 230.0 L300.0 230.0" fill="none" stroke="#b45f00" stroke-width="2" stroke-linejoin="round"/>
+<path d="M220 230 L140 230 L140 160" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="380" cy="120" r="3.5" fill="#646970"/>
+<circle cx="140" cy="160" r="3.5" fill="#646970"/>
+<text x="260" y="212" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">R2</text>
+<text x="132" y="200" fill="#087258" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="end">virtual ground</text>
+</svg>

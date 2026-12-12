@@ -1,0 +1,113 @@
+{.category-title .category-stack}
+# Electronics Fundamentals
+
+{.lead}
+Voltage, current, resistance, and the circuits built from them, from a single resistor to logic gates.
+
+This section is for engineers and technicians who work with hardware but didn't start in electronics. Ten short guides condense the open textbook [Lessons In Electric Circuits](https://ibiblio.org/kuphaldt/electricCircuits/index.htm) by Tony R. Kuphaldt, which is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each guide links to the chapters it summarizes.
+
+::::{grid} 1 2 4 4
+:gutter: 4
+:margin: 4 0 0 0
+
+:::{grid-item-card} Voltage, current and resistance
+:link: /guides/electronics-fundamentals/voltage-current-resistance
+:link-type: doc
+:img-top: /_static/thumbnails/voltage-current-resistance.svg
+:img-alt: A battery and a resistor joined in a loop, with an arrow showing current along the top wire
+:class-card: category-card
+
+Voltage pushes current, resistance limits it, and Ohm's law and power link them, worked through one 24 V example.
+:::
+
+:::{grid-item-card} Series and parallel circuits
+:link: /guides/electronics-fundamentals/series-and-parallel-circuits
+:link-type: doc
+:img-top: /_static/thumbnails/series-and-parallel-circuits.svg
+:img-alt: A battery drives two resistors in series, with a tap between them leading to an output terminal
+:class-card: category-card
+
+Current, voltage and resistance rules for series and parallel resistors, with voltage and current dividers.
+:::
+
+:::{grid-item-card} Kirchhoff's laws and circuit analysis
+:link: /guides/electronics-fundamentals/circuit-analysis
+:link-type: doc
+:img-top: /_static/thumbnails/circuit-analysis.svg
+:img-alt: Two batteries and a resistor on a shared circuit, with arrows showing current flowing in each branch
+:class-card: category-card
+
+Solve circuits with more than one source using Kirchhoff's laws, superposition and Thevenin equivalents.
+:::
+
+:::{grid-item-card} Capacitors and inductors
+:link: /guides/electronics-fundamentals/capacitors-and-inductors
+:link-type: doc
+:img-top: /_static/thumbnails/capacitors-and-inductors.svg
+:img-alt: A rising capacitor-voltage curve and a falling current curve crossing at a marked point
+:class-card: category-card
+
+How capacitors and inductors store energy, combine, and charge through a resistor with time constant τ.
+:::
+
+:::{grid-item-card} AC circuits and phasors
+:link: /guides/electronics-fundamentals/ac-circuits-and-phasors
+:link-type: doc
+:img-top: /_static/thumbnails/ac-circuits-and-phasors.svg
+:img-alt: Two sine waves, one shifted a quarter cycle behind the other
+:class-card: category-card
+
+Frequency, RMS, phase and reactance, and how complex numbers combine resistance and reactance into impedance.
+:::
+
+:::{grid-item-card} Impedance, resonance and filters
+:link: /guides/electronics-fundamentals/impedance-and-resonance
+:link-type: doc
+:img-top: /_static/thumbnails/impedance-and-resonance.svg
+:img-alt: A yellow low-pass roll-off curve crossing a green band-pass peak on one frequency axis
+:class-card: category-card
+
+Impedance, resonance and Q, and how an RC filter passes low frequencies and blocks high ones.
+:::
+
+:::{grid-item-card} Diodes and rectifiers
+:link: /guides/electronics-fundamentals/diodes-and-rectifiers
+:link-type: doc
+:img-top: /_static/thumbnails/diodes-and-rectifiers.svg
+:img-alt: A sine wave entering a diode, and the pulses of rectified current coming out
+:class-card: category-card
+
+How diodes pass current one way, and how rectifiers, zener regulators and kickback diodes use that.
+:::
+
+:::{grid-item-card} Transistors
+:link: /guides/electronics-fundamentals/transistors
+:link-type: doc
+:img-top: /_static/thumbnails/transistors.svg
+:img-alt: An NPN transistor symbol with a lamp on its collector
+:class-card: category-card
+
+How a small current or voltage switches or amplifies a larger one: BJTs, JFETs, MOSFETs and a worked switch.
+:::
+
+:::{grid-item-card} Operational amplifiers
+:link: /guides/electronics-fundamentals/operational-amplifiers
+:link-type: doc
+:img-top: /_static/thumbnails/operational-amplifiers.svg
+:img-alt: An op-amp triangle with a feedback wire from its output back to the inverting input
+:class-card: category-card
+
+How op-amps set gain with two resistors, from voltage followers to sensor signal conditioning.
+:::
+
+:::{grid-item-card} Logic gates and Boolean algebra
+:link: /guides/electronics-fundamentals/logic-gates
+:link-type: doc
+:img-top: /_static/thumbnails/logic-gates.svg
+:img-alt: An AND gate with two inputs on the left and one output on the right
+:class-card: category-card
+
+How NOT, AND, OR, NAND, NOR and XOR gates work, how Boolean algebra simplifies them, and how a latch stores a bit.
+:::
+
+::::
