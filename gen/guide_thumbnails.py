@@ -1093,6 +1093,128 @@ def live_monitoring_vs_post_test_review(s: Svg) -> None:
 
 
 # name: (drawing, whether the panel has its dashed grid, scale of a drawing made on a 640 x 400 panel)
+def state_space_models(s: Svg) -> None:
+    """A pendulum phase portrait: closed orbits around the origin, and rotation curves above and below."""
+    cx, cy = 400, 250
+    s.line(80, cy, 720, cy, MUTE, 2.5, op=0.6)
+    s.line(cx, 70, cx, 430, MUTE, 2.5, op=0.6)
+    a = np.linspace(0, 2 * np.pi, 120)
+    for rx, ry in ((70, 50), (140, 100)):
+        s.poly(cx + rx * np.cos(a), cy + ry * np.sin(a), CYAN, 5)
+    x = np.linspace(80, 720, 160)
+    omega = np.sqrt(2 * (1.6 + np.cos((x - cx) / 100)))  # rotation: the pendulum never stalls
+    s.poly(x, cy - 30 - 50 * omega, AMBER, 5)
+    s.poly(x, cy + 30 + 50 * omega, AMBER, 5)
+    s.circle(cx, cy, 10, fill=GREEN)
+    s.text(716, cy - 14, "θ", 24, MUTE, "end", 600)
+    s.text(cx + 14, 92, "ω", 24, MUTE, "start", 600)
+
+
+def stability(s: Svg) -> None:
+    """A path that winds into an equilibrium, inside the dashed ring that bounds it."""
+    cx, cy = 400, 250
+    a = np.linspace(0, 2 * np.pi, 160)
+    s.poly(cx + 200 * np.cos(a), cy + 200 * np.sin(a), CYAN, 4, dash="12 10")
+    s.poly(cx + 78 * np.cos(a), cy + 78 * np.sin(a), MUTE, 4, op=0.8)
+    th = np.linspace(0, 6.2 * np.pi, 360)
+    rad = 170 * np.exp(-th / 4.4)
+    s.poly(cx + rad * np.cos(th + 0.6), cy + rad * np.sin(th + 0.6), AMBER, 6)
+    s.circle(cx, cy, 12, fill=GREEN)
+
+
+def linear_systems(s: Svg) -> None:
+    """A damped oscillation inside a dashed exponential envelope, above a time axis."""
+    x0, x1, cy = 80, 720, 250
+    s.line(x0, cy, x1, cy, MUTE, 2.5, op=0.6)
+    s.line(x0, 70, x0, 430, MUTE, 2.5, op=0.6)
+    x = np.linspace(x0, x1, 240)
+    decay = np.exp(-(x - x0) / 230)
+    s.poly(x, cy - 150 * decay, AMBER, 4, dash="10 8")
+    s.poly(x, cy + 150 * decay, AMBER, 4, dash="10 8")
+    s.poly(x, cy - 150 * decay * np.cos((x - x0) / 34), CYAN, 6)
+    s.circle(x0, cy - 150, 10, fill=GREEN)
+    s.text(x1, cy + 32, "t", 24, MUTE, "end", 600)
+
+
+def input_output_behavior(s: Svg) -> None:
+    """A dashed step input and a solid output that overshoots, rings and settles."""
+    s.line(100, 420, 730, 420, MUTE, 2.5, op=0.6)
+    s.line(100, 80, 100, 420, MUTE, 2.5, op=0.6)
+    s.poly([100, 180, 180, 720], [420, 420, 240, 240], AMBER, 5, dash="12 10")
+    t = np.linspace(0, 8, 200)
+    zeta, w0 = 0.2, 2.0
+    wd = w0 * np.sqrt(1 - zeta**2)
+    decay = np.exp(-zeta * w0 * t)
+    y = 1 - decay * (np.cos(wd * t) + zeta / np.sqrt(1 - zeta**2) * np.sin(wd * t))
+    s.poly(180 + 68 * t, 420 - 180 * y, CYAN, 6)
+    s.text(716, 446, "t", 24, MUTE, "end", 600)
+    s.text(112, 100, "u, y", 24, MUTE, "start", 600)
+
+
+def controllability(s: Svg) -> None:
+    """Reachable states: dots that fill a region on the left and collapse onto a line on the right."""
+    g = _rng("controllability")
+    for ox, color, on_line in ((60, CYAN, False), (430, AMBER, True)):
+        s.line(ox, 420, ox + 310, 420, MUTE, 2.5, op=0.6)
+        s.line(ox, 420, ox, 90, MUTE, 2.5, op=0.6)
+        cx, cy = ox + 160, 255
+        n = 90
+        if on_line:
+            t = np.clip(g.normal(0, 55, n), -105, 105)
+            xs, ys = cx + t, cy - t
+            s.line(ox + 40, 385, ox + 290, 135, MUTE, 2, dash="8 8", op=0.5)
+        else:
+            xs = cx + np.clip(g.normal(0, 55, n), -110, 110)
+            ys = cy + np.clip(g.normal(0, 55, n), -110, 110)
+        for x, y in zip(xs, ys, strict=True):
+            s.circle(float(x), float(y), 5, fill=color, op=0.85)
+    _frame(s)
+
+
+def state_feedback(s: Svg) -> None:
+    """A plant block whose output returns through a triangular gain block to its own input."""
+    s.rect(250, 120, 300, 130, CYAN, "#0f2a33", 14, 7)
+    s.text(400, 198, "ẋ = Ax + Bu", 40, INK, "middle", 500)
+    s.line(550, 185, 690, 185, INK, 5, arrow=True)
+    s.path("M620 185V370H520", stroke=INK, sw=5)
+    s.circle(620, 185, 8, INK)
+    s.path("M520 320V420L400 370Z", fill="#1b2434", stroke=AMBER, sw=6)
+    s.text(478, 382, "−K", 34, AMBER, "middle", 600)
+    s.path("M400 370H150V185H244", stroke=INK, sw=5, extra='marker-end="url(#arrow)"')
+    s.text(200, 165, "u", 40, MUTE, "middle", 600)
+    s.text(716, 170, "x", 40, MUTE, "middle", 600)
+
+
+def optimal_control(s: Svg) -> None:
+    """Three U-shaped cost curves of different widths, with the minimum of the middle one marked."""
+    x = np.linspace(100, 700, 240)
+    u = (x - 400) / 300
+    for k, color, op in ((2.2, AMBER, 0.9), (0.5, MAGENTA, 0.9), (1.0, CYAN, 1.0)):
+        y = 395 - 270 * k * u**2
+        keep = y >= 80
+        s.poly(x[keep], y[keep], color, 6, op)
+    s.line(100, 450, 700, 450, MUTE, 2.5, op=0.6)
+    s.line(400, 395, 400, 450, MUTE, 2.5, dash="6 8", op=0.6)
+    s.circle(400, 395, 11, fill=YELLOW)
+    s.text(400, 486, "K", 26, MUTE, "middle", 600)
+    s.text(112, 120, "J", 26, MUTE, "start", 600)
+
+
+def observers(s: Svg) -> None:
+    """A true signal and an observer estimate that starts at zero and converges to it."""
+    s.line(80, 400, 730, 400, MUTE, 2.5, op=0.6)
+    s.line(80, 90, 80, 410, MUTE, 2.5, op=0.6)
+    x = np.linspace(80, 730, 180)
+    truth = 230 - 95 * np.sin((x - 80) / 105)
+    estimate = truth + (400 - truth[0]) * np.exp(-(x - 80) / 85)  # starts at zero, closes the gap
+    s.poly(x, truth, AMBER, 5, dash="12 10")
+    s.poly(x, estimate, CYAN, 6)
+    s.circle(80, 400, 10, fill=GREEN)
+    s.text(716, 440, "t", 24, MUTE, "end", 600)
+    s.text(160, 345, "x̂", 28, CYAN, "start", 700)
+    s.text(380, 128, "x", 26, AMBER, "middle", 700)
+
+
 THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "introduction-to-measurement": (introduction_to_measurement, True, 1.0),
     "alarms": (alarms, True, 1.0),
@@ -1145,6 +1267,14 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "nonlinear-filters": (nonlinear_filters, False, 1.0),
     "particle-filters": (particle_filters, False, 1.0),
     "smoothing": (smoothing, False, 1.0),
+    "state-space-models": (state_space_models, False, 1.0),
+    "stability": (stability, False, 1.0),
+    "linear-systems": (linear_systems, False, 1.0),
+    "input-output-behavior": (input_output_behavior, False, 1.0),
+    "controllability": (controllability, False, 1.0),
+    "state-feedback": (state_feedback, False, 1.0),
+    "optimal-control": (optimal_control, False, 1.0),
+    "observers": (observers, False, 1.0),
 }
 
 

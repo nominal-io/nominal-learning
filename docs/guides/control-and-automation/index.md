@@ -89,4 +89,15 @@ What deserves an alarm, how alarm software handles one, and alarm fatigue: why o
 
 Protecting people and protecting equipment, what sets a safety function apart from ordinary control, and the hazard controls that cover each failure.
 :::
+
+:::{grid-item-card} State-space control
+:link: state-space/index
+:link-type: doc
+:img-top: /_static/thumbnails/state-space-models.svg
+:img-alt: A phase portrait of a pendulum: closed cyan orbits around a green origin, between two amber rotation curves above and below.
+:class-card: category-card
+
+Modeling, simulating and controlling a system through its state: stability, controllability, state feedback, optimal control and observers, in short notebooks on simulated data.
+:::
+
 ::::

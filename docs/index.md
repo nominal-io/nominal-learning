@@ -162,6 +162,8 @@ Designing, implementing and operating control systems for test and production.
 
 [![A signal rising past its alarm limit, a steady signal and a digital state, with a warning icon](/_static/thumbnails/alarms.svg)Alarms and safety](guides/alarms.md)
 
+[![A phase portrait of a pendulum: closed cyan orbits around a green origin, between two amber rotation curves above and below.](/_static/thumbnails/state-space-models.svg)State-space control](guides/control-and-automation/state-space/index.md)
+
 ::::
 :::::
 
@@ -305,6 +307,7 @@ guides/pid-control
 guides/control
 guides/distributed-control
 guides/control-and-automation/what-is-a-plc
+State-space control <guides/control-and-automation/state-space/index>
 guides/alarms
 guides/safety
 ```
