@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "skills": {
+    "source-to-notebooks": {
+      "canonicalPath": ".agents/skills/source-to-notebooks/SKILL.md",
+      "derivedPaths": [
+        ".claude/skills/source-to-notebooks"
+      ],
+      "hash": "4c46f6399f7724f301d43d456ce8b81378911386c40e19ff22d758758a29c73d",
+      "lastSynced": "2026-12-12T04:26:44.602Z"
+    }
+  }
+}
