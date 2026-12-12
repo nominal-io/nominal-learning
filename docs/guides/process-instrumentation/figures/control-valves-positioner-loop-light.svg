@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" width="780" height="250" role="img" aria-labelledby="t d">
+<title id="t">A valve positioner as a control loop</title>
+<desc id="d">The process controller sends a command to the positioner. The positioner sets the air pressure to the actuator and compares the stem position with the command. Friction and process force on the plug act on the actuator and valve.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#646970" stroke-width="1.6"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#b45f00" stroke-width="1.6"/></marker><marker id="aha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#087258" stroke-width="1.6"/></marker></defs>
+<rect x="10" y="95" width="120" height="60" rx="6" fill="none" stroke="#646970" stroke-width="2"/>
+<text x="70.0" y="121.0" fill="#333333" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"  font-size="14">Process</text>
+<text x="70.0" y="139.0" fill="#333333" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"  font-size="14">controller</text>
+<path d="M130 125 H243" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="188" y="113" fill="#333333" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"  font-size="14">Command (SP)</text>
+<circle cx="260" cy="125" r="16" fill="none" stroke="#646970" stroke-width="2"/>
+<text x="247" y="105" fill="#333333" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16">+</text>
+<text x="276" y="157" fill="#333333" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18">−</text>
+<path d="M276 125 H298" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect x="300" y="95" width="120" height="60" rx="6" fill="none" stroke="#087258" stroke-width="2"/>
+<text x="360.0" y="130.0" fill="#333333" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"  font-size="14">Positioner</text>
+<path d="M420 125 H558" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="489" y="113" fill="#333333" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"  font-size="14">Air pressure (MV)</text>
+<rect x="560" y="95" width="140" height="60" rx="6" fill="none" stroke="#646970" stroke-width="2"/>
+<text x="630.0" y="121.0" fill="#333333" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"  font-size="14">Actuator</text>
+<text x="630.0" y="139.0" fill="#333333" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"  font-size="14">and valve</text>
+<path d="M700 125 H752 V215 H260 V141" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="500" y="236" fill="#333333" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"  font-size="14">Stem position (PV), measured at the stem</text>
+<path d="M630 40 V92" fill="none" stroke="#b45f00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ahs)"/>
+<text x="630" y="28" fill="#b45f00" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"  font-size="14">Friction and process force on the plug</text>
+</svg>

@@ -37,8 +37,14 @@ html.light img[src$="/circuit-analysis.svg"] {
 html.light img[src$="/communications.svg"] {
   content: url("thumbnails/communications-light.svg");
 }
+html.light img[src$="/conductivity-and-ph.svg"] {
+  content: url("thumbnails/conductivity-and-ph-light.svg");
+}
 html.light img[src$="/control.svg"] {
   content: url("thumbnails/control-light.svg");
+}
+html.light img[src$="/control-valves.svg"] {
+  content: url("thumbnails/control-valves-light.svg");
 }
 html.light img[src$="/data-provenance.svg"] {
   content: url("thumbnails/data-provenance-light.svg");
@@ -61,11 +67,17 @@ html.light img[src$="/engineering-data.svg"] {
 html.light img[src$="/flight-sdr.svg"] {
   content: url("thumbnails/flight-sdr-light.svg");
 }
+html.light img[src$="/flow-measurement.svg"] {
+  content: url("thumbnails/flow-measurement-light.svg");
+}
 html.light img[src$="/frequency-domain.svg"] {
   content: url("thumbnails/frequency-domain-light.svg");
 }
 html.light img[src$="/impedance-and-resonance.svg"] {
   content: url("thumbnails/impedance-and-resonance-light.svg");
+}
+html.light img[src$="/instrumentation-diagrams.svg"] {
+  content: url("thumbnails/instrumentation-diagrams-light.svg");
 }
 html.light img[src$="/introduction-to-control.svg"] {
   content: url("thumbnails/introduction-to-control-light.svg");
@@ -84,6 +96,9 @@ html.light img[src$="/leak-check.png"] {
 }
 html.light img[src$="/legacy-vs-purpose-built-lakehouse.svg"] {
   content: url("thumbnails/legacy-vs-purpose-built-lakehouse-light.svg");
+}
+html.light img[src$="/level-measurement.svg"] {
+  content: url("thumbnails/level-measurement-light.svg");
 }
 html.light img[src$="/live-dashboard-dash.svg"] {
   content: url("thumbnails/live-dashboard-dash-light.svg");
@@ -127,6 +142,9 @@ html.light img[src$="/particle-filters.svg"] {
 html.light img[src$="/pid-control.svg"] {
   content: url("thumbnails/pid-control-light.svg");
 }
+html.light img[src$="/pressure-measurement.svg"] {
+  content: url("thumbnails/pressure-measurement-light.svg");
+}
 html.light img[src$="/replacing-a-historian.svg"] {
   content: url("thumbnails/replacing-a-historian-light.svg");
 }
@@ -166,6 +184,9 @@ html.light img[src$="/systems-engineering.svg"] {
 html.light img[src$="/telemetry-ingestion.png"] {
   content: url("thumbnails/telemetry-ingestion-light.png");
 }
+html.light img[src$="/temperature-measurement.svg"] {
+  content: url("thumbnails/temperature-measurement-light.svg");
+}
 html.light img[src$="/test-data-file-formats.svg"] {
   content: url("thumbnails/test-data-file-formats-light.svg");
 }
@@ -180,6 +201,9 @@ html.light img[src$="/transistors.svg"] {
 }
 html.light img[src$="/tuning-kalman-filters.svg"] {
   content: url("thumbnails/tuning-kalman-filters-light.svg");
+}
+html.light img[src$="/vibration-measurement.svg"] {
+  content: url("thumbnails/vibration-measurement-light.svg");
 }
 html.light img[src$="/voltage-current-resistance.svg"] {
   content: url("thumbnails/voltage-current-resistance-light.svg");

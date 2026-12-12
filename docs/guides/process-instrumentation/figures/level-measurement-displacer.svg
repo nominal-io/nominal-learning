@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img" aria-labelledby="t d" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Cage-style displacer level instrument</title>
+<desc id="d">A vessel connected through two block valves to a vertical cage. A heavy displacer hangs in the cage from a weight-measuring mechanism, and a drain valve sits at the bottom of the cage.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#a7afbd" stroke-width="1.6"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#ffb000" stroke-width="1.6"/></marker><marker id="aha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#52d9b1" stroke-width="1.6"/></marker></defs>
+<rect x="42" y="190" width="156" height="150" fill="#52d9b1" fill-opacity="0.28"/>
+<rect x="40" y="60" width="160" height="280" rx="6" fill="none" stroke="#a7afbd" stroke-width="3"/>
+<line x1="42" y1="190" x2="198" y2="190" stroke="#52d9b1" stroke-width="2" stroke-linecap="round" />
+<text x="120" y="130" text-anchor="middle" font-size="15" font-weight="600" fill="#eeeeee">Vessel</text>
+<text x="120" y="270" text-anchor="middle" font-size="13" font-weight="400" fill="#eeeeee">liquid</text>
+<line x1="200" y1="110" x2="310" y2="110" stroke="#a7afbd" stroke-width="3" stroke-linecap="round" />
+<line x1="200" y1="300" x2="310" y2="300" stroke="#a7afbd" stroke-width="3" stroke-linecap="round" />
+<path d="M241 103L259 117V103L241 117Z" fill="none" stroke="#a7afbd" stroke-width="2" stroke-linejoin="round"/>
+<path d="M241 293L259 307V293L241 307Z" fill="none" stroke="#a7afbd" stroke-width="2" stroke-linejoin="round"/>
+<text x="250" y="94" text-anchor="middle" font-size="13" font-weight="400" fill="#eeeeee">block valves</text>
+<rect x="312" y="190" width="56" height="130" fill="#52d9b1" fill-opacity="0.28"/>
+<rect x="310" y="90" width="60" height="230" rx="6" fill="none" stroke="#a7afbd" stroke-width="3"/>
+<line x1="312" y1="190" x2="368" y2="190" stroke="#52d9b1" stroke-width="2" stroke-linecap="round" />
+<text x="384" y="262" text-anchor="start" font-size="13" font-weight="400" fill="#eeeeee">cage</text>
+<rect x="328" y="135" width="24" height="135" rx="4" fill="#ffb000" fill-opacity="0.35" stroke="#ffb000" stroke-width="2.5"/>
+<line x1="340" y1="62" x2="340" y2="135" stroke="#ffb000" stroke-width="2.5" stroke-linecap="round" />
+<text x="384" y="158" text-anchor="start" font-size="13" font-weight="400" fill="#ffb000">displacer</text>
+<rect x="285" y="26" width="110" height="38" rx="5" fill="none" stroke="#a7afbd" stroke-width="2"/>
+<text x="340" y="41" text-anchor="middle" font-size="12" font-weight="400" fill="#eeeeee">weight-measuring</text>
+<text x="340" y="57" text-anchor="middle" font-size="12" font-weight="400" fill="#eeeeee">mechanism</text>
+<line x1="340" y1="320" x2="340" y2="352" stroke="#a7afbd" stroke-width="3" stroke-linecap="round" />
+<path d="M333 327L347 345H333L347 327Z" fill="none" stroke="#a7afbd" stroke-width="2" stroke-linejoin="round"/>
+<text x="358" y="342" text-anchor="start" font-size="13" font-weight="400" fill="#eeeeee">drain valve</text>
+<text x="480" y="90" text-anchor="start" font-size="14" font-weight="600" fill="#eeeeee">Level rises:</text>
+<text x="480" y="112" text-anchor="start" font-size="13" font-weight="400" fill="#eeeeee">more displacer volume</text>
+<text x="480" y="130" text-anchor="start" font-size="13" font-weight="400" fill="#eeeeee">is submerged,</text>
+<text x="480" y="148" text-anchor="start" font-size="13" font-weight="400" fill="#eeeeee">buoyant force grows,</text>
+<text x="480" y="166" text-anchor="start" font-size="13" font-weight="400" fill="#eeeeee">apparent weight drops.</text>
+<line x1="472" y1="84" x2="472" y2="170" stroke="#ffb000" stroke-width="1.5" stroke-linecap="round" />
+<line x1="376" y1="190" x2="456" y2="190" stroke="#52d9b1" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="512" y="194" text-anchor="start" font-size="13" font-weight="400" fill="#52d9b1">level in cage = level in vessel</text>
+</svg>
