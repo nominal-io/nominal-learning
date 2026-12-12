@@ -46,6 +46,9 @@ html.light img[src$="/control.svg"] {
 html.light img[src$="/control-valves.svg"] {
   content: url("thumbnails/control-valves-light.svg");
 }
+html.light img[src$="/controllability.svg"] {
+  content: url("thumbnails/controllability-light.svg");
+}
 html.light img[src$="/data-provenance.svg"] {
   content: url("thumbnails/data-provenance-light.svg");
 }
@@ -76,6 +79,9 @@ html.light img[src$="/frequency-domain.svg"] {
 html.light img[src$="/impedance-and-resonance.svg"] {
   content: url("thumbnails/impedance-and-resonance-light.svg");
 }
+html.light img[src$="/input-output-behavior.svg"] {
+  content: url("thumbnails/input-output-behavior-light.svg");
+}
 html.light img[src$="/instrumentation-diagrams.svg"] {
   content: url("thumbnails/instrumentation-diagrams-light.svg");
 }
@@ -99,6 +105,9 @@ html.light img[src$="/legacy-vs-purpose-built-lakehouse.svg"] {
 }
 html.light img[src$="/level-measurement.svg"] {
   content: url("thumbnails/level-measurement-light.svg");
+}
+html.light img[src$="/linear-systems.svg"] {
+  content: url("thumbnails/linear-systems-light.svg");
 }
 html.light img[src$="/live-dashboard-dash.svg"] {
   content: url("thumbnails/live-dashboard-dash-light.svg");
@@ -130,11 +139,17 @@ html.light img[src$="/network-performance.svg"] {
 html.light img[src$="/nonlinear-filters.svg"] {
   content: url("thumbnails/nonlinear-filters-light.svg");
 }
+html.light img[src$="/observers.svg"] {
+  content: url("thumbnails/observers-light.svg");
+}
 html.light img[src$="/opc-ua.svg"] {
   content: url("thumbnails/opc-ua-light.svg");
 }
 html.light img[src$="/operational-amplifiers.svg"] {
   content: url("thumbnails/operational-amplifiers-light.svg");
+}
+html.light img[src$="/optimal-control.svg"] {
+  content: url("thumbnails/optimal-control-light.svg");
 }
 html.light img[src$="/particle-filters.svg"] {
   content: url("thumbnails/particle-filters-light.svg");
@@ -174,6 +189,15 @@ html.light img[src$="/smith-chart.svg"] {
 }
 html.light img[src$="/smoothing.svg"] {
   content: url("thumbnails/smoothing-light.svg");
+}
+html.light img[src$="/stability.svg"] {
+  content: url("thumbnails/stability-light.svg");
+}
+html.light img[src$="/state-feedback.svg"] {
+  content: url("thumbnails/state-feedback-light.svg");
+}
+html.light img[src$="/state-space-models.svg"] {
+  content: url("thumbnails/state-space-models-light.svg");
 }
 html.light img[src$="/statistical-analysis.svg"] {
   content: url("thumbnails/statistical-analysis-light.svg");
