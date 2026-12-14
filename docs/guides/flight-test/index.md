@@ -4,7 +4,7 @@
 {.lead}
 Reading, decoding and plotting the data that aircraft and drones produce in flight.
 
-This section is for students and engineers who are new to flight test data. Each guide is a notebook that builds its subject from nothing in Python, with charts you can drag and hover on. Start with the carpet plot if you want to read performance charts, and go on to the airfoil carpet to see what the shape of a wing does. Read the MAVLink guide if you fly small drones, and the Chapter 10 guide if you work with the recorders on larger test aircraft.
+This section is for students and engineers who are new to flight test data. Each guide is a notebook that builds its subject from nothing in Python, with charts you can drag and hover on. Start with the carpet plot if you want to read performance charts, and go on to the airfoil carpet to see what the shape of a wing does. Read the quaternion guide to understand how flight data records which way a vehicle points, and the Python guide after it for the code to work with that data. Read the MAVLink guide if you fly small drones, and the Chapter 10 guide if you work with the recorders on larger test aircraft.
 
 ::::{grid} 1 2 4 4
 :gutter: 4
@@ -28,6 +28,26 @@ One output against two inputs on a flat page: how a carpet plot is built, how to
 :class-card: category-card
 
 How camber and angle of attack set a wing's lift: bend an airfoil, tilt it, and fly three wings across one carpet.
+:::
+
+:::{grid-item-card} What is a quaternion?
+:link: quaternions
+:link-type: doc
+:img-top: /_static/thumbnails/quaternions.svg
+:img-alt: A paper airplane turned about an axis through it, above four boxes labeled w, x, y and z
+:class-card: category-card
+
+The four numbers that hold a vehicle's attitude: build them from an axis and an angle, multiply them, and see why three angles lock.
+:::
+
+:::{grid-item-card} Quaternions in Python
+:link: quaternions-python
+:link-type: doc
+:img-top: /_static/thumbnails/quaternions-python.svg
+:img-alt: Four boxes labeled w, x, y and z, an arrow, and a line of Python that reads them with SciPy
+:class-card: category-card
+
+Short SciPy examples to copy: create and convert quaternions, rotate vectors, combine rotations, and resample a flight's attitude.
 :::
 
 :::{grid-item-card} Introduction to MAVLink for beginners

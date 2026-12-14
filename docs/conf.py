@@ -251,6 +251,16 @@ _SEARCH = {
         "How do camber and angle of attack change a wing's lift? Draw an airfoil's lift as a carpet plot "
         "with NeuralFoil and Plotly, then tilt, bend and fly the wing in interactive animations.",
     ),
+    "guides/flight-test/quaternions": (
+        "What Is a Quaternion? 3D Rotation Explained, with Python",
+        "What is a quaternion, and why do aircraft and drones use one for attitude? Axis and angle, w x y z, "
+        "gimbal lock, multiplication and slerp, in Python.",
+    ),
+    "guides/flight-test/quaternions-python": (
+        "Quaternions in Python: SciPy Rotation Examples to Copy",
+        "How do you use quaternions in Python? Create, convert, multiply and interpolate them with "
+        "SciPy's Rotation class, with NumPy and pandas examples to copy.",
+    ),
     "guides/flight-test/mavlink": (
         "MAVLink for Beginners: Packets and Messages in Python",
         "What is MAVLink, and how does a drone's telemetry work? Build, checksum and decode MAVLink 2 "
@@ -311,6 +321,8 @@ _FAQ_PAGES = {
     "guides/mcap-video-lakehouse",
     "guides/flight-test/carpet-plot",
     "guides/flight-test/airfoil-carpet-plot",
+    "guides/flight-test/quaternions",
+    "guides/flight-test/quaternions-python",
     "guides/flight-test/mavlink",
     "guides/flight-test/chapter-10",
 }

@@ -1011,6 +1011,32 @@ def mavlink(s: Svg) -> None:
     _frame(s)
 
 
+def quaternions(s: Svg) -> None:
+    """A paper airplane turned about an axis through it, above four boxes labeled w, x, y and z."""
+    s.poly([540, 300, 340, 380, 540], [130, 170, 230, 290, 130], CYAN, 6, fill="#0f2a3a")  # the airplane
+    s.line(540, 130, 340, 230, CYAN, 5)
+    s.line(170, 120, 650, 300, GREEN, 6)  # the axis of the turn, through the airplane
+    t = np.linspace(-2.6, 1.6, 40)  # an arc around the axis
+    s.poly(606 + 22 * np.cos(t), 284 + 56 * np.sin(t), AMBER, 5)
+    for k, name in enumerate("wxyz"):
+        color = GREEN if k == 0 else EDGE
+        s.rect(92 + k * 160, 350, 136, 96, color, "#14243a", 10, 5)
+        s.text(160 + k * 160, 414, name, 48, color, "middle", 500)
+    _frame(s)
+
+
+def quaternions_python(s: Svg) -> None:
+    """Four boxes labeled w, x, y and z, an arrow, and a line of Python that reads them with SciPy."""
+    for k, name in enumerate("wxyz"):
+        color = GREEN if k == 0 else EDGE
+        s.rect(92 + k * 160, 70, 136, 96, color, "#14243a", 10, 5)
+        s.text(160 + k * 160, 134, name, 48, color, "middle", 500)
+    s.line(400, 190, 400, 262, INK, 6, arrow=True)
+    s.rect(60, 290, 680, 110, CYAN, "#0f2a3a", 14, 5)
+    s.text(400, 362, "Rotation.from_quat(q)", 44, CYAN, "middle", 500)
+    _frame(s)
+
+
 def chapter_10(s: Svg) -> None:
     """A file drawn as a row of packets of different sizes, each starting with a header."""
     y = 110
@@ -1253,6 +1279,8 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "mcap-video-lakehouse": (mcap_video_lakehouse, False, 1.0),
     "carpet-plot": (carpet_plot, False, 1.0),
     "airfoil-carpet-plot": (airfoil_carpet_plot, False, 1.0),
+    "quaternions": (quaternions, False, 1.0),
+    "quaternions-python": (quaternions_python, False, 1.0),
     "mavlink": (mavlink, False, 1.0),
     "chapter-10": (chapter_10, False, 1.0),
     "legacy-vs-purpose-built-lakehouse": (legacy_vs_purpose_built_lakehouse, False, 1.0),

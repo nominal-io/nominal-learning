@@ -183,6 +183,10 @@ Reading, decoding and plotting the data that aircraft and drones produce in flig
 
 [![An airfoil tilted into the air, above a slanted grid of crossing lines with one point marked on it](/_static/thumbnails/airfoil-carpet-plot.svg)A carpet plot for the shape of a wing](guides/flight-test/airfoil-carpet-plot.md)
 
+[![A paper airplane turned about an axis through it, above four boxes labeled w, x, y and z](/_static/thumbnails/quaternions.svg)What is a quaternion?](guides/flight-test/quaternions.md)
+
+[![Four boxes labeled w, x, y and z, an arrow, and a line of Python that reads them with SciPy](/_static/thumbnails/quaternions-python.svg)Quaternions in Python](guides/flight-test/quaternions-python.md)
+
 [![A drone and a ground station joined by a row of bytes](/_static/thumbnails/mavlink.svg)Introduction to MAVLink for beginners](guides/flight-test/mavlink.md)
 
 [![A file drawn as a row of packets of different sizes, each starting with a header](/_static/thumbnails/chapter-10.svg)What is IRIG 106 Chapter 10?](guides/flight-test/chapter-10.md)
@@ -319,6 +323,8 @@ guides/safety
 Overview <guides/flight-test/index>
 Carpet plot <guides/flight-test/carpet-plot>
 Airfoil carpet plot <guides/flight-test/airfoil-carpet-plot>
+Quaternions <guides/flight-test/quaternions>
+Quaternions in Python <guides/flight-test/quaternions-python>
 MAVLink <guides/flight-test/mavlink>
 IRIG 106 Chapter 10 <guides/flight-test/chapter-10>
 ```
