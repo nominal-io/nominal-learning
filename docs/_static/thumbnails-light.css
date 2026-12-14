@@ -160,6 +160,12 @@ html.light img[src$="/pid-control.svg"] {
 html.light img[src$="/pressure-measurement.svg"] {
   content: url("thumbnails/pressure-measurement-light.svg");
 }
+html.light img[src$="/quaternions.svg"] {
+  content: url("thumbnails/quaternions-light.svg");
+}
+html.light img[src$="/quaternions-python.svg"] {
+  content: url("thumbnails/quaternions-python-light.svg");
+}
 html.light img[src$="/replacing-a-historian.svg"] {
   content: url("thumbnails/replacing-a-historian-light.svg");
 }
