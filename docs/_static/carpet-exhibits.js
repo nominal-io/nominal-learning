@@ -784,8 +784,7 @@ function climbExhibit(lab, data) {
     requestAnimationFrame(frame);
   });
   for (const input of [altitudeIn, massIn]) input.addEventListener("input", show);
-  // The hero has no chart of its own to move a dot on
-  if (!data.hero) whenPlotted(lab, (found) => {
+  whenPlotted(lab, (found) => {
     plot = found;
     show();
   });
@@ -1846,14 +1845,8 @@ if (window.matchMedia(`(max-width: ${NARROW}px)`).matches) {
   }, 300);
 }
 
-// The hero at the top of a page has no data of its own: it borrows the climb animation's, further down
-const climbLab = document.querySelector('.carpet-lab[data-carpet-exhibit="climb"]');
 for (const lab of document.querySelectorAll(".carpet-lab[data-carpet-exhibit]")) {
-  const hero = lab.dataset.carpetExhibit === "hero";
-  const source = hero ? climbLab : lab;
-  if (!source) continue;
-  const data = JSON.parse(source.querySelector("script[type='application/json']").textContent);
-  if (hero) Object.assign(data, { title: lab.dataset.title, caption: lab.dataset.caption, hero: true });
+  const data = JSON.parse(lab.querySelector("script[type='application/json']").textContent);
   lab.hidden = false;
   lab.parentElement.querySelector(".carpet-lab-fallback")?.remove();
   const exhibits = {
@@ -1870,7 +1863,6 @@ for (const lab of document.querySelectorAll(".carpet-lab[data-carpet-exhibit]"))
     flight: flightExhibit,
     workbook: workbookExhibit,
     challenge: challengeExhibit,
-    hero: climbExhibit,
   };
   exhibits[lab.dataset.carpetExhibit](lab, data);
 }

@@ -15,15 +15,6 @@ An airplane's drag depends on two things at once: how fast it's flying, and how 
 
 Every chart on this page moves: hover to read values, drag the sliders, and press **Play** on the animations. {download}`Download this page as a notebook <carpet-plot.md>` to run its code in JupyterLab. [Running the notebooks](../notebooks/running.md) explains how to set it up.
 
-```{raw} html
-<div class="carpet-lab" data-carpet-exhibit="hero" hidden
-  data-title="Helios, NASA's solar-powered flying wing"
-  data-caption="Drag the airplane to look from any side. Press the button to climb to its record altitude, or add payload and watch the wing bow."></div>
-```
-
-{.carpet-caption}
-**Helios in three dimensions.** A real airplane, drawn by this page. Its carpet plot is [further down](#a-real-carpet-nasas-solar-airplane), with what's measured in this model and what isn't.
-
 ## Why airplanes need a chart with two inputs
 
 Ask how much thrust an airplane needs to hold 70 metres per second, and the honest answer is another question: how heavy is it today? A full airplane needs more lift than an empty one, and making more lift costs more drag. So drag has two inputs: speed and weight.
