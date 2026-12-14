@@ -21,7 +21,8 @@ sys.path.insert(0, str(HERE / "_ext"))
 project = "Learning"
 copyright = "Nominal, Inc."
 
-# link_titles makes {gloss} terms, and shows Markdown link titles and card image alt text on hover
+# link_titles makes {gloss} terms, and shows Markdown link titles and card image alt text on hover.
+# shorts makes {youtube-short}, a video card styled by shorts.css, with the player from shorts.js.
 extensions = [
     "myst_nb",
     "sphinx.ext.autodoc",
@@ -31,6 +32,7 @@ extensions = [
     "sphinx_copybutton",
     "nominal_sphinx_theme",
     "link_titles",
+    "shorts",
 ]
 
 # {gloss} terms link to reference/glossary.md, styled by gloss.css, with the popup from gloss.js.
@@ -49,8 +51,14 @@ html_css_files = [
     "breadcrumbs.css",
     "thumbnails-light.css",
     "figures.css",
+    "shorts.css",
 ]
-html_js_files = [("gloss.js", {"defer": "defer"}), ("cite.js", {"defer": "defer"}), "image-zoom.js"]
+html_js_files = [
+    ("gloss.js", {"defer": "defer"}),
+    ("cite.js", {"defer": "defer"}),
+    "image-zoom.js",
+    ("shorts.js", {"defer": "defer"}),
+]
 
 exclude_patterns = ["_build", "**/.ipynb_checkpoints", "**/rf_radio_data"]
 

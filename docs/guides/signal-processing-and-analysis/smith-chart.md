@@ -15,6 +15,11 @@ A Smith chart is a round map that shows how much of a radio signal bounces back 
 
 Every chart on this page is interactive: hover to read values, and drag the sliders. {download}`Download this page as a notebook <smith-chart.md>` to run its code in JupyterLab. [Running the notebooks](../notebooks/running.md) explains how to set it up.
 
+```{youtube-short} EJou7fMLhts
+:title: Smith charts, explained
+:length: 1:43
+```
+
 ## The problem the Smith chart solves
 
 Shout across a canyon, and part of your voice comes back as an echo. Radio signals in a cable do the same thing. A signal travels along the cable as a wave. When the wave reaches whatever is plugged into the far end, such as an antenna, some of it can bounce back toward where it came from. The part that bounces back never gets into the antenna.[^keysight-vna]

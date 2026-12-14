@@ -14,6 +14,11 @@ kernelspec:
 {.lead}
 Telemetry and radio data from one flight
 
+```{youtube-short} rfS3FAVn9mE
+:title: Software-defined radio (SDR), explained
+:length: 2:00
+```
+
 ## Intro
 
 Upload a two-minute flight near Washington, DC, by a plane that carries a software-defined

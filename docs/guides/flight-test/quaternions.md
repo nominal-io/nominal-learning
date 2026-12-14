@@ -15,6 +15,11 @@ A quaternion is a set of four numbers that describes which way an object points 
 
 Every chart on this page is interactive: hover to read values, and drag the sliders. {download}`Download this page as a notebook <quaternions.md>` to run its code in JupyterLab. [Running the notebooks](../notebooks/running.md) explains how to set it up.
 
+```{youtube-short} j1LXEUCdMFw
+:title: Quaternions, explained
+:length: 2:56
+```
+
 ## The short answer
 
 A unit quaternion writes a rotation as four numbers, $w$, $x$, $y$ and $z$. For a rotation by an angle $\theta$ about an axis $(n_x, n_y, n_z)$ of length 1:[^sola]
