@@ -23,6 +23,11 @@ measurements.
 
 {download}`Download the notebook <rf-radio-field-test.md>` to run it in JupyterLab.
 
+```{youtube-short} fG-idFlIm4U
+:title: W-band radio, explained
+:length: 2:38
+```
+
 **Requirements:** a `default` [profile](inv:nominal:std:doc#guides/api-keys-setup)
 for the Nominal Python Client, and the packages the notebook imports, including scikit-rf and
 `nominal-learning[plotly]`. [Running the notebooks](../notebooks/running.md) explains how to set them up.
