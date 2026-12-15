@@ -19,7 +19,6 @@ gives as the video's `uploadDate`, with its UTC offset.
 
 import json
 import re
-
 from html import escape
 from pathlib import Path
 
@@ -83,7 +82,8 @@ def _json_ld(node) -> str:
     if node["length"]:
         minutes, seconds = node["length"].split(":")
         data["duration"] = f"PT{int(minutes)}M{int(seconds)}S"
-    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+    body = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{body}</script>'
 
 
 def _visit_html(self, node):
