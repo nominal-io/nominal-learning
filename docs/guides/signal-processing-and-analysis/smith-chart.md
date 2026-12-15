@@ -18,6 +18,8 @@ Every chart on this page is interactive: hover to read values, and drag the slid
 ```{youtube-short} EJou7fMLhts
 :title: Smith charts, explained
 :length: 1:43
+:uploaded: 2026-12-10T11:13:33-08:00
+:description: What a Smith chart shows, and how engineers use it to get more of a radio's signal into its antenna.
 ```
 
 ## The problem the Smith chart solves

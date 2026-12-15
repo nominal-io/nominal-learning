@@ -25,7 +25,9 @@ measurements.
 
 ```{youtube-short} fG-idFlIm4U
 :title: W-band radio, explained
-:length: 2:38
+:length: 2:39
+:uploaded: 2026-12-14T09:54:12-08:00
+:description: What W-band is, what is inside a W-band radio, and how to trace a field-test failure to one part.
 ```
 
 **Requirements:** a `default` [profile](inv:nominal:std:doc#guides/api-keys-setup)

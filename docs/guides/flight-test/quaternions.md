@@ -18,6 +18,8 @@ Every chart on this page is interactive: hover to read values, and drag the slid
 ```{youtube-short} j1LXEUCdMFw
 :title: Quaternions, explained
 :length: 2:56
+:uploaded: 2026-12-14T10:16:19-08:00
+:description: What a quaternion is, and why flight software uses four numbers to describe which way a vehicle points.
 ```
 
 ## The short answer
