@@ -17,6 +17,8 @@ Telemetry and radio data from one flight
 ```{youtube-short} rfS3FAVn9mE
 :title: Software-defined radio (SDR), explained
 :length: 2:00
+:uploaded: 2026-12-10T11:31:20-08:00
+:description: What a software-defined radio is, and why almost every modern radio uses one.
 ```
 
 ## Intro

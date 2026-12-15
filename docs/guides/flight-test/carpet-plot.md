@@ -18,6 +18,8 @@ Every chart on this page moves: hover to read values, drag the sliders, and pres
 ```{youtube-short} iigdy2egs6A
 :title: Carpet plots, explained
 :length: 2:17
+:uploaded: 2026-12-14T06:40:04-08:00
+:description: How to read a carpet plot, the chart that shows one result against two inputs, with NASA's Helios solar aircraft as the example.
 ```
 
 ## Why airplanes need a chart with two inputs
