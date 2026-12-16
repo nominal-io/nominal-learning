@@ -309,9 +309,22 @@ function flyExhibit(lab, data) {
 }
 
 // -- Helios in three dimensions -----------------------------------------------------------------------
-// three.js, loaded only when the Helios animation comes near the screen. The flat drawing stays if it
-// can't load, or if the browser has no WebGL.
+// three.js, loaded only when the Helios animation comes near the screen, and only once the reader has
+// scrolled, moved the pointer, touched the page or pressed a key. The flat drawing stays until then, and
+// if three.js can't load or the browser has no WebGL.
+//
+// The wait for the reader is for crawlers. Google's renderer lays a page out in one very tall window, so
+// everything is "near the screen" at once, and it draws WebGL in software. The scene then ran for over 20 s
+// there ("GPU stall due to ReadPixels" in its console), and Search Console's live test of the page failed.
 const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js";
+const READER_EVENTS = ["scroll", "pointermove", "pointerdown", "touchstart", "keydown", "wheel"];
+const readerIsHere = new Promise((resolve) => {
+  const done = () => {
+    for (const name of READER_EVENTS) removeEventListener(name, done, true);
+    resolve();
+  };
+  for (const name of READER_EVENTS) addEventListener(name, done, { capture: true, passive: true });
+});
 const EARTH = 6371; // km
 
 // A square picture drawn with the 2D canvas, as a repeating texture
@@ -717,15 +730,19 @@ function climbExhibit(lab, data) {
     ([entry]) => {
       if (!entry.isIntersecting) return;
       watcher.disconnect();
-      stage.hidden = false;
-      heliosScene(stage, data).then(
-        (scene) => {
-          model = scene;
-          svg.remove();
-          show();
-        },
-        () => stage.remove(), // no WebGL, or no network: keep the flat drawing
-      );
+      readerIsHere
+        .then(() => {
+          stage.hidden = false;
+          return heliosScene(stage, data);
+        })
+        .then(
+          (scene) => {
+            model = scene;
+            svg.remove();
+            show();
+          },
+          () => stage.remove(), // no WebGL, or no network: keep the flat drawing
+        );
     },
     { rootMargin: "600px" },
   );
