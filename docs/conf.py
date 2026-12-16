@@ -321,8 +321,7 @@ def _search_tags(app, pagename, _templatename, context, _doctree):
         )
 
 
-# Pages with a "Questions" section, which is also written into the page as FAQ markup. A page here has
-# a `description` in its front matter, or an entry in _SEARCH.
+# Pages with a "Questions" section, which is also written into the page as FAQ markup.
 _FAQ_PAGES = {
     "guides/test-and-measurement/scpi-cheat-sheet",
     "guides/test-and-measurement/live-dashboard-dash",
@@ -336,10 +335,11 @@ _FAQ_PAGES = {
 }
 
 
-def _faq_json_ld(doctree, context) -> str:
+def _faq_json_ld(doctree) -> str:
     """The page's "Questions" section as schema.org JSON-LD: each subsection is a question and its answer.
 
-    Search engines and answer engines read it.
+    Search engines and answer engines read it. It doesn't describe the page as an article: dev.nominal.io adds
+    that to every page when it assembles the site, and a second one would lack the image and date of the first.
     """
     faq = next(s for s in doctree.findall(nodes.section) if "questions" in s["ids"])
     questions = []
@@ -350,18 +350,7 @@ def _faq_json_ld(doctree, context) -> str:
         questions.append(
             {"@type": "Question", "name": section[0].astext(), "acceptedAnswer": {"@type": "Answer", "text": answer}}
         )
-    page = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "TechArticle",
-                "headline": context["title"],
-                "description": (context.get("meta") or {}).get("description") or _SEARCH[context["pagename"]][1],
-                "author": {"@type": "Organization", "name": "Nominal", "url": "https://nominal.io"},
-            },
-            {"@type": "FAQPage", "mainEntity": questions},
-        ],
-    }
+    page = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": questions}
     return json.dumps(page, ensure_ascii=False).replace("</", "<\\/")
 
 
@@ -371,7 +360,7 @@ def _page_assets(app, pagename, _templatename, context, doctree):
         app.add_css_file(css)
         app.add_js_file(js, type="module")
     if pagename in _FAQ_PAGES:
-        app.add_js_file(None, body=_faq_json_ld(doctree.deepcopy(), context), type="application/ld+json")
+        app.add_js_file(None, body=_faq_json_ld(doctree.deepcopy()), type="application/ld+json")
 
 
 # -- Breadcrumbs and series navigation, from the toctrees -----------------------------------------
