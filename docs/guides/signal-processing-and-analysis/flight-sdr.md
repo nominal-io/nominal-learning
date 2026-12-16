@@ -258,3 +258,10 @@ make a this notebook display
 ```{code-cell} ipython3
 
 ```
+
+## Further reading
+
+- [SigMF stream](sigmf-stream.md), for streaming a SigMF recording into Nominal.
+- [Frequency domain](../frequency-domain.md), for turning samples into a spectrum.
+- [What is a Smith chart?](smith-chart.md), for matching a radio to its antenna.
+- [W-band radios](rf-radio-field-test.md), for a radio's component data and a field test.

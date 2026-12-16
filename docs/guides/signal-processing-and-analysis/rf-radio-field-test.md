@@ -763,3 +763,9 @@ The workbook it builds in Nominal. Select the image to open it at full size:
 :width: 100%
 :target: ../../../_images/rf-radio-touchstone-workbook.png
 ```
+
+## Further reading
+
+- [What is a Smith chart?](smith-chart.md), for reading the antenna's S11 plot.
+- [Plane with an SDR](flight-sdr.md), for a radio's IQ samples next to flight telemetry.
+- [Frequency domain](../frequency-domain.md), for spectra and filters.

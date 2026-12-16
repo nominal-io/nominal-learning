@@ -799,6 +799,7 @@ Use pymavlink. `mavutil.mavlink_connection()` opens a serial port, a UDP port or
 - The [MAVLink Developer Guide](https://mavlink.io/en/), for the protocol, the microservices and every message.
 - [Using Pymavlink Libraries](https://mavlink.io/en/mavgen_python/), for connecting to a vehicle from Python.
 - ArduPilot, [MAVLink Basics](https://ardupilot.org/dev/docs/mavlink-basics.html), for how one autopilot uses it.
+- [What is a quaternion?](quaternions.md), for another way to write the attitude that `ATTITUDE` reports as roll, pitch and yaw.
 - [What is IRIG 106 Chapter 10?](chapter-10.md), for the recording format used on larger flight test aircraft.
 - [CAN bus](../can-bus.md), for another protocol built from small, numbered messages.
 

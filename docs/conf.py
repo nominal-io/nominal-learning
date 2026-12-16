@@ -326,6 +326,7 @@ _FAQ_PAGES = {
     "guides/test-and-measurement/scpi-cheat-sheet",
     "guides/test-and-measurement/live-dashboard-dash",
     "guides/mcap-video-lakehouse",
+    "guides/signal-processing-and-analysis/smith-chart",
     "guides/flight-test/carpet-plot",
     "guides/flight-test/airfoil-carpet-plot",
     "guides/flight-test/quaternions",
