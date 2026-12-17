@@ -16,7 +16,7 @@ A truth table lists every combination of input levels and the output that each p
 Three gates do the basic work. A NOT gate outputs the opposite of its input. An AND gate outputs 1 only when all its inputs are 1. An OR gate outputs 1 when any input is 1. NAND and NOR gates are AND and OR gates with an inverted output. An exclusive-OR (XOR) gate outputs 1 when its two inputs differ.[^gates]
 
 ```{figure} figures/logic-gates-gate-symbols.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: The symbol, Boolean expression and truth table of the NOT, AND, OR, NAND, NOR and XOR gates.
 :width: 100%
 
@@ -24,7 +24,7 @@ Six gates with their Boolean expressions and truth tables. A prime (′) means N
 ```
 
 ```{figure} figures/logic-gates-gate-symbols-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: The symbol, Boolean expression and truth table of the NOT, AND, OR, NAND, NOR and XOR gates.
 :width: 100%
 
@@ -56,7 +56,7 @@ In gate terms, a NAND gate behaves like an OR gate with both inputs inverted, an
 A machine runs when an operator presses START and no fault is active. The function is $\text{RUN} = \text{START} \cdot \text{FAULT}'$: a NOT gate inverts FAULT, and an AND gate combines the result with START.
 
 ```{figure} figures/logic-gates-interlock.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: START feeds an AND gate directly. FAULT passes through a NOT gate first. The AND gate output is RUN, which is 1 only when START is 1 and FAULT is 0.
 :width: 85%
 
@@ -64,7 +64,7 @@ RUN is 1 only when START is 1 and FAULT is 0.
 ```
 
 ```{figure} figures/logic-gates-interlock-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: START feeds an AND gate directly. FAULT passes through a NOT gate first. The AND gate output is RUN, which is 1 only when START is 1 and FAULT is 0.
 :width: 85%
 
@@ -78,7 +78,7 @@ The truth table in the figure has RUN at 1 in one row of four. De Morgan's theor
 The gates above have no memory: the output depends only on the current inputs. Feeding each gate's output back into the other's input creates a circuit that holds its state. Two NOR gates wired this way make a set-reset (S-R) latch.[^latch]
 
 ```{figure} figures/logic-gates-sr-latch.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: Two NOR gates with their outputs crossed back to each other's inputs. Setting S to 1 makes Q 1, setting R to 1 makes Q 0, and 0 on both inputs holds the last state.
 :width: 85%
 
@@ -86,7 +86,7 @@ An S-R latch. Q and Q′ hold their last values while S and R are both 0.
 ```
 
 ```{figure} figures/logic-gates-sr-latch-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: Two NOR gates with their outputs crossed back to each other's inputs. Setting S to 1 makes Q 1, setting R to 1 makes Q 0, and 0 on both inputs holds the last state.
 :width: 85%
 

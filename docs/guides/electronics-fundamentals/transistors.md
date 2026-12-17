@@ -14,7 +14,7 @@ A BJT is a three-layer sandwich of N-type and P-type semiconductor, either NPN o
 NPN and PNP transistors work the same way with every polarity reversed. The arrow on the emitter points the way conventional current flows through the emitter.[^bjt-intro]
 
 ```{figure} figures/transistors-symbols.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: NPN and PNP transistor symbols with base, collector and emitter currents
 :width: 70%
 
@@ -22,7 +22,7 @@ NPN and PNP symbols. The arrows beside the leads show conventional current.
 ```
 
 ```{figure} figures/transistors-symbols-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: NPN and PNP transistor symbols with base, collector and emitter currents
 :width: 70%
 
@@ -36,7 +36,7 @@ With no base current, no collector current flows. The transistor is in *cutoff*,
 The ratio of collector current to base current is the transistor's β, also written h<sub>FE</sub>. β is fixed by the design of the transistor and varies from one unit to the next. It also changes with current, temperature and signal frequency. A transistor advertised at β = 50 can test anywhere from about 30 to 100.[^bjt-beta]
 
 ```{figure} figures/transistors-regions.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: Collector current against collector-emitter voltage for three base currents, showing the saturation, active and cutoff regions
 :width: 70%
 
@@ -44,7 +44,7 @@ Each curve is one base current. The collector current stays flat in the active r
 ```
 
 ```{figure} figures/transistors-regions-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: Collector current against collector-emitter voltage for three base currents, showing the saturation, active and cutoff regions
 :width: 70%
 
@@ -64,7 +64,7 @@ A small source such as a logic pin can drive the base, and the transistor carrie
 At 3.47 mA, the base current is about twice the minimum, so the transistor saturates even at β = 30. With the pin low, the base current is zero and the lamp is off. The circuit works only if the logic pin can source 3.5 mA.
 
 ```{figure} figures/transistors-lamp-switch.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A logic pin drives an NPN transistor through a 750 ohm resistor to switch a 12 V lamp
 :width: 70%
 
@@ -72,7 +72,7 @@ An NPN transistor switching a lamp. The 750 Ω resistor sets a base current of a
 ```
 
 ```{figure} figures/transistors-lamp-switch-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A logic pin drives an NPN transistor through a 750 ohm resistor to switch a 12 V lamp
 :width: 70%
 

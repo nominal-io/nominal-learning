@@ -62,7 +62,7 @@ The span is 47.088 kPa. Pressure and output are linear in level, so the midpoint
 The transmitter is configured with the LRV and URV above. If the real density differs from 800 kg/m³, every pressure scales by the same ratio, which shifts the level reading. [Sensors and instrumentation](../sensors-and-instrumentation.md) covers scaling a 4–20 mA reading to engineering units.
 
 ```{figure} figures/level-measurement-dp.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: Left, a vented tank with a differential pressure transmitter 1.5 m below the 0% level and a 6 m span, its high port on the tank and its low port vented. Right, a closed tank where a compensating leg joins the top of the tank to the low port.
 :width: 90%
 
@@ -70,7 +70,7 @@ A differential pressure transmitter on a vented tank, and on a closed tank with 
 ```
 
 ```{figure} figures/level-measurement-dp-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: Left, a vented tank with a differential pressure transmitter 1.5 m below the 0% level and a 6 m span, its high port on the tank and its low port vented. Right, a closed tank where a compensating leg joins the top of the tank to the low port.
 :width: 90%
 
@@ -84,7 +84,7 @@ A displacer is a sealed metal body too heavy to float. It hangs in a cage that c
 The buoyant force depends on the liquid's density, so a density change shifts the reading. Static pressure in the vessel has a negligible effect.[^k-displ] A cageless displacer hangs directly in the vessel. It can't be serviced without depressurizing the vessel, and agitated liquid adds noise to its reading.[^k-displ-cageless]
 
 ```{figure} figures/level-measurement-displacer.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A vessel joined through two block valves to a vertical cage, with a displacer hanging in the cage from a weight-measuring mechanism and a drain valve below the cage.
 :width: 80%
 
@@ -92,7 +92,7 @@ A cage-style displacer instrument. The drain valve empties the cage for service 
 ```
 
 ```{figure} figures/level-measurement-displacer-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A vessel joined through two block valves to a vertical cage, with a displacer hanging in the cage from a weight-measuring mechanism and a drain valve below the cage.
 :width: 80%
 
@@ -116,7 +116,7 @@ A radar pulse in air travels at about $2.9979 \times 10^8$ m/s. For 3 m of ullag
 A magnetostrictive instrument also times a wave, but the wave is a twist pulse in a rod. A magnetic float on the rod creates the pulse at the float's position, so the instrument measures the float's position and not a reflection.[^k-magneto]
 
 ```{figure} figures/level-measurement-echo.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A radar transmitter above a tank sends a pulse down to the liquid and receives the echo. Brackets mark the ullage above the liquid and the fillage below it. A trace shows the transmitted pulse at time zero and the echo later.
 :width: 80%
 
@@ -124,7 +124,7 @@ Ullage, fillage and the timing of a radar echo.
 ```
 
 ```{figure} figures/level-measurement-echo-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A radar transmitter above a tank sends a pulse down to the liquid and receives the echo. Brackets mark the ullage above the liquid and the fillage below it. A trace shows the transmitted pulse at time zero and the echo later.
 :width: 80%
 

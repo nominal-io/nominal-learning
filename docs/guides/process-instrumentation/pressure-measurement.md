@@ -16,7 +16,7 @@ A manometer, a mechanical sensing element or a DP transmitter can measure any of
 A manometer is a liquid-filled tube. Applied pressure moves the liquid, and the height of the column shows the pressure. This is why pressure is often given in units of liquid height, such as inches of water or inches of mercury.[^ch19-manometers] The height difference between the two columns in a U-tube is the differential pressure. Venting one tube makes it a gauge pressure instrument.
 
 ```{figure} figures/pressure-measurement-manometer.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A U-tube partly filled with liquid. The greater pressure on the left pushes the left level down and the right level up, and the height difference h shows the pressure difference.
 :width: 60%
 
@@ -24,7 +24,7 @@ In a U-tube manometer, the height difference $h$ between the two liquid levels s
 ```
 
 ```{figure} figures/pressure-measurement-manometer-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A U-tube partly filled with liquid. The greater pressure on the left pushes the left level down and the right level up, and the height difference h shows the pressure difference.
 :width: 60%
 
@@ -40,7 +40,7 @@ A well manometer has one wide reservoir and one narrow tube. The liquid level in
 A bellows, a diaphragm or a Bourdon tube turns fluid pressure into force. Unrestrained, each one also moves in proportion to the pressure.[^ch19-mechanical] A Bourdon tube is a curved metal tube. Pressure inside it tries to straighten the tube, and the motion of the tip drives a pointer through a link and gears. Most pressure gauges use a Bourdon tube, and most pressure transmitters use a diaphragm.[^ch19-mechanical]
 
 ```{figure} figures/pressure-measurement-bourdon-tube.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A C-shaped Bourdon tube fixed at a socket. Pressure inside makes the tip move outward, and a link and gears turn the pointer on a dial.
 :width: 70%
 
@@ -48,7 +48,7 @@ In a Bourdon tube gauge, rising pressure straightens the tube, and a link and ge
 ```
 
 ```{figure} figures/pressure-measurement-bourdon-tube-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A C-shaped Bourdon tube fixed at a socket. Pressure inside makes the tip move outward, and a link and gears turn the pointer on a dial.
 :width: 70%
 
@@ -66,7 +66,7 @@ An electrical element converts a very small diaphragm motion into a signal. A tr
 **Differential capacitance.** A taut sensing diaphragm sits between two stationary plates. Pressure moves it toward the low-pressure side, which narrows one gap and widens the other. Capacitance is inversely proportional to the gap, so a detector circuit reads the difference between the two capacitances as differential pressure.[^ch19-capacitance]
 
 ```{figure} figures/pressure-measurement-dp-cell.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: Two isolating diaphragms transfer pressure through fill fluid to a sensing diaphragm between two stationary plates. The sensing diaphragm bows toward the low-pressure side, narrowing that gap and raising its capacitance.
 :width: 80%
 
@@ -74,7 +74,7 @@ A differential capacitance cell. The sensing diaphragm moves toward the low-pres
 ```
 
 ```{figure} figures/pressure-measurement-dp-cell-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: Two isolating diaphragms transfer pressure through fill fluid to a sensing diaphragm between two stationary plates. The sensing diaphragm bows toward the low-pressure side, narrowing that gap and raising its capacitance.
 :width: 80%
 

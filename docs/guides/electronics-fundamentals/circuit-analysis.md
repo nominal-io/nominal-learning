@@ -16,7 +16,7 @@ A circuit with one source reduces step by step: combine parallel resistors, add 
 The circuit below has two sources and three resistors.
 
 ```{figure} figures/circuit-analysis-two-source.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A 12 V source with 2 ohms and a 6 V source with 3 ohms meet at node A, with a 6 ohm resistor from node A to the reference node. The currents are 2 A, 0.67 A and 1.33 A.
 :width: 70%
 
@@ -24,7 +24,7 @@ Two sources and three resistors. Node A sits at 8 V, and the currents are the so
 ```
 
 ```{figure} figures/circuit-analysis-two-source-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A 12 V source with 2 ohms and a 6 V source with 3 ohms meet at node A, with a 6 ohm resistor from node A to the reference node. The currents are 2 A, 0.67 A and 1.33 A.
 :width: 70%
 
@@ -62,7 +62,7 @@ Thevenin's theorem reduces any linear network, seen from two terminals, to one v
 With R3 removed from the example, the open-circuit voltage is 9.6 V: the two sources and the 2 Ω and 3 Ω resistors form one loop with 6 V net across 5 Ω, so 1.2 A flows, and the voltage at the terminals is 12 − 1.2 × 2 = 9.6 V. Switched off, the 2 Ω and 3 Ω resistors are in parallel, which makes 1.2 Ω. With R3 reconnected, the current is 9.6 / (1.2 + 6) = 1.33 A, the same as before.
 
 ```{figure} figures/circuit-analysis-thevenin.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: The two-source circuit with R3 removed, leaving open terminals a and b with 9.6 V between them, and the equivalent circuit of a 9.6 V source in series with 1.2 ohms driving R3.
 :width: 85%
 
@@ -70,7 +70,7 @@ The network seen by R3, reduced to 9.6 V in series with 1.2 Ω.
 ```
 
 ```{figure} figures/circuit-analysis-thevenin-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: The two-source circuit with R3 removed, leaving open terminals a and b with 9.6 V between them, and the equivalent circuit of a 9.6 V source in series with 1.2 ohms driving R3.
 :width: 85%
 
@@ -86,7 +86,7 @@ Norton's theorem is the same idea with a current source in parallel with the res
 A load receives the most power when its resistance equals the Thevenin or Norton resistance of the network that feeds it.[^maxp] In the example, R3 = 1.2 Ω receives 19.2 W. The actual 6 Ω load receives 10.7 W.
 
 ```{figure} figures/circuit-analysis-power-transfer.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: Power in the load against load resistance, peaking at 19.2 W at 1.2 ohms and falling to 10.7 W at 6 ohms.
 :width: 70%
 
@@ -94,7 +94,7 @@ Power in the load of the Thevenin equivalent, from 0 to 12 Ω.
 ```
 
 ```{figure} figures/circuit-analysis-power-transfer-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: Power in the load against load resistance, peaking at 19.2 W at 1.2 ohms and falling to 10.7 W at 6 ohms.
 :width: 70%
 

@@ -18,7 +18,7 @@ A two-electrode cell passes the measuring current through the same electrodes th
 A four-electrode cell separates the roles. A current source drives the outer pair. A voltmeter with a very high input impedance reads the voltage across the liquid between the inner pair, which carry almost no current. Fouling on the outer pair only makes the current source work harder. It doesn't change the voltage the inner pair sees. A second voltmeter across the outer pair gives a fouling indicator for planned cleaning.[^cond-four]
 
 ```{figure} figures/conductivity-and-ph-cell.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A tank of sample liquid with four electrodes. A current source drives the two outer electrodes and a voltmeter reads the two inner ones.
 :width: 70%
 
@@ -26,7 +26,7 @@ A four-electrode conductivity cell. The outer electrodes carry the current. The 
 ```
 
 ```{figure} figures/conductivity-and-ph-cell-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A tank of sample liquid with four electrodes. A current source drives the two outer electrodes and a voltmeter reads the two inner ones.
 :width: 70%
 
@@ -46,7 +46,7 @@ Here $R$ is the gas constant, $T$ is the absolute temperature, $F$ is the Farada
 A voltage needs two terminals, so the glass electrode is paired with a reference electrode. The reference electrode connects to the process liquid through a porous junction. Most industrial probes combine both in one body.[^ph-reference]
 
 ```{figure} figures/conductivity-and-ph-electrode.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A glass bulb of 7 pH buffer with a silver wire inside a body filled with potassium chloride, which holds a second silver wire and a porous junction to the process liquid.
 :width: 65%
 
@@ -54,7 +54,7 @@ A combination pH electrode in cross section.
 ```
 
 ```{figure} figures/conductivity-and-ph-electrode-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A glass bulb of 7 pH buffer with a silver wire inside a body filled with potassium chloride, which holds a second silver wire and a porous junction to the process liquid.
 :width: 65%
 
@@ -75,7 +75,7 @@ A reading of +100 mV between the glass and reference electrodes converts as foll
 An instrument that assumed 25 °C for a liquid at 70 °C would be off by 0.22 pH.
 
 ```{figure} figures/conductivity-and-ph-probe-voltage.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: Two straight lines cross 0 mV at 7 pH. The 25 degree line falls 59.2 mV per pH. The 70 degree line falls 68.1 mV per pH. A 100 mV reading marks pH 5.31 on one line and pH 5.53 on the other.
 :width: 70%
 
@@ -83,7 +83,7 @@ Electrode voltage against pH. The slope grows with temperature.
 ```
 
 ```{figure} figures/conductivity-and-ph-probe-voltage-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: Two straight lines cross 0 mV at 7 pH. The 25 degree line falls 59.2 mV per pH. The 70 degree line falls 68.1 mV per pH. A 100 mV reading marks pH 5.31 on one line and pH 5.53 on the other.
 :width: 70%
 

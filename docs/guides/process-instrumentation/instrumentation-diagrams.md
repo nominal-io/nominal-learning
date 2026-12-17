@@ -14,7 +14,7 @@ Troubleshooting moves from the broad diagrams to the detailed ones. A PFD or P&I
 A P&ID shows the process equipment with the instruments drawn on it. It shows what is measured and what is controlled, and how information passes between instruments.[^pid] A P&ID typically spans several sheets, each covering one part of the process.[^pid]
 
 ```{figure} figures/instrumentation-diagrams-pid.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A vessel with a feed line carrying flow transmitter FT-101 and an outlet line with control valve LV-204. Level transmitter LT-204 on the vessel sends a dashed signal to level indicating controller LIC-204, which sends a dashed signal to the valve actuator.
 :width: 90%
 
@@ -22,7 +22,7 @@ A level loop (204) and a flow transmitter (101) on a P&ID. Heavy lines are proce
 ```
 
 ```{figure} figures/instrumentation-diagrams-pid-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A vessel with a feed line carrying flow transmitter FT-101 and an outlet line with control valve LV-204. Level transmitter LT-204 on the vessel sends a dashed signal to level indicating controller LIC-204, which sends a dashed signal to the valve actuator.
 :width: 90%
 
@@ -34,7 +34,7 @@ This example is drawn for this page with the book's symbols. Instruments that sh
 The bubble around each tag shows where the instrument is mounted.[^pid][^bubbles]
 
 ```{figure} figures/instrumentation-diagrams-bubbles.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: Five circles: field mounted with no line, main panel front with a solid line, main panel rear with a dashed line, auxiliary panel front with a double line and auxiliary panel rear with a double dashed line.
 :width: 70%
 
@@ -42,7 +42,7 @@ Instrument bubbles by mounting location.
 ```
 
 ```{figure} figures/instrumentation-diagrams-bubbles-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: Five circles: field mounted with no line, main panel front with a solid line, main panel rear with a dashed line, auxiliary panel front with a double line and auxiliary panel rear with a double dashed line.
 :width: 70%
 
@@ -56,7 +56,7 @@ A bubble stands for an instrument function, not always for a separate device. A 
 A tag has letters that describe the instrument's function and a number that identifies its loop. An optional number in front names the unit area of the facility, and an optional letter at the end tells apart several instruments of one kind in a loop.[^tags]
 
 ```{figure} figures/instrumentation-diagrams-tag.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: The tag 12-LIC-204A with six numbered parts: unit area 12, measured variable L, passive function I, active function C, loop number 204 and suffix A.
 :width: 90%
 
@@ -64,7 +64,7 @@ The parts of the tag 12-LIC-204A.
 ```
 
 ```{figure} figures/instrumentation-diagrams-tag-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: The tag 12-LIC-204A with six numbered parts: unit area 12, measured variable L, passive function I, active function C, loop number 204 and suffix A.
 :width: 90%
 
@@ -94,7 +94,7 @@ In a loop diagram, each bubble is one device with its own terminals. Dashed line
 The ISA 5.1 layout is fixed. Field instruments go on the left, panel instruments on the right, and the text that lists tags, ranges and notes along the bottom.[^loop-layout]
 
 ```{figure} figures/instrumentation-diagrams-loop.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A loop diagram with field instruments on the left, a junction box in the middle and the panel controller on the right. Level transmitter LT 204 sends 4 to 20 milliamps through junction box terminals 1 and 2 to controller LIC 204. The controller output returns through terminals 3 and 4 to converter LY 204, which drives valve LV 204 with 3 to 15 psi. A table lists each tag, its description, input and output calibration and notes.
 :width: 100%
 
@@ -102,7 +102,7 @@ Loop diagram for loop 204. The loop has a converter, LY-204, that the P&ID doesn
 ```
 
 ```{figure} figures/instrumentation-diagrams-loop-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A loop diagram with field instruments on the left, a junction box in the middle and the panel controller on the right. Level transmitter LT 204 sends 4 to 20 milliamps through junction box terminals 1 and 2 to controller LIC 204. The controller output returns through terminals 3 and 4 to converter LY 204, which drives valve LV 204 with 3 to 15 psi. A table lists each tag, its description, input and output calibration and notes.
 :width: 100%
 

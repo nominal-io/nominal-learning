@@ -33,7 +33,7 @@ Two 100 µF capacitors in series give 50 µF. In parallel they give 200 µF.
 When the switch in the circuit below closes, a discharged capacitor acts like a short circuit, so the current starts at its maximum. As the capacitor voltage rises toward the battery voltage, the current falls toward zero. A fully charged capacitor acts like an open circuit.[^c16]
 
 ```{figure} figures/capacitors-and-inductors-rc-circuit.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A 15 V battery, a switch, a 10 kΩ resistor and a 100 µF capacitor in a series loop.
 :width: 70%
 
@@ -41,7 +41,7 @@ A series RC circuit.
 ```
 
 ```{figure} figures/capacitors-and-inductors-rc-circuit-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A 15 V battery, a switch, a 10 kΩ resistor and a 100 µF capacitor in a series loop.
 :width: 70%
 
@@ -51,7 +51,7 @@ A series RC circuit.
 An inductor behaves the other way around. An unmagnetized inductor acts like an open circuit and drops the full battery voltage. As the current rises, the inductor voltage falls toward zero, and the inductor then acts like a short circuit.[^c16]
 
 ```{figure} figures/capacitors-and-inductors-lr-circuit.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A 15 V battery, a switch, a 10 Ω resistor and a 100 mH inductor in a series loop.
 :width: 70%
 
@@ -59,7 +59,7 @@ A series L/R circuit.
 ```
 
 ```{figure} figures/capacitors-and-inductors-lr-circuit-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A 15 V battery, a switch, a 10 Ω resistor and a 100 mH inductor in a series loop.
 :width: 70%
 
@@ -77,7 +77,7 @@ $$\text{change} = (\text{final} - \text{start}) \times \left(1 - e^{-t/\tau}\rig
 After 5τ, the value has covered more than 99% of the distance, and the transient is effectively over.
 
 ```{figure} figures/capacitors-and-inductors-rc-curves.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: Capacitor voltage rising and current falling as curves over five time constants, with both marked at one time constant.
 :width: 70%
 
@@ -85,7 +85,7 @@ Capacitor voltage and current while a capacitor charges. After one time constant
 ```
 
 ```{figure} figures/capacitors-and-inductors-rc-curves-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: Capacitor voltage rising and current falling as curves over five time constants, with both marked at one time constant.
 :width: 70%
 

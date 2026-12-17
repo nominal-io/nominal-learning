@@ -18,7 +18,7 @@ The size of a sine wave is stated in three ways:
 - **RMS** is the value of a DC source that heats a resistor as much as the wave does.[^ac1]
 
 ```{figure} figures/ac-circuits-and-phasors-measures.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: One cycle of a sine wave, marked with its peak, peak-to-peak value, RMS value and period.
 :width: 80%
 
@@ -26,7 +26,7 @@ Peak, peak-to-peak, RMS and period of one sine wave cycle.
 ```
 
 ```{figure} figures/ac-circuits-and-phasors-measures-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: One cycle of a sine wave, marked with its peak, peak-to-peak value, RMS value and period.
 :width: 80%
 
@@ -42,7 +42,7 @@ Those ratios hold only for a pure sine wave. A square or distorted wave has diff
 Two waves of the same frequency can be out of step. The offset between them is the phase shift, in degrees of one cycle, and the wave that reaches its peak first leads the other.[^ac1] In a resistor, voltage and current peak together. In an inductor, the current peaks 90° after the voltage, so it lags. In a capacitor, the current peaks 90° before the voltage, so it leads.[^ac3][^ac4]
 
 ```{figure} figures/ac-circuits-and-phasors-phase.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: Voltage and current sine waves of the same frequency. The current peaks a quarter cycle, 90 degrees, after the voltage.
 :width: 80%
 
@@ -50,7 +50,7 @@ Current lags voltage by 90° in an inductor.
 ```
 
 ```{figure} figures/ac-circuits-and-phasors-phase-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: Voltage and current sine waves of the same frequency. The current peaks a quarter cycle, 90 degrees, after the voltage.
 :width: 80%
 
@@ -87,7 +87,7 @@ In an example, a 5 Ω resistor is in series with a 10 mH inductor at 60 Hz. The 
 $Z = 5 + j3.77\ \Omega = 6.26\ \Omega \angle 37.0°$
 
 ```{figure} figures/ac-circuits-and-phasors-impedance.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A right triangle on the complex plane. The resistance of 5 ohms runs along the real axis, the inductive reactance of 3.77 ohms runs up the imaginary axis, and the impedance of 6.26 ohms is the hypotenuse at 37 degrees.
 :width: 70%
 
@@ -95,7 +95,7 @@ The impedance of a 5 Ω resistor in series with a 10 mH inductor at 60 Hz.
 ```
 
 ```{figure} figures/ac-circuits-and-phasors-impedance-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A right triangle on the complex plane. The resistance of 5 ohms runs along the real axis, the inductive reactance of 3.77 ohms runs up the imaginary axis, and the impedance of 6.26 ohms is the hypotenuse at 37 degrees.
 :width: 70%
 

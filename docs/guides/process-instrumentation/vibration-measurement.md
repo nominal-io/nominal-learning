@@ -12,7 +12,7 @@ A shaft with an off-center mass moves toward and away from a nearby displacement
 The three quantities have peak values $D$, $\omega D$ and $\omega^2 D$. For a given displacement, velocity rises in proportion to speed and acceleration rises with its square. Force on the part is mass times acceleration, so doubling the speed quadruples the force, even if the displacement stays the same.[^sinus]
 
 ```{figure} figures/vibration-measurement-phase.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: Three stacked sine-shaped traces over two cycles: displacement, velocity and acceleration. Each trace leads the one above it by a quarter cycle.
 :width: 70%
 
@@ -20,7 +20,7 @@ Each trace leads the one above it by a quarter cycle. Acceleration is the mirror
 ```
 
 ```{figure} figures/vibration-measurement-phase-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: Three stacked sine-shaped traces over two cycles: displacement, velocity and acceleration. Each trace leads the one above it by a quarter cycle.
 :width: 70%
 
@@ -55,7 +55,7 @@ Vibration sensors come in three types: displacement, velocity and acceleration. 
 An eddy current probe is a coil driven at high frequency. Its magnetic field induces eddy currents in the shaft, and the closer the shaft, the more the coil's oscillator is loaded. A module called a proximitor powers the coil through a coaxial cable and outputs a DC voltage that tracks the gap, with 200 mV per mil as the standard calibration. With no vibration, the output is a constant voltage. A vibration appears as a waveform at the vibration frequency on top of that bias.[^ch24-sensors]
 
 ```{figure} figures/vibration-measurement-proximitor.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A coil probe near a shaft induces eddy currents in it. A coaxial cable connects the probe to a proximitor powered by 24 volts DC, which outputs a DC bias with the vibration waveform on top, at 200 millivolts per mil.
 :width: 70%
 
@@ -63,7 +63,7 @@ The proximitor converts the probe-to-shaft gap into a voltage.
 ```
 
 ```{figure} figures/vibration-measurement-proximitor-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A coil probe near a shaft induces eddy currents in it. A coaxial cable connects the probe to a proximitor powered by 24 volts DC, which outputs a DC bias with the vibration waveform on top, at 200 millivolts per mil.
 :width: 70%
 
@@ -75,7 +75,7 @@ The 3 mil vibration in the example above therefore appears as a 0.6 V peak wavef
 A shaft usually has three displacement probes: two radial probes at right angles to each other, and one axial probe for thrust. A fourth probe, the keyphasor, detects a keyway or other mark on the shaft and gives one pulse per revolution. The pulse is a phase reference and a measure of shaft speed. The delay between a vibration peak and the pulse shows where on the shaft the imbalance is.[^ch24-sensors]
 
 ```{figure} figures/vibration-measurement-probes.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: End view of a shaft inside its machine frame. Two radial probes sit 90 degrees apart, a keyphasor probe sits over a keyway, and a velocity or acceleration sensor is mounted on the outside of the frame.
 :width: 70%
 
@@ -83,7 +83,7 @@ Probes around a shaft, and a sensor on the frame.
 ```
 
 ```{figure} figures/vibration-measurement-probes-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: End view of a shaft inside its machine frame. Two radial probes sit 90 degrees apart, a keyphasor probe sits over a keyway, and a velocity or acceleration sensor is mounted on the outside of the frame.
 :width: 70%
 

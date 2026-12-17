@@ -29,7 +29,7 @@ The quality factor $Q = X/R$ compares the energy a circuit stores with the energ
 In an example series circuit with $L$ = 100 mH, $C$ = 10 µF and $R$ = 10 Ω, $f_0$ is 159 Hz. At that frequency $X_L = 2\pi f_0 L$ = 100 Ω, so $Q$ = 100 Ω / 10 Ω = 10. The bandwidth is 159 Hz / 10 = 15.9 Hz, and a 1 V source puts 10 V across the inductor. Raising $R$ to 50 Ω lowers $Q$ to 2 and widens the peak to about 80 Hz.
 
 ```{figure} figures/impedance-and-resonance-series-resonance.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: Current against frequency for two series RLC circuits. Both peak at 159 hertz. The Q of 10 curve is narrow and the Q of 2 curve is wide, with arrows between the 70.7 percent points.
 :width: 80%
 
@@ -37,7 +37,7 @@ Current in a series circuit with $L$ = 100 mH and $C$ = 10 µF. The arrows mark 
 ```
 
 ```{figure} figures/impedance-and-resonance-series-resonance-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: Current against frequency for two series RLC circuits. Both peak at 159 hertz. The Q of 10 curve is narrow and the Q of 2 curve is wide, with arrows between the 70.7 percent points.
 :width: 80%
 
@@ -62,7 +62,7 @@ A filter's cutoff frequency is where its output falls to 70.7% of its input. In 
 A 1 kΩ resistor in series with a 100 nF capacitor, with the output taken across the capacitor, has $f_c = 1/(2\pi \times 1000 \times 100 \times 10^{-9})$ = 1.59 kHz.
 
 ```{figure} figures/impedance-and-resonance-rc-lowpass.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A source drives a 1 kilohm resistor in series. A 100 nanofarad capacitor connects the far end of the resistor to ground. The output is taken across the capacitor.
 :width: 70%
 
@@ -70,7 +70,7 @@ An RC low-pass filter.
 ```
 
 ```{figure} figures/impedance-and-resonance-rc-lowpass-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A source drives a 1 kilohm resistor in series. A 100 nanofarad capacitor connects the far end of the resistor to ground. The output is taken across the capacitor.
 :width: 70%
 
@@ -86,7 +86,7 @@ The output-to-input ratio at any frequency is $X_C / \sqrt{R^2 + X_C^2}$, from t
 | 10 kHz | 159 Ω | 15.7% |
 
 ```{figure} figures/impedance-and-resonance-lowpass-response.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: The output-to-input voltage ratio of the RC low-pass filter against frequency on a log axis. It is near 100 percent at 159 hertz, 70.7 percent at the 1.59 kilohertz cutoff, and 15.7 percent at 10 kilohertz.
 :width: 80%
 
@@ -94,7 +94,7 @@ The filter's response. The cutoff is where the output is 70.7% of the input.
 ```
 
 ```{figure} figures/impedance-and-resonance-lowpass-response-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: The output-to-input voltage ratio of the RC low-pass filter against frequency on a log axis. It is near 100 percent at 159 hertz, 70.7 percent at the 1.59 kilohertz cutoff, and 15.7 percent at 10 kilohertz.
 :width: 80%
 

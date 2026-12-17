@@ -35,7 +35,7 @@ Measuring an RTD means passing current through it, which heats it by $P = I^2R$ 
 A 100 Ω RTD has so little resistance that the lead wires matter. Two 1 Ω wires add 2 Ω to a 100 Ω element, which is 1.96% of the 102 Ω the instrument sees. The same wires are 0.004% of a 50 kΩ thermistor.[^wiring] With the book's linear formula and $\alpha = 0.00392$, the RTD changes 0.392 Ω per °C, so 2 Ω of wire reads about 5 °C high.
 
 ```{figure} figures/temperature-measurement-rtd-wiring.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: Three schematics of an instrument connected to an RTD. The two-wire circuit has two current-carrying wires, each with 1 ohm of resistance. The three-wire circuit adds one sense wire, and the four-wire circuit adds two.
 :width: 80%
 
@@ -43,7 +43,7 @@ Two-, three- and four-wire RTD connections. Sense wires carry no current.
 ```
 
 ```{figure} figures/temperature-measurement-rtd-wiring-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: Three schematics of an instrument connected to an RTD. The two-wire circuit has two current-carrying wires, each with 1 ohm of resistance. The three-wire circuit adds one sense wire, and the four-wire circuit adds two.
 :width: 80%
 
@@ -59,7 +59,7 @@ The sense wires must run all the way to the RTD. A jumper between a transmitter'
 Two dissimilar metals joined at one end make a voltage that tracks the temperature of that junction. Connecting the other ends to an instrument always creates a second dissimilar-metal junction. In an iron and copper circuit, the instrument's copper leads meet the iron at a reference junction, and its voltage opposes the measurement junction's.[^tc]
 
 ```{figure} figures/temperature-measurement-thermocouple.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: An iron wire and a copper wire meet at junction J1 in the process. At the instrument, the iron wire meets copper at junction J2, which opposes J1, and the copper wire meets copper at J3, which makes no voltage. An optional compensation source cancels J2.
 :width: 85%
 
@@ -67,7 +67,7 @@ A thermocouple circuit. The meter reads the voltage of J1 minus the voltage of J
 ```
 
 ```{figure} figures/temperature-measurement-thermocouple-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: An iron wire and a copper wire meet at junction J1 in the process. At the instrument, the iron wire meets copper at junction J2, which opposes J1, and the copper wire meets copper at J3, which makes no voltage. An optional compensation source cancels J2.
 :width: 85%
 
@@ -99,7 +99,7 @@ Non-contact sensors read only surface temperature. The reading also depends on t
 A thermowell is a pressure-tight sheath that extends into a pipe or vessel. The sensor can be replaced without depressurizing the process.[^well]
 
 ```{figure} figures/temperature-measurement-thermowell.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A closed-bottom tube called a thermowell passes through a pipe wall into the process fluid. A temperature sensor sits inside it with its tip in contact with the bottom of the well, and a connection head sits outside the pipe.
 :width: 70%
 
@@ -107,7 +107,7 @@ A sensor inside a thermowell.
 ```
 
 ```{figure} figures/temperature-measurement-thermowell-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A closed-bottom tube called a thermowell passes through a pipe wall into the process fluid. A temperature sensor sits inside it with its tip in contact with the bottom of the well, and a connection head sits outside the pipe.
 :width: 70%
 
