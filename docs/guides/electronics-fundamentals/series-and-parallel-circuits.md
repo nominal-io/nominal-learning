@@ -28,7 +28,7 @@ $$V_n = V_\text{supply} \times \frac{R_n}{R_\text{total}}$$
 A divider scales a sensor's output down to the input range of an {gloss}`analog-to-digital converter (ADC) <analog-to-digital converter>`. A 10 V signal and a 5 V input call for two equal resistors. Two 10 kΩ resistors total 20 kΩ and pass 0.5 mA. Each drops 5 V and dissipates 2.5 mW.
 
 ```{figure} figures/series-and-parallel-circuits-divider.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A 10 V source drives two 10 kilohm resistors in series. The point between them is the output, at 5 V.
 :width: 70%
 
@@ -36,7 +36,7 @@ A voltage divider. Both resistors carry the same 0.5 mA, so each drops half the 
 ```
 
 ```{figure} figures/series-and-parallel-circuits-divider-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A 10 V source drives two 10 kilohm resistors in series. The point between them is the output, at 5 V.
 :width: 70%
 
@@ -54,7 +54,7 @@ $$I_n = I_\text{total} \times \frac{R_\text{total}}{R_n}$$
 Across 12 V, branches of 1 kΩ, 2 kΩ and 3 kΩ carry 12 mA, 6 mA and 4 mA. The source supplies their sum, 22 mA, so the total resistance is 12 V / 22 mA = 545 Ω. The reciprocal rule gives the same value: 1/R = 1/1 kΩ + 1/2 kΩ + 1/3 kΩ = 11/6 kΩ⁻¹.
 
 ```{figure} figures/series-and-parallel-circuits-parallel.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A 12 V source across three branches of 1, 2 and 3 kilohms, carrying 12, 6 and 4 milliamps.
 :width: 70%
 
@@ -62,7 +62,7 @@ Three resistors in parallel. The branch currents add to the 22 mA that the sourc
 ```
 
 ```{figure} figures/series-and-parallel-circuits-parallel-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A 12 V source across three branches of 1, 2 and 3 kilohms, carrying 12, 6 and 4 milliamps.
 :width: 70%
 
@@ -78,7 +78,7 @@ Most networks mix both. Reduction replaces each purely series or purely parallel
 A load on a divider's output is the common case. A 100 kΩ load across the lower 10 kΩ resistor of the divider above is in parallel with it, so the pair acts as 9.09 kΩ. The divider now totals 19.09 kΩ, so the output is 10 V × 9.09 / 19.09 = 4.76 V, not 5 V.
 
 ```{figure} figures/series-and-parallel-circuits-loaded-divider.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: The same divider with a 100 kilohm load across the lower resistor. The output falls to 4.76 V.
 :width: 70%
 
@@ -86,7 +86,7 @@ The divider with a 100 kΩ load on its output.
 ```
 
 ```{figure} figures/series-and-parallel-circuits-loaded-divider-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: The same divider with a 100 kilohm load across the lower resistor. The output falls to 4.76 V.
 :width: 70%
 

@@ -12,7 +12,7 @@ A sliding-stem body moves a plug along a straight line. The globe valve is a pop
 A rotary body turns a shaft instead. It leaves an almost clear path through the pipe when open. A plain ball valve suits on/off service better than throttling, and a segmented ball with a V-shaped notch gives finer control at small openings. A butterfly disk needs a soft seat for tight shut-off, and an offset (eccentric) disk seals tightly even with metal seats.[^rotary]
 
 ```{figure} figures/control-valves-valve-actuator.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A globe valve with a diaphragm actuator. Air enters below the diaphragm and lifts the stem against a spring. The plug sits on the seat in the valve body.
 :width: 60%
 
@@ -20,7 +20,7 @@ A globe valve with a pneumatic diaphragm actuator. Air pressure lifts the stem a
 ```
 
 ```{figure} figures/control-valves-valve-actuator-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A globe valve with a diaphragm actuator. Air enters below the diaphragm and lifts the stem against a spring. The plug sits on the seat in the valve body.
 :width: 60%
 
@@ -40,7 +40,7 @@ A pneumatic actuator moves the stem in proportion to air pressure only when no o
 A positioner corrects for them. It measures the stem position, compares it with the command, and changes the actuator pressure until the two agree.[^ch27-positioners] This is a control loop inside the valve: the command is the {gloss}`setpoint`, the stem position is the process variable, and the air pressure is the manipulated variable.[^ch27-positioners] The controller that sends the command is covered in [PID control](../pid-control.md).
 
 ```{figure} figures/control-valves-positioner-loop.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A process controller sends a command to a summing junction. The positioner sets air pressure to the actuator and valve. The stem position returns to the junction.
 :width: 90%
 
@@ -48,7 +48,7 @@ A positioner as a control loop. Friction and the force of the process on the plu
 ```
 
 ```{figure} figures/control-valves-positioner-loop-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A process controller sends a command to a summing junction. The positioner sets air pressure to the actuator and valve. The stem position returns to the junction.
 :width: 90%
 
@@ -70,7 +70,7 @@ A water line that must pass 60 GPM with 9 psi across the valve needs $C_v = 60 /
 A valve's inherent characteristic is how Cv changes with stem position, measured at a constant pressure drop. A linear valve has $C_v = x \, C_{v,\max}$, where $x$ is the stem position from 0 to 1. An equal-percentage valve has $C_v = C_{v,\max} R^{x-1}$, where $R$ is a rangeability coefficient. A quick-opening valve gains most of its Cv in the first part of the travel, which suits pressure relief.[^characterization]
 
 ```{figure} figures/control-valves-characteristics.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: Cv as a percentage of full-open Cv against stem position for linear, equal-percentage and quick-opening valves.
 :width: 70%
 
@@ -78,7 +78,7 @@ Inherent characteristics. The equal-percentage curve uses R = 50 for illustratio
 ```
 
 ```{figure} figures/control-valves-characteristics-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: Cv as a percentage of full-open Cv against stem position for linear, equal-percentage and quick-opening valves.
 :width: 70%
 

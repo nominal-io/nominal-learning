@@ -10,7 +10,7 @@ An op-amp has a noninverting input (+), an inverting input (−) and one output.
 With no feedback, that gain drives the output to one of two limits, depending on which input is higher. This is a *comparator*: it reports which of two voltages is larger, such as a measured value against a reference.[^opamp]
 
 ```{figure} figures/operational-amplifiers-transfer.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: Output voltage against input difference. The output is flat at the negative saturation voltage, rises steeply through a narrow linear region around zero, and is flat at the positive saturation voltage.
 :width: 70%
 
@@ -18,7 +18,7 @@ The output saturates unless the inputs are within microvolts of each other.
 ```
 
 ```{figure} figures/operational-amplifiers-transfer-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: Output voltage against input difference. The output is flat at the negative saturation voltage, rises steeply through a narrow linear region around zero, and is flat at the positive saturation voltage.
 :width: 70%
 
@@ -43,7 +43,7 @@ With the output wired straight to the inverting input, the output copies the vol
 In a noninverting amplifier, the input goes to the noninverting input, R2 connects the output to the inverting input, and R1 connects that input to ground. The gain is 1 + R2 / R1, so it is never below 1, and the output has the same polarity as the input.[^div-fb]
 
 ```{figure} figures/operational-amplifiers-noninverting.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: An op-amp with the input signal at the plus input. R2 connects the output to the minus input, and R1 connects the minus input to ground.
 :width: 70%
 
@@ -51,7 +51,7 @@ A noninverting amplifier. The gain is 1 + R2 / R1.
 ```
 
 ```{figure} figures/operational-amplifiers-noninverting-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: An op-amp with the input signal at the plus input. R2 connects the output to the minus input, and R1 connects the minus input to ground.
 :width: 70%
 
@@ -65,7 +65,7 @@ To [condition a sensor signal](../sensors-and-instrumentation.md) that spans 0 t
 In an inverting amplifier, the input reaches the inverting input through R1, the noninverting input is grounded, and R2 connects the output to the inverting input. Feedback holds the inverting input at 0 V, so it is called a *virtual ground*. The gain is −R2 / R1: the output has the opposite polarity, and the gain can be below 1.[^div-fb]
 
 ```{figure} figures/operational-amplifiers-inverting.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: An op-amp with its plus input grounded. The input signal reaches the minus input through R1, and R2 connects the output to the minus input.
 :width: 70%
 
@@ -73,7 +73,7 @@ An inverting amplifier. The gain is −R2 / R1.
 ```
 
 ```{figure} figures/operational-amplifiers-inverting-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: An op-amp with its plus input grounded. The input signal reaches the minus input through R1, and R2 connects the output to the minus input.
 :width: 70%
 

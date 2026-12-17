@@ -12,7 +12,7 @@ Unlike a mechanical switch, a conducting diode drops voltage. A silicon diode ne
 In reverse, a diode passes only a small leakage current. If the reverse voltage exceeds the diode's peak inverse voltage (PIV) rating, the diode breaks down, usually destructively.[^lice-junction]
 
 ```{figure} figures/diodes-and-rectifiers-diode-curve.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A diode's current against voltage. Current stays near zero until about 0.7 volts forward, then rises steeply. In reverse it stays near zero until breakdown.
 :width: 70%
 
@@ -20,7 +20,7 @@ A silicon diode conducts above about 0.7 V and leaks only slightly in reverse un
 ```
 
 ```{figure} figures/diodes-and-rectifiers-diode-curve-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A diode's current against voltage. Current stays near zero until about 0.7 volts forward, then rises steeply. In reverse it stays near zero until breakdown.
 :width: 70%
 
@@ -36,7 +36,7 @@ Rectification converts AC to DC. A half-wave rectifier is one diode in series wi
 A full-wave rectifier passes both half-cycles with the same polarity at the load. One design uses a transformer with a center-tapped secondary and two diodes. The more common design is the four-diode bridge, which needs no center tap. In a bridge, current flows through two diodes in series on either half-cycle, so the output loses two diode drops, about 1.4 V for silicon.[^lice-rect]
 
 ```{figure} figures/diodes-and-rectifiers-bridge-rectifier.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A four-diode bridge between an AC source and a load. The positive half-cycle's current path is highlighted.
 :width: 70%
 
@@ -44,7 +44,7 @@ In a bridge rectifier, current always enters the load at the same terminal.
 ```
 
 ```{figure} figures/diodes-and-rectifiers-bridge-rectifier-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A four-diode bridge between an AC source and a load. The positive half-cycle's current path is highlighted.
 :width: 70%
 
@@ -68,7 +68,7 @@ A zener diode is built to survive reverse breakdown. In reverse it stays off unt
 A 12.6 V zener fed from a 45 V supply through a 1 kΩ resistor illustrates the arithmetic. The resistor drops 45 V − 12.6 V = 32.4 V, so it carries 32.4 mA. With a 500 Ω load, the load takes 12.6 V ÷ 500 Ω = 25.2 mA, and the zener carries the remaining 7.2 mA.[^lice-zener]
 
 ```{figure} figures/diodes-and-rectifiers-zener-regulator.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A 45 volt source, a 1 kilohm resistor, and a zener diode in parallel with a 500 ohm load, with the currents labeled.
 :width: 70%
 
@@ -76,7 +76,7 @@ The zener holds 12.6 V across the load while the resistor carries the supply's e
 ```
 
 ```{figure} figures/diodes-and-rectifiers-zener-regulator-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A 45 volt source, a 1 kilohm resistor, and a zener diode in parallel with a 500 ohm load, with the currents labeled.
 :width: 70%
 

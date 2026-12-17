@@ -22,7 +22,7 @@ Here $k$ condenses the element's geometry, and its value depends on the units us
 The orifice plate is the most common element. It is a metal plate with a hole, clamped between two pipe flanges. The fluid narrows to a minimum cross-section just past the plate, the vena contracta, where the pressure is lowest.[^orifice] Flange taps are the most popular tap location on large pipes in the United States, because the flanges can be made with the tap holes already drilled. Small pipes need corner taps, because the vena contracta is too close to the plate for a downstream flange tap.[^taps]
 
 ```{figure} figures/flow-measurement-orifice.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A pipe with an orifice plate between two flanges. The flow narrows to the vena contracta after the plate. Taps upstream and downstream of the plate connect to the H and L sides of a DP transmitter.
 :width: 80%
 
@@ -30,7 +30,7 @@ An orifice plate with flange taps. The fluid is at its lowest pressure at the ve
 ```
 
 ```{figure} figures/flow-measurement-orifice-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A pipe with an orifice plate between two flanges. The flow narrows to the vena contracta after the plate. Taps upstream and downstream of the plate connect to the H and L sides of a DP transmitter.
 :width: 80%
 
@@ -44,7 +44,7 @@ Installation sets the accuracy. Elbows, tees, valves and pumps distort the veloc
 Doubling the flow quadruples the pressure drop, so a DP transmitter's signal follows flow squared. Something in the loop must take the square root, either a transmitter with square-root output or the receiving instrument, but only one of them. The book describes installations where both did, which makes the signal a fourth root of the pressure and is as wrong as no correction.[^sqrt]
 
 ```{figure} figures/flow-measurement-square-root.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: Two plots. On the left, differential pressure rises with the square of flow, so 50 percent flow gives 25 percent differential pressure. On the right, a square-root function maps 25 percent differential pressure back to 50 percent flow.
 :width: 90%
 
@@ -52,7 +52,7 @@ The flow element squares the flow. The square-root function undoes it.
 ```
 
 ```{figure} figures/flow-measurement-square-root-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: Two plots. On the left, differential pressure rises with the square of flow, so 50 percent flow gives 25 percent differential pressure. On the right, a square-root function maps 25 percent differential pressure back to 50 percent flow.
 :width: 90%
 
@@ -84,7 +84,7 @@ A vortex meter puts a bluff body in the flow. It sheds vortices at a frequency p
 A magnetic meter measures the voltage that a conductive liquid induces as it crosses a magnetic field. For a round pipe, $Q = k \pi d E / (4B)$, which is linear. The liquid must conduct, the pipe must be full, and the flowtube must be grounded. Gases do not work.[^mag]
 
 ```{figure} figures/flow-measurement-magnetic.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: Cross-section of a flowtube. A vertical magnetic field between north and south poles crosses the liquid, which flows into the page. Electrodes at the left and right sides connect to a voltmeter that reads the induced voltage E. The equations for E and Q are listed beside it.
 :width: 80%
 
@@ -92,7 +92,7 @@ A magnetic flowtube in cross-section. The liquid moves into the page, and the el
 ```
 
 ```{figure} figures/flow-measurement-magnetic-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: Cross-section of a flowtube. A vertical magnetic field between north and south poles crosses the liquid, which flows into the page. Electrodes at the left and right sides connect to a voltmeter that reads the induced voltage E. The equations for E and Q are listed beside it.
 :width: 80%
 

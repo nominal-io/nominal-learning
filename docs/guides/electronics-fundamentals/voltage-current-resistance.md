@@ -18,7 +18,7 @@ Benjamin Franklin guessed the direction of charge flow before electrons were kno
 Either notation gives the same results in analysis, provided one is used throughout. Most electrical engineers use conventional flow, and the diagrams on this page do too.[^ch1-flow]
 
 ```{figure} figures/voltage-current-resistance-circuit.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: A battery and a resistor in a loop. Conventional current runs clockwise, and electron flow runs counterclockwise.
 :width: 70%
 
@@ -26,7 +26,7 @@ A 24 V battery drives 0.2 A through a 120 Ω resistor. Conventional current and 
 ```
 
 ```{figure} figures/voltage-current-resistance-circuit-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: A battery and a resistor in a loop. Conventional current runs clockwise, and electron flow runs counterclockwise.
 :width: 70%
 
@@ -42,7 +42,7 @@ The three quantities move together predictably. With resistance fixed, more volt
 For example, a 24 V supply across a 120 Ω resistor gives I = 24 V / 120 Ω = 0.2 A. On a plot of current against voltage, each resistor traces a straight line, and a larger resistance gives a shallower slope.
 
 ```{figure} figures/voltage-current-resistance-ohms-law.svg
-:class: fig-dark
+:figclass: fig-dark
 :alt: Two straight lines of current against voltage. The 120 ohm line is steeper than the 240 ohm line. A point on the 120 ohm line marks 24 V and 0.2 A.
 :width: 70%
 
@@ -50,7 +50,7 @@ Current against voltage for a 120 Ω and a 240 Ω resistor.
 ```
 
 ```{figure} figures/voltage-current-resistance-ohms-law-light.svg
-:class: fig-light
+:figclass: fig-light
 :alt: Two straight lines of current against voltage. The 120 ohm line is steeper than the 240 ohm line. A point on the 120 ohm line marks 24 V and 0.2 A.
 :width: 70%
 
