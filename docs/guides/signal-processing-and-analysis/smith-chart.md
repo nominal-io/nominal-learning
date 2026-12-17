@@ -610,7 +610,7 @@ sweep = pd.DataFrame(
 sweep.head(3)
 ```
 
-This uploads the sweep with the [Nominal Python Client](https://dev.nominal.io/python/), and creates a workbook for it. It needs a `default` profile, which [Running the notebooks](../notebooks/running.md) covers:
+This uploads the sweep with the [Nominal Python Client](https://docs.nominal.io/python/), and creates a workbook for it. It needs a `default` profile, which [Running the notebooks](../notebooks/running.md) covers:
 
 ```python
 from nominal.core import NominalClient

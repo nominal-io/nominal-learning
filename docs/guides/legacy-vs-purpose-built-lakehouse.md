@@ -84,10 +84,10 @@ The video describes Nominal as "The Hardware Intelligence Platform. Powered by a
 
 The video names Anduril, Shield AI, Antares, REGENT and Wisk as hardware companies that "build on Nominal instead of legacy data lakehouses", and says that Nominal "runs in your cloud, on-prem, or fully air-gapped".[^nominal-launch] Snowflake's docs, by comparison, say that you can't install and run it "locally or on private cloud infrastructures, whether on-premises or hosted".[^snowflake-deploy]
 
-- [Data model core concepts](https://dev.nominal.io/platform/data-model/), on datasets, assets, runs and events.
-- [The Nominal stack](https://dev.nominal.io/platform/stack/), on the client libraries, connectors, APIs and SQL.
-- [Direct file ingestion](https://dev.nominal.io/file-ingestion/), for uploading files a legacy data lakehouse already holds.
-- [SQL REST API quickstart](https://dev.nominal.io/sql-guides/quickstart/), for a first query and export.
+- [Data model core concepts](https://docs.nominal.io/platform/data-model/), on datasets, assets, runs and events.
+- [The Nominal stack](https://docs.nominal.io/platform/stack/), on the client libraries, connectors, APIs and SQL.
+- [Direct file ingestion](https://docs.nominal.io/file-ingestion/), for uploading files a legacy data lakehouse already holds.
+- [SQL REST API quickstart](https://docs.nominal.io/sql-guides/quickstart/), for a first query and export.
 - [nominal.io](https://nominal.io), the product site.
 
 ## Further reading
@@ -107,9 +107,9 @@ The video names Anduril, Shield AI, Antares, REGENT and Wisk as hardware compani
 [^lakehouse]: M. Armbrust, A. Ghodsi, R. Xin and M. Zaharia, ["Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics"](https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf), CIDR 2021, sections 1 to 3. Retrieved 2026-12-03.
 [^fair]: M. D. Wilkinson et al., ["The FAIR Guiding Principles for scientific data management and stewardship"](https://www.nature.com/articles/sdata201618), *Scientific Data* 3, 160018, 2016, principle R1.2. Read in Europe PMC's copy, PMC4792175. Retrieved 2026-12-03.
 [^pandas-asof]: pandas, [`pandas.merge_asof`](https://pandas.pydata.org/docs/reference/api/pandas.merge_asof.html), pandas documentation. Retrieved 2026-12-03.
-[^nominal-data-model]: Nominal, ["Data model core concepts"](https://dev.nominal.io/platform/data-model/). Retrieved 2026-12-03.
-[^nominal-file-ingestion]: Nominal, ["Direct File Ingestion"](https://dev.nominal.io/file-ingestion/). Retrieved 2026-12-03.
-[^nominal-stack]: Nominal, ["The Nominal stack"](https://dev.nominal.io/platform/stack/). Retrieved 2026-12-03.
+[^nominal-data-model]: Nominal, ["Data model core concepts"](https://docs.nominal.io/platform/data-model/). Retrieved 2026-12-03.
+[^nominal-file-ingestion]: Nominal, ["Direct File Ingestion"](https://docs.nominal.io/file-ingestion/). Retrieved 2026-12-03.
+[^nominal-stack]: Nominal, ["The Nominal stack"](https://docs.nominal.io/platform/stack/). Retrieved 2026-12-03.
 [^nominal-launch]: Nominal, "The Hardware Intelligence Platform", launch video, on [nominal.io](https://nominal.io).
 [^snowflake-formats]: Snowflake, ["Preparing to load data"](https://docs.snowflake.com/en/user-guide/data-load-prepare), "Supported file formats", Snowflake documentation. Retrieved 2026-12-09.
 [^snowflake-unstructured]: Snowflake, ["Introduction to unstructured data"](https://docs.snowflake.com/en/user-guide/unstructured-intro), Snowflake documentation. Retrieved 2026-12-09.

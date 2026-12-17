@@ -115,7 +115,7 @@ A named value that a system reads or writes, such as `inlet_pressure`, together 
 
 Also called a tag in SCADA, PLC and historian software, a signal, a point, or in flight test a parameter or measurand. In Nominal, a tag is something else: see [Tag](#tag).
 
-A channel has a data type, and units if it's a quantity. It can hold a measurement, a command, a calculated value such as power from voltage and current, or a state such as whether a machine is running. Nominal's own definition is in the [platform glossary](https://dev.nominal.io/platform/reference/glossary/#channel).
+A channel has a data type, and units if it's a quantity. It can hold a measurement, a command, a calculated value such as power from voltage and current, or a state such as whether a machine is running. Nominal's own definition is in the [platform glossary](https://docs.nominal.io/platform/reference/glossary/#channel).
 
 ## Characteristic impedance
 
@@ -358,7 +358,7 @@ Also called asset protection or machine protection. Accelerators call the system
 
 In Nominal, a named point or span of time on one or more assets, such as a test step, a fault or a limit violation. You review events in a workbook.
 
-See Nominal's [Event](https://dev.nominal.io/platform/reference/glossary/#event) entry.
+See Nominal's [Event](https://docs.nominal.io/platform/reference/glossary/#event) entry.
 
 ## Excitation
 
@@ -896,7 +896,7 @@ It's more accurate and stable than a [thermocouple](#thermocouple), over a small
 
 In general, one execution of a test. In Nominal, a run is a named period of time on one or more assets, such as a test, a flight or a race session.
 
-See Nominal's [Run](https://dev.nominal.io/platform/reference/glossary/#run) entry.
+See Nominal's [Run](https://docs.nominal.io/platform/reference/glossary/#run) entry.
 
 ## Safety
 
@@ -1069,13 +1069,13 @@ Running a test across a range of one input, such as speed, in steps or continuou
 
 In Nominal, a key-value pair on data points, such as `motor_id: 1`, that lets you filter part of a dataset. In SCADA, PLC and historian software, a tag is what Nominal calls a channel.
 
-See [Channel](#channel), and Nominal's [Tag](https://dev.nominal.io/platform/reference/glossary/#tag) entry.
+See [Channel](#channel), and Nominal's [Tag](https://docs.nominal.io/platform/reference/glossary/#tag) entry.
 
 ## Test executive
 
 Software that runs a test's steps in order, records each step's result, and decides whether the unit passed.
 
-Also called a test sequencer. NI TestStand is one. Nominal's [TestStand steps](https://dev.nominal.io/ni-teststand/) can create runs and events from a TestStand sequence.
+Also called a test sequencer. NI TestStand is one. Nominal's [TestStand steps](https://docs.nominal.io/ni-teststand/) can create runs and events from a TestStand sequence.
 
 ## Test plan
 
@@ -1216,10 +1216,10 @@ Also called a window. See [Leakage and windows](../guides/frequency-domain.md#le
 
 Where you analyze time-series data in Nominal, in tabs and panels, after a test or live.
 
-Nominal's own definition is in the [platform glossary](https://dev.nominal.io/platform/reference/glossary/#workbook).
+Nominal's own definition is in the [platform glossary](https://docs.nominal.io/platform/reference/glossary/#workbook).
 
 ## Zero offset
 
 A sensor's reading when the quantity it measures is zero.
 
-Also called zero error. It's a kind of bias: a systematic error, in this case the one at zero. Zeroing subtracts the zero offset, and on a scale it's called taring. In Nominal, an [offset](https://dev.nominal.io/platform/reference/glossary/#offset) is a time shift, not this.
+Also called zero error. It's a kind of bias: a systematic error, in this case the one at zero. Zeroing subtracts the zero offset, and on a scale it's called taring. In Nominal, an [offset](https://docs.nominal.io/platform/reference/glossary/#offset) is a time shift, not this.

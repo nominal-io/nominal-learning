@@ -183,10 +183,10 @@ Lap 5's gap is still a gap in the derived channel.
 
 In a Nominal workbook, a chart plots variables, each a channel plus any transformation of its data, such as a unit conversion or a time derivative. A formula is a variable built from other variables.[^nominal-on-console] A formula's inputs don't need the same rate: its output takes its timing from the first variable, and each other input contributes its most recent point from up to 1 second before.[^nominal-on-console] Variables refer to a channel by ref name and channel name rather than by dataset, so one workbook, saved as a template, opens the same analysis on each new run or asset.[^nominal-on-console][^nominal-template]
 
-- [Live monitoring during a test](https://dev.nominal.io/platform/data-model/paradigms/stories/on-console/), on variables, transformations and formulas.
-- [Using workbook templates](https://dev.nominal.io/quickstart/quick/quick-template/), on opening one analysis on any asset or run.
-- [Data model core concepts](https://dev.nominal.io/platform/data-model/), on channels, units and runs.
-- [Python client quickstart](https://dev.nominal.io/python/guides/quickstart/), for a first upload.
+- [Live monitoring during a test](https://docs.nominal.io/platform/data-model/paradigms/stories/on-console/), on variables, transformations and formulas.
+- [Using workbook templates](https://docs.nominal.io/quickstart/quick/quick-template/), on opening one analysis on any asset or run.
+- [Data model core concepts](https://docs.nominal.io/platform/data-model/), on channels, units and runs.
+- [Python client quickstart](https://docs.nominal.io/python/guides/quickstart/), for a first upload.
 - [nominal.io](https://nominal.io), the product site.
 
 ## Further reading
@@ -206,6 +206,6 @@ In a Nominal workbook, a chart plots variables, each a channel plus any transfor
 [^nist-sp811]: NIST, ["NIST Guide to the SI, Appendix B.9: Factors for units listed by kind of quantity or field of science"](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9), Special Publication 811, Pressure or stress. Retrieved 2026-12-03.
 [^pandas-asof]: pandas, [`pandas.merge_asof`](https://pandas.pydata.org/docs/reference/api/pandas.merge_asof.html), pandas documentation. Retrieved 2026-12-03.
 [^scipy-sosfiltfilt]: SciPy, [`scipy.signal.sosfiltfilt`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.sosfiltfilt.html), SciPy 1.18.0 manual. Retrieved 2026-12-03.
-[^nominal-on-console]: Nominal, ["Live monitoring during a test"](https://dev.nominal.io/platform/data-model/paradigms/stories/on-console/), "How does analysis work in Nominal?". Retrieved 2026-12-03.
-[^nominal-template]: Nominal, ["Using workbook templates"](https://dev.nominal.io/quickstart/quick/quick-template/). Retrieved 2026-12-03.
+[^nominal-on-console]: Nominal, ["Live monitoring during a test"](https://docs.nominal.io/platform/data-model/paradigms/stories/on-console/), "How does analysis work in Nominal?". Retrieved 2026-12-03.
+[^nominal-template]: Nominal, ["Using workbook templates"](https://docs.nominal.io/quickstart/quick/quick-template/). Retrieved 2026-12-03.
 [^fsae-data]: Nominal, ["UCONN_FSAE_2016_Endurance"](https://huggingface.co/datasets/nominal-io/UCONN_FSAE_2016_Endurance), Hugging Face dataset. Data from the University of Connecticut's 2016 Formula SAE car at FSAE Michigan, recorded on an AIM data logger. MIT license. Retrieved 2026-12-04.

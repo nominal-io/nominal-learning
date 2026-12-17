@@ -1747,7 +1747,7 @@ fig
 
 In the workbook, add a panel, select **Plotly**, and give the panel that JSON. Nominal's documentation has the panel's settings, and says where Plotly panels are available.[^nominal-plotly] A carpet added by hand is a picture of the flight you exported. It doesn't change when new data arrives, so export it again after the next flight.
 
-The test points themselves belong in Nominal as channels, so the workbook can plot them against time next to the carpet. Nominal stores each channel against time, and each test point already has the time it was flown. The code below uploads the points to the airplane's asset with the [Nominal Python Client](https://dev.nominal.io/python/), and creates the workbook. It needs a `default` profile, which [Running the notebooks](../notebooks/running.md) covers:
+The test points themselves belong in Nominal as channels, so the workbook can plot them against time next to the carpet. Nominal stores each channel against time, and each test point already has the time it was flown. The code below uploads the points to the airplane's asset with the [Nominal Python Client](https://docs.nominal.io/python/), and creates the workbook. It needs a `default` profile, which [Running the notebooks](../notebooks/running.md) covers:
 
 ```python
 from nominal.core import NominalClient
@@ -1820,7 +1820,7 @@ Use Plotly's `Carpet` trace. Give it the two inputs as `a` and `b` and the answe
 [^plotly-contourcarpet]: Plotly, ["Contourcarpet traces in Python"](https://plotly.com/python/reference/contourcarpet/), figure reference. Retrieved 2026-12-08.
 [^plotly-json]: Plotly, ["plotly.graph_objects.Figure"](https://plotly.com/python-api-reference/generated/plotly.graph_objects.Figure.html), Python API reference, methods `to_json` and `write_json`. Retrieved 2026-12-08.
 [^nominal-plotly]: Nominal, ["Plotly panels"](https://docs.nominal.io/core/documentation/platform/workbooks/plotly-panels), Nominal documentation, which needs a sign-in. Retrieved 2026-12-08.
-[^nominal-workbooks]: Nominal, ["Workbooks"](https://dev.nominal.io/platform/workbooks/). Retrieved 2026-12-08.
+[^nominal-workbooks]: Nominal, ["Workbooks"](https://docs.nominal.io/platform/workbooks/). Retrieved 2026-12-08.
 [^wiki-172]: Wikipedia, ["Cessna 172"](https://en.wikipedia.org/wiki/Cessna_172), introduction and "Specifications (172R)". Retrieved 2026-12-08.
 [^nasa-power]: NASA Glenn Research Center, ["What is Power?"](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/power/), Beginner's Guide to Aeronautics, updated 2023-01-21. Retrieved 2026-12-08.
 [^wiki-helios]: Wikipedia, ["AeroVironment Helios Prototype"](https://en.wikipedia.org/wiki/AeroVironment_Helios_Prototype), text and specifications of the HP01 configuration. Retrieved 2026-12-08.

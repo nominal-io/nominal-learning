@@ -155,7 +155,7 @@ _PAGE_ASSETS = {
 
 # Search titles and descriptions: page -> (title, description). The title replaces the page's whole
 # <title>, which is otherwise "<heading> - Learning". The description replaces the lead paragraph that
-# dev.nominal.io would otherwise use. They're here, not in front matter, because Jupytext drops front
+# docs.nominal.io would otherwise use. They're here, not in front matter, because Jupytext drops front
 # matter it doesn't know when it formats a notebook. README.md, "Search titles and descriptions", has
 # the rules.
 _SEARCH = {
@@ -339,7 +339,7 @@ _FAQ_PAGES = {
 def _faq_json_ld(doctree) -> str:
     """The page's "Questions" section as schema.org JSON-LD: each subsection is a question and its answer.
 
-    Search engines and answer engines read it. It doesn't describe the page as an article: dev.nominal.io adds
+    Search engines and answer engines read it. It doesn't describe the page as an article: docs.nominal.io adds
     that to every page when it assembles the site, and a second one would lack the image and date of the first.
     """
     faq = next(s for s in doctree.findall(nodes.section) if "questions" in s["ids"])

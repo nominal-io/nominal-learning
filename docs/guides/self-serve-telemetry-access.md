@@ -158,10 +158,10 @@ Nothing in the query depends on knowing how the data was stored. The three thing
 
 In Nominal, each channel has a data type, and can have a unit and a description, and runs carry labels and properties.[^nominal-data-model] You can search runs by label and property.[^nominal-search-runs] Nominal's SQL interface reads stored test and telemetry data with read-only `SELECT` statements, sent over HTTP or from a Postgres client, with datasets, assets, runs and events as the tables.[^nominal-sql]
 
-- [Data model core concepts](https://dev.nominal.io/platform/data-model/), on channels, runs, labels and properties.
-- [SQL REST API quickstart](https://dev.nominal.io/sql-guides/quickstart/), for a first query from code.
-- [Python client quickstart](https://dev.nominal.io/python/guides/quickstart/), for reading data in Python.
-- [Intro to Nominal MCP](https://dev.nominal.io/quickstart/mcp/), for connecting an AI agent to Nominal.
+- [Data model core concepts](https://docs.nominal.io/platform/data-model/), on channels, runs, labels and properties.
+- [SQL REST API quickstart](https://docs.nominal.io/sql-guides/quickstart/), for a first query from code.
+- [Python client quickstart](https://docs.nominal.io/python/guides/quickstart/), for reading data in Python.
+- [Intro to Nominal MCP](https://docs.nominal.io/quickstart/mcp/), for connecting an AI agent to Nominal.
 - [nominal.io](https://nominal.io), the product site.
 
 ## Further reading
@@ -179,7 +179,7 @@ In Nominal, each channel has a data type, and can have a unit and a description,
 
 [^lakehouse]: M. Armbrust, A. Ghodsi, R. Xin and M. Zaharia, ["Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics"](https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf), CIDR 2021, sections 1 and 3. The survey it quotes is by Dimensional Research and Fivetran. Retrieved 2026-12-03.
 [^fair]: M. D. Wilkinson et al., ["The FAIR Guiding Principles for scientific data management and stewardship"](https://www.nature.com/articles/sdata201618), *Scientific Data* 3, 160018, 2016, principles F1, F4, A1, A1.2 and R1. Read in Europe PMC's copy, PMC4792175. Retrieved 2026-12-03.
-[^nominal-data-model]: Nominal, ["Data model core concepts"](https://dev.nominal.io/platform/data-model/). Retrieved 2026-12-03.
-[^nominal-search-runs]: Nominal, ["Finding runs by label or property"](https://dev.nominal.io/quickstart/quick/quick-search-runs/). Retrieved 2026-12-03.
-[^nominal-sql]: Nominal, ["SQL interface"](https://dev.nominal.io/sql-guides/). Retrieved 2026-12-03.
+[^nominal-data-model]: Nominal, ["Data model core concepts"](https://docs.nominal.io/platform/data-model/). Retrieved 2026-12-03.
+[^nominal-search-runs]: Nominal, ["Finding runs by label or property"](https://docs.nominal.io/quickstart/quick/quick-search-runs/). Retrieved 2026-12-03.
+[^nominal-sql]: Nominal, ["SQL interface"](https://docs.nominal.io/sql-guides/). Retrieved 2026-12-03.
 [^fsae-data]: Nominal, ["UCONN_FSAE_2016_Endurance"](https://huggingface.co/datasets/nominal-io/UCONN_FSAE_2016_Endurance), Hugging Face dataset. Data from the University of Connecticut's 2016 Formula SAE car at FSAE Michigan, recorded on an AIM data logger. MIT license. Retrieved 2026-12-04.

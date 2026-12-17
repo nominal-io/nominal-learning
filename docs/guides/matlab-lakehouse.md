@@ -279,9 +279,9 @@ Systems outside Nominal can still read hardware data from it, through SQL or exp
 
 ## Further reading
 
-- Nominal, [Nominal for MATLAB](https://dev.nominal.io/matlab/), for the toolbox's guides, examples and reference.
-- Nominal, [Nominal for Simulink](https://dev.nominal.io/simulink/), for the block's parameters and timing.
-- Nominal, [Data model fundamentals](https://dev.nominal.io/platform/data-model/overview/), for ways to organize assets, datasets and runs.
+- Nominal, [Nominal for MATLAB](https://docs.nominal.io/matlab/), for the toolbox's guides, examples and reference.
+- Nominal, [Nominal for Simulink](https://docs.nominal.io/simulink/), for the block's parameters and timing.
+- Nominal, [Data model fundamentals](https://docs.nominal.io/platform/data-model/overview/), for ways to organize assets, datasets and runs.
 - G. Chahal, [Investing in Nominal: The Continuous Test Stack for Physical Systems](https://lsvp.com/stories/investing-in-nominal-the-continuous-test-stack-for-physical-systems/), on continuous testing from design through operations.
 - J. Hoch, [Architecture is the advantage](https://nominal.io/blog/architecture-is-the-advantage), on how Nominal stores and queries telemetry.
 - Databricks, [Revolutionizing Car Measurement Data Storage and Analysis](https://databricks.com/blog/revolutionizing-car-measurement-data-storage-and-analysis-mercedes-benzs-petabyte-scale), for a measurement data model built on a lakehouse.
@@ -313,27 +313,27 @@ Systems outside Nominal can still read hardware data from it, through SQL or exp
 [^dbx-zerobus]: Databricks, ["Zerobus Ingest overview"](https://docs.databricks.com/aws/en/ingestion/zerobus-overview), Databricks on AWS documentation. Retrieved 2026-12-02.
 [^dbx-volumes]: Databricks, ["What are Unity Catalog volumes?"](https://docs.databricks.com/aws/en/volumes/), Databricks on AWS documentation. Retrieved 2026-12-02.
 [^dbx-binary]: Databricks, ["Read binary files"](https://docs.databricks.com/aws/en/query/formats/binary), Databricks on AWS documentation. Retrieved 2026-12-02.
-[^nominal-data-model]: Nominal, ["Data model core concepts"](https://dev.nominal.io/platform/data-model/). Retrieved 2026-12-02.
+[^nominal-data-model]: Nominal, ["Data model core concepts"](https://docs.nominal.io/platform/data-model/). Retrieved 2026-12-02.
 [^nominal-series-c]: Nominal, ["Nominal raises $240M at a $3B valuation to build the intelligence platform for hardware engineering"](https://nominal.io/blog/series-c-news), 2026-11-09. Retrieved 2026-12-02.
 [^yahoo-series-c]: J. Bort, ["AI hardware startup Nominal triples valuation to $3B in 8 months"](https://finance.yahoo.com/technology/ai/articles/ai-hardware-startup-nominal-triples-192146394.html), *Yahoo Finance*, 2026-11-09. Retrieved 2026-12-02.
 [^lsvp]: G. Chahal, ["Investing in Nominal: The Continuous Test Stack for Physical Systems"](https://lsvp.com/stories/investing-in-nominal-the-continuous-test-stack-for-physical-systems/), Lightspeed Venture Partners, 2025-06-12. Retrieved 2026-12-02.
-[^nominal-data-model-overview]: Nominal, ["Data model fundamentals"](https://dev.nominal.io/platform/data-model/overview/), "Applying the data model". Retrieved 2026-12-02.
+[^nominal-data-model-overview]: Nominal, ["Data model fundamentals"](https://docs.nominal.io/platform/data-model/overview/), "Applying the data model". Retrieved 2026-12-02.
 [^nominal-fleet]: Nominal, ["Two engineers from SpaceX and Impulse Space on scaling a satellite fleet"](https://nominal.io/blog/satellite-fleet-operations). Retrieved 2026-12-02.
-[^nominal-matlab-quickstart]: Nominal, ["Quickstart"](https://dev.nominal.io/matlab/quickstart/), Nominal for MATLAB. Retrieved 2026-12-02.
-[^nominal-matlab-data-in]: Nominal, ["Getting data in"](https://dev.nominal.io/matlab/guides/data-in/), Nominal for MATLAB. Retrieved 2026-12-02.
-[^nominal-matlab-cheatsheet]: Nominal, ["Cheat sheet"](https://dev.nominal.io/matlab/guides/cheatsheet/), Nominal for MATLAB. Retrieved 2026-12-02.
-[^nominal-matlab-streaming]: Nominal, ["Streaming"](https://dev.nominal.io/matlab/guides/streaming/), Nominal for MATLAB. Retrieved 2026-12-02.
-[^nominal-matlab-data-out]: Nominal, ["Getting data out"](https://dev.nominal.io/matlab/guides/data-out/), Nominal for MATLAB. Retrieved 2026-12-02.
-[^nominal-file-ingestion]: Nominal, ["Direct File Ingestion"](https://dev.nominal.io/file-ingestion/). Retrieved 2026-12-02.
-[^nominal-extractors]: Nominal, ["File extractors"](https://dev.nominal.io/extractors/). Retrieved 2026-12-02.
-[^nominal-workbooks]: Nominal, ["Workbooks"](https://dev.nominal.io/platform/workbooks/), "Live workbooks". Retrieved 2026-12-02.
+[^nominal-matlab-quickstart]: Nominal, ["Quickstart"](https://docs.nominal.io/matlab/quickstart/), Nominal for MATLAB. Retrieved 2026-12-02.
+[^nominal-matlab-data-in]: Nominal, ["Getting data in"](https://docs.nominal.io/matlab/guides/data-in/), Nominal for MATLAB. Retrieved 2026-12-02.
+[^nominal-matlab-cheatsheet]: Nominal, ["Cheat sheet"](https://docs.nominal.io/matlab/guides/cheatsheet/), Nominal for MATLAB. Retrieved 2026-12-02.
+[^nominal-matlab-streaming]: Nominal, ["Streaming"](https://docs.nominal.io/matlab/guides/streaming/), Nominal for MATLAB. Retrieved 2026-12-02.
+[^nominal-matlab-data-out]: Nominal, ["Getting data out"](https://docs.nominal.io/matlab/guides/data-out/), Nominal for MATLAB. Retrieved 2026-12-02.
+[^nominal-file-ingestion]: Nominal, ["Direct File Ingestion"](https://docs.nominal.io/file-ingestion/). Retrieved 2026-12-02.
+[^nominal-extractors]: Nominal, ["File extractors"](https://docs.nominal.io/extractors/). Retrieved 2026-12-02.
+[^nominal-workbooks]: Nominal, ["Workbooks"](https://docs.nominal.io/platform/workbooks/), "Live workbooks". Retrieved 2026-12-02.
 [^nominal-live]: S. Yu, ["Live-testing critical systems at scale"](https://nominal.io/blog/live-testing-critical-systems-at-scale), Nominal, 2025-10-21. Retrieved 2026-12-02.
 [^nominal-arch]: J. Hoch, ["Architecture is the advantage"](https://nominal.io/blog/architecture-is-the-advantage), Nominal, 2025-06-10. Retrieved 2026-12-02.
-[^nominal-simulink-block]: Nominal, ["Nominal for Simulink"](https://dev.nominal.io/simulink/). Retrieved 2026-12-02.
-[^nominal-simulink]: Nominal, ["Run a campaign of simulations"](https://dev.nominal.io/simulink/guides/campaigns/), Nominal for Simulink. Retrieved 2026-12-02.
-[^nominal-video]: Nominal, ["Video"](https://dev.nominal.io/file-ingestion/video/). Retrieved 2026-12-02.
-[^nominal-stack]: Nominal, ["The Nominal stack"](https://dev.nominal.io/platform/stack/). Retrieved 2026-12-02.
-[^nominal-jama]: Nominal, ["Nominal checks from Jama"](https://dev.nominal.io/jama/). Retrieved 2026-12-02.
+[^nominal-simulink-block]: Nominal, ["Nominal for Simulink"](https://docs.nominal.io/simulink/). Retrieved 2026-12-02.
+[^nominal-simulink]: Nominal, ["Run a campaign of simulations"](https://docs.nominal.io/simulink/guides/campaigns/), Nominal for Simulink. Retrieved 2026-12-02.
+[^nominal-video]: Nominal, ["Video"](https://docs.nominal.io/file-ingestion/video/). Retrieved 2026-12-02.
+[^nominal-stack]: Nominal, ["The Nominal stack"](https://docs.nominal.io/platform/stack/). Retrieved 2026-12-02.
+[^nominal-jama]: Nominal, ["Nominal checks from Jama"](https://docs.nominal.io/jama/). Retrieved 2026-12-02.
 [^nominal-security]: Nominal, ["Security"](https://nominal.io/security). Retrieved 2026-12-02.
 [^nominal-launch]: Nominal, "The Hardware Intelligence Platform", launch video, on [nominal.io](https://nominal.io).
 [^snowflake-formats]: Snowflake, ["Preparing to load data"](https://docs.snowflake.com/en/user-guide/data-load-prepare), "Supported file formats", Snowflake documentation. Retrieved 2026-12-09.
