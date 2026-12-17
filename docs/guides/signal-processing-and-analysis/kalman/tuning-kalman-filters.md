@@ -15,6 +15,15 @@ Designing a [Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) means c
 
 {download}`This page as a notebook <tuning-kalman-filters.md>` runs in JupyterLab; see [Running the notebooks](../../notebooks/running.md). Its code uses simulated data and requires no hardware.
 
+## How to tune a Kalman filter
+
+Tuning a Kalman filter means adjusting the measurement noise R and the process noise Q until the filter's performance stays within the bounds its own covariance predicts.[^kbf-design]
+
+1. Set R from the sensor. Start from the manufacturer's specification, then check it against recorded data, because real sensors rarely perform to spec.[^wiki-mu][^kbf-design]
+2. Size Q to the motion the model leaves out. If Q is too small, the filter is overconfident in its prediction and diverges. If it is too large, the noise in the measurements unduly influences the estimate.[^kbf-math]
+3. Run the filter on representative data and plot the residuals, the difference between each measurement and its prediction. When the filter works optimally, they are white noise.[^wiki-kalman]
+4. Adjust Q and run again. Choosing it is not an exact science, and takes experiments with representative data.[^kbf-design]
+
 ## Overview
 
 The filter equations are in [Multivariate Kalman filter](multivariate-kalman.md), and the scalar case is in [One-dimensional Kalman filter](kalman-filter-1d.md). They are fixed. What differs between applications is the model: the state $\mathbf x$, the matrices $\mathbf F$, $\mathbf H$, $\mathbf Q$ and $\mathbf R$, and the starting values $\hat{\mathbf x}_0$ and $\mathbf P_0$. A filter with correct equations and a poor model gives poor estimates, and in the worst case diverges.[^kbf-design]
@@ -268,6 +277,40 @@ A filtered channel can be treated as a derived channel computed from a raw one, 
 
 The raw channel comes from acquisition hardware. [instro](https://instro.nominal.io)'s [data acquisition interface](https://instro.nominal.io/daq/) lists the supported devices and the channel aliases that name them, and [Sensors and instrumentation](../../sensors-and-instrumentation.md) covers how a signal becomes a channel and how to choose a sensor.[^instro-daq]
 
+## Questions
+
+### What do Q and R mean in a Kalman filter?
+
+Q is the covariance of the process noise, the random disturbance on the state. R is the covariance of the observation noise, the error of the sensor.[^wiki-kalman]
+
+### What happens if Q is too small or too large?
+
+If Q is too small, the filter is overconfident in its prediction model and diverges from the actual solution. If Q is too large, the noise in the measurements unduly influences the filter and it performs sub-optimally.[^kbf-math]
+
+### How do I choose R?
+
+Start from the manufacturer's specification for the sensor, then analyze measurement data.[^wiki-mu] Check the specification against data, because real sensors rarely perform to spec and rarely in a Gaussian manner.[^kbf-design]
+
+### What should the initial covariance P be?
+
+When the initial state is a pure guess, set P to a large value.[^kbf-design] When more is known, set P to reflect the distribution of the initial state.[^wiki-kalman]
+
+### How do I know a Kalman filter is tuned well?
+
+Look at its residuals. When the filter works optimally, the innovation sequence is white noise.[^wiki-kalman] When it performs correctly, 99% of the residuals fall within three standard deviations.[^kbf-design]
+
+### What is the difference between NIS and NEES?
+
+NIS, the normalized innovation squared, scales each innovation by its predicted covariance S, so it needs only the measurements. NEES, the normalized estimated error squared, scales the error in the state by P. It needs the true state, so it is only possible in simulations, where its average should be less than the number of state variables.[^kbf-design]
+
+### Can Q and R be estimated automatically?
+
+Yes. Good estimates of Q and R are difficult to get, and methods exist to estimate them from data. One is the autocovariance least-squares technique, which uses the time-lagged autocovariances of routine operating data.[^wiki-kalman]
+
+### Is a higher-order model safer?
+
+No. A filter of higher order than the physical process often diverges and never recovers. A filter of lower order lags, and more process noise can account for the lag to an extent.[^kbf-design]
+
 ## Further reading
 
 - [Kalman and Bayesian Filters in Python](https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python), chapters 7 and 8, the source of this page.
@@ -279,11 +322,11 @@ The raw channel comes from acquisition hardware. [instro](https://instro.nominal
 
 ## References
 
-[^kbf-design]: Roger R. Labbe Jr., "Designing Kalman Filters," in [Kalman and Bayesian Filters in Python](https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python/blob/master/08-Designing-Kalman-Filters.ipynb): filter order, initial conditions, evaluating performance with residuals, NEES and likelihood, and divergence. Text licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), code MIT. Accessed 2026-12-07.
+[^kbf-design]: Roger R. Labbe Jr., "Designing Kalman Filters," in [Kalman and Bayesian Filters in Python](https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python/blob/master/08-Designing-Kalman-Filters.ipynb): filter order, initial conditions, evaluating performance with residuals, gating, sensors that do not perform to spec, NEES and likelihood, and divergence. Text licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), code MIT. Accessed 2026-12-07.
 
-[^kbf-math]: Roger R. Labbe Jr., "Kalman Filter Math," in [Kalman and Bayesian Filters in Python](https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python/blob/master/07-Kalman-Filter-Math.ipynb): the state-space model, the matrix exponential, Van Loan's method, process noise models and the Joseph form. CC BY 4.0. Accessed 2026-12-07.
+[^kbf-math]: Roger R. Labbe Jr., "Kalman Filter Math," in [Kalman and Bayesian Filters in Python](https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python/blob/master/07-Kalman-Filter-Math.ipynb): the state-space model, the matrix exponential, Van Loan's method, process noise models, the effect of a $\mathbf Q$ that is too small or too large, and the Joseph form. CC BY 4.0. Accessed 2026-12-07.
 
-[^wiki-kalman]: [Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter), Wikipedia: the innovation sequence of an optimal filter is white noise, the invariants hold when the initial state and covariance reflect the initial distribution, and the Joseph form is numerically more stable. CC BY-SA 4.0. Accessed 2026-12-07.
+[^wiki-kalman]: [Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter), Wikipedia: $\mathbf Q$ and $\mathbf R$ are the covariances of the process noise and the observation noise, the innovation sequence of an optimal filter is white noise, the invariants hold when the initial state and covariance reflect the initial distribution, good estimates of the noise covariances are difficult to get and the autocovariance least-squares technique estimates them from data, and the Joseph form is numerically more stable. CC BY-SA 4.0. Accessed 2026-12-07.
 
 [^wiki-discretization]: [Discretization](https://en.wikipedia.org/wiki/Discretization), Wikipedia: the process of transferring continuous models and equations into discrete counterparts. CC BY-SA 4.0. Accessed 2026-12-07.
 
