@@ -578,6 +578,6 @@ William Rowan Hamilton, on 16 October 1843. He cut the formula i² = j² = k² =
 [^unity-quaternion]: Unity, ["Quaternion"](https://docs.unity.com/en-us/engine/current/script-reference/unityengine/quaternion), Unity Scripting API. Retrieved 2026-12-14.
 [^glam]: glam, [`Quat`](https://docs.rs/glam/latest/glam/f32/struct.Quat.html), and Bevy, [`bevy::math::Quat`](https://docs.rs/bevy/latest/bevy/math/struct.Quat.html). Retrieved 2026-12-14.
 [^eigen]: Eigen, [`Eigen::Quaternion`](https://libeigen.gitlab.io/eigen/docs-nightly/classEigen_1_1Quaternion.html). Retrieved 2026-12-14.
-[^nominal-tlog]: Nominal, ["MAVLink telemetry logs"](https://dev.nominal.io/file-ingestion/mavlink-tlog/). Retrieved 2026-12-14.
-[^nominal-ulog]: Nominal, ["PX4 ULog"](https://dev.nominal.io/file-ingestion/px4-ulog/). Retrieved 2026-12-14.
-[^nominal-video]: Nominal, ["Video"](https://dev.nominal.io/file-ingestion/video/). Retrieved 2026-12-14.
+[^nominal-tlog]: Nominal, ["MAVLink telemetry logs"](https://docs.nominal.io/file-ingestion/mavlink-tlog/). Retrieved 2026-12-14.
+[^nominal-ulog]: Nominal, ["PX4 ULog"](https://docs.nominal.io/file-ingestion/px4-ulog/). Retrieved 2026-12-14.
+[^nominal-video]: Nominal, ["Video"](https://docs.nominal.io/file-ingestion/video/). Retrieved 2026-12-14.

@@ -194,11 +194,11 @@ What the numbers show is the direction of each difference, on one recording of a
 
 Nominal's launch video describes it as "The Hardware Intelligence Platform. Powered by a purpose-built lakehouse for engineering data."[^nominal-launch] Nominal's docs show how to upload NI TDMS, MCAP, HDF5, Parquet, CSV, Avro, PX4 ULog, ArduPilot DataFlash and MAVLink files, and video, to a dataset.[^nominal-file-ingestion] For MCAP, Nominal reads topics whose messages are encoded as protobuf, ROS 1, ROS 2 (CDR) or JSON.[^nominal-mcap] A TDMS channel becomes a channel named `<group>.<channel>`.[^nominal-tdms]
 
-- [Direct file ingestion](https://dev.nominal.io/file-ingestion/), for the list of formats.
-- [MCAP](https://dev.nominal.io/file-ingestion/mcap/), on choosing which topics to convert.
-- [HDF5](https://dev.nominal.io/file-ingestion/hdf5/), on reading the arrays you need and uploading them.
-- [TDMS](https://dev.nominal.io/file-ingestion/tdms/), on groups, channels and timing.
-- [CSV and Parquet](https://dev.nominal.io/file-ingestion/csv-parquet/), on the timestamp column.
+- [Direct file ingestion](https://docs.nominal.io/file-ingestion/), for the list of formats.
+- [MCAP](https://docs.nominal.io/file-ingestion/mcap/), on choosing which topics to convert.
+- [HDF5](https://docs.nominal.io/file-ingestion/hdf5/), on reading the arrays you need and uploading them.
+- [TDMS](https://docs.nominal.io/file-ingestion/tdms/), on groups, channels and timing.
+- [CSV and Parquet](https://docs.nominal.io/file-ingestion/csv-parquet/), on the timestamp column.
 - [nominal.io](https://nominal.io), the product site.
 
 ## Further reading
@@ -223,9 +223,9 @@ Nominal's launch video describes it as "The Hardware Intelligence Platform. Powe
 [^parquet-thrift]: Apache Parquet, `ColumnMetaData` and `FileMetaData` in [parquet.thrift](https://github.com/apache/parquet-format/blob/master/src/main/thrift/parquet.thrift), parquet-format. Retrieved 2026-12-03.
 [^mcap-home]: MCAP, ["MCAP"](https://mcap.dev/), home page. Retrieved 2026-12-03.
 [^mcap-spec]: MCAP, ["Specification"](https://mcap.dev/spec). Retrieved 2026-12-03.
-[^nominal-file-ingestion]: Nominal, ["Direct File Ingestion"](https://dev.nominal.io/file-ingestion/). Retrieved 2026-12-03.
-[^nominal-mcap]: Nominal, ["MCAP"](https://dev.nominal.io/file-ingestion/mcap/). Retrieved 2026-12-03.
-[^nominal-hdf5]: Nominal, ["HDF5"](https://dev.nominal.io/file-ingestion/hdf5/). Retrieved 2026-12-03.
-[^nominal-tdms]: Nominal, ["TDMS"](https://dev.nominal.io/file-ingestion/tdms/). Retrieved 2026-12-03.
+[^nominal-file-ingestion]: Nominal, ["Direct File Ingestion"](https://docs.nominal.io/file-ingestion/). Retrieved 2026-12-03.
+[^nominal-mcap]: Nominal, ["MCAP"](https://docs.nominal.io/file-ingestion/mcap/). Retrieved 2026-12-03.
+[^nominal-hdf5]: Nominal, ["HDF5"](https://docs.nominal.io/file-ingestion/hdf5/). Retrieved 2026-12-03.
+[^nominal-tdms]: Nominal, ["TDMS"](https://docs.nominal.io/file-ingestion/tdms/). Retrieved 2026-12-03.
 [^fsae-data]: Nominal, ["UCONN_FSAE_2016_Endurance"](https://huggingface.co/datasets/nominal-io/UCONN_FSAE_2016_Endurance), Hugging Face dataset. Data from the University of Connecticut's 2016 Formula SAE car at FSAE Michigan, recorded on an AIM data logger. MIT license. Retrieved 2026-12-04.
 [^nominal-launch]: Nominal, "The Hardware Intelligence Platform", launch video, on [nominal.io](https://nominal.io).

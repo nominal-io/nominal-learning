@@ -215,9 +215,9 @@ Systems outside Nominal can still read hardware data from it, through SQL.[^nomi
 
 ## Further reading
 
-- Nominal, [Nominal for LabVIEW](https://dev.nominal.io/ni-labview/), for the package's examples and the reference for every VI.
-- Nominal, [NI TestStand](https://dev.nominal.io/ni-teststand/), [NI VeriStand](https://dev.nominal.io/ni-veristand/) and [NI FlexLogger](https://dev.nominal.io/ni-flexlogger/), for the other NI connectors.
-- Nominal, [Data model fundamentals](https://dev.nominal.io/platform/data-model/overview/), for ways to organize assets, datasets and runs.
+- Nominal, [Nominal for LabVIEW](https://docs.nominal.io/ni-labview/), for the package's examples and the reference for every VI.
+- Nominal, [NI TestStand](https://docs.nominal.io/ni-teststand/), [NI VeriStand](https://docs.nominal.io/ni-veristand/) and [NI FlexLogger](https://docs.nominal.io/ni-flexlogger/), for the other NI connectors.
+- Nominal, [Data model fundamentals](https://docs.nominal.io/platform/data-model/overview/), for ways to organize assets, datasets and runs.
 - G. Chahal, [Investing in Nominal: The Continuous Test Stack for Physical Systems](https://lsvp.com/stories/investing-in-nominal-the-continuous-test-stack-for-physical-systems/), on continuous testing from design through operations.
 - J. Hoch, [Architecture is the advantage](https://nominal.io/blog/architecture-is-the-advantage), on how Nominal stores and queries telemetry.
 - NI, [NI TDMS File Format](https://www.ni.com/en/support/documentation/supplemental/06/the-ni-tdms-file-format.html), on TDMS and its properties.
@@ -239,46 +239,46 @@ Systems outside Nominal can still read hardware data from it, through SQL.[^nomi
 [^nominal-series-c]: Nominal, ["Nominal raises $240M at a $3B valuation to build the intelligence platform for hardware engineering"](https://nominal.io/blog/series-c-news), 2026-11-09. Retrieved 2026-12-02.
 [^yahoo-series-c]: J. Bort, ["AI hardware startup Nominal triples valuation to $3B in 8 months"](https://finance.yahoo.com/technology/ai/articles/ai-hardware-startup-nominal-triples-192146394.html), *Yahoo Finance*, 2026-11-09. Retrieved 2026-12-02.
 [^lsvp]: G. Chahal, ["Investing in Nominal: The Continuous Test Stack for Physical Systems"](https://lsvp.com/stories/investing-in-nominal-the-continuous-test-stack-for-physical-systems/), Lightspeed Venture Partners, 2025-06-12. Retrieved 2026-12-02.
-[^nominal-data-model-overview]: Nominal, ["Data model fundamentals"](https://dev.nominal.io/platform/data-model/overview/), "Applying the data model". Retrieved 2026-12-02.
+[^nominal-data-model-overview]: Nominal, ["Data model fundamentals"](https://docs.nominal.io/platform/data-model/overview/), "Applying the data model". Retrieved 2026-12-02.
 [^nominal-fleet]: Nominal, ["Two engineers from SpaceX and Impulse Space on scaling a satellite fleet"](https://nominal.io/blog/satellite-fleet-operations). Retrieved 2026-12-02.
 [^dbx-concepts]: Databricks, ["Databricks components"](https://docs.databricks.com/aws/en/getting-started/concepts), Databricks on AWS documentation. Retrieved 2026-12-02.
 [^dbx-odbc]: Databricks, ["Databricks ODBC Driver"](https://docs.databricks.com/aws/en/integrations/odbc/), Databricks on AWS documentation. Retrieved 2026-12-02.
 [^ni-dct]: NI, ["LabVIEW 2021 Database Connectivity Toolkit Readme"](https://www.ni.com/pdf/manuals/375329h.html). Retrieved 2026-12-02.
 [^dbx-sql-api]: Databricks, ["Statement Execution API: Run SQL on warehouses"](https://docs.databricks.com/aws/en/dev-tools/sql-execution-tutorial), Databricks on AWS documentation. Retrieved 2026-12-02.
-[^nominal-labview]: Nominal, ["Nominal for LabVIEW"](https://dev.nominal.io/ni-labview/). Retrieved 2026-12-02.
+[^nominal-labview]: Nominal, ["Nominal for LabVIEW"](https://docs.nominal.io/ni-labview/). Retrieved 2026-12-02.
 [^nominal-security]: Nominal, ["Security"](https://nominal.io/security). Retrieved 2026-12-02.
-[^lv-connect]: Nominal, ["Connect and Disconnect"](https://dev.nominal.io/ni-labview/examples/connect-and-disconnect/), Nominal for LabVIEW examples. Retrieved 2026-12-02.
+[^lv-connect]: Nominal, ["Connect and Disconnect"](https://docs.nominal.io/ni-labview/examples/connect-and-disconnect/), Nominal for LabVIEW examples. Retrieved 2026-12-02.
 [^dbx-formats]: Databricks, ["Data format options"](https://docs.databricks.com/aws/en/query/formats/), Databricks on AWS documentation. Retrieved 2026-12-02.
 [^dbx-eclipse]: Databricks, ["Eclipse Aerospace Simplifies Flight Data Ingestion with Databricks"](https://www.databricks.com/blog/eclipse-aerospace-simplifies-flight-data-ingestion-databricks), 2026-11-12. Retrieved 2026-12-02.
 [^nptdms]: A. Reeve, [npTDMS](https://github.com/adamreeve/npTDMS), README. Retrieved 2026-12-02.
-[^lv-ref]: Nominal, ["Reference"](https://dev.nominal.io/ni-labview/ref/), Nominal for LabVIEW. Retrieved 2026-12-02.
-[^nominal-flexlogger]: Nominal, ["NI FlexLogger"](https://dev.nominal.io/ni-flexlogger/). Retrieved 2026-12-02.
-[^nominal-extractors]: Nominal, ["File extractors"](https://dev.nominal.io/extractors/). Retrieved 2026-12-02.
-[^lv-upload]: Nominal, ["Simple - Upload File"](https://dev.nominal.io/ni-labview/examples/simple-upload-file/), Nominal for LabVIEW examples. Retrieved 2026-12-02.
+[^lv-ref]: Nominal, ["Reference"](https://docs.nominal.io/ni-labview/ref/), Nominal for LabVIEW. Retrieved 2026-12-02.
+[^nominal-flexlogger]: Nominal, ["NI FlexLogger"](https://docs.nominal.io/ni-flexlogger/). Retrieved 2026-12-02.
+[^nominal-extractors]: Nominal, ["File extractors"](https://docs.nominal.io/extractors/). Retrieved 2026-12-02.
+[^lv-upload]: Nominal, ["Simple - Upload File"](https://docs.nominal.io/ni-labview/examples/simple-upload-file/), Nominal for LabVIEW examples. Retrieved 2026-12-02.
 [^dbx-unity]: Databricks, ["What is Unity Catalog?"](https://docs.databricks.com/aws/en/data-governance/unity-catalog/), "The Unity Catalog object model", Databricks on AWS documentation. Retrieved 2026-12-02.
 [^dbx-mercedes]: Databricks, ["Revolutionizing Car Measurement Data Storage and Analysis: Mercedes-Benz's Petabyte-Scale Solution on the Databricks Intelligence Platform"](https://databricks.com/blog/revolutionizing-car-measurement-data-storage-and-analysis-mercedes-benzs-petabyte-scale), 2025-09-30. Retrieved 2026-12-02.
 [^dbx-delta]: Databricks, ["Best practices: Delta Lake"](https://docs.databricks.com/aws/en/delta/best-practices), Databricks on AWS documentation. Retrieved 2026-12-02.
-[^nominal-data-model]: Nominal, ["Data model core concepts"](https://dev.nominal.io/platform/data-model/). Retrieved 2026-12-02.
-[^nominal-teststand-plugin]: Nominal, ["Report plugin"](https://dev.nominal.io/ni-teststand/result-plugin/), NI TestStand. Retrieved 2026-12-02.
-[^lv-run]: Nominal, ["Test Centric Run Workflow"](https://dev.nominal.io/ni-labview/examples/test-centric-run-workflow/), Nominal for LabVIEW examples. Retrieved 2026-12-02.
+[^nominal-data-model]: Nominal, ["Data model core concepts"](https://docs.nominal.io/platform/data-model/). Retrieved 2026-12-02.
+[^nominal-teststand-plugin]: Nominal, ["Report plugin"](https://docs.nominal.io/ni-teststand/result-plugin/), NI TestStand. Retrieved 2026-12-02.
+[^lv-run]: Nominal, ["Test Centric Run Workflow"](https://docs.nominal.io/ni-labview/examples/test-centric-run-workflow/), Nominal for LabVIEW examples. Retrieved 2026-12-02.
 [^dbx-triggers]: Databricks, ["Configure Structured Streaming trigger intervals"](https://docs.databricks.com/aws/en/structured-streaming/triggers), Databricks on AWS documentation. Retrieved 2026-12-02.
 [^dbx-rtm]: N. Nair and G. Goicochea, ["Announcing General Availability of Real-Time Mode for Apache Spark Structured Streaming on Databricks"](https://www.databricks.com/blog/announcing-general-availability-real-time-mode-apache-spark-structured-streaming-databricks), Databricks, 2026-03-19. Retrieved 2026-12-02.
 [^dbx-rtm-ref]: Databricks, ["Real-time mode reference"](https://docs.databricks.com/aws/en/structured-streaming/real-time/reference), Databricks on AWS documentation, table of supported sources and sinks. Retrieved 2026-12-02.
 [^dbx-zerobus]: Databricks, ["Zerobus Ingest overview"](https://docs.databricks.com/aws/en/ingestion/zerobus-overview), Databricks on AWS documentation. Retrieved 2026-12-02.
-[^nominal-veristand]: Nominal, ["NI VeriStand"](https://dev.nominal.io/ni-veristand/). Retrieved 2026-12-02.
-[^nominal-workbooks]: Nominal, ["Workbooks"](https://dev.nominal.io/platform/workbooks/), "Live workbooks". Retrieved 2026-12-02.
+[^nominal-veristand]: Nominal, ["NI VeriStand"](https://docs.nominal.io/ni-veristand/). Retrieved 2026-12-02.
+[^nominal-workbooks]: Nominal, ["Workbooks"](https://docs.nominal.io/platform/workbooks/), "Live workbooks". Retrieved 2026-12-02.
 [^nominal-live]: S. Yu, ["Live-testing critical systems at scale"](https://nominal.io/blog/live-testing-critical-systems-at-scale), Nominal, 2025-10-21. Retrieved 2026-12-02.
 [^nominal-arch]: J. Hoch, ["Architecture is the advantage"](https://nominal.io/blog/architecture-is-the-advantage), Nominal, 2025-06-10. Retrieved 2026-12-02.
-[^lv-stream]: Nominal, ["Streaming - Write"](https://dev.nominal.io/ni-labview/examples/streaming-write/), Nominal for LabVIEW examples. Retrieved 2026-12-02.
-[^lv-write]: Nominal, ["Simple - Write Data"](https://dev.nominal.io/ni-labview/examples/simple-write-data/), Nominal for LabVIEW examples. Retrieved 2026-12-02.
+[^lv-stream]: Nominal, ["Streaming - Write"](https://docs.nominal.io/ni-labview/examples/streaming-write/), Nominal for LabVIEW examples. Retrieved 2026-12-02.
+[^lv-write]: Nominal, ["Simple - Write Data"](https://docs.nominal.io/ni-labview/examples/simple-write-data/), Nominal for LabVIEW examples. Retrieved 2026-12-02.
 [^dbx-volumes]: Databricks, ["What are Unity Catalog volumes?"](https://docs.databricks.com/aws/en/volumes/), Databricks on AWS documentation. Retrieved 2026-12-02.
 [^dbx-binary]: Databricks, ["Read binary files"](https://docs.databricks.com/aws/en/query/formats/binary), Databricks on AWS documentation. Retrieved 2026-12-02.
-[^nominal-video]: Nominal, ["Video"](https://dev.nominal.io/file-ingestion/video/). Retrieved 2026-12-02.
-[^nominal-quick-video]: Nominal, ["Video upload"](https://dev.nominal.io/quickstart/quick/quick-video/), LabVIEW tab. Retrieved 2026-12-02.
-[^nominal-teststand]: Nominal, ["NI TestStand"](https://dev.nominal.io/ni-teststand/). Retrieved 2026-12-02.
-[^nominal-stack]: Nominal, ["The Nominal stack"](https://dev.nominal.io/platform/stack/). Retrieved 2026-12-02.
-[^nominal-jama]: Nominal, ["Nominal checks from Jama"](https://dev.nominal.io/jama/). Retrieved 2026-12-02.
-[^nominal-file-ingestion]: Nominal, ["Direct File Ingestion"](https://dev.nominal.io/file-ingestion/). Retrieved 2026-12-02.
+[^nominal-video]: Nominal, ["Video"](https://docs.nominal.io/file-ingestion/video/). Retrieved 2026-12-02.
+[^nominal-quick-video]: Nominal, ["Video upload"](https://docs.nominal.io/quickstart/quick/quick-video/), LabVIEW tab. Retrieved 2026-12-02.
+[^nominal-teststand]: Nominal, ["NI TestStand"](https://docs.nominal.io/ni-teststand/). Retrieved 2026-12-02.
+[^nominal-stack]: Nominal, ["The Nominal stack"](https://docs.nominal.io/platform/stack/). Retrieved 2026-12-02.
+[^nominal-jama]: Nominal, ["Nominal checks from Jama"](https://docs.nominal.io/jama/). Retrieved 2026-12-02.
+[^nominal-file-ingestion]: Nominal, ["Direct File Ingestion"](https://docs.nominal.io/file-ingestion/). Retrieved 2026-12-02.
 [^nominal-launch]: Nominal, "The Hardware Intelligence Platform", launch video, on [nominal.io](https://nominal.io).
 [^snowflake-formats]: Snowflake, ["Preparing to load data"](https://docs.snowflake.com/en/user-guide/data-load-prepare), "Supported file formats", Snowflake documentation. Retrieved 2026-12-09.
 [^snowflake-unstructured]: Snowflake, ["Introduction to unstructured data"](https://docs.snowflake.com/en/user-guide/unstructured-intro), Snowflake documentation. Retrieved 2026-12-09.

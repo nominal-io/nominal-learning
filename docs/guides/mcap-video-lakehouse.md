@@ -187,7 +187,7 @@ The numbers are for this clip, with OpenCV's default JPEG quality and the encode
 
 ## Upload the MCAP file to Nominal
 
-Nominal uploads a video topic from an MCAP file as a {gloss}`channel` on a dataset. The topic uses the `foxglove.CompressedVideo` schema with H.264 frames, and the frame times come from the file.[^nominal-mcap-video] This block connects with a profile, which [the Python client's setup guide](https://dev.nominal.io/python/guides/api-keys-setup/) explains. It isn't run when this page is built, because it creates resources in your workspace.
+Nominal uploads a video topic from an MCAP file as a {gloss}`channel` on a dataset. The topic uses the `foxglove.CompressedVideo` schema with H.264 frames, and the frame times come from the file.[^nominal-mcap-video] This block connects with a profile, which [the Python client's setup guide](https://docs.nominal.io/python/guides/api-keys-setup/) explains. It isn't run when this page is built, because it creates resources in your workspace.
 
 ```python
 from nominal.core import NominalClient
@@ -363,9 +363,9 @@ Label spans of time with events. Create an event from code, or drag across a cha
 ## Further reading
 
 - [MCAP guides](https://mcap.dev/guides), for the libraries that read and write MCAP in each language.
-- [MCAP video ingest](https://dev.nominal.io/python/guides/video/mcap-video-ingest/) and [Video ingest](https://dev.nominal.io/python/guides/video/video-ingest/), in the Nominal Python client's guides.
-- [Object identification](https://dev.nominal.io/python/guides/video/object-identification/), for a detection model's results beside a video.
-- [Data model core concepts](https://dev.nominal.io/platform/data-model/), for assets, datasets, runs and events.
+- [MCAP video ingest](https://docs.nominal.io/python/guides/video/mcap-video-ingest/) and [Video ingest](https://docs.nominal.io/python/guides/video/video-ingest/), in the Nominal Python client's guides.
+- [Object identification](https://docs.nominal.io/python/guides/video/object-identification/), for a detection model's results beside a video.
+- [Data model core concepts](https://docs.nominal.io/platform/data-model/), for assets, datasets, runs and events.
 
 ## Related guides
 
@@ -388,17 +388,17 @@ Label spans of time with events. Create an event from code, or drag across a cha
 [^ros-compressed-image]: ROS 2, [`sensor_msgs/msg/CompressedImage.msg`](https://github.com/ros2/common_interfaces/blob/master/sensor_msgs/msg/CompressedImage.msg), common_interfaces. Retrieved 2026-12-07.
 [^raptor]: Nominal, ["raptor-engine-fire"](https://huggingface.co/datasets/nominal-io/raptor-engine-fire), Hugging Face dataset, MIT license. Retrieved 2026-12-07.
 [^spark-binary]: Apache Spark, ["Binary File Data Source"](https://spark.apache.org/docs/latest/sql-data-sources-binaryFile.html), Spark SQL guide. Retrieved 2026-12-07.
-[^nominal-video]: Nominal, ["Video"](https://dev.nominal.io/file-ingestion/video/). Retrieved 2026-12-07.
-[^nominal-mcap]: Nominal, ["MCAP"](https://dev.nominal.io/file-ingestion/mcap/). Retrieved 2026-12-07.
-[^nominal-mcap-video]: Nominal, ["MCAP video ingest"](https://dev.nominal.io/python/guides/video/mcap-video-ingest/), Python client guides. Retrieved 2026-12-07.
-[^nominal-video-ingest]: Nominal, ["Video ingest"](https://dev.nominal.io/python/guides/video/video-ingest/), Python client guides. Retrieved 2026-12-07.
-[^nominal-objects]: Nominal, ["Object identification"](https://dev.nominal.io/python/guides/video/object-identification/), Python client guides. Retrieved 2026-12-07.
-[^nominal-live-video]: Nominal, ["Live video streaming"](https://dev.nominal.io/python/guides/video/live-video-streaming/), Python client guides. Retrieved 2026-12-07.
-[^nominal-chart-animations]: Nominal, ["Chart animations"](https://dev.nominal.io/python/guides/video/chart-animations/), Python client guides. Retrieved 2026-12-07.
-[^nominal-events]: Nominal, ["Events"](https://dev.nominal.io/python/guides/events/), Python client guides. Retrieved 2026-12-07.
-[^nominal-quick-events]: Nominal, ["Creating event metadata"](https://dev.nominal.io/quickstart/quick/quick-events/). Retrieved 2026-12-07.
-[^nominal-checklists]: Nominal, ["Authoring checklists as code"](https://dev.nominal.io/python/guides/checklists/authoring/), Python client guides. Retrieved 2026-12-07.
-[^nominal-workbooks]: Nominal, ["Workbooks"](https://dev.nominal.io/platform/workbooks/). Retrieved 2026-12-07.
-[^nominal-data-model]: Nominal, ["Data model core concepts"](https://dev.nominal.io/platform/data-model/). Retrieved 2026-12-07.
-[^nominal-glossary]: Nominal, ["Glossary"](https://dev.nominal.io/platform/reference/glossary/). Retrieved 2026-12-07.
+[^nominal-video]: Nominal, ["Video"](https://docs.nominal.io/file-ingestion/video/). Retrieved 2026-12-07.
+[^nominal-mcap]: Nominal, ["MCAP"](https://docs.nominal.io/file-ingestion/mcap/). Retrieved 2026-12-07.
+[^nominal-mcap-video]: Nominal, ["MCAP video ingest"](https://docs.nominal.io/python/guides/video/mcap-video-ingest/), Python client guides. Retrieved 2026-12-07.
+[^nominal-video-ingest]: Nominal, ["Video ingest"](https://docs.nominal.io/python/guides/video/video-ingest/), Python client guides. Retrieved 2026-12-07.
+[^nominal-objects]: Nominal, ["Object identification"](https://docs.nominal.io/python/guides/video/object-identification/), Python client guides. Retrieved 2026-12-07.
+[^nominal-live-video]: Nominal, ["Live video streaming"](https://docs.nominal.io/python/guides/video/live-video-streaming/), Python client guides. Retrieved 2026-12-07.
+[^nominal-chart-animations]: Nominal, ["Chart animations"](https://docs.nominal.io/python/guides/video/chart-animations/), Python client guides. Retrieved 2026-12-07.
+[^nominal-events]: Nominal, ["Events"](https://docs.nominal.io/python/guides/events/), Python client guides. Retrieved 2026-12-07.
+[^nominal-quick-events]: Nominal, ["Creating event metadata"](https://docs.nominal.io/quickstart/quick/quick-events/). Retrieved 2026-12-07.
+[^nominal-checklists]: Nominal, ["Authoring checklists as code"](https://docs.nominal.io/python/guides/checklists/authoring/), Python client guides. Retrieved 2026-12-07.
+[^nominal-workbooks]: Nominal, ["Workbooks"](https://docs.nominal.io/platform/workbooks/). Retrieved 2026-12-07.
+[^nominal-data-model]: Nominal, ["Data model core concepts"](https://docs.nominal.io/platform/data-model/). Retrieved 2026-12-07.
+[^nominal-glossary]: Nominal, ["Glossary"](https://docs.nominal.io/platform/reference/glossary/). Retrieved 2026-12-07.
 [^nominal-launch]: Nominal, "The Hardware Intelligence Platform", launch video, on [nominal.io](https://nominal.io).

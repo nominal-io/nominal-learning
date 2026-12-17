@@ -1,6 +1,6 @@
 name: Deploy docs
 
-# Pushes to main: builds the docs and deploys them to this repo's GitHub Pages. dev.nominal.io
+# Pushes to main: builds the docs and deploys them to this repo's GitHub Pages. docs.nominal.io
 # pulls the Pages upload, so it's kept for 90 days.
 
 on:

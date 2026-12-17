@@ -516,7 +516,7 @@ upload = bus[["terminal", "transmit", "subaddress", "word_count"]].set_index(
 upload.head(3)
 ```
 
-This uploads the table with the [Nominal Python Client](https://dev.nominal.io/python/), and creates a workbook for it. It needs a `default` profile, which [Running the notebooks](../notebooks/running.md) covers:
+This uploads the table with the [Nominal Python Client](https://docs.nominal.io/python/), and creates a workbook for it. It needs a `default` profile, which [Running the notebooks](../notebooks/running.md) covers:
 
 ```python
 from nominal.core import NominalClient
@@ -587,5 +587,5 @@ PyChapter10 is an open source, pure Python library for reading and writing these
 [^sample]: Nominal, ["chapter10"](https://huggingface.co/datasets/nominal-io/chapter10), Hugging Face dataset, BSD-3-Clause license. The files are from PyChapter10's tests. Retrieved 2026-12-08.
 [^wiki-1553]: Wikipedia, ["MIL-STD-1553"](https://en.wikipedia.org/wiki/MIL-STD-1553). Retrieved 2026-12-08.
 [^wiki-429]: Wikipedia, ["ARINC 429"](https://en.wikipedia.org/wiki/ARINC_429). Retrieved 2026-12-08.
-[^nominal-extractors]: Nominal, ["File extractors"](https://dev.nominal.io/extractors/). Retrieved 2026-12-08.
-[^nominal-workbooks]: Nominal, ["Workbooks"](https://dev.nominal.io/platform/workbooks/). Retrieved 2026-12-08.
+[^nominal-extractors]: Nominal, ["File extractors"](https://docs.nominal.io/extractors/). Retrieved 2026-12-08.
+[^nominal-workbooks]: Nominal, ["Workbooks"](https://docs.nominal.io/platform/workbooks/). Retrieved 2026-12-08.

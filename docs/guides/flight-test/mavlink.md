@@ -748,7 +748,7 @@ For a serial port, the connection string is the device, such as `/dev/ttyUSB0`. 
 
 A ground station records the MAVLink it receives to a telemetry log, a `.tlog` file. Nominal reads these with a file extractor. Each message field becomes a channel, such as `ATTITUDE.roll`, with the time the ground station received it.[^nominal-tlog]
 
-Enable the extractor once, in the Nominal app: open **Data**, then **File extractors**, click **NEW EXTRACTOR**, choose **Native extractor** and **MAVLink Telemetry Log**, and click **ENABLE EXTRACTOR**. Then upload a log with the [Nominal Python Client](https://dev.nominal.io/python/):[^nominal-tlog]
+Enable the extractor once, in the Nominal app: open **Data**, then **File extractors**, click **NEW EXTRACTOR**, choose **Native extractor** and **MAVLink Telemetry Log**, and click **ENABLE EXTRACTOR**. Then upload a log with the [Nominal Python Client](https://docs.nominal.io/python/):[^nominal-tlog]
 
 ```python
 from nominal.core import NominalClient
@@ -818,7 +818,7 @@ Use pymavlink. `mavutil.mavlink_connection()` opens a serial port, a UDP port or
 [^mavlink-minimal]: MAVLink, ["MAVLink Minimal Set (minimal.xml)"](https://mavlink.io/en/messages/minimal.html), MAVLink Developer Guide. Retrieved 2026-12-08.
 [^mavlink-python]: MAVLink, ["Using Pymavlink Libraries (mavgen)"](https://mavlink.io/en/mavgen_python/), MAVLink Developer Guide. Retrieved 2026-12-08.
 [^wiki-mavlink]: Wikipedia, ["MAVLink"](https://en.wikipedia.org/wiki/MAVLink). Retrieved 2026-12-08.
-[^nominal-tlog]: Nominal, ["MAVLink telemetry logs"](https://dev.nominal.io/file-ingestion/mavlink-tlog/). Retrieved 2026-12-08.
-[^nominal-dataflash]: Nominal, ["ArduPilot DataFlash"](https://dev.nominal.io/file-ingestion/ardupilot-dataflash/). Retrieved 2026-12-08.
-[^nominal-ulog]: Nominal, ["PX4 ULog"](https://dev.nominal.io/file-ingestion/px4-ulog/). Retrieved 2026-12-08.
-[^nominal-workbooks]: Nominal, ["Workbooks"](https://dev.nominal.io/platform/workbooks/). Retrieved 2026-12-08.
+[^nominal-tlog]: Nominal, ["MAVLink telemetry logs"](https://docs.nominal.io/file-ingestion/mavlink-tlog/). Retrieved 2026-12-08.
+[^nominal-dataflash]: Nominal, ["ArduPilot DataFlash"](https://docs.nominal.io/file-ingestion/ardupilot-dataflash/). Retrieved 2026-12-08.
+[^nominal-ulog]: Nominal, ["PX4 ULog"](https://docs.nominal.io/file-ingestion/px4-ulog/). Retrieved 2026-12-08.
+[^nominal-workbooks]: Nominal, ["Workbooks"](https://docs.nominal.io/platform/workbooks/). Retrieved 2026-12-08.
