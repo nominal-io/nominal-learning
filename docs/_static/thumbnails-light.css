@@ -76,6 +76,9 @@ html.light img[src$="/flow-measurement.svg"] {
 html.light img[src$="/frequency-domain.svg"] {
   content: url("thumbnails/frequency-domain-light.svg");
 }
+html.light img[src$="/gimbal-lock.svg"] {
+  content: url("thumbnails/gimbal-lock-light.svg");
+}
 html.light img[src$="/impedance-and-resonance.svg"] {
   content: url("thumbnails/impedance-and-resonance-light.svg");
 }

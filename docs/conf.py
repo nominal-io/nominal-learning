@@ -269,6 +269,11 @@ _SEARCH = {
         "How do you use quaternions in Python? Create, convert, multiply and interpolate them with "
         "SciPy's Rotation class, with NumPy and pandas examples to copy.",
     ),
+    "guides/flight-test/gimbal-lock": (
+        "What Is Gimbal Lock? Euler Angles, Apollo and the Fix",
+        "What is gimbal lock, and at what angle does it happen? See yaw, pitch and roll lose a degree of "
+        "freedom in Python, what it did on Apollo, and how quaternions avoid it.",
+    ),
     "guides/flight-test/mavlink": (
         "MAVLink for Beginners: Packets and Messages in Python",
         "What is MAVLink, and how does a drone's telemetry work? Build, checksum and decode MAVLink 2 "
@@ -332,6 +337,7 @@ _FAQ_PAGES = {
     "guides/flight-test/airfoil-carpet-plot",
     "guides/flight-test/quaternions",
     "guides/flight-test/quaternions-python",
+    "guides/flight-test/gimbal-lock",
     "guides/flight-test/mavlink",
     "guides/flight-test/chapter-10",
 }

@@ -1037,6 +1037,16 @@ def quaternions_python(s: Svg) -> None:
     _frame(s)
 
 
+def gimbal_lock(s: Svg) -> None:
+    """Three nested rings, two of them lying in the same plane, with a line through their shared axis."""
+    t = np.linspace(0, 2 * np.pi, 80)
+    s.poly(400 + 62 * np.cos(t), 250 + 185 * np.sin(t), EDGE, 6)  # the ring that still turns freely
+    s.poly(400 + 190 * np.cos(t), 250 + 70 * np.sin(t), AMBER, 6)  # two rings, lying flat together
+    s.poly(400 + 150 * np.cos(t), 250 + 55 * np.sin(t), GREEN, 6)
+    s.line(400, 40, 400, 460, CYAN, 5, dash="12 10")  # the one axis the two rings now share
+    _frame(s)
+
+
 def chapter_10(s: Svg) -> None:
     """A file drawn as a row of packets of different sizes, each starting with a header."""
     y = 110
@@ -1281,6 +1291,7 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "airfoil-carpet-plot": (airfoil_carpet_plot, False, 1.0),
     "quaternions": (quaternions, False, 1.0),
     "quaternions-python": (quaternions_python, False, 1.0),
+    "gimbal-lock": (gimbal_lock, False, 1.0),
     "mavlink": (mavlink, False, 1.0),
     "chapter-10": (chapter_10, False, 1.0),
     "legacy-vs-purpose-built-lakehouse": (legacy_vs_purpose_built_lakehouse, False, 1.0),

@@ -72,7 +72,7 @@ This page writes a quaternion with $w$ first. Some software writes it last. [Sca
 
 The usual way to describe an aircraft's attitude is three angles. Yaw turns the nose left or right, pitch tips it up or down, and roll tilts the wings. Applied in that order, each about the aircraft's own axes, they're a set of Euler angles.[^mavlink-common][^diebel]
 
-Euler angles have a singularity. With yaw, pitch and roll, it's at a pitch of 90° up or down, where the aircraft points straight up or down and "roll and yaw are indistinguishable".[^diebel] The three angles lose a degree of freedom there.[^scipy-as-euler] This is gimbal lock.[^diebel]
+Euler angles have a singularity. With yaw, pitch and roll, it's at a pitch of 90° up or down, where the aircraft points straight up or down and "roll and yaw are indistinguishable".[^diebel] The three angles lose a degree of freedom there.[^scipy-as-euler] This is gimbal lock.[^diebel] [What is gimbal lock?](gimbal-lock.md) covers it in full.
 
 SciPy's `Rotation` class converts between Euler angles and rotations. This cell builds two attitudes with the nose straight up. Their yaw and roll differ, and the attitude is the same:
 
