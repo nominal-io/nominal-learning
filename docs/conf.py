@@ -159,6 +159,51 @@ _PAGE_ASSETS = {
 # matter it doesn't know when it formats a notebook. README.md, "Search titles and descriptions", has
 # the rules.
 _SEARCH = {
+    "guides/pid-control": (
+        "PID control in Python: P, I and D terms, tuning, windup",
+        "What does each term of a PID controller do? Adds the P, I and D terms in turn to a simulated heater "
+        "in Python, with anti-windup, tuning and questions.",
+    ),
+    "guides/control-and-automation/what-is-a-plc": (
+        "What is a PLC? Scan cycle, I/O and IEC 61131-3 languages",
+        "What is a PLC, and how does it run a program? Covers the scan cycle, integrated and remote I/O, and "
+        "one rule in Structured Text, Ladder Diagram and FBD.",
+    ),
+    "guides/process-instrumentation/temperature-measurement": (
+        "Temperature measurement: RTD vs thermocouple, thermowells",
+        "How do RTDs and thermocouples measure temperature? Covers 3-wire and 4-wire RTD wiring, "
+        "cold-junction compensation, thermowells and choosing a sensor.",
+    ),
+    "guides/process-instrumentation/pressure-measurement": (
+        "Pressure measurement: gauge vs absolute, Bourdon tubes",
+        "How is pressure measured? Covers PSIG vs PSIA, manometers, Bourdon tubes, piezoresistive and "
+        "capacitance sensors, DP transmitters and pressure snubbers.",
+    ),
+    "guides/process-instrumentation/flow-measurement": (
+        "Flow measurement: DP, vortex, magnetic and Coriolis meters",
+        "How does each kind of flow meter work? Covers differential pressure meters and square-root "
+        "extraction, vortex, magnetic, ultrasonic and Coriolis meters.",
+    ),
+    "guides/process-instrumentation/level-measurement": (
+        "Level measurement: hydrostatic, radar and guided-wave radar",
+        "How is liquid level measured? Covers hydrostatic level with zero suppression and wet legs, "
+        "displacers, ultrasonic and guided-wave radar level.",
+    ),
+    "guides/process-instrumentation/control-valves": (
+        "Control valves: Cv sizing, positioners and failure modes",
+        "How does a control valve work? Covers valve bodies and actuators, fail open and fail closed, "
+        "positioners, Cv sizing, equal-percentage trim and cavitation.",
+    ),
+    "guides/process-instrumentation/vibration-measurement": (
+        "Vibration measurement: displacement, velocity, acceleration",
+        "How is machine vibration measured? Covers displacement, velocity and acceleration, harmonics, eddy "
+        "current probes, keyphasors and monitoring racks.",
+    ),
+    "guides/process-instrumentation/instrumentation-diagrams": (
+        "P&ID symbols, instrument tags and loop diagrams explained",
+        "How do you read a P&ID? Covers instrument bubbles, tag letters and loop numbers such as FT-101 and "
+        "LIC-204, loop diagrams and functional diagrams.",
+    ),
     "guides/test-and-measurement/live-dashboard-dash": (
         "Live instrument dashboard in Python with Plotly Dash",
         "How to build a browser front panel for a power supply and a multimeter with Plotly Dash and "
@@ -328,6 +373,15 @@ def _search_tags(app, pagename, _templatename, context, _doctree):
 
 # Pages with a "Questions" section, which is also written into the page as FAQ markup.
 _FAQ_PAGES = {
+    "guides/pid-control",
+    "guides/control-and-automation/what-is-a-plc",
+    "guides/process-instrumentation/temperature-measurement",
+    "guides/process-instrumentation/pressure-measurement",
+    "guides/process-instrumentation/flow-measurement",
+    "guides/process-instrumentation/level-measurement",
+    "guides/process-instrumentation/control-valves",
+    "guides/process-instrumentation/vibration-measurement",
+    "guides/process-instrumentation/instrumentation-diagrams",
     "guides/test-and-measurement/scpi-cheat-sheet",
     "guides/test-and-measurement/live-dashboard-dash",
     "guides/mcap-video-lakehouse",

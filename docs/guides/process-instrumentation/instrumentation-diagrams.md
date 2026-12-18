@@ -3,7 +3,7 @@
 {.lead}
 Four kinds of diagram describe an instrumented process, each at a different level of detail. The tag on every instrument states what it measures and what it does.
 
-## Four diagrams, four levels of detail
+## PFD, P&ID, loop diagram and functional diagram
 
 A process flow diagram (PFD) shows vessels, pipes and flow paths, with few instruments. A process and instrument diagram (P&ID) adds the {gloss}`instruments <instrument>` that measure and control the process. A loop diagram shows the devices, wires, terminals and calibration ranges of one instrument loop, and little of the process. A functional diagram shows the algorithms of a control strategy, and ignores piping and wiring.[^ch7-intro]
 
@@ -118,6 +118,28 @@ Next to each bubble, an arrow marks the direction of action. An up arrow is dire
 ## Functional diagrams
 
 A functional diagram documents a control strategy as information flow: a transmitter at the top, algorithms in the middle and the final control element at the bottom. Its layout doesn't follow the equipment.[^functional] Rectangular blocks are automatic functions, such as the P, I and D terms of a controller, and diamonds are manual functions set by an operator. Solid lines carry analog signals such as the process variable, {gloss}`setpoint` and output, and dashed lines carry discrete signals.[^functional] A cascade shows one controller's output as the setpoint of another. [PID control](../pid-control.md) covers the controller itself.
+
+## Questions
+
+### What is the difference between a PFD and a P&ID?
+
+A process flow diagram (PFD) shows vessels, pipes and flow paths, with few instruments. A process and instrument diagram (P&ID) adds the instruments that measure and control the process.[^ch7-intro]
+
+### What do the letters in an instrument tag mean?
+
+The first letter names the variable the loop senses or controls.[^tags] The letters after it give the function, and a modifier letter changes the variable: PT is a pressure transmitter, and PDT measures a pressure difference.[^tags-letters]
+
+### What does the number in an instrument tag mean?
+
+It identifies the loop.[^tags] Instruments that share a loop number belong to the same control system.[^pid]
+
+### What does a loop diagram show?
+
+The devices, wires, terminals and calibration ranges of one instrument loop, and little of the process.[^ch7-intro]
+
+### What do the arrows on a loop diagram mean?
+
+An arrow next to a bubble marks the direction of action. An up arrow is direct acting, so the output rises with the input. A down arrow is reverse acting, so the output falls.[^direction]
 
 ## Further reading
 

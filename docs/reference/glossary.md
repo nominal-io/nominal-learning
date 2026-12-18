@@ -742,7 +742,7 @@ PPE is the last level of the [hierarchy of controls](#hierarchy-of-controls). Us
 
 A closed-loop control method that sets its output from the error between the setpoint and the measurement: in proportion to the error (P), to its sum over time (I), and to its rate of change (D).
 
-Tuning a PID controller means choosing how much weight each term gets. See [PID control](../guides/pid-control.md#tuning).
+Tuning a PID controller means choosing how much weight each term gets. See [PID control](../guides/pid-control.md#pid-tuning).
 
 ## PLC
 

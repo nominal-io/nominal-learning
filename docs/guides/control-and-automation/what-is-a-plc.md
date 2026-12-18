@@ -57,7 +57,7 @@ If the sensors are at the far end of a machine, you can put an I/O station near 
 
 The same idea works over EtherNet/IP with an Allen-Bradley [CompactLogix 5380](https://www.rockwellautomation.com/en-us/products/hardware/programmable-controllers/compactlogix-5380-controllers.html). The [5069-AENTR adapter](https://www.rockwellautomation.com/en-us/products/details.5069-AENTR.html) connects the Compact 5000 I/O modules at the remote station to the network. [Rockwell's diagram](https://literature.rockwellautomation.com/idc/groups/literature/documents/um/5069-um001_-en-p.pdf#page=144) shows the path from the PLC to the station.[^logix]
 
-## What happens in a scan
+## The PLC scan cycle
 
 One pass through your control program is a *scan*. Here the PLC reads the inputs, runs your code with the values it just read, then updates the outputs and starts over. That's a simple state machine: finish one step, move to the next.[^plc]
 
@@ -69,7 +69,7 @@ One pass through your control program is a *scan*. Here the PLC reads the inputs
 
 Say you want a lamp on only when both inputs are true. The PLC reads the first input as true and the second as false. If the second input goes true while your code runs, the code still sees the earlier value and commands the lamp off. If both read true on the next scan, the code commands the lamp on.
 
-## How the program is written
+## PLC programming languages
 
 In this example, the PLC evaluates the lamp rule every scan, even if neither sensor changes, using the inputs it read on that pass. That's true whether you write the rule in Structured Text, Ladder Diagram or Function Block Diagram. IEC 61131-3 defines all three languages.[^plc][^iec]
 
@@ -81,9 +81,7 @@ On a Siemens S7-1200, you'd use STEP 7 in TIA Portal. The cyclic block `OB1` can
 
 Switch PLC families and the lamp rule still makes sense. You'll have to set up the new controller's tasks and I/O mappings and check whether it supports the instructions and libraries you used.[^s7][^twincat][^studio]
 
-### The tray rule in three languages
-
-#### Structured Text (ST)
+### Structured Text (ST)
 
 In Structured Text you write declarations and statements. Look at `LeftPart AT %IX0.0 : BOOL` inside `VAR`. It gives the input bit a name and declares it as `BOOL`, a value that can be `TRUE` or `FALSE`. The `AT` ties the name to an I/O address: `%IX` marks an input bit and `%QX` an output bit. Use addresses that match your controller's I/O configuration.[^addresses][^st]
 
@@ -95,7 +93,7 @@ On each scan, `IF` tests the expression `LeftPart AND RightPart`. The operator `
 
 To command the lamp on when *either* pocket holds a part, change `AND` to `OR`. The wiring stays the same.
 
-#### Ladder Diagram (LD)
+### Ladder Diagram (LD)
 
 A ladder rung looks like a relay circuit. Read it from left to right. Each pair of bars is a contact that tests a Boolean variable. The contacts for `LeftPart` and `RightPart` are in series, so both must pass for the rung to be true. The coil on the right writes the rung's result to `FullLamp`.[^graphics]
 
@@ -115,7 +113,7 @@ An editor such as CODESYS highlights the rung using values from the running PLC.
 ```
 :::
 
-#### Function Block Diagram (FBD)
+### Function Block Diagram (FBD)
 
 In a Function Block Diagram, you connect output pins to input pins. Each pin has a data type. Here the two `AND` inputs take `BOOL` values from the sensors, and the output sends a `BOOL` result to `FullLamp`. A numeric pin could instead carry a measurement into a comparison.[^graphics][^fbd-order]
 
@@ -136,6 +134,35 @@ In a network-based editor like TwinCAT, you lay out blocks in numbered rows call
 :alt: Illustrated function block editor with LeftPart and RightPart connected to an AND block whose output is FullLamp.
 ```
 :::
+
+## Questions
+
+### What does a PLC do?
+
+It reads what's happening at the machine, runs the logic you give it, and sends commands back through its outputs.[^plc]
+
+### What is a PLC scan?
+
+A scan is one pass through the control program. The PLC reads the inputs, runs your code with the values it just read, then updates the outputs and starts over.[^plc]
+
+### What is the difference between integrated, expansion and remote I/O?
+
+Integrated I/O is the terminals on the CPU unit itself.[^s7] Expansion modules add channels beside the CPU.[^cx][^logix] A remote I/O station sits near the sensors and exchanges values with the PLC over a network.[^remote][^logix]
+
+### What is the difference between Structured Text, Ladder Diagram and Function Block Diagram?
+
+In Structured Text you write declarations and statements.[^st] A ladder rung looks like a relay circuit, with contacts that test Boolean variables and a coil that writes the result. In a Function Block Diagram you connect output pins to input pins.[^graphics] IEC 61131-3 defines all three languages.[^iec]
+
+### Does the programming computer need to stay connected to a PLC?
+
+No. You load the program from a computer, but the code runs on the PLC.[^s7][^twincat]
+
+## Further reading
+
+- [Feedback control basics](../introduction-to-control.md) covers the open and closed loops a controller runs.
+- [Control loops in practice](../control.md) covers how fast a control loop should run.
+- [Choosing an industrial communication protocol](../communications-and-networking/choosing-an-industrial-communication-protocol.md) compares EtherNet/IP, PROFINET, ADS, OPC UA and MQTT.
+- [Instrumentation diagrams and tags](../process-instrumentation/instrumentation-diagrams.md) covers how instruments and controllers appear on a P&ID.
 
 ## References
 

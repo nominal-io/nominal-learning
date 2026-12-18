@@ -30,7 +30,7 @@ The Callendar-van Dusen equation fits the curve better, and published tables for
 
 Measuring an RTD means passing current through it, which heats it by $P = I^2R$ and reads high. Lower current reduces the error but also reduces the signal. Some instruments pulse the current and sample only while it flows, which works when the temperature changes slowly.[^selfheat]
 
-## Wiring an RTD
+## 2-wire, 3-wire and 4-wire RTD wiring
 
 A 100 Ω RTD has so little resistance that the lead wires matter. Two 1 Ω wires add 2 Ω to a 100 Ω element, which is 1.96% of the 102 Ω the instrument sees. The same wires are 0.004% of a 50 kΩ thermistor.[^wiring] With the book's linear formula and $\alpha = 0.00392$, the RTD changes 0.392 Ω per °C, so 2 Ω of wire reads about 5 °C high.
 
@@ -78,7 +78,7 @@ The meter therefore reads $V_{J1} - V_{J2}$, so a thermocouple measures a temper
 
 Thermocouple types differ in wire metals, range and the atmospheres they survive. The book lists type T from about −300 to 700 °F, type J from 32 to 1400 °F and type K from 32 to 2300 °F. These ranges are approximate and shrink when higher accuracy is required. In the US and Canada the negative wire is always red, but other countries use other color codes.[^types]
 
-### Reading a thermocouple with cold-junction compensation
+### Cold-junction compensation
 
 Reading a type K thermocouple by hand adds the reference junction's voltage to the meter reading and looks up the total. With 14.30 mV on the meter and 73 °F at the instrument:
 
@@ -116,9 +116,31 @@ A sensor inside a thermowell.
 
 The well's mass slows the sensor's response. An air gap between the sensor tip and the bottom of the well adds a second lag, and enough lag can destabilize a feedback loop.[^well] [PID control](../pid-control.md) shows how lag affects a loop.
 
-## Choosing a sensor
+## RTD vs thermocouple: choosing a sensor
 
 The temperature range narrows the choice first. Bimetal and filled-bulb sensors suit low temperatures and short distances. Thermocouples are the most rugged and cover the widest range. RTDs are more fragile but more linear, and need no reference junction. Optical sensors are the only practical choice for live electrical equipment. For contact sensors in a corrosive process, the thermowell and thermocouple metals are chosen to resist the chemistry.[^suit]
+
+## Questions
+
+### What is the difference between an RTD and a thermocouple?
+
+An RTD is a fine wire whose resistance rises with temperature.[^rtd] A thermocouple is two dissimilar metals joined at one end, and it makes a voltage that tracks the temperature of that junction.[^tc] Thermocouples are the most rugged and cover the widest range. RTDs are more fragile but more linear, and need no reference junction.[^suit]
+
+### What is cold-junction compensation?
+
+A thermocouple circuit has a second junction at the instrument, the reference or cold junction, and its voltage opposes the measurement junction's.[^tc] Cold-junction compensation adds that voltage back. A hardware circuit inserts an equal and opposite voltage, found from a thermistor or RTD at the terminals, and a digital transmitter adds it in software.[^cjc] See [Cold-junction compensation](#cold-junction-compensation).
+
+### Why does an RTD have three or four wires?
+
+The extra wires remove the error from lead resistance. In a four-wire connection, two wires carry a known current and two sense the voltage across the RTD, so lead resistance doesn't enter the reading. A three-wire connection saves a wire by assuming the two current-carrying wires have equal resistance.[^wiring]
+
+### What is a thermowell?
+
+A thermowell is a pressure-tight sheath that extends into a pipe or vessel, so the sensor can be replaced without depressurizing the process. Its mass slows the sensor's response.[^well]
+
+### Which thermocouple wire is red?
+
+In the US and Canada the negative wire is always red. Other countries use other color codes.[^types]
 
 ## Further reading
 
