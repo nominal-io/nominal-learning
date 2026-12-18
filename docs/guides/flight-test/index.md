@@ -4,7 +4,7 @@
 {.lead}
 Reading, decoding and plotting the data that aircraft and drones produce in flight.
 
-This section is for students and engineers who are new to flight test data. Each guide is a notebook that builds its subject from nothing in Python, with charts you can drag and hover on. Start with the carpet plot if you want to read performance charts, and go on to the airfoil carpet to see what the shape of a wing does. Read the quaternion guide to understand how flight data records which way a vehicle points, and the Python guide after it for the code to work with that data. The gimbal lock guide shows where yaw, pitch and roll fail. Read the MAVLink guide if you fly small drones, and the Chapter 10 guide if you work with the recorders on larger test aircraft.
+This section is for students and engineers who are new to flight test data. Each guide is a notebook that builds its subject from nothing in Python, with charts you can drag and hover on. Start with the carpet plot if you want to read performance charts, and go on to the airfoil carpet to see what the shape of a wing does. Read the quaternion guide to understand how flight data records which way a vehicle points, and the Python guide after it for the code to work with that data. The gimbal lock guide shows where yaw, pitch and roll fail, and the rotation matrix guide covers the nine numbers that turn a vector from one set of axes to another. Read the MAVLink guide if you fly small drones, and the Chapter 10 guide if you work with the recorders on larger test aircraft.
 
 ::::{grid} 1 2 4 4
 :gutter: 4
@@ -58,6 +58,16 @@ Short SciPy examples to copy: create and convert quaternions, rotate vectors, co
 :class-card: category-card
 
 Why yaw, pitch and roll fail when the nose points straight up: watch two axes line up, see what Apollo did about it, and how quaternions avoid it.
+:::
+
+:::{grid-item-card} What is a rotation matrix?
+:link: rotation-matrix
+:link-type: doc
+:img-top: /_static/thumbnails/rotation-matrix.svg
+:img-alt: A three by three grid of numbers, with an arrow turned to a new direction beside it
+:class-card: category-card
+
+The nine numbers that turn a vector: build one in 2D and 3D, check that it's valid, and convert it to a quaternion or to Euler angles.
 :::
 
 :::{grid-item-card} Introduction to MAVLink for beginners

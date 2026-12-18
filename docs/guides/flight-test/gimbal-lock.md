@@ -316,6 +316,7 @@ A fourth gimbal would have added 15 pounds, 725 cubic inches and more parts to t
 
 - [What is a quaternion?](quaternions.md), for the four numbers that replace three angles.
 - [Quaternions in Python](quaternions-python.md), for SciPy examples of each operation.
+- [What is a rotation matrix?](rotation-matrix.md), for the nine numbers that hold the same attitude.
 - James Diebel, [Representing Attitude: Euler Angles, Unit Quaternions, and Rotation Vectors](https://www.astro.rug.nl/software/kapteyn-beta/_downloads/attitude.pdf), for the formulas of each Euler angle sequence and its singularities.
 - David Hoag, [Considerations of Apollo IMU Gimbal Lock](https://apollojournals.org/alsj/e-1344.htm), for the engineering trade between three gimbals and four.
 - Eric M. Jones and Paul Fjeld, [Gimbal Angles, Gimbal Lock, and a Fourth Gimbal for Christmas](https://apollojournals.org/alsj/gimbals.html), for how Apollo crews flew around it.

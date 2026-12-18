@@ -1095,6 +1095,19 @@ def gimbal_lock(s: Svg) -> None:
     _frame(s)
 
 
+def rotation_matrix(s: Svg) -> None:
+    """A three by three grid of numbers, with an arrow turned to a new direction beside it."""
+    values = (("0.87", "-0.5", "0"), ("0.5", "0.87", "0"), ("0", "0", "1"))
+    for row, line in enumerate(values):
+        for col, value in enumerate(line):
+            color = (CYAN, AMBER, GREEN)[col]  # one color a column: where each axis ends up
+            s.rect(60 + col * 132, 76 + row * 120, 116, 104, color, "#14243a", 10, 5)
+            s.text(118 + col * 132, 144 + row * 120, value, 38, color, "middle", 500)
+    s.line(520, 380, 740, 380, EDGE, 6, arrow=True)  # a vector, before
+    s.line(520, 380, 710, 270, INK, 6, arrow=True)  # and after a turn of 30 degrees
+    _frame(s)
+
+
 def chapter_10(s: Svg) -> None:
     """A file drawn as a row of packets of different sizes, each starting with a header."""
     y = 110
@@ -1343,6 +1356,7 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "quaternions": (quaternions, False, 1.0),
     "quaternions-python": (quaternions_python, False, 1.0),
     "gimbal-lock": (gimbal_lock, False, 1.0),
+    "rotation-matrix": (rotation_matrix, False, 1.0),
     "mavlink": (mavlink, False, 1.0),
     "chapter-10": (chapter_10, False, 1.0),
     "legacy-vs-purpose-built-lakehouse": (legacy_vs_purpose_built_lakehouse, False, 1.0),
