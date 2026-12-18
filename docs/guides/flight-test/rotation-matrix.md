@@ -15,6 +15,13 @@ A rotation matrix is a grid of numbers that turns a vector without changing its 
 
 Every chart on this page is interactive: hover to read values, and drag the slider. {download}`Download this page as a notebook <rotation-matrix.md>` to run its code in JupyterLab. [Running the notebooks](../notebooks/running.md) explains how to set it up.
 
+```{youtube-short} watOruz1B-s
+:title: What is a rotation matrix? Nine numbers, three arrows
+:length: 1:39
+:uploaded: 2026-12-18T11:50:29-05:00
+:description: A rotation matrix as three arrows on a plane: nose, right wing and belly. How to turn a vector with it, undo the turn, and combine two turns.
+```
+
 ## The short answer
 
 Multiply a rotation matrix $R$ by a vector $v$ and you get the turned vector, $Rv$.[^sola] The matrix holds one rotation: an axis to turn about, and an angle to turn by.[^sola]
