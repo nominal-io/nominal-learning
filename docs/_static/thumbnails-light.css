@@ -184,6 +184,9 @@ html.light img[src$="/replacing-a-historian.svg"] {
 html.light img[src$="/rf-radio.svg"] {
   content: url("thumbnails/rf-radio-light.svg");
 }
+html.light img[src$="/rotation-matrix.svg"] {
+  content: url("thumbnails/rotation-matrix-light.svg");
+}
 html.light img[src$="/rtd-wiring.svg"] {
   content: url("thumbnails/rtd-wiring-light.svg");
 }

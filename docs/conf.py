@@ -339,6 +339,11 @@ _SEARCH = {
         "What is gimbal lock, and at what angle does it happen? See yaw, pitch and roll lose a degree of "
         "freedom in Python, what it did on Apollo, and how quaternions avoid it.",
     ),
+    "guides/flight-test/rotation-matrix": (
+        "What Is a Rotation Matrix? 2D and 3D, with Python Examples",
+        "What is a rotation matrix? Build one in 2D and 3D with NumPy and SciPy, check that it's orthogonal, "
+        "and convert it to a quaternion or to Euler angles.",
+    ),
     "guides/flight-test/mavlink": (
         "MAVLink for Beginners: Packets and Messages in Python",
         "What is MAVLink, and how does a drone's telemetry work? Build, checksum and decode MAVLink 2 "
@@ -415,6 +420,7 @@ _FAQ_PAGES = {
     "guides/flight-test/quaternions",
     "guides/flight-test/quaternions-python",
     "guides/flight-test/gimbal-lock",
+    "guides/flight-test/rotation-matrix",
     "guides/flight-test/mavlink",
     "guides/flight-test/chapter-10",
 }
