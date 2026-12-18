@@ -115,7 +115,7 @@ The derivative term is meant to reduce overshoot,[^ni-pid] but on this process i
 
 ## PID tuning
 
-Tuning means choosing the three gains. Classic methods such as Ziegler–Nichols tuning give starting values from a simple test of the process.[^ni-pid][^fbs-pid] Record each attempt, with its gains, so you can compare them afterwards.
+Tuning means choosing the three gains. Classic methods such as Ziegler–Nichols tuning give starting values from a simple test of the process.[^ni-pid][^fbs-pid] [PID tuning in Python](control-and-automation/pid-tuning.md) runs both Ziegler–Nichols methods on a heater with dead time. Record each attempt, with its gains, so you can compare them afterwards.
 
 ## In Nominal
 

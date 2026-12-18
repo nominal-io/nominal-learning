@@ -50,7 +50,7 @@ Two-, three- and four-wire RTD connections. Sense wires carry no current.
 Two-, three- and four-wire RTD connections. Sense wires carry no current.
 ```
 
-A four-wire connection removes the error. Two wires carry a known current and two other wires sense the voltage across the RTD, so lead resistance doesn't enter the reading. A three-wire connection saves a wire by assuming the two current-carrying wires have equal resistance. If they don't, the reading is off.[^wiring]
+A four-wire connection removes the error. Two wires carry a known current and two other wires sense the voltage across the RTD, so lead resistance doesn't enter the reading. A three-wire connection saves a wire by assuming the two current-carrying wires have equal resistance. If they don't, the reading is off.[^wiring] [RTD wiring in Python](rtd-wiring.md) computes the error of each connection.
 
 The sense wires must run all the way to the RTD. A jumper between a transmitter's sense and current terminals makes a three-wire or four-wire transmitter act like a two-wire one. Paralleling two wires of a four-wire cable on a three-wire RTD unbalances the current path.[^wiring]
 
@@ -86,7 +86,7 @@ Reading a type K thermocouple by hand adds the reference junction's voltage to t
 2. The measurement junction produced 14.30 + 0.910 = 15.21 mV.
 3. The type K table gives 15.203 mV at 701 °F and 15.226 mV at 702 °F, so 15.21 mV is about 701.3 °F.[^cjc]
 
-Instruments do this automatically. A hardware circuit inserts an equal and opposite voltage, found from a thermistor or RTD at the terminals. A digital transmitter digitizes the difference voltage, then adds the equivalent voltage for the terminal temperature in software. Software compensation works for any thermocouple type that has a lookup table.[^cjc]
+Instruments do this automatically. A hardware circuit inserts an equal and opposite voltage, found from a thermistor or RTD at the terminals. A digital transmitter digitizes the difference voltage, then adds the equivalent voltage for the terminal temperature in software. Software compensation works for any thermocouple type that has a lookup table.[^cjc] [Cold-junction compensation in Python](cold-junction-compensation.md) works through it with the NIST type K functions.
 
 ## Non-contact temperature sensors
 

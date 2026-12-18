@@ -164,6 +164,21 @@ _SEARCH = {
         "What does each term of a PID controller do? Adds the P, I and D terms in turn to a simulated heater "
         "in Python, with anti-windup, tuning and questions.",
     ),
+    "guides/control-and-automation/pid-tuning": (
+        "PID tuning in Python: Ziegler-Nichols step and relay methods",
+        "How are PID gains chosen? Runs the Ziegler-Nichols step and relay methods on a simulated heater in "
+        "Python, and compares them with an improved PI rule.",
+    ),
+    "guides/process-instrumentation/rtd-wiring": (
+        "RTD wiring: 2-wire vs 3-wire vs 4-wire, in Python",
+        "What do the extra RTD wires do? Models 2-wire, 3-wire and 4-wire Pt100 connections in Python, and plots "
+        "the temperature error from wire resistance.",
+    ),
+    "guides/process-instrumentation/cold-junction-compensation": (
+        "Cold-junction compensation in Python, with NIST type K",
+        "How does cold-junction compensation work? Converts a type K thermocouple's voltage to temperature in "
+        "Python with the NIST ITS-90 polynomials.",
+    ),
     "guides/control-and-automation/what-is-a-plc": (
         "What is a PLC? Scan cycle, I/O and IEC 61131-3 languages",
         "What is a PLC, and how does it run a program? Covers the scan cycle, integrated and remote I/O, and "
@@ -374,6 +389,9 @@ def _search_tags(app, pagename, _templatename, context, _doctree):
 # Pages with a "Questions" section, which is also written into the page as FAQ markup.
 _FAQ_PAGES = {
     "guides/pid-control",
+    "guides/control-and-automation/pid-tuning",
+    "guides/process-instrumentation/rtd-wiring",
+    "guides/process-instrumentation/cold-junction-compensation",
     "guides/control-and-automation/what-is-a-plc",
     "guides/process-instrumentation/temperature-measurement",
     "guides/process-instrumentation/pressure-measurement",
