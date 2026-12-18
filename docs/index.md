@@ -233,6 +233,8 @@ Voltage, current and resistance, and the circuits, transistors, amplifiers and l
 [![An op-amp triangle with a feedback wire from its output back to the inverting input](/_static/thumbnails/operational-amplifiers.svg)Operational amplifiers](guides/electronics-fundamentals/operational-amplifiers.md)
 
 [![An AND gate with two inputs on the left and one output on the right](/_static/thumbnails/logic-gates.svg)Logic gates and Boolean algebra](guides/electronics-fundamentals/logic-gates.md)
+
+[![A chip with a row of eight LEDs, some lit, and a serial waveform leaving it](/_static/thumbnails/fpga-hello-world.svg)"Hello, world" on an FPGA](guides/electronics-fundamentals/fpga-hello-world.md)
 ::::
 :::::
 
@@ -354,6 +356,7 @@ Diodes and rectifiers <guides/electronics-fundamentals/diodes-and-rectifiers>
 Transistors <guides/electronics-fundamentals/transistors>
 Operational amplifiers <guides/electronics-fundamentals/operational-amplifiers>
 Logic gates and Boolean algebra <guides/electronics-fundamentals/logic-gates>
+"Hello, world" on an FPGA <guides/electronics-fundamentals/fpga-hello-world>
 ```
 
 ```{toctree}
