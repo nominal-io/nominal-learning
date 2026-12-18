@@ -48,7 +48,7 @@ Harmonics also guide balancing. A mass placed opposite an unbalance, with the ri
 
 A spectrum alone doesn't show whether a machine is healthy, because some machines have rich spectra when normal. Spectra recorded from a new machine at each measuring point serve as a baseline for later spectra. Changed amplitudes or new harmonics can point to a specific problem, though interpreting them takes expertise.[^nonsinus]
 
-## Sensors
+## Vibration sensors and eddy current probes
 
 Vibration sensors come in three types: displacement, velocity and acceleration. A displacement probe threads into the machine frame just above a rotating shaft and measures the gap to the shaft. Velocity and acceleration sensors measure the motion of the part they are mounted on, which is usually the frame, because a sensor on the rotating part would need a wireless link.[^ch24-sensors]
 
@@ -90,13 +90,35 @@ Probes around a shaft, and a sensor on the frame.
 Probes around a shaft, and a sensor on the frame.
 ```
 
-## Monitoring and protection
+## Vibration monitoring and machine protection
 
 A monitoring rack holds cards that each process vibration, thrust, temperature or speed signals. A card has front-panel bar graphs and BNC connectors for test equipment, which allow diagnostic measurements without disconnecting wires. Each card sets an "alert" and a "danger" level. When a measurement passes one, the card closes a contact that can feed an automatic shutdown system. That is an {gloss}`alarm` at the alert level and a {gloss}`trip` at the danger level.[^monitor] [Alarms](../alarms.md) and [Safety](../safety.md) cover alarms and protective shutdowns in general.
 
 Other monitors send vibration data in digital form to a programmable logic controller. This lets a human-machine interface display it remotely, and lets the controller's trip logic shut the machine down.[^monitor]
 
 For less critical machines, a mechanical vibration switch gives a qualitative indication of gross vibration. A weighted lever is held by magnets in either a reset or a tripped position, and a spring preloads it toward the tripped position. When acceleration exceeds the breakaway force, the lever moves to the other magnet and stays there, so more vibration does not reset it. A screw adjusts the spring preload, which sets the sensitivity.[^switch]
+
+## Questions
+
+### Is vibration measured as displacement, velocity or acceleration?
+
+Any of the three. For a given displacement, velocity rises in proportion to speed and acceleration rises with its square.[^sinus] Vibration sensors come in the same three types.[^ch24-sensors]
+
+### What units is vibration measured in?
+
+In the United States, displacement is customarily in mils (0.001 inch) and velocity in inches per second. Acceleration is usually in G.[^sinus]
+
+### How does an eddy current probe measure vibration?
+
+The probe is a coil driven at high frequency, and its magnetic field induces eddy currents in the shaft. A module called a proximitor outputs a DC voltage that tracks the gap to the shaft, with 200 mV per mil as the standard calibration. A vibration appears as a waveform on top of that voltage.[^ch24-sensors]
+
+### What is a keyphasor?
+
+A probe that detects a keyway or other mark on the shaft and gives one pulse per revolution. The pulse is a phase reference and a measure of shaft speed.[^ch24-sensors]
+
+### What do 1X, 2X and 3X mean in vibration analysis?
+
+They label the harmonics of a machine's vibration, the sinusoids at integer multiples of its fundamental frequency.[^nonsinus]
 
 ## Further reading
 

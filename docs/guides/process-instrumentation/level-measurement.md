@@ -22,19 +22,19 @@ A sight glass is a clear tube that shows the liquid level in the vessel, as a ma
 
 A float rides on the surface. A winch or a spring-loaded reel can track it automatically. A spring-loaded float suits liquids only, because a float resting on a powder or granular solid gets buried as the vessel fills.[^k-float]
 
-## Hydrostatic pressure
+## Hydrostatic level measurement
 
 The pressure at the bottom of a liquid column is $P = \rho g h$. It depends on the liquid's density and height, not on the vessel's width or shape.[^k-hydro] A differential pressure transmitter with its high side on the process and its low side open to the atmosphere therefore reads level. [Pressure measurement](pressure-measurement.md) covers the transmitter itself.
 
 The reading is proportional to level only if the density is known and constant. It is proportional to mass regardless of density, as long as the vessel has a constant cross-section.[^k-hydro]
 
-### Suppression and elevation
+### Zero suppression and elevation
 
 The transmitter is often not level with the 0% point. A transmitter below the 0% level sees the liquid in its impulse line, so its lower range value (LRV) is a positive pressure. This is zero suppression. A transmitter above the 0% level usually sees a negative pressure when the vessel is empty, which is zero elevation. Sources disagree on which term means which, so a drawing of the installation removes the ambiguity.[^k-suppress]
 
 A transmitter above the process connection uses a remote seal. An open impulse line can drain, and the calibration depends on that line staying full.[^k-suppress]
 
-### Closed vessels
+### Closed vessels and wet legs
 
 Gas pressure above the liquid adds to the pressure at the bottom, and it changes over time, so it can't be calibrated out. A second impulse line, the compensating leg, runs from the top of the vessel to the transmitter's low port. The gas pressure then acts on both ports and cancels.[^k-comp]
 
@@ -77,7 +77,7 @@ A differential pressure transmitter on a vented tank, and on a closed tank with 
 A differential pressure transmitter on a vented tank, and on a closed tank with a dry compensating leg. The 0% level is the tank bottom in both.
 ```
 
-## Displacers
+## Displacer level transmitters
 
 A displacer is a sealed metal body too heavy to float. It hangs in a cage that connects to the vessel through two block valves, so the level in the cage matches the level in the vessel. As the level rises, the liquid supports more of the displacer, and a weight-measuring mechanism reads the drop in apparent weight as level.[^k-displ]
 
@@ -99,7 +99,7 @@ A cage-style displacer instrument. The drain valve empties the cage for service 
 A cage-style displacer instrument. The drain valve empties the cage for service and zero calibration.
 ```
 
-## Echo
+## Ultrasonic, radar and guided-wave radar level
 
 An echo instrument times a wave that travels from the top of the vessel to the surface and back. Its reading doesn't depend on the liquid's density.[^k-echo]
 
@@ -138,6 +138,28 @@ A weight-based instrument subtracts the vessel's tare weight from the total weig
 A capacitive probe uses the capacitance $C = \varepsilon A / d$ between a rod and the vessel wall. A conductive liquid needs a probe with an insulating sheath. The reading depends on the material's permittivity, and the source describes the method as generally used where precision isn't important.[^k-cap]
 
 A radiation instrument places a radioactive source on one side of the vessel and a detector on the other, or measures backscatter through one wall. It gives an approximate level. The source is always active, so maintenance uses a lead shutter with a lockout. Cesium-137 has a half-life of 30 years and drifts less than cobalt-60, whose half-life is 5.3 years, but cobalt-60 penetrates thicker vessels.[^k-rad]
+
+## Questions
+
+### How does hydrostatic level measurement work?
+
+The pressure at the bottom of a liquid column depends on the liquid's density and height, not on the vessel's width or shape. A pressure reading there is proportional to level if the density is known and constant.[^k-hydro]
+
+### What is the difference between zero suppression and zero elevation?
+
+A transmitter below the 0% level sees the liquid in its impulse line, so its lower range value is a positive pressure. This is zero suppression. A transmitter above the 0% level usually sees a negative pressure when the vessel is empty, which is zero elevation. Sources disagree on which term means which.[^k-suppress]
+
+### What is a wet leg?
+
+In a closed vessel, a compensating leg runs from the top of the vessel to the transmitter's low port, so the gas pressure acts on both ports and cancels. Condensing vapor can fill the leg and make it a wet leg. A zero shift calibrates out its hydrostatic pressure if the fluid in it has a constant density.[^k-comp]
+
+### What is guided-wave radar?
+
+A guided-wave radar sends microwaves along a probe instead of through open space, which loses less signal. It is the practical radar choice for liquid-liquid interfaces.[^k-radar]
+
+### Does liquid density affect a level reading?
+
+It does for a hydrostatic instrument and a displacer, which both depend on the liquid's density.[^k-hydro][^k-displ] An echo instrument's reading doesn't depend on the liquid's density.[^k-echo]
 
 ## Further reading
 

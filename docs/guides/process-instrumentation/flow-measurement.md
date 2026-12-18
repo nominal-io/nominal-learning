@@ -3,7 +3,7 @@
 {.lead}
 A {gloss}`flow meter` can report volume, mass or standardized volume per unit time, and each meter family measures one of them directly. The main families are differential pressure meters, meters with a linear output, and mass flow meters.
 
-## Three kinds of flow
+## Volumetric, mass and standardized flow
 
 Volumetric flow is the volume of fluid passing per unit time. Mass flow is the mass passing per unit time. Standardized volumetric flow is the volume a gas would occupy at a reference pressure and temperature, not the line's.[^intro]
 
@@ -11,7 +11,7 @@ Mass flow is mass density times volumetric flow, $W = \rho Q$. For example, 1000
 
 Liquids are incompressible, so a volumetric meter reads the same flow before and after a pressure-reducing valve. A gas expands. The book's example reads 430 ft³/min at 250 psig and 736 ft³/min at 140 psig for the same gas flow. A gas flow in volume units means little without its pressure and temperature.[^std]
 
-## Differential pressure meters
+## Differential pressure flow meters
 
 A differential pressure (DP) meter forces the fluid to speed up or slow down, then measures the pressure difference that results. Orifice plates, venturi tubes, flow nozzles, V-cones, pipe elbows and Pitot tubes all work this way, and one relationship covers them all:[^dp]
 
@@ -39,7 +39,7 @@ An orifice plate with flange taps. The fluid is at its lowest pressure at the ve
 
 Installation sets the accuracy. Elbows, tees, valves and pumps distort the velocity profile, so a DP element is best placed upstream of them where possible, with straight pipe on both sides. One gas-metering standard calls for upward of 145 pipe diameters upstream of an orifice plate.[^install]
 
-## Reading a DP signal as flow
+## Square-root extraction: reading a DP signal as flow
 
 Doubling the flow quadruples the pressure drop, so a DP transmitter's signal follows flow squared. Something in the loop must take the square root, either a transmitter with square-root output or the receiving instrument, but only one of them. The book describes installations where both did, which makes the signal a fourth root of the pressure and is as wrong as no correction.[^sqrt]
 
@@ -75,11 +75,19 @@ The same square law limits the low end. At 100 GPM the pressure drop is 16.7 in.
 
 ## Meters with a linear output
 
+### Rotameters
+
 A rotameter holds a float in a tapered tube. Flow lifts the float until the pressure force on it equals its weight, so the float's position on the scale shows the flow. Most rotameters only indicate locally. They are common as purge-flow indicators.[^rota]
+
+### Turbine flow meters
 
 A turbine meter spins a free-running wheel, and a pickup coil produces pulses at a rate $f = kQ$, with $k$ in pulses per gallon. Counting pulses totals the volume. Swirl changes the wheel speed, so a typical installation has 20 pipe diameters of straight pipe upstream and 5 downstream.[^turb]
 
+### Vortex flow meters
+
 A vortex meter puts a bluff body in the flow. It sheds vortices at a frequency proportional to velocity, so it also follows $f = kQ$. It has no moving parts. Below a certain flow rate the vortices stop forming and its output falls to zero, so it suits flows that never run down to zero. Typical straight pipe is 10 diameters upstream and 5 downstream.[^vortex]
+
+### Magnetic flow meters
 
 A magnetic meter measures the voltage that a conductive liquid induces as it crosses a magnetic field. For a round pipe, $Q = k \pi d E / (4B)$, which is linear. The liquid must conduct, the pipe must be full, and the flowtube must be grounded. Gases do not work.[^mag]
 
@@ -101,19 +109,29 @@ A magnetic flowtube in cross-section. The liquid moves into the page, and the el
 
 The open bore of a magnetic meter adds almost no pressure loss and tolerates solids. Typical straight pipe is 5 diameters upstream and 3 downstream.[^mag]
 
+### Ultrasonic flow meters
+
 An ultrasonic meter sends sound through the fluid. A Doppler meter measures the frequency shift of echoes from bubbles or particles, so it needs them and works only on liquids. Its calibration also depends on the speed of sound in the fluid. A transit-time meter compares the travel time of pulses with and against the flow. It is immune to changes in the speed of sound, but needs a fluid free of bubbles and particles. It can also be used on gas.[^us]
+
+### Positive displacement flow meters
 
 A positive displacement meter passes a fixed volume per cycle, so counting cycles gives the total volume. It needs a clean fluid, handles viscous fluids, and needs no straight pipe.[^pd]
 
 ## Mass flow meters
 
+### Coriolis flow meters
+
 A Coriolis meter vibrates the flow tubes at their resonant frequency. That frequency indicates the fluid's density. The twist of the tubes, measured as a phase shift between two points, is proportional to mass flow. One meter therefore reports both. Its main drawback is its high initial cost.[^cor]
+
+### Thermal mass flow meters
 
 A thermal meter places a heated element in the flow and measures how much heat the moving fluid carries away, which depends on mass flow.[^thermal]
 
+### Pressure and temperature compensation
+
 A DP, turbine or ultrasonic meter can be compensated with pressure and temperature measurements instead of a mass flow meter being bought. The book notes that this takes more calibration effort to keep accurate.[^mass]
 
-## Choosing a meter
+## Choosing a flow meter
 
 | Meter | Output | Fits | Avoid for |
 |---|---|---|---|
@@ -126,6 +144,32 @@ A DP, turbine or ultrasonic meter can be compensated with pressure and temperatu
 | Transit-time ultrasonic | Time difference | Clean liquids and gases | Bubbles, particles |
 | Positive displacement | Count of cycles | Clean, viscous fluids | Abrasive fluids |
 | Coriolis | Tube twist and frequency | Mass flow and density | Low-density gases, mixed-phase flows |
+
+## Questions
+
+### How does a differential pressure flow meter work?
+
+It forces the fluid to speed up or slow down, then measures the pressure difference that results. Orifice plates, venturi tubes, flow nozzles, V-cones, pipe elbows and Pitot tubes all work this way.[^dp]
+
+### Why does a DP flow signal need a square root?
+
+Doubling the flow quadruples the pressure drop, so a DP transmitter's signal follows flow squared. Either the transmitter or the receiving instrument takes the square root, but only one of them.[^sqrt]
+
+### What is the turndown of a DP flow meter?
+
+The source puts the practical turndown of a DP meter at about 3:1, or up to 10:1 on a good installation with a modern DP transmitter.[^turndown]
+
+### How does a vortex flow meter work?
+
+A bluff body in the flow sheds vortices at a frequency proportional to velocity. The meter has no moving parts. Below a certain flow rate the vortices stop forming and its output falls to zero.[^vortex]
+
+### How does a magnetic flow meter work?
+
+It measures the voltage that a conductive liquid induces as it crosses a magnetic field. The liquid must conduct, the pipe must be full, and the flowtube must be grounded. Gases do not work.[^mag]
+
+### What is the difference between volumetric flow and mass flow?
+
+Volumetric flow is the volume of fluid passing per unit time, and mass flow is the mass passing per unit time.[^intro] Mass flow is mass density times volumetric flow.[^mass]
 
 ## Further reading
 
