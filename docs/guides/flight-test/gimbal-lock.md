@@ -15,6 +15,13 @@ Gimbal lock is what happens to three rotation angles when two of their axes line
 
 Every chart on this page is interactive: hover to read values, and drag the slider. {download}`Download this page as a notebook <gimbal-lock.md>` to run its code in JupyterLab. [Running the notebooks](../notebooks/running.md) explains how to set it up.
 
+```{youtube-short} 520E4f5DTfg
+:title: Gimbal lock, explained
+:length: 1:31
+:uploaded: 2026-12-17T20:24:24-08:00
+:description: Why three angles fail when a vehicle points straight up, what Apollo did about it, and why flight software uses four numbers.
+```
+
 ## The short answer
 
 Yaw, pitch and roll are three turns, each about its own axis. Yaw turns the nose left or right, pitch tips it up or down, and roll tilts the wings. Applied in that order, each about the aircraft's own axes, they're a set of Euler angles.[^mavlink-common][^diebel]
