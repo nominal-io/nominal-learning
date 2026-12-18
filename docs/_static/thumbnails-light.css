@@ -34,6 +34,9 @@ html.light img[src$="/choosing-an-industrial-communication-protocol.svg"] {
 html.light img[src$="/circuit-analysis.svg"] {
   content: url("thumbnails/circuit-analysis-light.svg");
 }
+html.light img[src$="/cold-junction-compensation.svg"] {
+  content: url("thumbnails/cold-junction-compensation-light.svg");
+}
 html.light img[src$="/communications.svg"] {
   content: url("thumbnails/communications-light.svg");
 }
@@ -160,6 +163,9 @@ html.light img[src$="/particle-filters.svg"] {
 html.light img[src$="/pid-control.svg"] {
   content: url("thumbnails/pid-control-light.svg");
 }
+html.light img[src$="/pid-tuning.svg"] {
+  content: url("thumbnails/pid-tuning-light.svg");
+}
 html.light img[src$="/pressure-measurement.svg"] {
   content: url("thumbnails/pressure-measurement-light.svg");
 }
@@ -174,6 +180,9 @@ html.light img[src$="/replacing-a-historian.svg"] {
 }
 html.light img[src$="/rf-radio.svg"] {
   content: url("thumbnails/rf-radio-light.svg");
+}
+html.light img[src$="/rtd-wiring.svg"] {
+  content: url("thumbnails/rtd-wiring-light.svg");
 }
 html.light img[src$="/safety.svg"] {
   content: url("thumbnails/safety-light.svg");

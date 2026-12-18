@@ -370,6 +370,54 @@ def pid_control(s: Svg) -> None:
     _frame(s)
 
 
+def pid_tuning(s: Svg) -> None:
+    """A step response with dead time, and its steepest tangent down to the time axis."""
+    t = np.linspace(0, 10, 400)
+    y = np.where(t < 1.5, 0.0, 1 - np.exp(-(t - 1.5) / 2.6))
+    x = _map(t, 0, 10, 90, 760)
+    s.line(90, 400, 760, 400, INK, 2.5)
+    s.line(90, 400, 90, 80, INK, 2.5)
+    s.line(90, 130, 760, 130, MUTE, 3, "10 8")
+    s.poly(x, _map(y, 0, 1, 400, 130), CYAN, 8)
+    tangent = np.array([0.6, 4.1])
+    s.poly(_map(tangent, 0, 10, 90, 760), _map((tangent - 1.5) / 2.6, 0, 1, 400, 130), AMBER, 5, dash="14 10")
+    s.circle(float(_map(1.5, 0, 10, 90, 760)), 400, 11, AMBER, INK, 3)
+    _frame(s)
+
+
+def rtd_wiring(s: Svg) -> None:
+    """Three RTD circuits, with two, three and four lead wires from an instrument to a resistor."""
+    for row, wires in enumerate((2, 3, 4)):
+        y = 95 + row * 155
+        s.rect(60, y - 50, 150, 100, EDGE, "#1b2434", 12, 5)
+        s.text(135, y + 14, f"{wires}-wire", 34, INK, "middle", 600)
+        zig = np.arange(9)
+        s.poly(680 + 22 * (zig % 2) - 11, y - 44 + 11 * zig, YELLOW, 6)
+        offsets = {2: (-44, 44), 3: (-44, -22, 44), 4: (-44, -22, 22, 44)}[wires]
+        for offset in offsets:
+            end = y - 44 if offset < 0 else y + 44
+            sense = abs(offset) == 22
+            s.path(
+                f"M210 {y + offset}H{620 if sense else 680}V{end}H680",
+                stroke=MUTE if sense else CYAN,
+                sw=4 if sense else 5,
+            )
+    _frame(s)
+
+
+def cold_junction_compensation(s: Svg) -> None:
+    """A thermocouple's two wires from a hot junction to a terminal block with its own sensor."""
+    s.path("M150 250L560 150", stroke=YELLOW, sw=7)
+    s.path("M150 250L560 350", stroke=CYAN, sw=7)
+    s.circle(150, 250, 26, AMBER, INK, 4)
+    s.rect(560, 90, 170, 320, EDGE, "#1b2434", 14, 6)
+    for y in (150, 350):
+        s.circle(600, y, 16, "#0f2a33", INK, 4)
+    s.circle(690, 250, 18, GREEN, INK, 4)
+    s.line(600, 150, 600, 350, MUTE, 3, "8 8")
+    _frame(s)
+
+
 def time_series_data(s: Svg) -> None:
     """Three channels on one time axis: two noisy signals above a stepped one."""
     g = _rng("tsd")
@@ -1260,6 +1308,9 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "measurement-quality": (measurement_quality, True, 1.0),
     "network-performance": (network_performance, True, 1.0),
     "pid-control": (pid_control, True, 1.0),
+    "pid-tuning": (pid_tuning, True, 1.0),
+    "rtd-wiring": (rtd_wiring, False, 1.0),
+    "cold-junction-compensation": (cold_junction_compensation, True, 1.0),
     "time-series-data": (time_series_data, False, 1.0),
     "data-provenance": (data_provenance, False, 1.0),
     "distributed-control": (distributed_control, False, 1.0),

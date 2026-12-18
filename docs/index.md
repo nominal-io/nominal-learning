@@ -104,6 +104,10 @@ How sensors and valves measure and manipulate pressure, level, temperature, flow
 
 [![A thermometer beside a rising curve with three marked points](/_static/thumbnails/temperature-measurement.svg)Temperature measurement](guides/process-instrumentation/temperature-measurement.md)
 
+[![Three RTD circuits with two, three and four lead wires, each ending in a resistor](/_static/thumbnails/rtd-wiring.svg)RTD wiring in Python](guides/process-instrumentation/rtd-wiring.md)
+
+[![A thermocouple's two wires from a hot junction to a terminal block, with a small sensor at the block](/_static/thumbnails/cold-junction-compensation.svg)Cold-junction compensation in Python](guides/process-instrumentation/cold-junction-compensation.md)
+
 [![An orifice plate in a pipe, with streamlines narrowing at the plate and taps leading to a transmitter above](/_static/thumbnails/flow-measurement.svg)Flow measurement](guides/process-instrumentation/flow-measurement.md)
 
 [![A valve symbol with a diaphragm actuator on top, a green flow arrow on the pipe and a cyan air-supply arrow](/_static/thumbnails/control-valves.svg)Control valves](guides/process-instrumentation/control-valves.md)
@@ -157,6 +161,8 @@ Designing, implementing and operating control systems for test and production.
 [![A feedback loop as a block diagram, with C(s) and G(s)](/_static/thumbnails/introduction-to-control.svg)Feedback control basics](guides/introduction-to-control.md)
 
 [![Step responses for three controllers](/_static/thumbnails/pid-control.svg)PID control](guides/pid-control.md)
+
+[![A step response with its steepest tangent drawn as a dashed line down to the time axis](/_static/thumbnails/pid-tuning.svg)PID tuning in Python](guides/control-and-automation/pid-tuning.md)
 
 [![A laptop connected to three controllers](/_static/thumbnails/distributed-control.svg)Central and distributed control](guides/distributed-control.md)
 
@@ -310,6 +316,7 @@ Overview <guides/control-and-automation/index>
 guides/live-monitoring-vs-post-test-review
 guides/introduction-to-control
 guides/pid-control
+guides/control-and-automation/pid-tuning
 guides/control
 guides/distributed-control
 guides/control-and-automation/what-is-a-plc
@@ -358,6 +365,8 @@ guides/process-instrumentation/instrumentation-diagrams
 guides/process-instrumentation/pressure-measurement
 guides/process-instrumentation/level-measurement
 guides/process-instrumentation/temperature-measurement
+guides/process-instrumentation/rtd-wiring
+guides/process-instrumentation/cold-junction-compensation
 guides/process-instrumentation/flow-measurement
 guides/process-instrumentation/control-valves
 guides/process-instrumentation/vibration-measurement

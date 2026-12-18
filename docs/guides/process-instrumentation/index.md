@@ -4,7 +4,7 @@
 {.lead}
 How sensors and final control elements measure and manipulate pressure, level, temperature, flow, vibration and chemistry in a process.
 
-This section is for engineers and technicians who read process data and need to know where it comes from. Eight short guides condense chapters of the open textbook [Lessons In Industrial Instrumentation](https://ibiblio.org/kuphaldt/socratic/sinst/index.html) by Tony R. Kuphaldt, which is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each guide links to the chapter it condenses. [Sensors and instrumentation](../sensors-and-instrumentation.md) covers wiring sensors to a DAQ and 4–20 mA loops, and [Measurement quality](../measurement-quality.md) covers error and calibration.
+This section is for engineers and technicians who read process data and need to know where it comes from. Eight short guides condense chapters of the open textbook [Lessons In Industrial Instrumentation](https://ibiblio.org/kuphaldt/socratic/sinst/index.html) by Tony R. Kuphaldt, which is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each guide links to the chapter it condenses. Two notebooks work through RTD wiring and cold-junction compensation in Python. [Sensors and instrumentation](../sensors-and-instrumentation.md) covers wiring sensors to a DAQ and 4–20 mA loops, and [Measurement quality](../measurement-quality.md) covers error and calibration.
 
 ::::{grid} 1 2 4 4
 :gutter: 4
@@ -48,6 +48,26 @@ Choose a level method by what it depends on: hydrostatic pressure, displacers, e
 :class-card: category-card
 
 How RTDs, thermocouples, infrared sensors and thermowells measure temperature, and how to wire and read them.
+:::
+
+:::{grid-item-card} RTD wiring in Python
+:link: /guides/process-instrumentation/rtd-wiring
+:link-type: doc
+:img-top: /_static/thumbnails/rtd-wiring.svg
+:img-alt: Three RTD circuits with two, three and four lead wires, each ending in a resistor
+:class-card: category-card
+
+A notebook that computes the lead-wire error of 2-wire, 3-wire and 4-wire RTD connections, and of two wiring mistakes.
+:::
+
+:::{grid-item-card} Cold-junction compensation in Python
+:link: /guides/process-instrumentation/cold-junction-compensation
+:link-type: doc
+:img-top: /_static/thumbnails/cold-junction-compensation.svg
+:img-alt: A thermocouple's two wires from a hot junction to a terminal block, with a small sensor at the block
+:class-card: category-card
+
+A notebook that compensates a type K thermocouple reading with the NIST reference functions, step by step.
 :::
 
 :::{grid-item-card} Flow measurement
@@ -99,6 +119,8 @@ instrumentation-diagrams
 pressure-measurement
 level-measurement
 temperature-measurement
+rtd-wiring
+cold-junction-compensation
 flow-measurement
 control-valves
 vibration-measurement

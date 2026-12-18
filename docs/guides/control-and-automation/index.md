@@ -40,6 +40,16 @@ Start here. Open loop, on/off and proportional control compared on one simulated
 The next step. What the integral and derivative terms add to proportional control, on the same heater.
 :::
 
+:::{grid-item-card} PID tuning in Python
+:link: /guides/control-and-automation/pid-tuning
+:link-type: doc
+:img-top: /_static/thumbnails/pid-tuning.svg
+:img-alt: A step response with its steepest tangent drawn as a dashed line down to the time axis
+:class-card: category-card
+
+A notebook that runs both Ziegler–Nichols methods on a heater with dead time, and compares the tunings.
+:::
+
 :::{grid-item-card} Control loops in practice
 :link: /guides/control
 :link-type: doc
