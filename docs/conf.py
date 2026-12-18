@@ -417,6 +417,7 @@ _FAQ_PAGES = {
     "guides/signal-processing-and-analysis/kalman/tuning-kalman-filters",
     "guides/flight-test/carpet-plot",
     "guides/flight-test/airfoil-carpet-plot",
+    "guides/flight-test/vn-diagram",
     "guides/flight-test/quaternions",
     "guides/flight-test/quaternions-python",
     "guides/flight-test/gimbal-lock",
