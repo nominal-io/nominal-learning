@@ -187,6 +187,8 @@ Reading, decoding and plotting the data that aircraft and drones produce in flig
 
 [![Four boxes labeled w, x, y and z, an arrow, and a line of Python that reads them with SciPy](/_static/thumbnails/quaternions-python.svg)Quaternions in Python](guides/flight-test/quaternions-python.md)
 
+[![Three nested rings, two of them lying in the same plane, with a line through their shared axis](/_static/thumbnails/gimbal-lock.svg)What is gimbal lock?](guides/flight-test/gimbal-lock.md)
+
 [![A drone and a ground station joined by a row of bytes](/_static/thumbnails/mavlink.svg)Introduction to MAVLink for beginners](guides/flight-test/mavlink.md)
 
 [![A file drawn as a row of packets of different sizes, each starting with a header](/_static/thumbnails/chapter-10.svg)What is IRIG 106 Chapter 10?](guides/flight-test/chapter-10.md)
@@ -325,6 +327,7 @@ Carpet plot <guides/flight-test/carpet-plot>
 Airfoil carpet plot <guides/flight-test/airfoil-carpet-plot>
 Quaternions <guides/flight-test/quaternions>
 Quaternions in Python <guides/flight-test/quaternions-python>
+Gimbal lock <guides/flight-test/gimbal-lock>
 MAVLink <guides/flight-test/mavlink>
 IRIG 106 Chapter 10 <guides/flight-test/chapter-10>
 ```
