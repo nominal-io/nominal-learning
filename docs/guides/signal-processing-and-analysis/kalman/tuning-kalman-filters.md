@@ -15,6 +15,13 @@ Designing a [Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) means c
 
 {download}`This page as a notebook <tuning-kalman-filters.md>` runs in JupyterLab; see [Running the notebooks](../../notebooks/running.md). Its code uses simulated data and requires no hardware.
 
+```{youtube-short} 6YOb7TQpcYs
+:title: Kalman filter tuning, explained
+:length: 1:35
+:uploaded: 2026-12-18T05:21:56-08:00
+:description: How the process noise Q changes a Kalman filter's estimate, and how to check Q with the residuals, with a rocket sled on a track as the example.
+```
+
 ## How to tune a Kalman filter
 
 Tuning a Kalman filter means adjusting the measurement noise R and the process noise Q until the filter's performance stays within the bounds its own covariance predicts.[^kbf-design]
