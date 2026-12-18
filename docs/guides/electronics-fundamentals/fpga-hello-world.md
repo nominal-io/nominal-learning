@@ -185,8 +185,8 @@ import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import FallingEdge, Timer
 
-CLOCK_NS = 40             # one cycle of the 25 MHz clock
-BIT_NS = 217 * CLOCK_NS   # one bit at 115200 baud
+CLOCK_NS = 40  # one cycle of the 25 MHz clock
+BIT_NS = 217 * CLOCK_NS  # one bit at 115200 baud
 EXPECTED = "Hello, world!\r\n"
 
 
@@ -196,8 +196,8 @@ async def says_hello(dut):
 
     received = ""
     for _ in EXPECTED:
-        await FallingEdge(dut.ftdi_rxd)           # the start bit begins
-        await Timer(BIT_NS + BIT_NS // 2, "ns")   # the middle of data bit 0
+        await FallingEdge(dut.ftdi_rxd)  # the start bit begins
+        await Timer(BIT_NS + BIT_NS // 2, "ns")  # the middle of data bit 0
         byte = 0
         for bit in range(8):
             byte |= int(dut.ftdi_rxd.value) << bit
