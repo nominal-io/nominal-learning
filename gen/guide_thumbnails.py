@@ -1109,6 +1109,22 @@ def chapter_10(s: Svg) -> None:
     _frame(s)
 
 
+def fpga_hello_world(s: Svg) -> None:
+    """A chip with a row of eight LEDs, some lit, and a serial waveform leaving it."""
+    s.rect(250, 70, 300, 200, EDGE, "#14243a", 14, 5)
+    for k in range(6):  # the chip's pins, on its left and right sides
+        y = 96 + k * 30
+        s.line(214, y, 250, y, EDGE, 5)
+        s.line(550, y, 586, y, EDGE, 5)
+    for k, lit in enumerate((1, 0, 1, 1, 0, 0, 1, 0)):  # the count on the LEDs
+        s.circle(288 + k * 32, 170, 11, GREEN if lit else "none", GREEN, 3, 1.0 if lit else 0.45)
+    # the serial line: idle high, a start bit, then data bits
+    xs = [60, 170, 170, 230, 230, 350, 350, 410, 410, 530, 530, 590, 590, 740]
+    ys = [360, 360, 440, 440, 440, 440, 360, 360, 440, 440, 360, 360, 360, 360]
+    s.poly(xs, ys, CYAN, 7)
+    _frame(s)
+
+
 def legacy_vs_purpose_built_lakehouse(s: Svg) -> None:
     """A dimmed, dashed legacy lakehouse below, with one arrow up to the purpose-built lakehouse."""
     s.rect(120, 96, 560, 120, GREEN, "#10321c", 22, 5)
@@ -1345,6 +1361,7 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "gimbal-lock": (gimbal_lock, False, 1.0),
     "mavlink": (mavlink, False, 1.0),
     "chapter-10": (chapter_10, False, 1.0),
+    "fpga-hello-world": (fpga_hello_world, False, 1.0),
     "legacy-vs-purpose-built-lakehouse": (legacy_vs_purpose_built_lakehouse, False, 1.0),
     "replacing-a-historian": (replacing_a_historian, True, 1.0),
     "derived-channels": (derived_channels, False, 1.0),

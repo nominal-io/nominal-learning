@@ -4,7 +4,7 @@
 {.lead}
 Voltage, current, resistance, and the circuits built from them, from a single resistor to logic gates.
 
-This section is for engineers and technicians who work with hardware but didn't start in electronics. Ten short guides condense the open textbook [Lessons In Electric Circuits](https://ibiblio.org/kuphaldt/electricCircuits/index.htm) by Tony R. Kuphaldt, which is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each guide links to the chapters it summarizes.
+This section is for engineers and technicians who work with hardware but didn't start in electronics. Ten short guides condense the open textbook [Lessons In Electric Circuits](https://ibiblio.org/kuphaldt/electricCircuits/index.htm) by Tony R. Kuphaldt, which is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each guide links to the chapters it summarizes. A hands-on guide then builds logic on an FPGA board.
 
 ::::{grid} 1 2 4 4
 :gutter: 4
@@ -108,6 +108,16 @@ How op-amps set gain with two resistors, from voltage followers to sensor signal
 :class-card: category-card
 
 How NOT, AND, OR, NAND, NOR and XOR gates work, how Boolean algebra simplifies them, and how a latch stores a bit.
+:::
+
+:::{grid-item-card} "Hello, world" on an FPGA
+:link: /guides/electronics-fundamentals/fpga-hello-world
+:link-type: doc
+:img-top: /_static/thumbnails/fpga-hello-world.svg
+:img-alt: A chip with a row of eight LEDs, some lit, and a serial waveform leaving it
+:class-card: category-card
+
+Prompt an AI coding agent to write, simulate and build a first FPGA design with open source tools, and load it onto a ULX3S board.
 :::
 
 ::::

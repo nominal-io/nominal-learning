@@ -159,6 +159,11 @@ _PAGE_ASSETS = {
 # matter it doesn't know when it formats a notebook. README.md, "Search titles and descriptions", has
 # the rules.
 _SEARCH = {
+    "guides/electronics-fundamentals/fpga-hello-world": (
+        "FPGA Hello, world with an AI agent and open source tools",
+        "How do you start with FPGAs without vendor tools? Prompts an AI agent to write, simulate and build a "
+        "Verilog design with Yosys and nextpnr for a ULX3S.",
+    ),
     "guides/pid-control": (
         "PID control in Python: P, I and D terms, tuning, windup",
         "What does each term of a PID controller do? Adds the P, I and D terms in turn to a simulated heater "
