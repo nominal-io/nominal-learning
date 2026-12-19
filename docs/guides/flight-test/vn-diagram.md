@@ -533,6 +533,245 @@ fig.update_layout(
 fig
 ```
 
+## A real airplane: the Cessna 172S
+
+A real airplane's manual gives the numbers at the corners of its V-n diagram. For the Cessna 172S in the normal category, with the flaps up and at its maximum takeoff weight of 2,550 lb, the manual gives:[^c172s]
+
+| Limit | Value |
+| --- | ---: |
+| Stall speed | 53 knots calibrated |
+| Positive limit load factor | +3.8 |
+| Negative limit load factor | −1.52 |
+| Maneuvering speed | 102 knots calibrated |
+| Never-exceed speed | 160 knots calibrated |
+
+The manual gives each airspeed as an indicated and a calibrated value. This page uses the calibrated ones.
+
+```{code-cell} ipython3
+C172S = dict(vs=53.0, n_pos=3.8, n_neg=-1.52, va=102.0, vne=160.0)
+
+
+def published(a, points=40):
+    """The top and right edges from published limits, as airspeeds in knots and load factors."""
+    corner = a["vs"] * np.sqrt(a["n_pos"])  # where the stall line reaches the limit
+    up = np.linspace(0, corner, points)
+    v = np.concatenate([up, [a["vne"], a["vne"]]])
+    n = np.concatenate([(up / a["vs"]) ** 2, [a["n_pos"], a["n_neg"]]])
+    return v, n
+
+
+print(
+    f"stall line reaches {C172S['n_pos']} at {C172S['vs'] * np.sqrt(C172S['n_pos']):.0f} knots"
+)
+print(f"published maneuvering speed: {C172S['va']:.0f} knots")
+```
+
+The stall line through 53 knots reaches the limit load factor within about a knot of the published maneuvering speed.
+
+The manual doesn't give the design dive speed, so the chart's right edge is the never-exceed speed. It doesn't give a stall speed for negative lift either, so the chart draws the negative limit as a dashed line and leaves the bottom left corner open.
+
+```{code-cell} ipython3
+:tags: [hide-input]
+
+def limits_traces(a, name, color, fill=None):
+    """An aircraft's published limits as two traces: the top and right edges, and the negative limit."""
+    v, n = published(a)
+    return [
+        go.Scatter(
+            x=v,
+            y=n,
+            mode="lines",
+            line=dict(color=color, width=3),
+            fill="tozeroy" if fill else None,
+            fillcolor=fill,
+            name=name,
+            hovertemplate="%{x:.0f} knots, %{y:.2f} g<extra></extra>",
+        ),
+        go.Scatter(
+            x=[0, a["vne"]],
+            y=[a["n_neg"], a["n_neg"]],
+            mode="lines",
+            line=dict(color=color, width=2, dash="dash"),
+            showlegend=False,
+            hovertemplate="negative limit, %{y:.2f} g<extra></extra>",
+        ),
+    ]
+
+
+fig = go.Figure(
+    limits_traces(C172S, "Cessna 172S", COLORS[0], "rgba(0, 204, 150, 0.12)")
+)
+fig.add_trace(
+    go.Scatter(
+        x=[C172S["vs"], C172S["va"], C172S["vne"]],
+        y=[1, C172S["n_pos"], C172S["n_pos"]],
+        mode="markers+text",
+        marker=dict(color=COLORS[4], size=10),
+        text=["stall, 53", "maneuvering, 102", "never exceed, 160"],
+        textposition=["bottom right", "top center", "top center"],
+        showlegend=False,
+        hovertemplate="%{x:.0f} knots, %{y:.1f} g<extra></extra>",
+    )
+)
+fig.update_layout(
+    title_text="Cessna 172S, normal category, flaps up, 2,550 lb",
+    title_font_size=14,
+    height=460,
+    xaxis_title_text="Calibrated airspeed (knots)",
+    yaxis_title_text="Load factor, n",
+    xaxis_range=[0, 190],
+    yaxis_range=[-2.6, 4.8],
+    showlegend=False,
+)
+fig
+```
+
+## Two aircraft at opposite ends
+
+Limit load factors differ a lot between aircraft. The Extra 330SC is certified for aerobatics. In its aerobatic category its limit load factors are +10 and −10, its design maneuvering speed is 158 knots calibrated and its never-exceed speed is 220 knots calibrated.[^extra-tcds]
+
+A transport category airplane, such as an airliner, is at the other end. The rule sets its positive limit maneuvering load factor from its design maximum takeoff weight $W$ in pounds:[^cfr-25-337]
+
+$$
+n = 2.1 + \frac{24{,}000}{W + 10{,}000}
+$$
+
+except that $n$ may not be less than 2.5 and need not be greater than 3.8. The negative limit may not be less than −1.0 at speeds up to the design cruising speed.[^cfr-25-337]
+
+```{code-cell} ipython3
+def transport_limit(weight):
+    """The lowest positive limit maneuvering load factor 14 CFR 25.337 allows, for a weight in lb."""
+    return float(np.clip(2.1 + 24_000 / (weight + 10_000), 2.5, 3.8))
+
+
+for weight in [12_500, 50_000, 150_000]:
+    print(f"{weight:>7,} lb: {transport_limit(weight):.2f}")
+```
+
+At 50,000 lb and above, the formula gives 2.5 or less, so the rule's lowest value is 2.5.
+
+The chart puts the Extra's limits, the Cessna's and the transport rule's lowest values on one pair of axes. The data sheet doesn't give the Extra's stall speed, so its stall line is drawn through its corner at the maneuvering speed. The transport limits are drawn as lines across the chart, because the rule gives no airspeeds.
+
+```{code-cell} ipython3
+:tags: [hide-input]
+
+EXTRA = dict(n_pos=10.0, n_neg=-10.0, va=158.0, vne=220.0)
+EXTRA["vs"] = EXTRA["va"] / np.sqrt(
+    EXTRA["n_pos"]
+)  # from the corner, not a published stall speed
+
+fig = go.Figure(
+    limits_traces(
+        EXTRA, "Extra 330SC, aerobatic", COLORS[1], "rgba(171, 99, 250, 0.10)"
+    )
+    + limits_traces(
+        C172S, "Cessna 172S, normal", COLORS[0], "rgba(0, 204, 150, 0.18)"
+    )
+)
+for n_limit, label in [
+    (2.5, "transport rule, +2.5"),
+    (-1.0, "transport rule, −1.0"),
+]:
+    fig.add_hline(
+        y=n_limit,
+        line_dash="dot",
+        line_color=COLORS[4],
+        annotation_text=label,
+        annotation_position="top right" if n_limit > 0 else "bottom right",
+    )
+fig.update_layout(
+    title_text="An aerobatic airplane's limits are far outside a transport's",
+    title_font_size=14,
+    height=560,
+    xaxis_title_text="Calibrated airspeed (knots)",
+    yaxis_title_text="Load factor, n",
+    xaxis_range=[0, 250],
+    yaxis_range=[-11.5, 11.5],
+    title_y=0.97,
+    title_yanchor="top",
+    margin_t=90,
+    legend=dict(orientation="h", y=1.0, yanchor="bottom"),
+)
+fig
+```
+
+## The envelope in an autopilot
+
+On an uncrewed aircraft, the flight controller keeps the aircraft away from the edges. NATO's airworthiness standard for light uncrewed aircraft, STANAG 4703, calls this flight envelope protection. It also recommends a positive limit maneuvering load factor of at least 3.8 and a negative one of −1.5 or beyond.[^stanag-4703]
+
+The open-source autopilots set these limits with parameters:
+
+| Limit | ArduPilot Plane[^ardupilot] | PX4[^px4] |
+| --- | --- | --- |
+| Lowest airspeed it commands | `AIRSPEED_MIN` | `FW_AIRSPD_MIN` |
+| Highest airspeed it commands | `AIRSPEED_MAX` | `FW_AIRSPD_MAX` |
+| Largest bank angle it commands | `ROLL_LIMIT_DEG` | `FW_R_LIM` |
+
+ArduPilot's documentation says to set `AIRSPEED_MIN` 20% above the stall speed in level flight.[^ardupilot]
+
+A bank angle limit is a load factor limit for level turns. In a balanced level turn at a bank angle $\theta$, the load factor is[^wiki-load-factor]
+
+$$
+n = \frac{1}{\cos\theta}
+$$
+
+```{code-cell} ipython3
+def turn_load(bank_deg):
+    """Load factor in a balanced level turn at a bank angle in degrees."""
+    return 1 / np.cos(np.radians(bank_deg))
+
+
+for bank in [30, 45, 60]:
+    print(f"{bank}° of bank: {turn_load(bank):.2f}")
+```
+
+The chart draws three such limits on the example airplane's envelope. The lowest airspeed is 20% above the stall speed. The bank angle limit of 45° and the highest airspeed, the design cruising speed, are made up for this page. Inside the three lines, the airplane in a level turn stays away from the stall line, the top edge and the right edge.
+
+```{code-cell} ipython3
+:tags: [hide-input]
+
+v, n = envelope()
+v_min, v_max, n_turn = 1.2 * k["vs"], k["vc"], turn_load(45)
+fig = go.Figure(
+    [
+        go.Scatter(
+            x=v,
+            y=n,
+            mode="lines",
+            fill="toself",
+            fillcolor="rgba(0, 204, 150, 0.12)",
+            line=dict(color=COLORS[0], width=3),
+            name="Envelope",
+            hovertemplate="%{x:.0f} knots, %{y:.2f} g<extra></extra>",
+        ),
+        go.Scatter(
+            x=[v_min, v_min, v_max, v_max, v_min],
+            y=[1, n_turn, n_turn, 1, 1],
+            mode="lines",
+            fill="toself",
+            fillcolor="rgba(255, 161, 90, 0.18)",
+            line=dict(color=COLORS[4], width=3, dash="dash"),
+            name="Level turns inside the autopilot's limits",
+            hovertemplate="%{x:.0f} knots, %{y:.2f} g<extra></extra>",
+        ),
+    ]
+)
+fig.update_layout(
+    title_text=f"{v_min:.0f} to {v_max:.0f} knots, and up to {n_turn:.2f} g at 45° of bank",
+    title_font_size=14,
+    height=460,
+    xaxis_title_text="Equivalent airspeed (knots)",
+    yaxis_title_text="Load factor, n",
+    xaxis_range=[0, 190],
+    yaxis_range=[-2.6, 4.8],
+    title_y=0.97,
+    title_yanchor="top",
+    margin_t=90,
+    legend=dict(orientation="h", y=1.0, yanchor="bottom"),
+)
+fig
+```
+
 ## Flight test points on a V-n diagram
 
 A flight test records airspeed and load factor together. Each sample is a point on the diagram, and the question is whether it's inside the envelope. This function answers it for an array of points:
@@ -650,6 +889,10 @@ Limit loads are the maximum loads to be expected in service. Ultimate loads are 
 
 Under Part 23 as it stood on 3 January 2017, the positive limit was up to 3.8 for the normal category, 4.4 for the utility category and 6.0 for the acrobatic category. The negative limit was 0.4 times the positive, or 0.5 times for the acrobatic category.[^cfr-23-337]
 
+### What are the limit load factors of a Cessna 172?
+
+With the flaps up, the Cessna 172S is limited to +3.8 and −1.52 in the normal category, and to +4.4 and −1.76 in the utility category.[^c172s]
+
 ## Further reading
 
 - [What is a carpet plot?](carpet-plot.md), for another chart that flight test engineers plot test points on.
@@ -676,3 +919,8 @@ Under Part 23 as it stood on 3 January 2017, the positive limit was up to 3.8 fo
 [^cfr-25-305]: US Code of Federal Regulations, [14 CFR 25.305, "Strength and deformation"](https://www.ecfr.gov/current/title-14/section-25.305). Retrieved 2026-12-18.
 [^cfr-25-333]: US Code of Federal Regulations, [14 CFR 25.333, "Flight maneuvering envelope"](https://www.ecfr.gov/current/title-14/section-25.333). Retrieved 2026-12-18.
 [^cfr-25-337]: US Code of Federal Regulations, [14 CFR 25.337, "Limit maneuvering load factors"](https://www.ecfr.gov/current/title-14/section-25.337). Retrieved 2026-12-18.
+[^c172s]: Cessna Aircraft Company, [*Information Manual, Skyhawk SP, Model 172S NAV III*](https://sanfernando35.cap.gov/media/documents/c172gfc700poh_F8505EA32059C.pdf), 172SPHBUS-00, 20 December 2007, section 2, "Limitations", and figure 5-3, "Stall speeds". Retrieved 2026-12-19.
+[^extra-tcds]: European Union Aviation Safety Agency, [Type-Certificate Data Sheet EASA.A.362](https://www.easa.europa.eu/mt/downloads/7174/en), issue 09, 5 August 2026, section E, "EA 300/SC (Sales designation: EXTRA 330SC)". Retrieved 2026-12-19.
+[^stanag-4703]: NATO Standardization Agency, [*Light Unmanned Aircraft Systems Airworthiness Requirements*](https://assets.publishing.service.gov.uk/media/5a7ec5c940f0b62305b83155/20140916-STANAG-4703_AEP-83_A__1_.pdf), AEP-83 edition A version 1, the standard that STANAG 4703 covers, September 2014, UL5.2 and UL.58. Retrieved 2026-12-19.
+[^ardupilot]: ArduPilot, ["Complete Parameter List"](https://ardupilot.org/plane/docs/parameters.html), Plane documentation. Retrieved 2026-12-19.
+[^px4]: PX4 Autopilot, version 1.15.4, [`performance_model_params.c`](https://github.com/PX4/PX4-Autopilot/blob/v1.15.4/src/lib/fw_performance_model/performance_model_params.c) and [`fw_path_navigation_params.c`](https://github.com/PX4/PX4-Autopilot/blob/v1.15.4/src/modules/fw_pos_control/fw_path_navigation_params.c). Retrieved 2026-12-19.
