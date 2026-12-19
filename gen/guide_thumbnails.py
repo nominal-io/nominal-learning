@@ -1138,6 +1138,23 @@ def fpga_hello_world(s: Svg) -> None:
     _frame(s)
 
 
+def fpga_adc_to_nominal(s: Svg) -> None:
+    """An analog curve entering a chip, and a row of sampled points leaving it."""
+    s.rect(300, 130, 200, 200, EDGE, "#14243a", 14, 5)
+    for k in range(5):  # the chip's pins, on its left and right sides
+        y = 160 + k * 35
+        s.line(264, y, 300, y, EDGE, 5)
+        s.line(500, y, 536, y, EDGE, 5)
+    s.text(400, 246, "ADC", 46, INK, "middle", 500)
+    x = np.linspace(30, 250, 80)  # the analog input
+    s.poly(x, 230 - 90 * np.sin((x - 30) / 220 * 2 * np.pi), AMBER, 7)
+    xs = np.linspace(560, 770, 9)  # its samples
+    for px, py in zip(xs, 230 - 90 * np.sin((xs - 560) / 210 * 2 * np.pi), strict=True):
+        s.line(px, 230, px, py, CYAN, 4)
+        s.circle(px, py, 9, CYAN, CYAN, 3)
+    _frame(s)
+
+
 def legacy_vs_purpose_built_lakehouse(s: Svg) -> None:
     """A dimmed, dashed legacy lakehouse below, with one arrow up to the purpose-built lakehouse."""
     s.rect(120, 96, 560, 120, GREEN, "#10321c", 22, 5)
@@ -1376,6 +1393,7 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "mavlink": (mavlink, False, 1.0),
     "chapter-10": (chapter_10, False, 1.0),
     "fpga-hello-world": (fpga_hello_world, False, 1.0),
+    "fpga-adc-to-nominal": (fpga_adc_to_nominal, False, 1.0),
     "legacy-vs-purpose-built-lakehouse": (legacy_vs_purpose_built_lakehouse, False, 1.0),
     "replacing-a-historian": (replacing_a_historian, True, 1.0),
     "derived-channels": (derived_channels, False, 1.0),

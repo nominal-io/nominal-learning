@@ -159,6 +159,11 @@ _PAGE_ASSETS = {
 # matter it doesn't know when it formats a notebook. README.md, "Search titles and descriptions", has
 # the rules.
 _SEARCH = {
+    "guides/electronics-fundamentals/fpga-adc-to-nominal": (
+        "Stream FPGA ADC readings to Nominal from a ULX3S board",
+        "How do you get an FPGA board's ADC readings into Nominal? Reads a MAX11125 over SPI in Verilog, "
+        "and streams each reading over USB serial with Python.",
+    ),
     "guides/electronics-fundamentals/fpga-hello-world": (
         "FPGA Hello, world with an AI agent and open source tools",
         "How do you start with FPGAs without vendor tools? Prompts an AI agent to write, simulate and build a "

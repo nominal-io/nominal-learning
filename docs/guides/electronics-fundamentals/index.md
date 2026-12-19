@@ -4,7 +4,7 @@
 {.lead}
 Voltage, current, resistance, and the circuits built from them, from a single resistor to logic gates.
 
-This section is for engineers and technicians who work with hardware but didn't start in electronics. Ten short guides condense the open textbook [Lessons In Electric Circuits](https://ibiblio.org/kuphaldt/electricCircuits/index.htm) by Tony R. Kuphaldt, which is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each guide links to the chapters it summarizes. A hands-on guide then builds logic on an FPGA board.
+This section is for engineers and technicians who work with hardware but didn't start in electronics. Ten short guides condense the open textbook [Lessons In Electric Circuits](https://ibiblio.org/kuphaldt/electricCircuits/index.htm) by Tony R. Kuphaldt, which is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each guide links to the chapters it summarizes. Two hands-on guides then build logic on an FPGA board.
 
 ::::{grid} 1 2 4 4
 :gutter: 4
@@ -118,6 +118,16 @@ How NOT, AND, OR, NAND, NOR and XOR gates work, how Boolean algebra simplifies t
 :class-card: category-card
 
 Prompt an AI coding agent to write, simulate and build a first FPGA design with open source tools, and load it onto a ULX3S board.
+:::
+
+:::{grid-item-card} FPGA ADC readings in Nominal
+:link: /guides/electronics-fundamentals/fpga-adc-to-nominal
+:link-type: doc
+:img-top: /_static/thumbnails/fpga-adc-to-nominal.svg
+:img-alt: An analog curve entering a chip, and a row of sampled points leaving it
+:class-card: category-card
+
+Read the ULX3S board's ADC from Verilog, send each reading over USB, and stream the readings to a Nominal dataset from Python.
 :::
 
 ::::

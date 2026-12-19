@@ -327,7 +327,7 @@ Ask the agent to change the design, and keep the same loop: prompt, test, read t
 
 - Read `btn[1]` to pause the count. The LPF file lists the seven buttons.[^lpf]
 - Receive characters on `ftdi_txd`, and echo them back.[^lpf]
-- Sample the on-board ADC, and send the readings over the serial port.[^board]
+- Sample the on-board ADC, and send the readings over the serial port.[^board] [Stream an FPGA's ADC readings to Nominal](fpga-adc-to-nominal.md) does this.
 
 ## Further reading
 

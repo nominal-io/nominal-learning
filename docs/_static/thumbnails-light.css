@@ -76,6 +76,9 @@ html.light img[src$="/flight-sdr.svg"] {
 html.light img[src$="/flow-measurement.svg"] {
   content: url("thumbnails/flow-measurement-light.svg");
 }
+html.light img[src$="/fpga-adc-to-nominal.svg"] {
+  content: url("thumbnails/fpga-adc-to-nominal-light.svg");
+}
 html.light img[src$="/fpga-hello-world.svg"] {
   content: url("thumbnails/fpga-hello-world-light.svg");
 }
