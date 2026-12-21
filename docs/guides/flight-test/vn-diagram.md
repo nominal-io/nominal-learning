@@ -15,6 +15,13 @@ A V-n diagram is a chart of an airplane's airspeed, V, against its load factor, 
 
 Every chart on this page is interactive: hover to read values, press the buttons, and drag the slider. {download}`Download this page as a notebook <vn-diagram.md>` to run its code in JupyterLab. [Running the notebooks](../notebooks/running.md) explains how to set it up.
 
+```{youtube-short} M7pSwhUkCKc
+:title: V-n diagrams, explained
+:length: 2:51
+:uploaded: 2026-12-21T13:46:54-05:00
+:description: How to read a V-n diagram, with the stall line, the limit load factor, an autopilot's limits, a Cessna 172S, an Extra 330SC and the airliner rule as examples.
+```
+
 ## The short answer
 
 Load factor is the airplane's lift divided by its weight. In straight and level flight it's 1.[^wiki-load-factor] A V-n diagram puts airspeed along the bottom and load factor up the side, and draws a line around the combinations the airplane is designed for.
