@@ -256,6 +256,9 @@ html.light img[src$="/tuning-kalman-filters.svg"] {
 html.light img[src$="/vibration-measurement.svg"] {
   content: url("thumbnails/vibration-measurement-light.svg");
 }
+html.light img[src$="/vn-diagram.svg"] {
+  content: url("thumbnails/vn-diagram-light.svg");
+}
 html.light img[src$="/voltage-current-resistance.svg"] {
   content: url("thumbnails/voltage-current-resistance-light.svg");
 }

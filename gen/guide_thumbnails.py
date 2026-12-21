@@ -1017,6 +1017,24 @@ def carpet_plot(s: Svg) -> None:
     _frame(s)
 
 
+def vn_diagram(s: Svg) -> None:
+    """A closed outline with a curved left side and a flat top, crossed by a dashed line, with one point inside."""
+
+    def at(v: float, n: float) -> tuple[float, float]:
+        return 90 + 3.6 * v, 330 - 62 * n
+
+    up = np.linspace(0, 99, 30)  # the stall line, up to the corner
+    back = np.linspace(80, 0, 20)  # the stall line with the wing lifting downward
+    v = np.concatenate([up, [173, 173, 124], back])
+    n = np.concatenate([(up / 51) ** 2, [3.8, 0, -1.52], -((back / 64.5) ** 2)])
+    xs, ys = zip(*(at(a, b) for a, b in zip(v, n, strict=True)), strict=True)
+    s.poly(xs, ys, AMBER, 6)
+    s.line(90, at(0, 1)[1], 740, at(0, 1)[1], CYAN, 4, dash="12 10")  # level flight, a load factor of 1
+    x, y = at(120, 2.4)
+    s.circle(x, y, 13, fill=MAGENTA)
+    _frame(s)
+
+
 def airfoil_carpet_plot(s: Svg) -> None:
     """An airfoil tilted into the air, above a slanted grid of crossing lines with one point marked on it."""
     u = np.linspace(0, 1, 4)
@@ -1388,6 +1406,7 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "mcap-video-lakehouse": (mcap_video_lakehouse, False, 1.0),
     "carpet-plot": (carpet_plot, False, 1.0),
     "airfoil-carpet-plot": (airfoil_carpet_plot, False, 1.0),
+    "vn-diagram": (vn_diagram, False, 1.0),
     "quaternions": (quaternions, False, 1.0),
     "quaternions-python": (quaternions_python, False, 1.0),
     "gimbal-lock": (gimbal_lock, False, 1.0),
