@@ -1122,6 +1122,25 @@ def chapter_10(s: Svg) -> None:
     _frame(s)
 
 
+def fpga_explained(s: Svg) -> None:
+    """A grid of small squares joined by lines, with a few squares lit."""
+    xs = [130 + c * 135 for c in range(5)]
+    ys = [100 + r * 150 for r in range(3)]
+    for y in ys:  # the wires between the cells
+        s.line(xs[0], y, xs[-1], y, EDGE, 3, op=0.5)
+    for x in xs:
+        s.line(x, ys[0], x, ys[-1], EDGE, 3, op=0.5)
+    lit = {(0, 1), (1, 1), (1, 2), (1, 3), (2, 3)}  # the cells one circuit uses
+    for r, y in enumerate(ys):
+        for c, x in enumerate(xs):
+            on = (r, c) in lit
+            s.rect(x - 34, y - 34, 68, 68, GREEN if on else EDGE, "#10321c" if on else "#14243a", 10, 5)
+    s.poly([xs[1], xs[1], xs[3], xs[3]], [ys[0], ys[1], ys[1], ys[2]], GREEN, 7)  # the path joining them
+    for r, c in lit:
+        s.rect(xs[c] - 34, ys[r] - 34, 68, 68, GREEN, "#10321c", 10, 5)
+    _frame(s)
+
+
 def fpga_hello_world(s: Svg) -> None:
     """A chip with a row of eight LEDs, some lit, and a serial waveform leaving it."""
     s.rect(250, 70, 300, 200, EDGE, "#14243a", 14, 5)
@@ -1375,6 +1394,7 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "rotation-matrix": (rotation_matrix, False, 1.0),
     "mavlink": (mavlink, False, 1.0),
     "chapter-10": (chapter_10, False, 1.0),
+    "fpga-explained": (fpga_explained, False, 1.0),
     "fpga-hello-world": (fpga_hello_world, False, 1.0),
     "legacy-vs-purpose-built-lakehouse": (legacy_vs_purpose_built_lakehouse, False, 1.0),
     "replacing-a-historian": (replacing_a_historian, True, 1.0),
