@@ -5,6 +5,13 @@ A field-programmable gate array (FPGA) is a chip whose circuit you choose after 
 
 This guide needs no hardware background. It uses one picture throughout, a hall full of desks, and its numbers come from one chip: the Lattice ECP5-85F on the ULX3S board that [the hands-on guide](fpga-hello-world.md) uses.
 
+```{youtube-short} 9wT_5MEK8IA
+:title: FPGAs, explained
+:length: 0:43
+:uploaded: 2026-12-21T13:05:10-08:00
+:description: What an FPGA is: a chip of small logic cells, and a bitstream file that sets what each cell does and how the cells connect.
+```
+
 % PHOTO: close-up of the ECP5 chip on the ULX3S board, with a fingertip or a coin at the edge of the frame for scale. The chip's printed part number is readable.
 
 ## A hall of desks
