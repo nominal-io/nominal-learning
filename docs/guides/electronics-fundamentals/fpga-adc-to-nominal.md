@@ -362,7 +362,8 @@ try:
     with dataset.get_write_stream() as stream:
         for channel, volts in readings(sys.argv[1]):
             stream.enqueue(f"ain{channel}", datetime.now(timezone.utc), volts)
-except KeyboardInterrupt:  # Ctrl+C: leaving the with block sends what's left
+# Ctrl+C, or the board unplugged: leaving the with block sends what's left
+except (KeyboardInterrupt, serial.SerialException):
     run.update(end=datetime.now(timezone.utc))
 ```
 
@@ -372,11 +373,11 @@ Run it with the board's serial port, such as `/dev/ttyUSB0` on Linux:
 python3 stream_adc.py /dev/ttyUSB0
 ```
 
-The script prints the run's URL. Open the run in a workbook, plot `ain0`, and click **Go Live**.[^stream] Turn the potentiometer, and the line follows it.
+The script prints the run's URL. Open it, and click **NEW WORKBOOK**. Right-click the canvas and choose **Time series chart**. Click **+** in the chart's toolbar, select `ain0`, and click **ADD CHANNELS**. Then click **GO LIVE**.[^stream] Turn the potentiometer, and the line follows it.
 
 % SCREENSHOT: a Nominal workbook, live, with a line chart of ain0 swinging between 0 V and 3.3 V as the potentiometer turns.
 
-Press Ctrl+C to stop. The script sends what's left, and ends the run.
+Press Ctrl+C to stop. The script sends what's left, and ends the run. It does the same if you unplug the board.
 
 Each reading's timestamp is the time the computer read its line, which is later than the time the ADC sampled it, by the serial link's delay.
 
