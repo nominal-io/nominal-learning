@@ -241,6 +241,8 @@ Voltage, current and resistance, and the circuits, transistors, amplifiers and l
 [![A grid of small squares joined by lines, with a few squares lit](/_static/thumbnails/fpga-explained.svg)FPGAs, explained like we're all five](guides/electronics-fundamentals/fpga-explained.md)
 
 [![A chip with a row of eight LEDs, some lit, and a serial waveform leaving it](/_static/thumbnails/fpga-hello-world.svg)"Hello, world" on an FPGA](guides/electronics-fundamentals/fpga-hello-world.md)
+
+[![An analog curve entering a chip, and a row of sampled points leaving it](/_static/thumbnails/fpga-adc-to-nominal.svg)FPGA ADC readings in Nominal](guides/electronics-fundamentals/fpga-adc-to-nominal.md)
 ::::
 :::::
 
@@ -366,6 +368,7 @@ Operational amplifiers <guides/electronics-fundamentals/operational-amplifiers>
 Logic gates and Boolean algebra <guides/electronics-fundamentals/logic-gates>
 FPGAs, explained like we're all five <guides/electronics-fundamentals/fpga-explained>
 "Hello, world" on an FPGA <guides/electronics-fundamentals/fpga-hello-world>
+FPGA ADC readings in Nominal <guides/electronics-fundamentals/fpga-adc-to-nominal>
 ```
 
 ```{toctree}
