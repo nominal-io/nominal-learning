@@ -79,6 +79,9 @@ html.light img[src$="/flow-measurement.svg"] {
 html.light img[src$="/fpga-adc-to-nominal.svg"] {
   content: url("thumbnails/fpga-adc-to-nominal-light.svg");
 }
+html.light img[src$="/fpga-explained.svg"] {
+  content: url("thumbnails/fpga-explained-light.svg");
+}
 html.light img[src$="/fpga-hello-world.svg"] {
   content: url("thumbnails/fpga-hello-world-light.svg");
 }
@@ -255,6 +258,9 @@ html.light img[src$="/tuning-kalman-filters.svg"] {
 }
 html.light img[src$="/vibration-measurement.svg"] {
   content: url("thumbnails/vibration-measurement-light.svg");
+}
+html.light img[src$="/vn-diagram.svg"] {
+  content: url("thumbnails/vn-diagram-light.svg");
 }
 html.light img[src$="/voltage-current-resistance.svg"] {
   content: url("thumbnails/voltage-current-resistance-light.svg");

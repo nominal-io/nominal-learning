@@ -110,6 +110,16 @@ How op-amps set gain with two resistors, from voltage followers to sensor signal
 How NOT, AND, OR, NAND, NOR and XOR gates work, how Boolean algebra simplifies them, and how a latch stores a bit.
 :::
 
+:::{grid-item-card} FPGAs, explained like we're all five
+:link: /guides/electronics-fundamentals/fpga-explained
+:link-type: doc
+:img-top: /_static/thumbnails/fpga-explained.svg
+:img-alt: A grid of small squares joined by lines, with a few squares lit
+:class-card: category-card
+
+What an FPGA is, what its logic cells and bitstream do, and how it differs from a CPU and a custom chip, with no hardware background needed.
+:::
+
 :::{grid-item-card} "Hello, world" on an FPGA
 :link: /guides/electronics-fundamentals/fpga-hello-world
 :link-type: doc

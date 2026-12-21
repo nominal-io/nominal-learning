@@ -1017,6 +1017,24 @@ def carpet_plot(s: Svg) -> None:
     _frame(s)
 
 
+def vn_diagram(s: Svg) -> None:
+    """A closed outline with a curved left side and a flat top, crossed by a dashed line, with one point inside."""
+
+    def at(v: float, n: float) -> tuple[float, float]:
+        return 90 + 3.6 * v, 330 - 62 * n
+
+    up = np.linspace(0, 99, 30)  # the stall line, up to the corner
+    back = np.linspace(80, 0, 20)  # the stall line with the wing lifting downward
+    v = np.concatenate([up, [173, 173, 124], back])
+    n = np.concatenate([(up / 51) ** 2, [3.8, 0, -1.52], -((back / 64.5) ** 2)])
+    xs, ys = zip(*(at(a, b) for a, b in zip(v, n, strict=True)), strict=True)
+    s.poly(xs, ys, AMBER, 6)
+    s.line(90, at(0, 1)[1], 740, at(0, 1)[1], CYAN, 4, dash="12 10")  # level flight, a load factor of 1
+    x, y = at(120, 2.4)
+    s.circle(x, y, 13, fill=MAGENTA)
+    _frame(s)
+
+
 def airfoil_carpet_plot(s: Svg) -> None:
     """An airfoil tilted into the air, above a slanted grid of crossing lines with one point marked on it."""
     u = np.linspace(0, 1, 4)
@@ -1119,6 +1137,25 @@ def chapter_10(s: Svg) -> None:
             s.rect(x, y, 34, 76, color, color, 8, 5)  # the packet's header
             x += w
         y += 104
+    _frame(s)
+
+
+def fpga_explained(s: Svg) -> None:
+    """A grid of small squares joined by lines, with a few squares lit."""
+    xs = [130 + c * 135 for c in range(5)]
+    ys = [100 + r * 150 for r in range(3)]
+    for y in ys:  # the wires between the cells
+        s.line(xs[0], y, xs[-1], y, EDGE, 3, op=0.5)
+    for x in xs:
+        s.line(x, ys[0], x, ys[-1], EDGE, 3, op=0.5)
+    lit = {(0, 1), (1, 1), (1, 2), (1, 3), (2, 3)}  # the cells one circuit uses
+    for r, y in enumerate(ys):
+        for c, x in enumerate(xs):
+            on = (r, c) in lit
+            s.rect(x - 34, y - 34, 68, 68, GREEN if on else EDGE, "#10321c" if on else "#14243a", 10, 5)
+    s.poly([xs[1], xs[1], xs[3], xs[3]], [ys[0], ys[1], ys[1], ys[2]], GREEN, 7)  # the path joining them
+    for r, c in lit:
+        s.rect(xs[c] - 34, ys[r] - 34, 68, 68, GREEN, "#10321c", 10, 5)
     _frame(s)
 
 
@@ -1386,12 +1423,14 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "mcap-video-lakehouse": (mcap_video_lakehouse, False, 1.0),
     "carpet-plot": (carpet_plot, False, 1.0),
     "airfoil-carpet-plot": (airfoil_carpet_plot, False, 1.0),
+    "vn-diagram": (vn_diagram, False, 1.0),
     "quaternions": (quaternions, False, 1.0),
     "quaternions-python": (quaternions_python, False, 1.0),
     "gimbal-lock": (gimbal_lock, False, 1.0),
     "rotation-matrix": (rotation_matrix, False, 1.0),
     "mavlink": (mavlink, False, 1.0),
     "chapter-10": (chapter_10, False, 1.0),
+    "fpga-explained": (fpga_explained, False, 1.0),
     "fpga-hello-world": (fpga_hello_world, False, 1.0),
     "fpga-adc-to-nominal": (fpga_adc_to_nominal, False, 1.0),
     "legacy-vs-purpose-built-lakehouse": (legacy_vs_purpose_built_lakehouse, False, 1.0),

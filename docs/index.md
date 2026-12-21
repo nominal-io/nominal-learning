@@ -189,6 +189,8 @@ Reading, decoding and plotting the data that aircraft and drones produce in flig
 
 [![An airfoil tilted into the air, above a slanted grid of crossing lines with one point marked on it](/_static/thumbnails/airfoil-carpet-plot.svg)A carpet plot for the shape of a wing](guides/flight-test/airfoil-carpet-plot.md)
 
+[![A closed outline with a curved left side and a flat top, crossed by a dashed line, with one point inside](/_static/thumbnails/vn-diagram.svg)What is a V-n diagram?](guides/flight-test/vn-diagram.md)
+
 [![A paper airplane turned about an axis through it, above four boxes labeled w, x, y and z](/_static/thumbnails/quaternions.svg)What is a quaternion?](guides/flight-test/quaternions.md)
 
 [![Four boxes labeled w, x, y and z, an arrow, and a line of Python that reads them with SciPy](/_static/thumbnails/quaternions-python.svg)Quaternions in Python](guides/flight-test/quaternions-python.md)
@@ -235,6 +237,8 @@ Voltage, current and resistance, and the circuits, transistors, amplifiers and l
 [![An op-amp triangle with a feedback wire from its output back to the inverting input](/_static/thumbnails/operational-amplifiers.svg)Operational amplifiers](guides/electronics-fundamentals/operational-amplifiers.md)
 
 [![An AND gate with two inputs on the left and one output on the right](/_static/thumbnails/logic-gates.svg)Logic gates and Boolean algebra](guides/electronics-fundamentals/logic-gates.md)
+
+[![A grid of small squares joined by lines, with a few squares lit](/_static/thumbnails/fpga-explained.svg)FPGAs, explained like we're all five](guides/electronics-fundamentals/fpga-explained.md)
 
 [![A chip with a row of eight LEDs, some lit, and a serial waveform leaving it](/_static/thumbnails/fpga-hello-world.svg)"Hello, world" on an FPGA](guides/electronics-fundamentals/fpga-hello-world.md)
 
@@ -338,6 +342,7 @@ guides/safety
 Overview <guides/flight-test/index>
 Carpet plot <guides/flight-test/carpet-plot>
 Airfoil carpet plot <guides/flight-test/airfoil-carpet-plot>
+V-n diagram <guides/flight-test/vn-diagram>
 Quaternions <guides/flight-test/quaternions>
 Quaternions in Python <guides/flight-test/quaternions-python>
 Gimbal lock <guides/flight-test/gimbal-lock>
@@ -361,6 +366,7 @@ Diodes and rectifiers <guides/electronics-fundamentals/diodes-and-rectifiers>
 Transistors <guides/electronics-fundamentals/transistors>
 Operational amplifiers <guides/electronics-fundamentals/operational-amplifiers>
 Logic gates and Boolean algebra <guides/electronics-fundamentals/logic-gates>
+FPGAs, explained like we're all five <guides/electronics-fundamentals/fpga-explained>
 "Hello, world" on an FPGA <guides/electronics-fundamentals/fpga-hello-world>
 FPGA ADC readings in Nominal <guides/electronics-fundamentals/fpga-adc-to-nominal>
 ```
