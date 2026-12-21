@@ -5,6 +5,8 @@ Read the ULX3S board's analog-to-digital converter from Verilog, send each readi
 
 This guide follows ["Hello, world" on an FPGA](fpga-hello-world.md), and uses its board, tools and project folder. There, the board printed fixed text. Here, it measures a voltage 100 times a second on each of eight channels, and the readings show up in Nominal as they arrive.
 
+An ADC, an FPGA that reads it and a link to a computer make a small data acquisition (DAQ) system. Commercial instruments such as NI CompactRIO and Red Pitaya pair an FPGA with converters in the same way, for high-speed logic and precise timing.[^crio][^redpitaya] At 100 readings a second, a microcontroller would also do the job.
+
 % PHOTO: hero. The ULX3S with a potentiometer wired to header J2, LEDs lit, and a laptop behind it showing a live line chart in Nominal. Landscape, 16:9, board in focus.
 
 ## What you need
@@ -385,6 +387,7 @@ Each reading's timestamp is the time the computer read its line, which is later 
 
 - Wire a sensor with a 0 V to 3.3 V output to another channel, and convert volts to the sensor's unit in the script.
 - Have the board send a sample counter with each scan, and compute timestamps from the counter and the 100 Hz scan rate.
+- Send readings faster. At 800 lines a second, the design sends 4,800 of the 11,520 bytes a second that a 115,200 baud line carries. Start frames more often, then raise the baud rate or send each reading as two bytes instead of six. The ADC converts up to a million samples a second.[^datasheet]
 - Run a [checklist on the live data](https://docs.nominal.io/python/guides/checklists/streaming-checklists/), to alert when a reading leaves its limits.
 
 ## Further reading
@@ -407,6 +410,10 @@ Each reading's timestamp is the time the computer read its line, which is later 
 [^readme]: ULX3S project, [README](https://github.com/emard/ulx3s/blob/master/README.md), features list.
 
 [^manual]: ULX3S project, [ULX3S manual](https://github.com/emard/ulx3s/blob/master/doc/MANUAL.md): the GPIO connectors J1 and J2.
+
+[^crio]: NI, [CompactRIO systems](https://www.ni.com/en/shop/compactrio.html): a real-time processor, an FPGA and I/O modules. Retrieved 2026-12-21.
+
+[^redpitaya]: Red Pitaya, [board comparison table](https://redpitaya.readthedocs.io/en/latest/developerGuide/hardware/ORIG_GEN/compares/vs.html): each board's Zynq FPGA and its ADC. Retrieved 2026-12-21.
 
 [^cocotb]: cocotb, [First steps](https://docs.cocotb.org/en/stable/first_steps.html): clocks, triggers and starting a coroutine alongside a test.
 
