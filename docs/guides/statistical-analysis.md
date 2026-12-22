@@ -464,4 +464,4 @@ Five speeds and three loads also let you fit curvature in both factors, which tw
 [^nist-rbd]: NIST/SEMATECH, ["Randomized block designs"](https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm), e-Handbook of Statistical Methods, section 5.3.3.2. Retrieved 2026-11-24.
 [^nist-rsm]: NIST/SEMATECH, ["Response surface designs"](https://www.itl.nist.gov/div898/handbook/pri/section3/pri336.htm), e-Handbook of Statistical Methods, section 5.3.3.6. Retrieved 2026-11-24.
 [^nist-ccd]: NIST/SEMATECH, ["Central Composite Designs (CCD)"](https://www.itl.nist.gov/div898/handbook/pri/section3/pri3361.htm), e-Handbook of Statistical Methods, section 5.3.3.6.1. Retrieved 2026-11-24.
-[^nominal-post-test]: Nominal, ["Post-test analysis"](https://dev.nominal.io/platform/data-model/paradigms/stories/post-test/). Retrieved 2026-11-24.
+[^nominal-post-test]: Nominal, ["Post-test analysis"](https://docs.nominal.io/platform/data-model/paradigms/stories/post-test/). Retrieved 2026-11-24.

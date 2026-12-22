@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 250" width="670" height="250" role="img">
+<title>Thevenin equivalent of the two-source circuit</title>
+<desc>Left: the two-source network with the 6 ohm resistor removed, leaving open terminals a and b with 9.6 V between them. Right: its Thevenin equivalent, a 9.6 V source in series with 1.2 ohms, driving the 6 ohm load.</desc>
+<polyline points="30,120 30,50 50,50" fill="none" stroke="#a7afbd" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="50,50 62,50 67,42 77,58 87,42 97,58 107,42 112,50 124,50" fill="none" stroke="#a7afbd" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="124,50 150,50" fill="none" stroke="#a7afbd" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="150,50 176,50" fill="none" stroke="#a7afbd" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="176,50 188,50 193,42 203,58 213,42 223,58 233,42 238,50 250,50" fill="none" stroke="#a7afbd" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="250,50 270,50 270,120" fill="none" stroke="#a7afbd" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="30,200 30,210 150,210" fill="none" stroke="#a7afbd" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="150,210 270,210 270,200" fill="none" stroke="#a7afbd" stroke-width="2" stroke-linejoin="round"/>
+<line x1="30" y1="120" x2="30" y2="155" stroke="#a7afbd" stroke-width="2" /><line x1="16" y1="155" x2="44" y2="155" stroke="#ffb000" stroke-width="3" /><line x1="22" y1="165" x2="38" y2="165" stroke="#ffb000" stroke-width="3" /><line x1="30" y1="165" x2="30" y2="200" stroke="#a7afbd" stroke-width="2" />
+<line x1="270" y1="120" x2="270" y2="155" stroke="#a7afbd" stroke-width="2" /><line x1="256" y1="155" x2="284" y2="155" stroke="#ffb000" stroke-width="3" /><line x1="262" y1="165" x2="278" y2="165" stroke="#ffb000" stroke-width="3" /><line x1="270" y1="165" x2="270" y2="200" stroke="#a7afbd" stroke-width="2" />
+<circle cx="150" cy="50" r="5" fill="none" stroke="#52d9b1" stroke-width="2"/>
+<circle cx="150" cy="210" r="5" fill="none" stroke="#52d9b1" stroke-width="2"/>
+<text x="150" y="36" fill="#eeeeee" font-size="14" font-weight="bold" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >a</text>
+<text x="150" y="236" fill="#eeeeee" font-size="14" font-weight="bold" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >b</text>
+<text x="52" y="164" fill="#ffb000" font-size="14" font-weight="normal" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >12 V</text>
+<text x="52" y="184" fill="#eeeeee" font-size="14" font-weight="normal" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >V1</text>
+<text x="248" y="164" fill="#ffb000" font-size="14" font-weight="normal" text-anchor="end" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >6 V</text>
+<text x="248" y="184" fill="#eeeeee" font-size="14" font-weight="normal" text-anchor="end" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >V2</text>
+<text x="87" y="34" fill="#eeeeee" font-size="14" font-weight="normal" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >2 Ω</text>
+<text x="213" y="34" fill="#eeeeee" font-size="14" font-weight="normal" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >3 Ω</text>
+<text x="150" y="130" fill="#52d9b1" font-size="14" font-weight="normal" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >Vab = 9.6 V</text>
+<text x="150" y="150" fill="#a7afbd" font-size="14" font-weight="normal" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >with R3 removed</text>
+<line x1="296" y1="130" x2="337" y2="130" stroke="#a7afbd" stroke-width="2" /><polygon points="346,130 337,134.5 337,125.5" fill="#a7afbd"/>
+<polyline points="380,120 380,50 410,50" fill="none" stroke="#a7afbd" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="410,50 422,50 427.6,42 438.8,58 450,42 461.2,58 472.4,42 478,50 490,50" fill="none" stroke="#a7afbd" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="490,50 560,50 560,90" fill="none" stroke="#a7afbd" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="560,90 560,102 552,107.6 568,118.8 552,130 568,141.2 552,152.4 560,158 560,170" fill="none" stroke="#a7afbd" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="560,170 560,210 380,210 380,200" fill="none" stroke="#a7afbd" stroke-width="2" stroke-linejoin="round"/>
+<line x1="380" y1="120" x2="380" y2="155" stroke="#a7afbd" stroke-width="2" /><line x1="366" y1="155" x2="394" y2="155" stroke="#ffb000" stroke-width="3" /><line x1="372" y1="165" x2="388" y2="165" stroke="#ffb000" stroke-width="3" /><line x1="380" y1="165" x2="380" y2="200" stroke="#a7afbd" stroke-width="2" />
+<text x="364" y="164" fill="#ffb000" font-size="14" font-weight="normal" text-anchor="end" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >9.6 V</text>
+<text x="364" y="184" fill="#eeeeee" font-size="14" font-weight="normal" text-anchor="end" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >Vth</text>
+<text x="450" y="34" fill="#eeeeee" font-size="14" font-weight="normal" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >Rth = 1.2 Ω</text>
+<text x="580" y="134" fill="#eeeeee" font-size="14" font-weight="normal" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >R3 = 6 Ω</text>
+<text x="580" y="154" fill="#52d9b1" font-size="14" font-weight="normal" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >I3 = 1.33 A</text>
+</svg>

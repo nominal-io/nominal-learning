@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 290" width="520" height="290" role="img" aria-labelledby="t d">
+<title id="t">Op-amp output against input difference</title>
+<desc id="d">Output voltage is flat at the negative saturation voltage, rises steeply through a very narrow linear region around zero difference, and is flat at the positive saturation voltage.</desc>
+<path d="M40 150 L484 150" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M260 270 L260 24" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="268" y="30" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="start">Vout</text>
+<text x="480" y="172" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="end">V(+) − V(−)</text>
+<path d="M60 230 H235 L285 70 H450" fill="none" stroke="#087258" stroke-width="3" stroke-linejoin="round"/>
+<path d="M260 70 H450 M60 230 H260" fill="none" stroke="#646970" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="458" y="74" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">+Vsat</text>
+<text x="458" y="234" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">−Vsat</text>
+<text x="296" y="122" fill="#b45f00" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start">linear region</text>
+<text x="296" y="138" fill="#b45f00" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">(microvolts wide)</text>
+<text x="330" y="96" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">saturated high</text>
+<text x="90" y="214" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">saturated low</text>
+</svg>

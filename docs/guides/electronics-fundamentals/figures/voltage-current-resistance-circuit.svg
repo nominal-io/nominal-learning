@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 290" width="520" height="290" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15">
+  <title id="t">A 24 V battery driving 0.2 A through a 120 ohm resistor</title>
+  <desc id="d">A loop with a battery on the left and a resistor on the right. Conventional current runs clockwise along the top wire. Electrons move the other way along the bottom wire.</desc>
+  <g fill="none" stroke="#a7afbd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M80 138V60H400V118"/>
+    <path d="M80 162V240H400V182"/>
+    <path d="M64 138H96"/>
+    <path d="M70 162H90"/>
+  </g>
+  <path d="M400 118L412 126L388 142L412 158L388 174L400 182" fill="none" stroke="#52d9b1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#eeeeee" text-anchor="middle">
+    <text x="108" y="134" text-anchor="start" font-size="18">+</text>
+    <text x="108" y="176" text-anchor="start" font-size="18">&#8722;</text>
+    <text x="44" y="156" text-anchor="end">24 V</text>
+    <text x="428" y="156" text-anchor="start">120 &#937;</text>
+    <text x="230" y="26">Conventional current</text>
+    <text x="230" y="44">I = 0.2 A</text>
+    <text x="230" y="272">Electron flow</text>
+  </g>
+  <path d="M190 60H262" stroke="#52d9b1" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="262,51 280,60 262,69" fill="#52d9b1"/>
+  <path d="M270 240H198" stroke="#ffb000" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6"/>
+  <polygon points="198,231 180,240 198,249" fill="#ffb000"/>
+</svg>

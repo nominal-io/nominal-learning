@@ -1,0 +1,6 @@
+/* Figures drawn in two themes: add `:figclass: fig-dark` to the dark file and `:figclass: fig-light` to the
+   light one. Shibuya sets html.light or html.dark on the page, also when the system setting decides. */
+.fig-light { display: none; }
+html.light .fig-light { display: block; }
+html.light .fig-dark { display: none; }
+figure.fig-light, figure.fig-dark { margin-inline: auto; }

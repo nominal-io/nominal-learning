@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 430" width="500" height="430" role="img" aria-labelledby="t d">
+<title id="t">Globe valve with a pneumatic diaphragm actuator</title>
+<desc id="d">Air enters below the diaphragm and lifts the stem against a spring. The plug sits on the seat in the valve body. On air loss the spring pushes the plug onto the seat.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#646970" stroke-width="1.6"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#b45f00" stroke-width="1.6"/></marker><marker id="aha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#087258" stroke-width="1.6"/></marker></defs>
+<path d="M150 40 H370 V200 H150 Z" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M150 130 H370" fill="none" stroke="#b45f00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M260.0 48.0 L260.0 54.0 L276.0 59.3 L244.0 70.0 L276.0 80.7 L244.0 91.3 L276.0 102.0 L244.0 112.7 L260.0 118.0 L260.0 124.0" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M236 130 H284" fill="none" stroke="#b45f00" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M60 165 H150" fill="none" stroke="#087258" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aha)"/>
+<text x="20" y="150" fill="#087258" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"  font-size="14">Air in</text>
+<text x="20" y="188" fill="#087258" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"  font-size="14">(3–15 psi)</text>
+<path d="M260 130 V332" fill="none" stroke="#333333" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M190 200 V262 H230 M330 200 V262 H290" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M230 262 H290 V290 H230 Z" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="300" y="280" fill="#333333" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Packing</text>
+<path d="M110 290 H410 V300 H470 M470 340 H410 V410 H110 V400 H50 M50 365 H110 V290" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M110 355 H228 M292 355 H410" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M228 355 H240 M280 355 H292" fill="none" stroke="#646970" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M238 337 H282 L288 355 H232 Z" fill="#b45f00" fill-opacity="0.35" stroke="#b45f00" stroke-width="2" stroke-linejoin="round"/>
+<path d="M20 382 H100" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah)"/>
+<path d="M420 318 H462" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="20" y="360" fill="#333333" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"  font-size="14">Inlet</text>
+<text x="430" y="292" fill="#333333" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"  font-size="14">Outlet</text>
+<text x="120" y="385" fill="#333333" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"  font-size="14"></text>
+<text x="386" y="70" fill="#333333" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"  font-size="14">Spring pushes</text>
+<text x="386" y="88" fill="#333333" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"  font-size="14">the stem down</text>
+<text x="386" y="150" fill="#b45f00" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"  font-size="14">Diaphragm</text>
+<text x="302" y="330" fill="#b45f00" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"  font-size="14">Plug</text>
+<text x="300" y="380" fill="#333333" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"  font-size="14">Seat</text>
+</svg>
