@@ -120,4 +120,24 @@ How NOT, AND, OR, NAND, NOR and XOR gates work, how Boolean algebra simplifies t
 Prompt an AI coding agent to write, simulate and build a first FPGA design with open source tools, and load it onto a ULX3S board.
 :::
 
+:::{grid-item-card} Counting on LEDs
+:link: /guides/electronics-fundamentals/fpga-counting-leds
+:link-type: doc
+:img-top: /_static/thumbnails/fpga-counting-leds.svg
+:img-alt: Eight LEDs in a row showing a binary number, with the count rising below them
+:class-card: category-card
+
+Three lines of Verilog that count in binary on a board's eight LEDs, explained one line at a time, then tested and built.
+:::
+
+:::{grid-item-card} The open-source FPGA stack
+:link: /guides/electronics-fundamentals/fpga-open-source-stack
+:link-type: doc
+:img-top: /_static/thumbnails/fpga-open-source-stack.svg
+:img-alt: A file passing through three tool stages into a grid of logic cells, a few of them lit
+:class-card: category-card
+
+What Yosys, nextpnr, Project Trellis and openFPGALoader each do to a Verilog file, and how to read the reports they print.
+:::
+
 ::::

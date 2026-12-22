@@ -237,6 +237,10 @@ Voltage, current and resistance, and the circuits, transistors, amplifiers and l
 [![An AND gate with two inputs on the left and one output on the right](/_static/thumbnails/logic-gates.svg)Logic gates and Boolean algebra](guides/electronics-fundamentals/logic-gates.md)
 
 [![A chip with a row of eight LEDs, some lit, and a serial waveform leaving it](/_static/thumbnails/fpga-hello-world.svg)"Hello, world" on an FPGA](guides/electronics-fundamentals/fpga-hello-world.md)
+
+[![Eight LEDs in a row showing a binary number, with the count rising below them](/_static/thumbnails/fpga-counting-leds.svg)Counting on LEDs: three lines of Verilog](guides/electronics-fundamentals/fpga-counting-leds.md)
+
+[![A file passing through three tool stages into a grid of logic cells, a few of them lit](/_static/thumbnails/fpga-open-source-stack.svg)The open-source FPGA stack](guides/electronics-fundamentals/fpga-open-source-stack.md)
 ::::
 :::::
 
@@ -360,6 +364,8 @@ Transistors <guides/electronics-fundamentals/transistors>
 Operational amplifiers <guides/electronics-fundamentals/operational-amplifiers>
 Logic gates and Boolean algebra <guides/electronics-fundamentals/logic-gates>
 "Hello, world" on an FPGA <guides/electronics-fundamentals/fpga-hello-world>
+Counting on LEDs <guides/electronics-fundamentals/fpga-counting-leds>
+The open-source FPGA stack <guides/electronics-fundamentals/fpga-open-source-stack>
 ```
 
 ```{toctree}

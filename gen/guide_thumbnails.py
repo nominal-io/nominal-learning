@@ -1138,6 +1138,40 @@ def fpga_hello_world(s: Svg) -> None:
     _frame(s)
 
 
+def fpga_counting_leds(s: Svg) -> None:
+    """Eight LEDs in a row showing a binary number, with the count rising below them."""
+    bits = (0, 1, 0, 1, 1, 0, 1, 0)
+    for k, lit in enumerate(bits):
+        x = 120 + k * 80
+        s.circle(x, 170, 26, GREEN if lit else "none", GREEN, 4, 1.0 if lit else 0.45)
+        s.text(x, 262, str(lit), 44, INK if lit else MUTE, "middle", 600)
+    xs, ys = [80.0], [420.0]  # the count as a rising staircase
+    for k in range(8):
+        xs += [80 + (k + 1) * 80, 80 + (k + 1) * 80]
+        ys += [420 - k * 12, 420 - (k + 1) * 12]
+    s.poly(xs, ys, CYAN, 6)
+    _frame(s)
+
+
+def fpga_open_source_stack(s: Svg) -> None:
+    """A file passing through three tool stages into a grid of logic cells, a few of them lit."""
+    s.rect(60, 180, 100, 140, EDGE, "#14243a", 8, 5)  # the Verilog file
+    for k in range(4):
+        s.line(80, 212 + k * 26, 140 - (k % 2) * 22, 212 + k * 26, CYAN, 5)
+    for k in range(3):  # synthesis, place and route, bitstream
+        x = 210 + k * 96
+        s.line(x - 38, 250, x - 12, 250, EDGE, 5, arrow=True)
+        s.rect(x, 216, 46, 68, AMBER, "#3a2c10", 10, 5)
+    s.line(460, 250, 486, 250, EDGE, 5, arrow=True)
+    s.rect(500, 110, 250, 280, EDGE, "#14243a", 14, 5)  # the chip
+    lit = {(0, 1), (1, 1), (1, 2), (2, 2), (3, 0)}
+    for r in range(4):
+        for c in range(4):
+            on = (r, c) in lit
+            s.rect(528 + c * 52, 146 + r * 56, 36, 40, GREEN, GREEN if on else "none", 6, 3, 1.0 if on else 0.45)
+    _frame(s)
+
+
 def legacy_vs_purpose_built_lakehouse(s: Svg) -> None:
     """A dimmed, dashed legacy lakehouse below, with one arrow up to the purpose-built lakehouse."""
     s.rect(120, 96, 560, 120, GREEN, "#10321c", 22, 5)
@@ -1376,6 +1410,8 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "mavlink": (mavlink, False, 1.0),
     "chapter-10": (chapter_10, False, 1.0),
     "fpga-hello-world": (fpga_hello_world, False, 1.0),
+    "fpga-counting-leds": (fpga_counting_leds, False, 1.0),
+    "fpga-open-source-stack": (fpga_open_source_stack, False, 1.0),
     "legacy-vs-purpose-built-lakehouse": (legacy_vs_purpose_built_lakehouse, False, 1.0),
     "replacing-a-historian": (replacing_a_historian, True, 1.0),
     "derived-channels": (derived_channels, False, 1.0),

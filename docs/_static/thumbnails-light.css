@@ -76,8 +76,14 @@ html.light img[src$="/flight-sdr.svg"] {
 html.light img[src$="/flow-measurement.svg"] {
   content: url("thumbnails/flow-measurement-light.svg");
 }
+html.light img[src$="/fpga-counting-leds.svg"] {
+  content: url("thumbnails/fpga-counting-leds-light.svg");
+}
 html.light img[src$="/fpga-hello-world.svg"] {
   content: url("thumbnails/fpga-hello-world-light.svg");
+}
+html.light img[src$="/fpga-open-source-stack.svg"] {
+  content: url("thumbnails/fpga-open-source-stack-light.svg");
 }
 html.light img[src$="/frequency-domain.svg"] {
   content: url("thumbnails/frequency-domain-light.svg");

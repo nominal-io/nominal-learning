@@ -164,6 +164,16 @@ _SEARCH = {
         "How do you start with FPGAs without vendor tools? Prompts an AI agent to write, simulate and build a "
         "Verilog design with Yosys and nextpnr for a ULX3S.",
     ),
+    "guides/electronics-fundamentals/fpga-counting-leds": (
+        "Verilog counter explained: counting on FPGA LEDs",
+        "What do reg, always @(posedge) and assign mean in Verilog? Explains a three-line binary counter on eight "
+        "LEDs, bit by bit, then tests and builds it.",
+    ),
+    "guides/electronics-fundamentals/fpga-open-source-stack": (
+        "Yosys and nextpnr explained: the open-source FPGA toolchain",
+        "What do Yosys, nextpnr and ecppack do to a Verilog file? Follows one ECP5 design through each tool and "
+        "reads its cell counts and timing report.",
+    ),
     "guides/pid-control": (
         "PID control in Python: P, I and D terms, tuning, windup",
         "What does each term of a PID controller do? Adds the P, I and D terms in turn to a simulated heater "
