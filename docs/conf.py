@@ -305,9 +305,6 @@ _SEARCH = {
         "data, with the covariance matrix, the predict and update equations, and a Python run.",
     ),
     "guides/signal-processing-and-analysis/kalman/tuning-kalman-filters": (
-        "Designing and Tuning Kalman Filters: Q, R and NIS",
-        "How to pick a Kalman filter's state, process noise Q and measurement noise R, set the initial "
-        "covariance, and tune with innovations and the NIS test.",
         "How to tune a Kalman filter: Q, R and the NIS test",
         "How to tune a Kalman filter: set R from the sensor, size Q to the motion the model leaves out, and "
         "check the residuals for bounds, whiteness and NIS.",
