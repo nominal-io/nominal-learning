@@ -1,0 +1,162 @@
+/* The SCPI cheat sheet (docs/guides/test-and-measurement/scpi-cheat-sheet.md): the command search
+   above its tables, the register decoder and the simulated power supply. scpi-cheat-sheet.js
+   builds all three, so each container starts hidden and the tables read on their own. */
+
+.yue {
+  --scpi-accent: #087258;
+  --scpi-accent-fill: #d3f2e7;
+  --scpi-error: #a33028;
+  --scpi-mark: #ffe9a8;
+}
+html.dark .yue {
+  --scpi-accent: #52d9b1;
+  --scpi-accent-fill: #153d35;
+  --scpi-error: #ffa99f;
+  --scpi-mark: #6b5310;
+}
+
+.scpi-finder[hidden], .scpi-decoder[hidden], .scpi-console[hidden] { display: none; }
+
+.scpi-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.scpi-finder button, .scpi-decoder button, .scpi-console button,
+.scpi-finder input, .scpi-decoder input, .scpi-decoder select, .scpi-console input {
+  min-height: 2rem;
+  border: 1px solid var(--sy-c-border);
+  border-radius: 6px;
+  padding: .2rem .6rem;
+  background: var(--sy-c-background);
+  color: var(--sy-c-text);
+  font: inherit;
+}
+.scpi-finder button, .scpi-decoder button, .scpi-console button { cursor: pointer; }
+.scpi-finder :focus-visible, .scpi-decoder :focus-visible, .scpi-console :focus-visible, .scpi-copy:focus-visible {
+  outline: 2px solid var(--scpi-accent);
+  outline-offset: 1px;
+}
+.scpi-finder [aria-pressed="true"], .scpi-decoder [aria-pressed="true"] {
+  border-color: var(--scpi-accent);
+  background: var(--scpi-accent-fill);
+}
+
+/* -- Command search: stays in view while the tables scroll under it -- */
+.scpi-finder {
+  position: sticky;
+  top: var(--sy-s-offset-top, 56px);
+  z-index: 5;
+  margin: 1rem 0;
+  border: 1px solid var(--sy-c-border);
+  border-radius: 8px;
+  padding: .75rem;
+  background: var(--sy-c-surface);
+  font-size: .875rem;
+}
+.scpi-search { display: flex; gap: .5rem; }
+.scpi-search input { flex: 1; min-width: 0; min-height: 2.5rem; font-size: 1rem; }
+.scpi-form { white-space: nowrap; }
+.scpi-chips { display: flex; gap: .4rem; margin-top: .6rem; overflow-x: auto; scrollbar-width: thin; }
+.scpi-chips button { flex: none; border-radius: 999px; }
+.yue .scpi-count { margin: .5rem 0 0; }
+.scpi-count:empty { display: none; }
+.scpi-count button { margin-left: .4rem; }
+
+.yue section.scpi-empty { display: none; }
+.yue .scpi-ref tr[hidden] { display: none; }
+.yue .scpi-ref td { vertical-align: top; }
+.yue .scpi-ref td code { white-space: nowrap; }
+.yue .scpi-ref td.scpi-code-cell { white-space: nowrap; }
+/* The column of prose keeps a readable width, and the table scrolls sideways when it must. */
+.yue .scpi-ref td:nth-child(2), .yue .scpi-wide td:nth-child(3) { min-width: 16rem; }
+.yue .scpi-wide td:nth-child(2), .yue .scpi-errors td:nth-child(2) { min-width: 0; }
+.yue .scpi-errors td:nth-child(3) { min-width: 18rem; }
+.yue .scpi-ref mark { border-radius: 2px; background: var(--scpi-mark); color: inherit; }
+
+.scpi-copy {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: .25rem;
+  border: 0;
+  border-radius: 4px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  vertical-align: middle;
+  cursor: pointer;
+  opacity: .55;
+}
+.scpi-copy::before {
+  content: "";
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  margin: auto;
+  background: currentColor;
+  -webkit-mask: var(--scpi-copy-icon) center / contain no-repeat;
+  mask: var(--scpi-copy-icon) center / contain no-repeat;
+  --scpi-copy-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z'/%3E%3Cpath d='M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z'/%3E%3C/svg%3E");
+}
+tr:hover .scpi-copy, .scpi-copy:focus-visible { opacity: 1; }
+.scpi-copy[data-copied] { color: var(--scpi-accent); opacity: 1; }
+.scpi-copy[data-copied]::before {
+  --scpi-copy-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'/%3E%3C/svg%3E");
+}
+
+/* -- Register decoder -- */
+.scpi-decoder, .scpi-console {
+  margin: 1rem 0 1.5rem;
+  border: 1px solid var(--sy-c-border);
+  border-radius: 8px;
+  background: var(--sy-c-surface);
+  font-size: .875rem;
+}
+.scpi-decoder { padding: .75rem; }
+.scpi-decoder-top { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+.scpi-decoder label { display: grid; gap: .2rem; font-weight: 600; }
+.scpi-decoder input { width: 7rem; font-family: var(--sy-f-mono); }
+.scpi-decoder input[aria-invalid="true"] { border-color: var(--scpi-error); }
+.scpi-bit-row { display: grid; grid-template-columns: repeat(8, minmax(0, 3.5rem)); gap: .3rem; margin-top: .75rem; }
+.scpi-bit-row button { display: grid; justify-items: center; padding: .25rem 0; font-family: var(--sy-f-mono); }
+.scpi-bit-row span { font-size: .75rem; }
+.scpi-bit-row b { font-size: 1.1rem; }
+.yue .scpi-decoded { margin: .75rem 0 0; padding-left: 1.2rem; }
+.yue .scpi-bits tr.scpi-bit-set > td { background: var(--scpi-accent-fill); }
+
+/* -- Simulated power supply: a front panel beside a terminal -- */
+.scpi-console { display: grid; grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr); overflow: hidden; }
+@media (max-width: 640px) { .scpi-console { grid-template-columns: 1fr; } }
+.scpi-panel { padding: 1rem; background: #0a1222; color: #f2f5fb; font-family: var(--sy-f-mono); }
+.scpi-readout { display: flex; justify-content: flex-end; align-items: baseline; gap: .4rem; color: #4cff5c; }
+.scpi-readout b { font-size: 2rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.scpi-readout + .scpi-readout { color: #ffe01a; }
+.scpi-lamps { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .75rem; font-size: .75rem; }
+.scpi-lamps span { border: 1px solid #8e9ab5; border-radius: 4px; padding: .1rem .4rem; color: #c5cbd8; }
+.scpi-lamps [data-on="true"] { border-color: #4cff5c; background: #4cff5c; color: #0a1222; }
+.scpi-lamps [data-lamp="ERR"][data-on="true"] { border-color: #ff8a80; background: #ff8a80; }
+.scpi-set { margin: .75rem 0 0; color: #c5cbd8; font-size: .75rem; }
+.scpi-term { display: grid; grid-template-rows: 1fr auto auto; min-width: 0; }
+.scpi-log {
+  height: 13rem;
+  overflow-y: auto;
+  padding: .75rem;
+  background: var(--sy-c-background);
+  font-family: var(--sy-f-mono);
+  font-size: .8125rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.scpi-log:empty::before { content: "Send a command, or pick one below."; font-family: var(--sy-f-text); }
+.scpi-sent { margin-top: .35rem; font-weight: 600; }
+.scpi-got { color: var(--scpi-accent); }
+.scpi-got button { min-height: 1.5rem; margin-left: .5rem; padding: 0 .4rem; font-size: .75rem; }
+.scpi-py::before { content: "Python  "; font-family: var(--sy-f-text); font-size: .75rem; }
+.scpi-entry { display: flex; align-items: center; gap: .5rem; border-top: 1px solid var(--sy-c-border); padding: .5rem .75rem; }
+.scpi-entry input { flex: 1; min-width: 0; font-family: var(--sy-f-mono); }
+.scpi-examples { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0 .75rem .75rem; }
+.scpi-examples button { min-height: 1.75rem; padding: 0 .5rem; font-family: var(--sy-f-mono); font-size: .75rem; }

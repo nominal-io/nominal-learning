@@ -17,6 +17,7 @@ Each domain module resolves dataset names when you import them, so there is no f
 
 ```{eval-rst}
 .. automodule:: learning.data.aero
+.. automodule:: learning.data.auto
 .. automodule:: learning.data.med
 .. automodule:: learning.data.rf
 ```

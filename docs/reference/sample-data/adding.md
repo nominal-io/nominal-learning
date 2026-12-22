@@ -14,7 +14,7 @@ kernelspec:
 A dataset is a folder with a `dataset.toml` and its small files, in the folder of its domain. This page
 builds one in a temporary folder and loads it.
 
-Put a dataset in the package at `src/learning/data/<domain>/<name>/`. The domain is `aero`, `med` or `rf`.
+Put a dataset in the package at `src/learning/data/<domain>/<name>/`. The domain is `aero`, `auto`, `med` or `rf`.
 The name is the Python name that users import.
 
 ## Write the files and the manifest

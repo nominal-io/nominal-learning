@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 258" width="380" height="258" role="img" aria-labelledby="t d">
+  <title id="t">The PLC scan</title>
+  <desc id="d">Read inputs, run the program, update outputs and repeat.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5"
+      markerWidth="6" markerHeight="6" orient="auto">
+      <path class="connector" d="M1 1 8 5 1 9" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <style>
+    svg {
+      --surface: #f5f5f5;
+      --ink: #333333;
+      --line: #646970;
+      --active: #d3f2e7;
+      --accent: #087258;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --surface: #1e2433;
+        --ink: #eeeeee;
+        --line: #a7afbd;
+        --active: #153d35;
+        --accent: #52d9b1;
+      }
+    }
+    .connector { fill: none; stroke: var(--line); }
+    .step { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+    .label { fill: var(--ink); }
+    .return-pulse { stroke: var(--accent); opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .step { animation: scan 4.8s linear infinite; }
+      .run { animation-delay: 1.6s; }
+      .write { animation-delay: 3.2s; }
+      .return-pulse { animation: return 4.8s linear infinite; }
+      @keyframes return {
+        0%, 87% { opacity: 0; stroke-dashoffset: 7; }
+        88% { opacity: 1; stroke-dashoffset: 7; }
+        99% { opacity: 1; stroke-dashoffset: -100; }
+        100% { opacity: 0; stroke-dashoffset: -100; }
+      }
+      @keyframes scan {
+        0%, 27% { fill: var(--active); stroke: var(--accent); stroke-width: 3; }
+        33.33%, 100% { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+      }
+    }
+  </style>
+  <g class="connector" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M165 68V99"/>
+    <path d="M165 150V181"/>
+    <path d="M266 211H308Q321 211 321 198V60Q321 47 308 47H272"/>
+  </g>
+  <path class="return-pulse" d="M266 211H308Q321 211 321 198V60Q321 47 308 47H272"
+    fill="none" stroke-width="3" stroke-linecap="round"
+    pathLength="100" stroke-dasharray="7 105"/>
+  <g>
+    <rect class="step read" x="64" y="24" width="202" height="46"/>
+    <rect class="step run" x="64" y="106" width="202" height="46"/>
+    <rect class="step write" x="64" y="188" width="202" height="46"/>
+  </g>
+  <!-- JetBrains Mono SemiBold outlines keep the labels independent of external fonts. -->
+  <g class="label" aria-hidden="true">
+    <defs>
+      <path id="glyph-A" d="M43 0 229 730H371L558 0H448L404 185H197L153 0ZM217 275H383L333 485Q320 541 311.5 582.0Q303 623 300 639Q297 623 289.0 582.0Q281 541 267 486Z"/>
+      <path id="glyph-D" d="M83 0V730H287Q359 730 412.0 702.5Q465 675 494.5 624.5Q524 574 524 507V225Q524 156 494.5 106.0Q465 56 412.0 28.0Q359 0 287 0ZM191 97H287Q346 97 381.0 131.0Q416 165 416 225V507Q416 565 381.0 599.5Q346 634 287 634H191Z"/>
+      <path id="glyph-E" d="M94 0V730H523V634H200V426H488V333H200V96H523V0Z"/>
+      <path id="glyph-G" d="M304 -10Q201 -10 140.5 47.5Q80 105 80 203V527Q80 626 140.5 683.0Q201 740 304 740Q406 740 466.5 682.5Q527 625 527 527H419Q419 584 388.5 614.0Q358 644 304 644Q249 644 218.5 614.0Q188 584 188 528V203Q188 146 218.5 115.5Q249 85 304 85Q358 85 388.5 115.5Q419 146 419 203V293H283V389H527V203Q527 105 466.5 47.5Q406 -10 304 -10Z"/>
+      <path id="glyph-I" d="M98 0V98H245V632H98V730H503V632H355V98H503V0Z"/>
+      <path id="glyph-M" d="M63 0V730H211L298 415L388 730H537V0H435V326Q435 382 437.5 447.5Q440 513 444.0 577.0Q448 641 453 693L343 321H252L146 684Q155 613 160.0 521.0Q165 429 165 326V0Z"/>
+      <path id="glyph-N" d="M81 0V730H218L430 123Q428 151 425.0 191.0Q422 231 420.5 274.0Q419 317 419 353V730H519V0H383L171 607Q173 580 175.5 541.5Q178 503 180.0 461.0Q182 419 182 383V0Z"/>
+      <path id="glyph-O" d="M300 -10Q198 -10 139.0 48.5Q80 107 80 213V517Q80 623 139.0 681.5Q198 740 300 740Q402 740 461.0 681.5Q520 623 520 518V213Q520 107 461.0 48.5Q402 -10 300 -10ZM300 86Q354 86 383.0 116.0Q412 146 412 203V527Q412 584 383.5 614.0Q355 644 300 644Q245 644 216.5 614.0Q188 584 188 527V203Q188 146 217.0 116.0Q246 86 300 86Z"/>
+      <path id="glyph-P" d="M84 0V730H323Q394 730 446.5 703.0Q499 676 527.5 626.5Q556 577 556 510Q556 443 527.0 393.5Q498 344 446.0 317.0Q394 290 323 290H192V0ZM192 386H323Q379 386 412.5 420.0Q446 454 446 510Q446 566 412.5 600.0Q379 634 323 634H192Z"/>
+      <path id="glyph-R" d="M85 0V730H313Q381 730 432.5 703.5Q484 677 512.5 629.0Q541 581 541 516Q541 443 504.0 389.0Q467 335 405 313L551 0H433L297 300H192V0ZM192 396H313Q367 396 399.0 428.0Q431 460 431 514Q431 569 398.5 601.5Q366 634 313 634H192Z"/>
+      <path id="glyph-S" d="M303 -10Q195 -10 130.0 47.0Q65 104 65 203H171Q171 148 207.0 116.5Q243 85 303 85Q362 85 396.0 117.0Q430 149 430 202Q430 242 408.0 272.0Q386 302 345 313L240 341Q166 361 123.5 414.0Q81 467 81 541Q81 601 107.5 645.5Q134 690 183.0 715.0Q232 740 297 740Q362 740 411.5 715.0Q461 690 488.5 645.5Q516 601 516 542H410Q410 589 378.5 617.5Q347 646 297 646Q247 646 216.5 617.5Q186 589 186 543Q186 506 206.5 481.0Q227 456 264 446L372 417Q448 397 492.0 339.0Q536 281 536 202Q536 137 507.0 89.5Q478 42 426.0 16.0Q374 -10 303 -10Z"/>
+      <path id="glyph-T" d="M246 0V632H51V730H550V632H354V0Z"/>
+      <path id="glyph-U" d="M300 -10Q195 -10 138.0 47.5Q81 105 81 204V730H189V205Q189 149 217.0 117.0Q245 85 300 85Q355 85 383.0 117.0Q411 149 411 205V730H519V204Q519 104 462.0 47.0Q405 -10 300 -10Z"/>
+    </defs>
+    <!-- READ INPUTS -->
+    <g transform="translate(112.2 53) scale(0.016 -0.016)">
+      <use href="#glyph-R" x="0"/>
+      <use href="#glyph-E" x="600"/>
+      <use href="#glyph-A" x="1200"/>
+      <use href="#glyph-D" x="1800"/>
+      <use href="#glyph-I" x="3000"/>
+      <use href="#glyph-N" x="3600"/>
+      <use href="#glyph-P" x="4200"/>
+      <use href="#glyph-U" x="4800"/>
+      <use href="#glyph-T" x="5400"/>
+      <use href="#glyph-S" x="6000"/>
+    </g>
+    <!-- RUN PROGRAM -->
+    <g transform="translate(112.2 135) scale(0.016 -0.016)">
+      <use href="#glyph-R" x="0"/>
+      <use href="#glyph-U" x="600"/>
+      <use href="#glyph-N" x="1200"/>
+      <use href="#glyph-P" x="2400"/>
+      <use href="#glyph-R" x="3000"/>
+      <use href="#glyph-O" x="3600"/>
+      <use href="#glyph-G" x="4200"/>
+      <use href="#glyph-R" x="4800"/>
+      <use href="#glyph-A" x="5400"/>
+      <use href="#glyph-M" x="6000"/>
+    </g>
+    <!-- UPDATE OUTPUTS -->
+    <g transform="translate(97.8 217) scale(0.016 -0.016)">
+      <use href="#glyph-U" x="0"/>
+      <use href="#glyph-P" x="600"/>
+      <use href="#glyph-D" x="1200"/>
+      <use href="#glyph-A" x="1800"/>
+      <use href="#glyph-T" x="2400"/>
+      <use href="#glyph-E" x="3000"/>
+      <use href="#glyph-O" x="4200"/>
+      <use href="#glyph-U" x="4800"/>
+      <use href="#glyph-T" x="5400"/>
+      <use href="#glyph-P" x="6000"/>
+      <use href="#glyph-U" x="6600"/>
+      <use href="#glyph-T" x="7200"/>
+      <use href="#glyph-S" x="7800"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" width="640" height="430" role="img" aria-labelledby="t d">
+<title id="t">Four-electrode conductivity cell</title>
+<desc id="d">A tank of sample liquid with four electrodes. A current source drives the two outer electrodes. A voltmeter reads the two inner electrodes.</desc>
+<rect x="110" y="150" width="420" height="160" rx="6" fill="#087258" fill-opacity="0.14" stroke="#646970" stroke-width="2"/>
+<rect x="195" y="100" width="10" height="170" rx="2" fill="#b45f00"/>
+<rect x="275" y="100" width="10" height="170" rx="2" fill="#087258"/>
+<rect x="355" y="100" width="10" height="170" rx="2" fill="#087258"/>
+<rect x="435" y="100" width="10" height="170" rx="2" fill="#b45f00"/>
+<path d="M200 100 H70 V372 H302" fill="none" stroke="#b45f00" stroke-width="2.5"/>
+<path d="M440 100 H570 V372 H338" fill="none" stroke="#b45f00" stroke-width="2.5"/>
+<circle cx="320" cy="372" r="18" fill="none" stroke="#b45f00" stroke-width="2.5"/>
+<path d="M320 382 V362 M314 368 L320 360 L326 368" fill="none" stroke="#b45f00" stroke-width="2"/>
+<path d="M280 100 V45 H302" fill="none" stroke="#087258" stroke-width="2.5"/>
+<path d="M360 100 V45 H338" fill="none" stroke="#087258" stroke-width="2.5"/>
+<circle cx="320" cy="45" r="18" fill="none" stroke="#087258" stroke-width="2.5"/>
+<text x="320" y="51" fill="#087258" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="bold">V</text>
+<text x="320" y="18" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">Voltmeter</text>
+<text x="320" y="412" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">Current source</text>
+<text x="200" y="292" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal">current</text>
+<text x="280" y="292" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal">voltage</text>
+<text x="360" y="292" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal">voltage</text>
+<text x="440" y="292" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal">current</text>
+<text x="320" y="334" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">Sample liquid</text>
+<text x="30" y="40" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" text-anchor="start" font-weight="normal">k = θ × I / V</text>
+</svg>

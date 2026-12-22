@@ -1,0 +1,14 @@
+description = "A 3D mesh of the Space Shuttle orbiter, as a binary STL of 1,648 triangles, in body axes: x out of the nose, y out of the right wing, z down, with the nose at x = 1 and the tail at x = -1"
+license = "Public domain"
+source = "NASA 3D Resources, 3D Models/Space Shuttle (C)/Space Shuttle (C).glb, https://github.com/nasa/NASA-3D-Resources. Converted to STL, thinned from 4,999 triangles, turned to body axes and scaled"
+version = 1
+
+[unavailable]
+native = "an STL file has no loader here; read .path with NumPy or a mesh library"
+dataframe = "a mesh is not a table; read .path"
+
+[[files]]
+name = "orbiter.stl"
+primary = true
+sha256 = "a3599c27bfcb91d6063c160c6ca5ffb1ffe489e62fbe4253512c1606274908a4"
+size = 82484

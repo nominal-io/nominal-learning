@@ -396,7 +396,9 @@ plt.show()
 
 A {gloss}`filter` is described by which frequencies it passes: a low-pass filter passes low frequencies, a high-pass filter high ones, and band-pass and band-reject filters pass or block a band between. The cutoff frequency divides the band a filter passes, its passband, from the transition band, where it starts to block. Analog filters put it where the amplitude falls to 0.707, or −3 dB, while digital filters use 99%, 90%, 70.7% or 50%, so check which one a filter uses.[^smith-filters]
 
-A filter can't be optimized for both domains at once: a good {gloss}`step response` means a poor frequency response, and the reverse. If the information is in the time domain, such as the shape of a step, choose a filter for its step response. If it's in the frequency domain, choose one for its frequency response.[^smith-filters] [Control](control.md#reading-a-step-response) covers reading a step response.
+A filter can't be optimized for both domains at once: a good {gloss}`step response` means a poor frequency response, and the reverse. If the information is in the time domain, such as the shape of a step, choose a filter for its step response. If it's in the frequency domain, choose one for its frequency response.[^smith-filters] [Control loops in practice](control.md#how-to-read-a-step-response) covers reading a step response.
+
+A frequency response describes a device, where a spectrum describes a signal. At radio frequencies, a device's response is often its reflection at each frequency, drawn on a [Smith chart](signal-processing-and-analysis/smith-chart.md).
 
 ### Mains pickup
 
@@ -538,6 +540,7 @@ The motor's first order is at 25.00 Hz if it has 4 pole pairs, and at 33.33 Hz i
 - S. W. Smith, [The Scientist and Engineer's Guide to Digital Signal Processing](https://www.dspguide.com/), a free textbook. Chapters 8 to 12 cover the DFT and the FFT, and chapter 14 filters.
 - NI, [Understanding FFTs and Windowing](https://www.ni.com/en/shop/data-acquisition/measurement-fundamentals/analog-fundamentals/understanding-ffts-and-windowing.html).
 - Siemens, [Index of Testing Knowledge Articles](https://community.sw.siemens.com/articles/en_US/Knowledge/Index-of-Testing-Knowledge-Articles), short articles on spectra, windows, orders and frequency response functions.
+- [Plane with an SDR](signal-processing-and-analysis/flight-sdr.md), for a radio's IQ samples as data in Nominal.
 
 ## References
 

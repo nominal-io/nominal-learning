@@ -101,16 +101,23 @@ dataset = client.create_dataset("Heater recording")
 dataset.add_tabular_data("readings.csv", timestamp_column="timestamp", timestamp_type="iso_8601")
 ```
 
-[Decimate data](https://dev.nominal.io/python/guides/datasets/decimating-data/) shows how to read the buckets with the Python client.
+[Decimate data](https://docs.nominal.io/python/guides/datasets/decimating-data/) shows how to read the buckets with the Python client.
 
 ## Further reading
 
 - [Engineering data and warehousing](engineering-data.md), on file formats and where time-series data lives.
 - U. Jugel et al., [M4: A Visualization-Oriented Time Series Data Aggregation](https://www.vldb.org/pvldb/vol7/p797-jugel.pdf).
-- Nominal, [Data model core concepts](https://dev.nominal.io/platform/data-model/).
+- Nominal, [Data model core concepts](https://docs.nominal.io/platform/data-model/).
+
+## Related guides
+
+- [Derived channels](derived-channels.md), on defining a calculated channel once and applying it to every run.
+- [Replacing a historian](replacing-a-historian.md), on what a deadband hides, and moving test data out of a historian.
+- [Legacy data lakehouse or purpose-built lakehouse](legacy-vs-purpose-built-lakehouse.md), on what engineering data needs from a lakehouse, and how to move to one built for it.
+- [Self-serve telemetry access](self-serve-telemetry-access.md), on letting test engineers query telemetry themselves.
 
 ## References
 
-[^nominal-glossary]: Nominal, ["Glossary"](https://dev.nominal.io/platform/reference/glossary/), Dataset entry. Retrieved 2026-11-24.
+[^nominal-glossary]: Nominal, ["Glossary"](https://docs.nominal.io/platform/reference/glossary/), Dataset entry. Retrieved 2026-11-24.
 [^m4]: U. Jugel, Z. Jerzak, G. Hackenbroich and V. Markl, ["M4: A Visualization-Oriented Time Series Data Aggregation"](https://www.vldb.org/pvldb/vol7/p797-jugel.pdf), *Proceedings of the VLDB Endowment* 7(10), 2014, sections 1, 2 and 4. Retrieved 2026-11-24.
-[^nominal-decimate]: Nominal, ["Decimate data"](https://dev.nominal.io/python/guides/datasets/decimating-data/), Python client guide. Retrieved 2026-11-24.
+[^nominal-decimate]: Nominal, ["Decimate data"](https://docs.nominal.io/python/guides/datasets/decimating-data/), Python client guide. Retrieved 2026-11-24.

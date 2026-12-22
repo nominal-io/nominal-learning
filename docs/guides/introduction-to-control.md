@@ -8,16 +8,18 @@ kernelspec:
   name: python3
 ---
 
-# Introduction to control
+# Feedback control basics
 
 {.lead}
 Control makes a measurement follow a command. This page compares three ways to hold a block at 50 °C with a heater, from no feedback to proportional feedback.
 
+Start here if feedback control is new to you. [PID control](pid-control.md) adds the integral and derivative terms to the same heater. [Control loops in practice](control.md) then covers step responses, output limits, loop rates and sequences on a real machine.
+
 {download}`Download this page as a notebook <introduction-to-control.md>` to run its code in JupyterLab. [Running the notebooks](notebooks/running.md) explains how to set it up.
 
-## Open loop and closed loop
+## Open loop vs closed loop control
 
-An open-loop system sends a command and doesn't check the result. A {gloss}`closed loop <closed loop>` measures the process variable, the quantity it controls, compares it with the {gloss}`setpoint`, and adjusts its output, over and over at a fixed rate.[^ni-pid] The difference between setpoint and measurement is the error. The three controllers below differ only in how they turn that error into heater power:
+An open-loop system sends a command and doesn't check the result. A {gloss}`closed loop <closed loop>`, also called feedback control, measures the process variable, the quantity it controls, compares it with the {gloss}`setpoint`, and adjusts its output, over and over at a fixed rate.[^ni-pid] The difference between setpoint and measurement is the error. The three controllers below differ only in how they turn that error into heater power:
 
 - **Open loop.** Sets a fixed power, the one that should hold 50 °C, and never looks at the temperature.
 - **On/off.** Sets full power when the block is below the setpoint, and none when it's above.
@@ -118,9 +120,27 @@ with dataset.get_write_stream() as stream:
 
 `get_write_stream` queues each value and sends it in batches.[^nominal-client] A slow network can then slow the program that writes the data, so keep the writes out of a loop that has to keep time. [Network performance](network-performance.md#example-streaming-to-nominal) explains why, and what to do instead.
 
+## Common questions
+
+### What is the difference between open-loop and closed-loop control?
+
+An open-loop system sends a command and doesn't check the result. A closed loop measures the result, compares it with the setpoint, and adjusts its output, over and over.[^ni-pid] On the simulated heater, open loop drifts when the room cools, and both closed loops correct for it.
+
+### Is on/off control closed loop?
+
+Yes. An on/off controller reads the measurement and switches its output on the sign of the error, so it's feedback control. It holds the setpoint, but its output switches on and off over and over. A deadband reduces the switching.
+
+### Why does proportional control settle short of the setpoint?
+
+A proportional controller's output depends on the error, so it needs an error to produce any output. Raising the gain shrinks the offset, but too much gain makes the process variable oscillate. The integral term removes the offset.[^ni-pid] See [PID control](pid-control.md).
+
+### When is open-loop control enough?
+
+When nothing the controller doesn't know about changes the result. On the simulated heater, open loop holds 50 °C only while the room stays at the temperature it assumed.
+
 ## Further reading
 
-- [Control](control.md), on PID tuning, step responses and loop rates, with a dynamometer as the worked example.
+- [Control loops in practice](control.md), on step responses, output limits and loop rates, with a dynamometer as the worked example.
 - K. J. Åström and R. M. Murray, [Feedback Systems: An Introduction for Scientists and Engineers](https://fbswiki.org/wiki/index.php/Main_Page), a free textbook.
 - NI, [The PID Controller & Theory Explained](https://www.ni.com/en/shop/labview/pid-theory-explained.html).
 

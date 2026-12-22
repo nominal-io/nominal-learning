@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 296" width="660" height="296" role="img" aria-labelledby="t d">
+<title id="t">RC charging curves</title>
+<desc id="d">Capacitor voltage rises and current falls, each 63.2 percent of the way to its final value after one time constant.</desc>
+<g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#333333" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" stroke="#646970" stroke-width="2"><path d="M70 50V240H500"/></g>
+<g fill="none" stroke="#646970" stroke-width="1.5" stroke-dasharray="5 5"><path d="M70 126.2H154.0V240"/><path d="M70 173.8H154.0"/><path d="M70 60H490"/></g>
+<polyline points="70.0,240.0 78.4,222.9 86.8,207.4 95.2,193.3 103.6,180.7 112.0,169.2 120.4,158.8 128.8,149.4 137.2,140.9 145.6,133.2 154.0,126.2 162.4,119.9 170.8,114.2 179.2,109.1 187.6,104.4 196.0,100.2 204.4,96.3 212.8,92.9 221.2,89.8 229.6,86.9 238.0,84.4 246.4,82.0 254.8,79.9 263.2,78.0 271.6,76.3 280.0,74.8 288.4,73.4 296.8,72.1 305.2,70.9 313.6,69.9 322.0,69.0 330.4,68.1 338.8,67.3 347.2,66.6 355.6,66.0 364.0,65.4 372.4,64.9 380.8,64.5 389.2,64.0 397.6,63.6 406.0,63.3 414.4,63.0 422.8,62.7 431.2,62.4 439.6,62.2 448.0,62.0 456.4,61.8 464.8,61.6 473.2,61.5 481.6,61.3 490.0,61.2" fill="none" stroke="#087258" stroke-width="3"/>
+<polyline points="70.0,60.0 78.4,77.1 86.8,92.6 95.2,106.7 103.6,119.3 112.0,130.8 120.4,141.2 128.8,150.6 137.2,159.1 145.6,166.8 154.0,173.8 162.4,180.1 170.8,185.8 179.2,190.9 187.6,195.6 196.0,199.8 204.4,203.7 212.8,207.1 221.2,210.2 229.6,213.1 238.0,215.6 246.4,218.0 254.8,220.1 263.2,222.0 271.6,223.7 280.0,225.2 288.4,226.6 296.8,227.9 305.2,229.1 313.6,230.1 322.0,231.0 330.4,231.9 338.8,232.7 347.2,233.4 355.6,234.0 364.0,234.6 372.4,235.1 380.8,235.5 389.2,236.0 397.6,236.4 406.0,236.7 414.4,237.0 422.8,237.3 431.2,237.6 439.6,237.8 448.0,238.0 456.4,238.2 464.8,238.4 473.2,238.5 481.6,238.7 490.0,238.8" fill="none" stroke="#b45f00" stroke-width="3"/>
+<circle cx="154.0" cy="126.2" r="5" fill="#087258"/><circle cx="154.0" cy="173.8" r="5" fill="#b45f00"/>
+<text x="62" y="245.0" text-anchor="end">0%</text>
+<text x="62" y="178.8" text-anchor="end">36.8%</text>
+<text x="62" y="131.2" text-anchor="end">63.2%</text>
+<text x="62" y="65.0" text-anchor="end">100%</text>
+<text x="70" y="262" text-anchor="middle">0</text>
+<text x="154" y="262" text-anchor="middle">τ</text>
+<text x="238" y="262" text-anchor="middle">2τ</text>
+<text x="322" y="262" text-anchor="middle">3τ</text>
+<text x="406" y="262" text-anchor="middle">4τ</text>
+<text x="490" y="262" text-anchor="middle">5τ</text>
+<text x="280.0" y="286" text-anchor="middle">Time</text>
+<text x="508" y="65" fill="#087258">Capacitor voltage</text>
+<text x="508" y="234" fill="#b45f00">Current</text>
+</g>
+</svg>

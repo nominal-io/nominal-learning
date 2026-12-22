@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" width="680" height="230" role="img" aria-labelledby="t d">
+  <title id="t">From probe to output voltage</title>
+  <desc id="d">A shaft, a coil probe that induces eddy currents in the shaft, and a coax cable to a proximitor powered by 24 volts DC. The proximitor outputs a DC bias with the vibration waveform on top, at 200 millivolts per mil.</desc>
+  <rect x="40" y="70" width="50" height="110" rx="3" fill="none" stroke="#333333" stroke-width="2"/>
+  <text x="65" y="130" fill="#333333" font-size="14" text-anchor="middle" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Shaft</text>
+  <rect x="102" y="105" width="68" height="40" rx="3" fill="none" stroke="#087258" stroke-width="2"/>
+  <text x="136" y="130" fill="#087258" font-size="14" text-anchor="middle" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Probe</text>
+  <path d="M96 119 A6 6 0 0 1 96 131" fill="none" stroke="#b45f00" stroke-width="2"/>
+  <path d="M96 113 A12 12 0 0 1 96 137" fill="none" stroke="#b45f00" stroke-width="2"/>
+  <text x="105" y="205" fill="#333333" font-size="13" text-anchor="middle" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Eddy currents in the shaft</text>
+  <path d="M170 125 H224" stroke="#646970" stroke-width="3"/>
+  <polygon points="230.0,125.0 218.0,119.0 218.0,131.0" fill="#646970"/>
+  <text x="200" y="112" fill="#646970" font-size="12" text-anchor="middle" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">coax</text>
+  <rect x="230" y="85" width="140" height="80" rx="4" fill="none" stroke="#087258" stroke-width="2"/>
+  <text x="300" y="130" fill="#087258" font-size="15" text-anchor="middle" font-weight="bold" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Proximitor</text>
+  <path d="M300 38 V74" stroke="#646970" stroke-width="3"/>
+  <polygon points="300.0,85.0 294.0,73.0 306.0,73.0" fill="#646970"/>
+  <text x="300" y="30" fill="#333333" font-size="14" text-anchor="middle" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">24 VDC</text>
+  <path d="M370 125 H426" stroke="#646970" stroke-width="3"/>
+  <polygon points="434.0,125.0 422.0,119.0 422.0,131.0" fill="#646970"/>
+  <path d="M446 125 H660" stroke="#646970" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <polyline points="446.0,125.0 447.3,122.8 448.7,120.6 450.0,118.5 451.4,116.3 452.7,114.3 454.0,112.3 455.4,110.4 456.7,108.5 458.0,106.8 459.4,105.2 460.7,103.7 462.1,102.3 463.4,101.1 464.7,100.1 466.1,99.1 467.4,98.4 468.7,97.8 470.1,97.3 471.4,97.1 472.8,97.0 474.1,97.1 475.4,97.3 476.8,97.8 478.1,98.4 479.4,99.1 480.8,100.1 482.1,101.1 483.4,102.3 484.8,103.7 486.1,105.2 487.5,106.8 488.8,108.5 490.1,110.4 491.5,112.3 492.8,114.3 494.1,116.3 495.5,118.5 496.8,120.6 498.2,122.8 499.5,125.0 500.8,127.2 502.2,129.4 503.5,131.5 504.9,133.7 506.2,135.7 507.5,137.7 508.9,139.6 510.2,141.5 511.5,143.2 512.9,144.8 514.2,146.3 515.5,147.7 516.9,148.9 518.2,149.9 519.6,150.9 520.9,151.6 522.2,152.2 523.6,152.7 524.9,152.9 526.2,153.0 527.6,152.9 528.9,152.7 530.3,152.2 531.6,151.6 532.9,150.9 534.3,149.9 535.6,148.9 537.0,147.7 538.3,146.3 539.6,144.8 541.0,143.2 542.3,141.5 543.6,139.6 545.0,137.7 546.3,135.7 547.6,133.7 549.0,131.5 550.3,129.4 551.7,127.2 553.0,125.0 554.3,122.8 555.7,120.6 557.0,118.5 558.4,116.3 559.7,114.3 561.0,112.3 562.4,110.4 563.7,108.5 565.0,106.8 566.4,105.2 567.7,103.7 569.0,102.3 570.4,101.1 571.7,100.1 573.1,99.1 574.4,98.4 575.7,97.8 577.1,97.3 578.4,97.1 579.8,97.0 581.1,97.1 582.4,97.3 583.8,97.8 585.1,98.4 586.4,99.1 587.8,100.1 589.1,101.1 590.5,102.3 591.8,103.7 593.1,105.2 594.5,106.8 595.8,108.5 597.1,110.4 598.5,112.3 599.8,114.3 601.1,116.3 602.5,118.5 603.8,120.6 605.2,122.8 606.5,125.0 607.8,127.2 609.2,129.4 610.5,131.5 611.9,133.7 613.2,135.7 614.5,137.7 615.9,139.6 617.2,141.5 618.5,143.2 619.9,144.8 621.2,146.3 622.5,147.7 623.9,148.9 625.2,149.9 626.6,150.9 627.9,151.6 629.2,152.2 630.6,152.7 631.9,152.9 633.2,153.0 634.6,152.9 635.9,152.7 637.3,152.2 638.6,151.6 639.9,150.9 641.3,149.9 642.6,148.9 644.0,147.7 645.3,146.3 646.6,144.8 648.0,143.2 649.3,141.5 650.6,139.6 652.0,137.7 653.3,135.7 654.6,133.7 656.0,131.5 657.3,129.4 658.7,127.2 660.0,125.0" fill="none" stroke="#b45f00" stroke-width="3" stroke-linejoin="round"/>
+  <text x="553" y="70" fill="#333333" font-size="14" text-anchor="middle" font-weight="bold" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Output voltage</text>
+  <text x="553" y="178" fill="#333333" font-size="13" text-anchor="middle" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">DC bias set by the gap</text>
+  <text x="553" y="198" fill="#333333" font-size="13" text-anchor="middle" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">200 mV per mil of vibration</text>
+</svg>

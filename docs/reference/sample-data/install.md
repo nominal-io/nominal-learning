@@ -19,6 +19,7 @@ pip install 'nominal-learning @ git+https://github.com/nominal-io/nominal-learni
 pip install 'nominal-learning[med] @ git+https://github.com/nominal-io/nominal-learning'     # + wfdb and pandas
 pip install 'nominal-learning[rf] @ git+https://github.com/nominal-io/nominal-learning'      # + numpy
 pip install 'nominal-learning[aero] @ git+https://github.com/nominal-io/nominal-learning'    # + pandas
+pip install 'nominal-learning[auto] @ git+https://github.com/nominal-io/nominal-learning'    # + pandas
 pip install 'nominal-learning[all] @ git+https://github.com/nominal-io/nominal-learning'
 ```
 

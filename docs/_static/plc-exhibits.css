@@ -1,0 +1,296 @@
+.yue code.docutils.literal { font-family: var(--sy-f-mono); }
+
+.plc-lab {
+  --plc-line: #626973;
+  --plc-on: #087258;
+  --plc-on-fill: #d3f2e7;
+  --plc-off: #4d5766;
+  --plc-error: #a33028;
+  --plc-grid: rgb(100 112 130 / 22%);
+  max-width: 100%;
+  margin: 1rem 0 1.5rem;
+  border: 1px solid var(--sy-c-border);
+  background: var(--sy-c-surface);
+  color: var(--sy-c-text);
+  font-family: var(--sy-f-mono);
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+html.dark .plc-lab {
+  --plc-line: #a7afbd;
+  --plc-on: #52d9b1;
+  --plc-on-fill: #153d35;
+  --plc-off: #b8c1d0;
+  --plc-error: #ffa99f;
+  --plc-grid: rgb(195 201 216 / 19%);
+}
+
+.plc-lab[hidden], .plc-fallback[hidden] { display: none; }
+
+.plc-lab .plc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .5rem;
+  padding: .65rem .75rem;
+  border-bottom: 1px solid var(--sy-c-border);
+}
+
+.plc-lab button, .plc-lab select {
+  min-height: 1.8rem;
+  border: 1px solid var(--sy-c-border);
+  padding: .2rem .4rem;
+  background: var(--sy-c-background);
+  color: var(--sy-c-text);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.plc-lab .plc-identifier { text-transform: none; }
+.plc-lab select option { font-weight: inherit; }
+
+.plc-lab button:not(:disabled) { cursor: pointer; }
+.plc-lab button:disabled, .plc-lab button[aria-disabled="true"] { opacity: .55; }
+.plc-lab button:focus-visible, .plc-lab select:focus-visible, .plc-lab [tabindex]:focus-visible, .plc-lab input:focus-visible {
+  outline: 2px solid var(--plc-on);
+  outline-offset: -2px;
+}
+
+.plc-lab .plc-toolbar [data-cycle] {
+  border-color: var(--plc-on);
+  background: var(--plc-on-fill);
+}
+
+.plc-lab .plc-status {
+  margin: 0;
+  padding: .5rem .75rem;
+  border-top: 1px solid var(--sy-c-border);
+}
+
+.plc-lab .plc-status[data-error="true"] { color: var(--plc-error); }
+
+.plc-lab .plc-scroll {
+  overflow: auto;
+  max-height: 30rem;
+  border-top: 1px solid var(--sy-c-border);
+  background: var(--sy-c-background);
+  overscroll-behavior-inline: contain;
+}
+
+.plc-lab .plc-rung { display: flex; width: max-content; margin-inline: auto; padding: .6rem .7rem; }
+.plc-lab .plc-contact {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  width: 120px;
+}
+
+.plc-lab .plc-contact > span {
+  display: flex;
+  align-items: center;
+  min-height: 1.8rem;
+}
+
+.plc-lab[data-plc-exhibit="ladder"] [data-input] {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  max-width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.plc-lab .plc-toggle-mark {
+  display: grid;
+  width: .75rem;
+  height: .75rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid currentColor;
+  background: var(--sy-c-background);
+}
+
+.plc-lab .plc-name { overflow: hidden; text-overflow: ellipsis; }
+
+.plc-lab[data-plc-exhibit="ladder"] [data-input][aria-pressed="true"] {
+  border-color: var(--plc-on);
+  background: var(--plc-on-fill);
+}
+
+.plc-lab [data-input][aria-pressed="true"] .plc-toggle-mark,
+.plc-lab .plc-bit-toggle > input:checked + .plc-toggle-mark {
+  color: var(--plc-on);
+  background: var(--plc-on-fill);
+}
+
+.plc-lab [data-input][aria-pressed="true"] .plc-toggle-mark::after,
+.plc-lab .plc-bit-toggle > input:checked + .plc-toggle-mark::after {
+  content: "";
+  width: .3rem;
+  height: .5rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.plc-lab .plc-rename {
+  width: 100%;
+  min-width: 0;
+  min-height: 1.8rem;
+  border: 1px solid var(--plc-on);
+  padding: .2rem .4rem;
+  background: var(--sy-c-background);
+  color: var(--sy-c-text);
+  font: inherit;
+  text-transform: none;
+}
+
+.plc-lab .plc-node-header .plc-rename { width: 0; flex: 1; }
+
+.plc-lab .plc-contact svg { width: 100%; height: 38px; }
+.plc-lab .plc-contact path { fill: none; stroke: var(--plc-line); stroke-width: 2; }
+.plc-lab .plc-contact[data-incoming="true"] .plc-in,
+.plc-lab .plc-contact[data-outgoing="true"] :is(.plc-symbol, .plc-out) {
+  stroke: var(--plc-on);
+  stroke-width: 3;
+}
+
+.plc-lab .plc-state {
+  display: inline-block;
+  padding: .1rem .15rem;
+  color: var(--plc-off);
+  white-space: nowrap;
+}
+
+.plc-lab .plc-contact[data-outgoing="true"] .plc-state,
+.plc-lab .plc-state[data-value="TRUE"] {
+  color: var(--plc-on);
+  background: var(--plc-on-fill);
+}
+
+.plc-lab .plc-remove { min-width: 1.8rem; }
+.plc-lab .plc-contact .plc-remove { margin-top: .15rem; }
+
+.plc-lab .plc-board {
+  position: relative;
+  min-width: 480px;
+  min-height: 320px;
+  background-image: radial-gradient(var(--plc-grid) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.plc-lab .plc-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.plc-lab .plc-wires path { fill: none; stroke: var(--plc-line); stroke-width: 2; }
+.plc-lab .plc-wires [data-value="TRUE"] { stroke: var(--plc-on); stroke-width: 3; }
+.plc-lab .plc-wires [data-value="pending"] { stroke: var(--plc-on); stroke-dasharray: 5 4; }
+
+.plc-lab .plc-node {
+  position: absolute;
+  width: 130px;
+  border: 1px solid var(--plc-line);
+  background: var(--sy-c-surface);
+}
+
+.plc-lab .plc-node:focus-within { z-index: 1; }
+
+.plc-lab .plc-node-header {
+  display: flex;
+  border-bottom: 1px solid var(--sy-c-border);
+}
+
+.plc-lab .plc-node-header button { border-width: 0; }
+.plc-lab .plc-node-header [data-move] {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.plc-lab .plc-node-ports {
+  display: flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: .15rem;
+  padding: .18rem .24rem;
+}
+
+.plc-lab .plc-node-inputs { display: grid; gap: .14rem; }
+
+.plc-lab .plc-bit-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+}
+
+.plc-lab .plc-bit-toggle > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.plc-lab .plc-bit-toggle > input:focus-visible + .plc-toggle-mark {
+  outline: 2px solid var(--plc-on);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .plc-lab .plc-bit-toggle .plc-toggle-mark {
+    forced-color-adjust: none;
+    color: CanvasText;
+    background: Canvas;
+  }
+
+  .plc-lab .plc-bit-toggle > input:checked + .plc-toggle-mark {
+    color: HighlightText;
+    background: Highlight;
+    border-color: Highlight;
+  }
+
+  .plc-lab .plc-bit-toggle > input:focus-visible + .plc-toggle-mark { outline-color: Highlight; }
+}
+
+.plc-lab .plc-port {
+  min-width: 1.7rem;
+  min-height: 1.7rem;
+  padding-inline: .2rem;
+  touch-action: none;
+  user-select: none;
+}
+
+.plc-lab .plc-port[data-connected="true"] { border-color: var(--plc-line); }
+.plc-lab .plc-port[aria-pressed="true"] {
+  border-color: var(--plc-on);
+  background: var(--plc-on-fill);
+}
+
+.plc-lab .plc-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

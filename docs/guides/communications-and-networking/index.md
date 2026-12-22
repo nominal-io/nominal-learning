@@ -4,6 +4,8 @@
 {.lead}
 Moving data between instruments, controllers and systems reliably and at scale.
 
+This section is for engineers who connect computers to instruments and controllers. The guides cover the protocols you're likely to meet, including CAN, serial, Ethernet, Modbus, SCPI and OPC UA. They also explain how bandwidth, latency and backpressure limit what a link can carry.
+
 ::::{grid} 1 2 4 4
 :gutter: 4
 :margin: 4 0 0 0
@@ -16,6 +18,16 @@ Moving data between instruments, controllers and systems reliably and at scale.
 :class-card: category-card
 
 How a computer talks to instruments and controllers: the OSI layers, CAN, serial, Ethernet, Modbus and SCPI.
+:::
+
+:::{grid-item-card} Choosing an industrial communication protocol
+:link: /guides/communications-and-networking/choosing-an-industrial-communication-protocol
+:link-type: doc
+:img-top: /_static/thumbnails/choosing-an-industrial-communication-protocol.svg
+:img-alt: A drive, a PLC, an HMI and a SCADA system linked in a chain
+:class-card: category-card
+
+Follow a pump’s speed command and pressure reading to see where EtherNet/IP, PROFINET, ADS, OPC UA and MQTT fit.
 :::
 
 :::{grid-item-card} TwinCAT, ADS and OPC UA
@@ -36,6 +48,16 @@ Follow a carton counter from the conveyor to its display through EtherCAT, TwinC
 :class-card: category-card
 
 How CAN nodes share one pair of wires, and how to decode their frames into channels.
+:::
+
+:::{grid-item-card} Fieldbus protocols
+:link: /guides/communications-and-networking/bus-protocols
+:link-type: doc
+:img-top: /_static/thumbnails/bus-protocols.svg
+:img-alt: Two cameras taking one picture per second, with camera B half a second behind camera A
+:class-card: category-card
+
+How devices take turns on a shared bus, exchange readings each cycle, and synchronize when they sample.
 :::
 
 :::{grid-item-card} Network performance
