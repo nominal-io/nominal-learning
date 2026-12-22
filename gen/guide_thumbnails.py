@@ -897,7 +897,6 @@ def synchronization(s: Svg) -> None:
     s.line(550, 420, 550, 395, EDGE, 4, arrow=True)
     s.line(250, 420, 250, 445, EDGE, 4)
     s.text(400, 460, "PLL", 26, MUTE, "middle", 600)
-# -- Series: software-defined radio, Kalman filters ----------------------------------------
 
 
 def discrete_bayes(s: Svg) -> None:
