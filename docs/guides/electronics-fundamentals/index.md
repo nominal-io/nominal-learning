@@ -4,7 +4,7 @@
 {.lead}
 Voltage, current, resistance, and the circuits built from them, from a single resistor to logic gates.
 
-This section is for engineers and technicians who work with hardware but didn't start in electronics. Ten short guides condense the open textbook [Lessons In Electric Circuits](https://ibiblio.org/kuphaldt/electricCircuits/index.htm) by Tony R. Kuphaldt, which is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each guide links to the chapters it summarizes. A hands-on guide then builds logic on an FPGA board.
+This section is for engineers and technicians who work with hardware but didn't start in electronics. Ten short guides condense the open textbook [Lessons In Electric Circuits](https://ibiblio.org/kuphaldt/electricCircuits/index.htm) by Tony R. Kuphaldt, which is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each guide links to the chapters it summarizes. Two hands-on guides then build logic on an FPGA board.
 
 ::::{grid} 1 2 4 4
 :gutter: 4
@@ -110,6 +110,16 @@ How op-amps set gain with two resistors, from voltage followers to sensor signal
 How NOT, AND, OR, NAND, NOR and XOR gates work, how Boolean algebra simplifies them, and how a latch stores a bit.
 :::
 
+:::{grid-item-card} FPGAs, explained like we're all five
+:link: /guides/electronics-fundamentals/fpga-explained
+:link-type: doc
+:img-top: /_static/thumbnails/fpga-explained.svg
+:img-alt: A grid of small squares joined by lines, with a few squares lit
+:class-card: category-card
+
+What an FPGA is, what its logic cells and bitstream do, and how it differs from a CPU and a custom chip, with no hardware background needed.
+:::
+
 :::{grid-item-card} "Hello, world" on an FPGA
 :link: /guides/electronics-fundamentals/fpga-hello-world
 :link-type: doc
@@ -138,6 +148,16 @@ Three lines of Verilog that count in binary on a board's eight LEDs, explained o
 :class-card: category-card
 
 What Yosys, nextpnr, Project Trellis and openFPGALoader each do to a Verilog file, and how to read the reports they print.
+:::
+
+:::{grid-item-card} FPGA ADC readings in Nominal
+:link: /guides/electronics-fundamentals/fpga-adc-to-nominal
+:link-type: doc
+:img-top: /_static/thumbnails/fpga-adc-to-nominal.svg
+:img-alt: An analog curve entering a chip, and a row of sampled points leaving it
+:class-card: category-card
+
+Read the ULX3S board's ADC from Verilog, send each reading over USB, and stream the readings to a Nominal dataset from Python.
 :::
 
 ::::

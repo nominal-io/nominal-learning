@@ -159,6 +159,16 @@ _PAGE_ASSETS = {
 # matter it doesn't know when it formats a notebook. README.md, "Search titles and descriptions", has
 # the rules.
 _SEARCH = {
+    "guides/electronics-fundamentals/fpga-adc-to-nominal": (
+        "Stream FPGA ADC readings to Nominal from a ULX3S board",
+        "How do you get an FPGA board's ADC readings into Nominal? Reads a MAX11125 over SPI in Verilog, "
+        "and streams each reading over USB serial with Python.",
+    ),
+    "guides/electronics-fundamentals/fpga-explained": (
+        "What is an FPGA? Logic cells and bitstreams in plain words",
+        "What is an FPGA, and how does it differ from a CPU or a custom chip? Explains lookup tables, flip-flops, "
+        "bitstreams and Verilog with numbers from one ECP5.",
+    ),
     "guides/electronics-fundamentals/fpga-hello-world": (
         "FPGA Hello, world with an AI agent and open source tools",
         "How do you start with FPGAs without vendor tools? Prompts an AI agent to write, simulate and build a "
@@ -427,6 +437,7 @@ _FAQ_PAGES = {
     "guides/signal-processing-and-analysis/kalman/tuning-kalman-filters",
     "guides/flight-test/carpet-plot",
     "guides/flight-test/airfoil-carpet-plot",
+    "guides/flight-test/vn-diagram",
     "guides/flight-test/quaternions",
     "guides/flight-test/quaternions-python",
     "guides/flight-test/gimbal-lock",
