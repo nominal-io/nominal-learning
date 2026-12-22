@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320" width="520" height="320" role="img" aria-labelledby="t d">
+  <title id="t">Impedance of a series resistor and inductor</title>
+  <desc id="d">A right triangle on the complex plane. The resistance of 5 ohms runs along the real axis, the inductive reactance of 3.77 ohms runs up the imaginary axis, and the impedance of 6.26 ohms is the hypotenuse at 37 degrees.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9Z" fill="#a7afbd"/></marker>
+  </defs>
+  <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 260H430" stroke="#a7afbd" marker-end="url(#arr)"/>
+    <path d="M80 280V34" stroke="#a7afbd" marker-end="url(#arr)"/>
+    <path d="M80 260L330 260" stroke="#eeeeee" stroke-width="3"/>
+    <path d="M330 260L330 71.5" stroke="#ffb000" stroke-width="3"/>
+    <path d="M80 260L330 71.5" stroke="#52d9b1" stroke-width="3"/>
+    <path d="M320 260V250H330" stroke="#a7afbd" stroke-width="1.5"/>
+    <path d="M140 260A60 60 0 0 0 127.9 223.9" stroke="#eeeeee" stroke-width="1.5"/>
+  </g>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#eeeeee">
+    <text x="205.0" y="282" text-anchor="middle">R = 5 Ω</text>
+    <text x="340" y="170.8" fill="#ffb000">X<tspan font-size="11" dy="3">L</tspan><tspan dy="-3"> = 3.77 Ω</tspan></text>
+    <text x="195.0" y="157.8" text-anchor="end" fill="#52d9b1">Z = 6.26 Ω</text>
+    <text x="148" y="248">37.0°</text>
+    <text x="436" y="265" fill="#a7afbd">Real</text>
+    <text x="90" y="30" fill="#a7afbd">Imaginary</text>
+  </g>
+</svg>

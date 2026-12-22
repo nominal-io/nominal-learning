@@ -4,6 +4,8 @@
 {.lead}
 Analyzing signals in the time and frequency domains, and extracting insight from experimental data.
 
+This section is for engineers who analyze recorded signals, from rotating machinery to radio. The guides cover spectra, windows and spectrograms, the Smith chart, and the statistics behind control charts and design of experiments. Three notebooks work through flight telemetry and radio data.
+
 ::::{grid} 1 2 4 4
 :gutter: 4
 :margin: 4 0 0 0
@@ -16,6 +18,26 @@ Analyzing signals in the time and frequency domains, and extracting insight from
 :class-card: category-card
 
 Spectra, windows, PSDs, spectrograms and orders: what a signal's frequencies show, and the sample rate and record length you need to see them.
+:::
+
+:::{grid-item-card} Smith chart
+:link: smith-chart
+:link-type: doc
+:img-top: /_static/thumbnails/smith-chart.svg
+:img-alt: A Smith chart with a curve through its center
+:class-card: category-card
+
+What a Smith chart plots, how to read one, and how to use it to match an antenna, with interactive charts.
+:::
+
+:::{grid-item-card} Kalman filters
+:link: kalman/index
+:link-type: doc
+:img-top: /_static/thumbnails/kalman-filter-1d.svg
+:img-alt: Noisy measurements with a smooth Kalman filter estimate and its uncertainty band
+:class-card: category-card
+
+State estimation from noisy measurements: the g-h, Bayes, Kalman, nonlinear and particle filters, and smoothers, in short notebooks on simulated data.
 :::
 
 :::{grid-item-card} Plane with an SDR

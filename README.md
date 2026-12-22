@@ -26,13 +26,25 @@ docs/                       the site: the guides and the reference
 docs/guides/<category>/     a category's landing page and its notebooks
 docs/guides/notebooks/      Running the notebooks, and the notebooks that fit no category
 docs/reference/sample-data/ the learning.data docs
-docs/_ext/                  the {gloss} role
-docs/_static/thumbnails/    the category pages' card pictures, drawn by gen/guide_thumbnails.py
+docs/_ext/                  the {gloss} role, and {youtube-short}, a video card
+docs/_templates/            the page template that writes a page's search title
+docs/_static/thumbnails/    the card pictures, each with a -light version; gen/guide_thumbnails.py draws them
 src/learning/data/          the sample datasets: `from learning.data.rf import sigmf_synthetic`
 gen/                        scripts that generate datasets and thumbnails, for traceability
 tests/                      tests of learning.data
 .jupyter/                   makes JupyterLab open .md files as notebooks
 ```
+
+## Search titles and descriptions
+
+A page's `<title>` is "<heading> - Learning", and docs.nominal.io takes its description from its
+lead paragraph. `_SEARCH` in `docs/conf.py` sets both for the pages listed there.
+
+- The title is the whole `<title>`, so it doesn't get " - Learning". Keep it to 60 characters, with
+  the search term the page answers first.
+- The description is 140 to 155 characters, says what question the page answers, and doesn't repeat
+  the lead paragraph.
+- Both say only what the page covers.
 
 ## Notebooks
 
@@ -42,6 +54,7 @@ work through what the prose explains, plotting with `learning.style.set_matplotl
 that isn't a guide goes in its category's folder under `docs/guides/`. Add a new page to the category's
 toctree in `docs/index.md`, and add a card for it to the category's `index.md`. A card's picture is a
 screenshot from the notebook, or a thumbnail that `gen/guide_thumbnails.py` draws (`just gen-thumbnails`).
+The script also writes each picture's `-light` version, and `docs/_static/thumbnails-light.css`, which shows it on a light page. Add a hand-drawn SVG to `HAND_DRAWN` there so it gets one too.
 Add its dependencies with `uv add --group notebooks <package>`.
 
 `just build` runs every notebook, so the published pages show their outputs. The exception is a
@@ -50,9 +63,24 @@ workspace, so the build runs it only when `LEARNING_RUN_NOTEBOOKS=1` is set, and
 with its code and no outputs. Keep a guide's code cells free of Nominal connections, so it always runs;
 show Nominal code there as a plain `python` block.
 
+## Structured Text highlighting
+
+The PLC guide reads its Structured Text example from a generated HTML file. After editing
+`tray-indicator.st`, regenerate the HTML from the repository root. This uses Highlight.js and
+the [Structured Text grammar](https://github.com/highlightjs/highlightjs-structured-text) (both
+BSD-3-Clause). Node.js and npm are only needed to regenerate the HTML, not to build the docs.
+
+```sh
+deps="$(mktemp -d)"
+npm install --prefix "$deps" --ignore-scripts --no-save --no-package-lock \
+  highlight.js@11.12.0 highlightjs-structured-text@1.7.11
+example=docs/guides/control-and-automation/plc-examples/tray-indicator
+NODE_PATH="$deps/node_modules" node gen/highlight_structured_text.cjs "$example.st" > "$example.html"
+```
+
 ## Sample data
 
-`learning.data` holds sample datasets, grouped by domain (`aero`, `med`, `rf`). It has no
+`learning.data` holds sample datasets, grouped by domain (`aero`, `auto`, `med`, `rf`). It has no
 dependencies of its own; install the extras for the formats you read, such as
 `nominal-learning[med]`. `docs/reference/sample-data/` documents it.
 
@@ -71,9 +99,9 @@ just hash-files src/learning/data/aero/flight_dc   # print its [[files]] manifes
 
 The theme's README, "CI", has how the bump, the gate and the preview work.
 
-## Publishing on dev.nominal.io
+## Publishing on docs.nominal.io
 
-dev.nominal.io pulls the docs from this repo's latest GitHub Pages upload. To publish them there,
+docs.nominal.io pulls the docs from this repo's latest GitHub Pages upload. To publish them there,
 add a `[[project]]` to its `sites.toml`, and the project to its `[groups]`:
 
 ```toml

@@ -75,6 +75,11 @@ Acknowledging an alarm says that someone saw it, not that the problem is fixed. 
 ISA-18.2's first edition draws every state an alarm can be in, and what moves it from one to the next:[^iconics-isa][^nasby]
 
 ```mermaid
+---
+# ELK draws the many crossing transitions more cleanly than dagre, the theme's default
+config:
+  layout: elk
+---
 stateDiagram-v2
     state "States A to F" as alarm {
         A: A. Normal
@@ -411,7 +416,7 @@ ISA-18.2 is written for the process industries.[^siemens-wp] On a test stand, th
 
 ## Alarms in Nominal
 
-A Nominal streaming checklist evaluates a published [checklist](https://dev.nominal.io/platform/reference/glossary/#checklist) against an asset's live data. When a check fails, it can create an event and notify an integration such as Slack.[^nominal-streaming-checklists] The events give you a record of every alarm to count and review in a {gloss}`workbook`.
+A Nominal streaming checklist evaluates a published [checklist](https://docs.nominal.io/platform/reference/glossary/#checklist) against an asset's live data. When a check fails, it can create an event and notify an integration such as Slack.[^nominal-streaming-checklists] The events give you a record of every alarm to count and review in a {gloss}`workbook`.
 
 ```python
 from datetime import timedelta
@@ -489,6 +494,10 @@ To check the heating rate of your own motors, plot each motor's winding temperat
 - OPC Foundation, [OPC 10000-9: Alarms and Conditions](https://reference.opcfoundation.org/Core/Part9/v105/docs/), the alarm model that OPC UA servers and clients share.
 - R. Ewaschuk, [Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/), chapter 6 of Google's *Site Reliability Engineering*, on alerts in software operations.
 
+## Related guides
+
+- [Live monitoring and post-test review](live-monitoring-vs-post-test-review.md), on watching a test as it runs and reviewing it afterward.
+
 ## References
 
 [^exida-primer]: exida, ["Alarm Management Primer"](https://www.exida.com/Alarm-Management/Alarm-Management-Primer). Retrieved 2026-11-19.
@@ -516,5 +525,5 @@ To check the heating rate of your own motors, plot each motor's winding temperat
 [^hollifield]: B. Hollifield, ["Taming the wild alarm system – part one"](https://www.octave.com/learn/resources/blogs/taming-wild-alarm-system-part-one), Octave. Retrieved 2026-11-19.
 [^tennant]: M. Tennant, Yokogawa, ["Implementing Alarm Management per the ANSI/ISA-18.2 Standard"](https://www.yokogawa.com/uk/library/resources/media-publications/implementing-alarm-management-per-the-ansi-isa-182-standard-control-engineering), *Control Engineering*, 2013. Retrieved 2026-11-19.
 [^buncefield]: COMAH Competent Authority, ["Buncefield: Why did it happen?"](https://www.icheme.org/media/10706/buncefield-report.pdf), HSE, 2011. Retrieved 2026-11-19.
-[^nominal-streaming-checklists]: Nominal, ["Trigger alerts on live data"](https://dev.nominal.io/python/guides/streaming/streaming-checklists/). Retrieved 2026-11-19.
+[^nominal-streaming-checklists]: Nominal, ["Trigger alerts on live data"](https://docs.nominal.io/python/guides/streaming/streaming-checklists/). Retrieved 2026-11-19.
 [^nominal-client]: Nominal, `Checklist.execute_streaming` and `StreamingNotificationConfig` in the [nominal](https://pypi.org/project/nominal/) Python client, version 1.186.0. Retrieved 2026-11-19.

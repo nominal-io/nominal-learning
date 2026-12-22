@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 306" width="560" height="306" role="img" aria-labelledby="t d">
+<title id="t">Full-wave bridge rectifier</title>
+<desc id="d">A four-diode bridge between an AC source and a load. On the positive half-cycle the current flows through the upper right diode, the load, and the lower left diode.</desc>
+<g fill="none" stroke="#a7afbd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<path d="M70 50H300M220 130H150"/>
+<path d="M70 210H142M158 210H300" stroke="#52d9b1"/>
+<path d="M142 210a8 8 0 0 1 16 0" stroke="#52d9b1"/>
+<path d="M70 50H300" stroke="#52d9b1"/>
+<circle cx="70" cy="130" r="22"/>
+<path d="M58 130q6 -12 12 0t12 0" stroke="#eeeeee"/>
+<path d="M70 50V108M70 152V210"/>
+<path d="M70 50V108" stroke="#52d9b1"/><path d="M70 152V210" stroke="#52d9b1"/>
+<g stroke="#52d9b1" transform="translate(340.0 90.0) rotate(45.0)"><path d="M-56.6 0H-9M9 0H56.6"/><path d="M-9 -10V10L9 0Z"/><path d="M9 -10V10"/></g>
+<g stroke="#52d9b1" transform="translate(260.0 170.0) rotate(45.0)"><path d="M-56.6 0H-9M9 0H56.6"/><path d="M-9 -10V10L9 0Z"/><path d="M9 -10V10"/></g>
+<g stroke="#a7afbd" transform="translate(260.0 90.0) rotate(-45.0)"><path d="M-56.6 0H-9M9 0H56.6"/><path d="M-9 -10V10L9 0Z"/><path d="M9 -10V10"/></g>
+<g stroke="#a7afbd" transform="translate(340.0 170.0) rotate(-45.0)"><path d="M-56.6 0H-9M9 0H56.6"/><path d="M-9 -10V10L9 0Z"/><path d="M9 -10V10"/></g>
+<path d="M380 130H480" stroke="#52d9b1"/>
+<path stroke="#52d9b1" d="M480.0 130.0L480.0 140.0L471.0 146.7L489.0 160.0L471.0 173.3L489.0 186.7L471.0 200.0L489.0 213.3L480.0 220.0L480.0 230.0"/>
+<path d="M480 230V260H150V130H220" stroke="#52d9b1"/>
+<text x="38" y="135" text-anchor="end" fill="#eeeeee" stroke="none" font-weight="normal">AC</text>
+<text x="496" y="186" text-anchor="start" fill="#eeeeee" stroke="none" font-weight="normal">Load</text>
+<text x="400" y="122" text-anchor="start" fill="#ffb000" stroke="none" font-weight="700">+</text>
+<text x="196" y="122" text-anchor="end" fill="#ffb000" stroke="none" font-weight="700">−</text>
+<text x="300" y="292" text-anchor="middle" fill="#eeeeee" stroke="none" font-weight="normal">Positive half-cycle: current passes through two diodes in series</text>
+</g>
+</svg>

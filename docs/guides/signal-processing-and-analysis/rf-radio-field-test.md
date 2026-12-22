@@ -23,6 +23,13 @@ measurements.
 
 {download}`Download the notebook <rf-radio-field-test.md>` to run it in JupyterLab.
 
+```{youtube-short} fG-idFlIm4U
+:title: W-band radio, explained
+:length: 2:39
+:uploaded: 2026-12-14T09:54:12-08:00
+:description: What W-band is, what is inside a W-band radio, and how to trace a field-test failure to one part.
+```
+
 **Requirements:** a `default` [profile](inv:nominal:std:doc#guides/api-keys-setup)
 for the Nominal Python Client, and the packages the notebook imports, including scikit-rf and
 `nominal-learning[plotly]`. [Running the notebooks](../notebooks/running.md) explains how to set them up.
@@ -735,7 +742,7 @@ Mark RadioTwo's fan failure event on every time series plot.
 
 ### Touchstone files
 
-One radio's component data, on a Smith chart and in log magnitude.
+One radio's component data, on a Smith chart and in log magnitude. [What is a Smith chart?](smith-chart.md) explains how to read the chart.
 
 +++
 
@@ -756,3 +763,9 @@ The workbook it builds in Nominal. Select the image to open it at full size:
 :width: 100%
 :target: ../../../_images/rf-radio-touchstone-workbook.png
 ```
+
+## Further reading
+
+- [What is a Smith chart?](smith-chart.md), for reading the antenna's S11 plot.
+- [Plane with an SDR](flight-sdr.md), for a radio's IQ samples next to flight telemetry.
+- [Frequency domain](../frequency-domain.md), for spectra and filters.

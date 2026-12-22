@@ -8,18 +8,18 @@ kernelspec:
   name: python3
 ---
 
-# Distributed control
+# Central and distributed control
 
 {.lead}
 Control can live in one central controller with a lot of I/O, or be spread across many smaller devices that each run part of it. Where it lives decides how much each controller is responsible for, and how much coordination has to happen between them.
 
 {download}`Download this page as a notebook <distributed-control.md>` to run its code in JupyterLab. [Running the notebooks](notebooks/running.md) explains how to set it up.
 
-## Where control lives
+## Centralized vs distributed control
 
-Control can live in two places:
+Centralized control puts every loop in one controller. Distributed control gives each device its own loops, and coordinates them over a network. Control can live in either place:
 
-- **Central.** One controller with a lot of {gloss}`I/O points <I/O point>` runs every loop. Its I/O can sit in one rack, or be spread around a machine on a fieldbus such as [EtherCAT](communications.md#industrial-ethernet-ethercat-and-opc-ua).
+- **Central**, or centralized. One controller with a lot of {gloss}`I/O points <I/O point>` runs every loop. Its I/O can sit in one rack, or be spread around a machine on a fieldbus such as [EtherCAT](communications.md#industrial-ethernet-ethercat-and-opc-ua).
 - **Distributed.** Many smaller devices, such as {gloss}`PLCs <PLC>`, motor drives and embedded controllers, each run their own loops, and exchange values over a network.
 
 ```mermaid
@@ -54,7 +54,7 @@ The two can be mixed. At large physics facilities, control that needs a determin
 | Milliseconds | Adapts from one cycle to the next | CPU |
 | Seconds | Compensates for long-term drift | External modules and slow feedback loops |
 
-A {gloss}`dyno <dynamometer>`, where two load motors brake the motor under test, mixes them too. One program runs the sequence for all three motors, while each motor controller closes its own speed and current loops. The software sets speed setpoints 10 times a second, and the motor controllers hold the speed in between. See [Loop rates](control.md#loop-rates).
+A {gloss}`dyno <dynamometer>`, where two load motors brake the motor under test, mixes them too. One program runs the sequence for all three motors, while each motor controller closes its own speed and current loops. The software sets speed setpoints 10 times a second, and the motor controllers hold the speed in between. See [Loop rates](control.md#how-fast-should-a-control-loop-run).
 
 ## Responsibility and coordination
 
@@ -122,7 +122,7 @@ pd.DataFrame(
 ).round(1)
 ```
 
-A delay of 100 µs, a tenth of the period, barely changes the response. A delay of 300 µs, almost a third of the period, raises the [overshoot](control.md#reading-a-step-response) from 9% to 31%. As the delay nears the period, the loop takes longer to stop swinging, and at 1 ms the swings grow: the loop is unstable. In the plot, the curves for no delay and 100 µs almost overlap, while the curve for 1 ms runs off the chart:
+A delay of 100 µs, a tenth of the period, barely changes the response. A delay of 300 µs, almost a third of the period, raises the [overshoot](control.md#how-to-read-a-step-response) from 9% to 31%. As the delay nears the period, the loop takes longer to stop swinging, and at 1 ms the swings grow: the loop is unstable. In the plot, the curves for no delay and 100 µs almost overlap, while the curve for 1 ms runs off the chart:
 
 ```{code-cell} ipython3
 fig, ax = plt.subplots()
@@ -243,6 +243,20 @@ Where the process tolerates it, the ordinary network is enough. Two devices star
 
 The dyno works this way. Its DUT and load motors have separate controllers on one CAN bus, and the software updates their setpoints 10 times a second. That's close enough, because the sequence ramps slowly and waits for each test point to settle. See [Ramps, limits and settling](control.md#ramps-limits-and-settling-the-dynos-sequence).
 
+## DCS, PLC and SCADA
+
+In process industries, a distributed control system (DCS) is a specific architecture, not any system with more than one controller. A DCS controls production within one site, such as an oil refinery or a power plant. It has "a supervisory level of control to oversee multiple integrated sub-systems that are responsible for controlling the details of a localized process". The supervisor sends setpoints to the distributed field controllers and requests data from them.[^nist-dcs]
+
+In this guide's terms, a DCS is distributed control with a central supervisor: each local controller runs its own loops, and the supervisor coordinates them.
+
+| Term | What it names[^nist-dcs] |
+| --- | --- |
+| DCS | A supervisory level of control over local controllers that share one production process, within one site |
+| PLC | A controller. In a DCS, PLCs are "local controllers within a supervisory control scheme". In a smaller system, a PLC can be the primary controller |
+| {gloss}`SCADA` | Monitoring and control of dispersed assets from a central location, where "centralized data acquisition is as important as control" |
+
+So a DCS and a PLC aren't alternatives. A PLC is a device, and a DCS is an architecture that can contain PLCs. A system built on a PLC alone differs from a DCS in that it generally lacks a central control server or HMI.[^nist-dcs] [What is a PLC?](control-and-automation/what-is-a-plc.md) covers the device.
+
 ## Choosing where control lives
 
 For each loop or action, compare its timing with the path it has to take:
@@ -256,6 +270,24 @@ For each loop or action, compare its timing with the path it has to take:
 | Steps in order, seconds apart | A {gloss}`sequence` or {gloss}`test executive` | The network, waiting for each step to finish |
 
 Safety functions belong in a certified safety controller, not in ordinary control software. See [Safety controllers](safety.md#safety-controllers). A safety signal that crosses a network uses a certified safety protocol, such as Safety over EtherCAT, which carries safety data on the same EtherCAT network as the standard data.[^fsoe]
+
+## Common questions
+
+### What is the difference between centralized and distributed control?
+
+In centralized control, one controller with a lot of I/O runs every loop. In distributed control, many smaller devices each run their own loops and exchange values over a network. The two can be mixed. See [Centralized vs distributed control](#centralized-vs-distributed-control).
+
+### Is a DCS the same as distributed control?
+
+A DCS is one form of it. A DCS has a supervisory level of control over local controllers that share a production process within one site.[^nist-dcs] Distributed control, as this guide uses it, is any system where separate devices each run their own loops.
+
+### What is the difference between a DCS and a PLC?
+
+A PLC is a controller, and a DCS is an architecture. In a DCS, PLCs are "local controllers within a supervisory control scheme". A PLC can also be the primary controller of a smaller system.[^nist-dcs] See [DCS, PLC and SCADA](#dcs-plc-and-scada).
+
+### When should a loop run in the device instead of over the network?
+
+When the loop's period is less than about 10 times the network's worst-case delay. Put that control in the device, or in a controller next to its I/O, and send it setpoints from above. See [Choosing where control lives](#choosing-where-control-lives).
 
 ## Further reading
 
@@ -289,3 +321,4 @@ Safety functions belong in a certified safety controller, not in ordinary contro
 [^ptp]: IEEE, ["IEEE 1588-2019: Standard for a Precision Clock Synchronization Protocol for Networked Measurement and Control Systems"](https://standards.ieee.org/ieee/1588/6825/), 2020. Retrieved 2026-11-18.
 [^white-rabbit]: M. Kreider et al., GSI and CERN, ["WhiteRabbit – A Novel, High Precision Timing System"](https://proceedings.jacow.org/pcapac2010/papers/frcoma01.pdf), PCaPAC 2010, FRCOMA01. Retrieved 2026-11-18.
 [^fsoe]: EtherCAT Technology Group, ["Safety over EtherCAT"](https://www.ethercat.org/en/safety.html). Retrieved 2026-11-19.
+[^nist-dcs]: K. Stouffer et al., NIST, ["Guide to Operational Technology (OT) Security"](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf), SP 800-82r3, sections 2.3.2 to 2.3.4, September 2023. Retrieved 2026-12-04.

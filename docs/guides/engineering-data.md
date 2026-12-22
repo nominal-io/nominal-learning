@@ -17,7 +17,7 @@ Data from industrial systems is time series from many channels, and it's useful 
 
 ## What test data is made of
 
-A test produces two kinds of information: time series, and metadata that relates them to the physical world. Each {gloss}`channel` is a named set of (time, value) pairs, and separate channels can share timestamps or each have their own. The metadata describes the data in terms of physical things, such as the unit tested and the stand, and spans of time, such as runs and events.[^nominal-data-model]
+A test produces two kinds of information: time series, and metadata that relates them to the physical world. Each {gloss}`channel` is a named set of (time, value) pairs, and separate channels can share timestamps or each have their own. The metadata describes the data in terms of physical things, such as the unit tested and the stand, and spans of time, such as runs and {gloss}`events <event>`.[^nominal-data-model]
 Some context can't be read from the values at all. Take a {gloss}`dyno <dynamometer>`, where two load motors brake the motor under test, each through its own motor controller:
 
 - A motor temperature of exactly 0.0 °C, or a large negative value, means no sensor is fitted, not a cold motor.
@@ -88,7 +88,7 @@ Facebook built Gorilla, an in-memory {gloss}`time-series database`, for its moni
 
 ### Warehouses, lakes and lakehouses
 
-{gloss}`Data warehouses <data warehouse>` began as a way to collect data from a business's operational databases for decision support and business intelligence, written to a schema chosen in advance. {gloss}`Data lakes <data lake>` came next: low-cost storage with a file interface, holding raw data in open formats such as Parquet, with the schema applied when the data is read. Analysis tools, such as machine learning libraries, can read those files directly. A lakehouse keeps data in open formats on low-cost storage, and adds database features over it, such as transactions, versioning, indexing and caching.[^lakehouse]
+{gloss}`Data warehouses <data warehouse>` began as a way to collect data from a business's operational databases for decision support and business intelligence, written to a schema chosen in advance. {gloss}`Data lakes <data lake>` came next: low-cost storage with a file interface, holding raw data in open formats such as Parquet, with the schema applied when the data is read. Analysis tools, such as machine learning libraries, can read those files directly. A lakehouse keeps data in open formats on low-cost storage, and adds database features over it, such as transactions, versioning, indexing and caching.[^lakehouse] Nominal's launch video calls lakehouses built for business tables, such as Databricks and Snowflake, legacy data lakehouses.[^nominal-launch]
 
 ```mermaid
 flowchart LR
@@ -105,7 +105,7 @@ Downsample for display, and keep the raw data. The dyno's loaded-test script log
 
 Time-series databases can delete data automatically once it reaches a set age. InfluxDB's guide suggests keeping "the high precision raw data for only a limited time", storing downsampled summaries for longer, and setting how long each is kept with a retention policy.[^influx-downsample] Ignition's historian can partition and delete old data too.[^ign-historian]
 
-Before a policy deletes raw data, check what your industry requires. US drug manufacturers, for example, must keep each batch's production and control records for at least 1 year after the batch's expiration date.[^cfr-211-180] The dyno's loaded-test script logs every run, including aborted ones, which its manual says "are usually the informative ones."
+Before a policy deletes raw data, check what your industry requires. US drug manufacturers, for example, must keep each {gloss}`batch`'s production and control records for at least 1 year after the batch's expiration date.[^cfr-211-180] The dyno's loaded-test script logs every run, including aborted ones, which its manual says "are usually the informative ones."
 
 ## Finding data later
 
@@ -113,7 +113,8 @@ The FAIR principles, written for scientific data, set out what makes data findab
 
 - **Units.** Store each channel's {gloss}`engineering units` with it. The Mars Climate Orbiter was lost because ground software wrote thruster impulse to a file in pound-force seconds, where the file's interface specification required newton-seconds. The navigation team assumed metric units, underestimated the thrusters' effect by a factor of 4.45, and the spacecraft arrived about 170 km lower than planned.[^mco]
 - **Names.** Name each channel by where it comes from and what it measures. The dyno's software names channels by controller and quantity, such as `dut.velocity` and `left_load.motor_temperature`.
-- **Configuration and calibration.** Record which instrument filled each role, its {gloss}`calibration`, and the system's configuration, for each run. The dyno's manual says to keep each motor controller's exported configuration under version control.- **The unit and the run.** Link each run's data to the unit it tested, so you can trace from a unit to its data and back. See {gloss}`Genealogy`.
+- **Configuration and calibration.** Record which instrument filled each role, its {gloss}`calibration`, and the system's configuration, for each run. The dyno's manual says to keep each motor controller's exported configuration under version control.
+- **The unit and the run.** Link each run's data to the unit it tested, so you can trace from a unit to its data and back. See {gloss}`Genealogy`.
 
 ## In Nominal
 
@@ -121,7 +122,7 @@ A Nominal dataset stores time-series and log data, and grows as you upload or st
 
 Nominal's docs show how to upload CSV, Parquet, HDF5, NI TDMS, Avro, JSON Lines logs, MCAP, ArduPilot DataFlash, MAVLink and PX4 ULog files, and video. For another format, you can request support or write a file extractor.[^nominal-file-ingestion] A CSV or Parquet file needs one timestamp column, and every other column becomes a channel.[^nominal-csv-parquet] A TDMS channel becomes a channel named `<group>.<channel>`.[^nominal-tdms] To stream data instead, see [Network performance](network-performance.md#example-streaming-to-nominal).
 
-Units are UCUM symbols, such as `Cel` for degrees Celsius, so workbooks can convert between them. Setting a unit changes the label, not the stored values. Register a channel before its first values arrive if they could give it the wrong type, such as a setpoint that reads 0 at start-up and becomes an integer channel. `add_channel` returns an existing channel unchanged, even if its unit or description differ.[^nominal-channels]
+Units are UCUM symbols, such as `Cel` for degrees Celsius, so {gloss}`workbooks <workbook>` can convert between them. Setting a unit changes the label, not the stored values. Register a channel before its first values arrive if they could give it the wrong type, such as a setpoint that reads 0 at start-up and becomes an integer channel. `add_channel` returns an existing channel unchanged, even if its unit or description differ.[^nominal-channels]
 
 ```python
 from nominal.core import ChannelDataType, NominalClient
@@ -171,7 +172,7 @@ print(f"Three controllers: {three:,} values/s")
 print(f"12-minute soak test: {three * 12 * 60:,} values")
 ```
 
-The dyno's loaded-test script writes a CSV row 50 times a second. Suppose each row holds a timestamp and the latest of all 27 values, so the run is 36,000 rows. Suppose too that a value written to its resolution, such as `-12.3`, averages 5 characters, and that a value written with 17 significant digits, such as `-12.300000000000001`, takes 19. The run's size then depends on how each row stores its values:
+The dyno's loaded-test script writes a CSV row 50 times a second. Suppose each row holds a timestamp and the latest of all 27 values, so the run is 36,000 rows. Suppose too that a value written to its {gloss}`resolution`, such as `-12.3`, averages 5 characters, and that a value written with 17 significant digits, such as `-12.300000000000001`, takes 19. The run's size then depends on how each row stores its values:
 
 | Each row stores | Bytes per row | 12-minute run |
 | --- | ---: | ---: |
@@ -354,6 +355,16 @@ with h5py.File(folder / "run.h5") as h5:
     print(dict(h5["right_load.motor_temperature"].attrs))
 ```
 
+## Where this fits in Nominal
+
+Nominal's launch video describes it as "The Hardware Intelligence Platform. Powered by a purpose-built lakehouse for engineering data."[^nominal-launch] Nominal stores time-series data with the metadata that relates it to the physical world: assets for equipment, runs for time ranges, and events for zones of interest.[^nominal-data-model] [In Nominal](#in-nominal) above covers its datasets, units and file uploads. The client libraries, connectors and SQL queries all lead to one underlying data store.[^nominal-stack]
+
+- [Platform overview](https://docs.nominal.io/platform/), on how Nominal stores data and how you reach it.
+- [Data model core concepts](https://docs.nominal.io/platform/data-model/), on datasets, assets, runs and events.
+- [The Nominal stack](https://docs.nominal.io/platform/stack/), on the client libraries, connectors and APIs.
+- [Python client quickstart](https://docs.nominal.io/python/guides/quickstart/), for a first upload.
+- [nominal.io](https://nominal.io), the product site.
+
 ## Further reading
 
 - ASAM, [ASAM MDF](https://www.asam.net/standards/detail/mdf/wiki/), a technical overview of MDF4, its blocks, conversion rules and bus logging.
@@ -361,11 +372,22 @@ with h5py.File(folder / "run.h5") as h5:
 - The HDF Group, [Introduction to HDF5](https://support.hdfgroup.org/documentation/hdf5/latest/_intro_h_d_f5.html), on groups, datasets and attributes.
 - Apache Parquet, [documentation](https://parquet.apache.org/docs/), including the file format and its encodings.
 - M. D. Wilkinson et al., [The FAIR Guiding Principles for scientific data management and stewardship](https://www.nature.com/articles/sdata201618), the principles in full.
-- Nominal, [Direct file ingestion](https://dev.nominal.io/file-ingestion/), for uploading each format to a dataset.
+- Nominal, [Direct file ingestion](https://docs.nominal.io/file-ingestion/), for uploading each format to a dataset.
+
+## Related guides
+
+- [Time-series data](time-series-data.md), on channels, timestamps and drawing long recordings.
+- [Data provenance](data-provenance.md), on recording where data came from and what was done to it.
+- [Telemetry ingestion](telemetry-ingestion.md), on moving values from their source to a store as they're measured.
+- [Test data file formats](test-data-file-formats.md), on choosing between CSV, TDMS, HDF5, Parquet and MCAP.
+- [Derived channels](derived-channels.md), on defining a calculated channel once and applying it to every run.
+- [Legacy data lakehouse or purpose-built lakehouse](legacy-vs-purpose-built-lakehouse.md), on what engineering data needs from a lakehouse, and how to move to one built for it.
+- [Replacing a historian](replacing-a-historian.md), on what a deadband hides, and moving test data out of a historian.
+- [Self-serve telemetry access](self-serve-telemetry-access.md), on letting test engineers query telemetry themselves.
 
 ## References
 
-[^nominal-data-model]: Nominal, ["Data model core concepts"](https://dev.nominal.io/platform/data-model/). Retrieved 2026-11-24.
+[^nominal-data-model]: Nominal, ["Data model core concepts"](https://docs.nominal.io/platform/data-model/). Retrieved 2026-11-24.
 [^rfc4180]: Y. Shafranovich, ["Common Format and MIME Type for Comma-Separated Values (CSV) Files"](https://www.rfc-editor.org/rfc/rfc4180), RFC 4180, IETF, October 2005. Retrieved 2026-11-24.
 [^ni-tdms]: NI, ["NI TDMS File Format"](https://www.ni.com/en/support/documentation/supplemental/06/the-ni-tdms-file-format.html), updated 2026-03-11. Retrieved 2026-11-24.
 [^asam-mdf]: ASAM, ["ASAM MDF"](https://www.asam.net/standards/detail/mdf/wiki/), standard wiki, covering MDF up to version 4.1.0. Retrieved 2026-11-24.
@@ -374,8 +396,8 @@ with h5py.File(folder / "run.h5") as h5:
 [^parquet-overview]: Apache Parquet, ["Overview"](https://parquet.apache.org/docs/overview/), Parquet documentation. Retrieved 2026-11-24.
 [^parquet-thrift]: Apache Parquet, `ColumnMetaData` and `FileMetaData` in [parquet.thrift](https://github.com/apache/parquet-format/blob/master/src/main/thrift/parquet.thrift), parquet-format. Retrieved 2026-11-24.
 [^goldberg]: D. Goldberg, ["What Every Computer Scientist Should Know About Floating-Point Arithmetic"](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html), *ACM Computing Surveys*, March 1991, reprinted in Oracle's *Numerical Computation Guide*, Theorem 15. Retrieved 2026-11-24.
-[^nominal-tdms]: Nominal, ["TDMS"](https://dev.nominal.io/file-ingestion/tdms/). Retrieved 2026-11-24.
-[^nominal-hdf5]: Nominal, ["HDF5"](https://dev.nominal.io/file-ingestion/hdf5/). Retrieved 2026-11-24.
+[^nominal-tdms]: Nominal, ["TDMS"](https://docs.nominal.io/file-ingestion/tdms/). Retrieved 2026-11-24.
+[^nominal-hdf5]: Nominal, ["HDF5"](https://docs.nominal.io/file-ingestion/hdf5/). Retrieved 2026-11-24.
 [^parquet-format]: Apache Parquet, ["File Format"](https://parquet.apache.org/docs/file-format/), Parquet documentation. Retrieved 2026-11-24.
 [^abadi]: D. J. Abadi, S. R. Madden and N. Hachem, ["Column-Stores vs. Row-Stores: How Different Are They Really?"](https://www.cs.umd.edu/~abadi/papers/abadi-sigmod08.pdf), SIGMOD 2008, sections 1 and 5.1. Retrieved 2026-11-24.
 [^parquet-encodings]: Apache Parquet, ["Encodings"](https://parquet.apache.org/docs/file-format/data-pages/encodings/), Parquet documentation. Retrieved 2026-11-24.
@@ -388,10 +410,12 @@ with h5py.File(folder / "run.h5") as h5:
 [^cfr-211-180]: US Code of Federal Regulations, [21 CFR 211.180, General requirements](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-J/section-211.180), paragraph (a). Retrieved 2026-11-24.
 [^fair]: M. D. Wilkinson et al., ["The FAIR Guiding Principles for scientific data management and stewardship"](https://www.nature.com/articles/sdata201618), *Scientific Data* 3, 160018, 2016. Retrieved 2026-11-24.
 [^mco]: NASA, ["Mars Climate Orbiter Mishap Investigation Board Phase I Report"](https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf), 1999-11-10, executive summary and section 4. Retrieved 2026-11-24.
-[^nominal-glossary]: Nominal, ["Glossary"](https://dev.nominal.io/platform/reference/glossary/), Dataset entry. Retrieved 2026-11-24.
-[^nominal-runs]: Nominal, ["Runs"](https://dev.nominal.io/python/guides/runs/), Python client guide. Retrieved 2026-11-24.
-[^nominal-search-runs]: Nominal, ["Finding runs by label or property"](https://dev.nominal.io/quickstart/quick/quick-search-runs/). Retrieved 2026-11-24.
-[^nominal-file-ingestion]: Nominal, ["Direct File Ingestion"](https://dev.nominal.io/file-ingestion/). Retrieved 2026-11-24.
-[^nominal-csv-parquet]: Nominal, ["CSV and Parquet"](https://dev.nominal.io/file-ingestion/csv-parquet/). Retrieved 2026-11-24.
-[^nominal-channels]: Nominal, ["Channels and data types"](https://dev.nominal.io/python/guides/datasets/channels/), Python client guide. Retrieved 2026-11-24.
-[^nominal-decimate]: Nominal, ["Decimate data"](https://dev.nominal.io/python/guides/datasets/decimating-data/), Python client guide. Retrieved 2026-11-24.
+[^nominal-glossary]: Nominal, ["Glossary"](https://docs.nominal.io/platform/reference/glossary/), Dataset entry. Retrieved 2026-11-24.
+[^nominal-runs]: Nominal, ["Runs"](https://docs.nominal.io/python/guides/runs/), Python client guide. Retrieved 2026-11-24.
+[^nominal-search-runs]: Nominal, ["Finding runs by label or property"](https://docs.nominal.io/quickstart/quick/quick-search-runs/). Retrieved 2026-11-24.
+[^nominal-file-ingestion]: Nominal, ["Direct File Ingestion"](https://docs.nominal.io/file-ingestion/). Retrieved 2026-11-24.
+[^nominal-csv-parquet]: Nominal, ["CSV and Parquet"](https://docs.nominal.io/file-ingestion/csv-parquet/). Retrieved 2026-11-24.
+[^nominal-channels]: Nominal, ["Channels and data types"](https://docs.nominal.io/python/guides/datasets/channels/), Python client guide. Retrieved 2026-11-24.
+[^nominal-decimate]: Nominal, ["Decimate data"](https://docs.nominal.io/python/guides/datasets/decimating-data/), Python client guide. Retrieved 2026-11-24.
+[^nominal-stack]: Nominal, ["The Nominal stack"](https://docs.nominal.io/platform/stack/). Retrieved 2026-12-03.
+[^nominal-launch]: Nominal, "The Hardware Intelligence Platform", launch video, on [nominal.io](https://nominal.io).

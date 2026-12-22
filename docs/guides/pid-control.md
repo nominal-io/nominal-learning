@@ -13,9 +13,9 @@ kernelspec:
 {.lead}
 A PID controller adds an integral and a derivative term to proportional feedback. This page adds each term in turn to a simulated heater, and shows what each one changes.
 
-{download}`Download this page as a notebook <pid-control.md>` to run its code in JupyterLab. [Running the notebooks](notebooks/running.md) explains how to set it up. It uses the heater from [Introduction to control](introduction-to-control.md).
+{download}`Download this page as a notebook <pid-control.md>` to run its code in JupyterLab. [Running the notebooks](notebooks/running.md) explains how to set it up. It uses the heater from [Feedback control basics](introduction-to-control.md).
 
-## The three terms
+## The proportional, integral and derivative terms
 
 "Proportional-integral-derivative (PID) control is by far the most common way of using feedback in engineering systems."[^fbs-pid] A PID controller sets its output from the error, the setpoint minus the measurement, as the sum of three terms:
 
@@ -23,7 +23,7 @@ A PID controller adds an integral and a derivative term to proportional feedback
 - **Integral.** Sums the error over time, so it keeps pushing until no error is left. It removes steady-state error, but increases overshoot.[^ni-pid]
 - **Derivative.** Pushes back when the process variable is changing fast, which reduces overshoot. It's very sensitive to noise in the measurement, so most real systems use only a little of it.[^ni-pid]
 
-## Adding the terms
+## A PID controller in Python
 
 This controller runs every `dt` seconds. It keeps a running sum of the error for the integral term and the previous error for the derivative term, and limits its output to 0 to 100 %. It stops adding to the sum while its output is limited, so the integral term can't wind up. The heater has a time constant of 8 s, and the room cools from 20 °C to 10 °C at 20 s. The measurement has 0.1 °C of noise. The process is made up for the simulation:
 
@@ -111,11 +111,11 @@ On this heater:
 - **PI** reaches the setpoint, including after the room cools. It overshoots it on the way up, as the table's peak shows.
 - **PID** barely changes the response, but its output is much noisier. The derivative term differentiates the noise in the measurement, as well as the signal.
 
-The derivative term is meant to reduce overshoot,[^ni-pid] but on this process it has little overshoot to reduce. [Control](control.md) covers step responses, integral windup and loop rates.
+The derivative term is meant to reduce overshoot,[^ni-pid] but on this process it has little overshoot to reduce. [Control loops in practice](control.md#output-limits-and-integral-windup) covers integral windup, step responses and loop rates.
 
-## Tuning
+## PID tuning
 
-Tuning means choosing the three gains. Classic methods such as Ziegler–Nichols tuning give starting values from a simple test of the process.[^ni-pid][^fbs-pid] Record each attempt, with its gains, so you can compare them afterwards.
+Tuning means choosing the three gains. Classic methods such as Ziegler–Nichols tuning give starting values from a simple test of the process.[^ni-pid][^fbs-pid] [PID tuning in Python](control-and-automation/pid-tuning.md) runs both Ziegler–Nichols methods on a heater with dead time. Record each attempt, with its gains, so you can compare them afterwards.
 
 ## In Nominal
 
@@ -141,9 +141,31 @@ for name, controller in gains.items():
 
 Then plot the attempts' temperature channels in one {gloss}`workbook`, and compare their overshoot and settling time against the gains in each dataset's properties.[^nominal-client]
 
+## Questions
+
+### What do the P, I and D terms do?
+
+The proportional term depends only on the present error. The integral term sums the error over time, so it removes steady-state error. The derivative term pushes back when the process variable is changing fast, which reduces overshoot.[^ni-pid]
+
+### Why does a proportional-only controller settle below the setpoint?
+
+A proportional controller's output depends on the error, so it needs an error to produce any output. The integral term removes the offset.[^ni-pid]
+
+### What is integral windup, and how do you prevent it?
+
+Integral windup happens when a controller's output is held at a limit while the error persists, so the integral term keeps growing.[^fbs-pid] The controller on this page stops adding to its sum while its output is limited. [Control loops in practice](control.md#output-limits-and-integral-windup) covers windup on a real machine.
+
+### Why does the derivative term make the output noisy?
+
+The derivative term differentiates the noise in the measurement, as well as the signal. It's very sensitive to that noise, so most real systems use only a little of it.[^ni-pid]
+
+### What is Ziegler–Nichols tuning?
+
+A classic tuning method. It gives starting values for the gains from a simple test of the process.[^ni-pid][^fbs-pid]
+
 ## Further reading
 
-- [Control](control.md), on tuning a dynamometer's speed loop.
+- [Control loops in practice](control.md), on tuning a dynamometer's speed loop.
 - K. J. Åström and R. M. Murray, [Feedback Systems: An Introduction for Scientists and Engineers](https://fbswiki.org/wiki/index.php/Main_Page), a free textbook, with a chapter on PID control.
 - NI, [The PID Controller & Theory Explained](https://www.ni.com/en/shop/labview/pid-theory-explained.html).
 
@@ -151,5 +173,5 @@ Then plot the attempts' temperature channels in one {gloss}`workbook`, and compa
 
 [^ni-pid]: NI, ["The PID Controller & Theory Explained"](https://www.ni.com/en/shop/labview/pid-theory-explained.html), updated 2025-03-07. Retrieved 2026-11-12.
 [^fbs-pid]: K. J. Åström and R. M. Murray, ["PID Control"](https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf), chapter 11 of *Feedback Systems: An Introduction for Scientists and Engineers*, 2nd edition, version 3.1.5, 2020-07-24, Princeton University Press. Retrieved 2026-11-13.
-[^nominal-data-model]: Nominal, ["Data model core concepts"](https://dev.nominal.io/platform/data-model/). Retrieved 2026-11-24.
+[^nominal-data-model]: Nominal, ["Data model core concepts"](https://docs.nominal.io/platform/data-model/). Retrieved 2026-11-24.
 [^nominal-client]: Nominal, `NominalClient.create_dataset` and `Dataset.add_tabular_data` in the [nominal](https://pypi.org/project/nominal/) Python client, version 1.186.0. Retrieved 2026-11-30.

@@ -19,7 +19,6 @@ import re
 from pathlib import Path
 
 from docutils import nodes
-from myst_parser.mdit_to_docutils.base import default_slugify
 from sphinx import addnodes
 from sphinx.util import logging
 from sphinx.util.docutils import ReferenceRole
@@ -48,7 +47,10 @@ def _glossary(env):
         for heading, summary in _ENTRY.findall(path.read_text(encoding="utf-8")):
             for pattern, repl in _MARKUP:
                 summary = pattern.sub(repl, summary)
-            entry = (default_slugify(heading), " ".join(summary.split()))
+            # the id docutils gives the heading's section, which is the anchor in the built page. MyST's slug
+            # differs for headings with punctuation: it drops the slash of "Lockout/tagout", and docutils
+            # writes a hyphen.
+            entry = (nodes.make_id(heading), " ".join(summary.split()))
             terms[heading.lower()] = entry
             terms[re.sub(r"\s*\(.*\)$", "", heading).lower()] = entry
         _cache[path] = (mtime, terms)

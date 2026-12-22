@@ -1,0 +1,125 @@
+/* The Smith chart guide's interactive exhibits, built by smith-exhibits.js. */
+.smith-lab {
+  --smith-out: #087f5f;
+  --smith-back: #b3560b;
+  --smith-total: #7a3fd1;
+  --smith-line: rgb(100 112 130 / 45%);
+  max-width: 100%;
+  margin: 1rem 0 1.5rem;
+  border: 1px solid var(--sy-c-border);
+  background: var(--sy-c-surface);
+  color: var(--sy-c-text);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+html.dark .smith-lab {
+  --smith-out: #00cc96;
+  --smith-back: #ffa15a;
+  --smith-total: #c39bff;
+  --smith-line: rgb(195 201 216 / 35%);
+}
+
+.smith-lab[hidden] { display: none; }
+
+.smith-lab .smith-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+  padding: .65rem .75rem;
+  border-bottom: 1px solid var(--sy-c-border);
+}
+
+.smith-lab button {
+  min-height: 1.9rem;
+  border: 1px solid var(--sy-c-border);
+  padding: .2rem .6rem;
+  background: var(--sy-c-background);
+  color: var(--sy-c-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.smith-lab [data-pause] { margin-left: auto; }
+
+.smith-lab label {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0 .5rem;
+  min-width: 11rem;
+}
+
+.smith-lab label output { justify-self: end; font-family: var(--sy-f-mono); }
+.smith-lab input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--smith-out); }
+
+.smith-lab button:focus-visible,
+.smith-lab input:focus-visible {
+  outline: 2px solid var(--smith-out);
+  outline-offset: 2px;
+}
+
+.smith-lab button[aria-pressed="true"]:not([data-pause]) { border-color: var(--smith-out); color: var(--smith-out); }
+
+/* An outline on a shape inside the chart is sized in the chart's units, where the chart's radius is 1, so it
+   would cover the page. The dot shows focus with a ring of its own instead. */
+.smith-lab .smith-dot, .smith-lab .smith-dot:focus, .smith-lab .smith-dot:focus-visible { outline: none; }
+.smith-lab .smith-dot:focus-visible { stroke: currentColor; stroke-width: .03; }
+
+.smith-lab .smith-story { margin: 0; padding: .65rem .75rem; border-bottom: 1px solid var(--sy-c-border); min-height: 4.5em; }
+.smith-lab .smith-chart, .smith-lab .smith-scene { user-select: none; -webkit-user-select: none; }
+
+.smith-lab .smith-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.5rem;
+  padding: .75rem;
+  border-top: 1px solid var(--sy-c-border);
+}
+
+.smith-lab .smith-chart-side { flex: 1 1 15rem; max-width: 21rem; margin: 0 auto; }
+.smith-lab svg { display: block; width: 100%; height: auto; overflow: visible; }
+.smith-lab .smith-scene { box-sizing: border-box; padding: .75rem; }
+.smith-lab .smith-chart { touch-action: none; cursor: crosshair; }
+.smith-lab[data-smith-exhibit="match"] .smith-chart { cursor: default; }
+.smith-lab .smith-hint { margin: .25rem 0 0; text-align: center; opacity: .75; }
+
+/* The chart: strokes are in the chart's own units, where its radius is 1 */
+.smith-lab .smith-grid * { fill: none; stroke: var(--smith-line); stroke-width: .008; }
+.smith-lab .smith-rim { fill: none; stroke: currentColor; stroke-width: .012; opacity: .7; }
+.smith-lab .smith-labels text { fill: currentColor; font-size: .095px; opacity: .8; }
+.smith-lab .smith-guide { fill: none; stroke: currentColor; stroke-width: .01; stroke-dasharray: .03 .03; opacity: .6; }
+.smith-lab .smith-trail { fill: none; stroke-width: .03; stroke-linecap: round; }
+.smith-lab .smith-start { fill: currentColor; opacity: .7; }
+.smith-lab .smith-dot { fill: var(--smith-total); stroke: var(--sy-c-surface); stroke-width: .015; cursor: grab; }
+.smith-lab.smith-matched .smith-dot { fill: var(--smith-out); }
+
+/* The cable and its waves */
+.smith-lab .smith-scene text { fill: currentColor; font-size: 13px; }
+.smith-lab .smith-hardware * { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.smith-lab .smith-hardware .smith-cable { stroke-width: 4; opacity: .55; }
+.smith-lab .smith-hardware .smith-part { opacity: .25; }
+.smith-lab .smith-hardware .smith-part-on { opacity: 1; stroke: var(--smith-out); }
+.smith-lab .smith-axis { stroke: var(--smith-line); stroke-width: 1; }
+.smith-lab .smith-end { stroke: var(--smith-line); stroke-width: 1; stroke-dasharray: 3 4; }
+.smith-lab .smith-wave { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+.smith-lab .smith-envelope { fill: none; stroke: var(--smith-total); stroke-width: 1; stroke-dasharray: 4 4; opacity: .7; }
+.smith-lab path.smith-out { stroke: var(--smith-out); }
+.smith-lab path.smith-back { stroke: var(--smith-back); }
+.smith-lab path.smith-total { stroke: var(--smith-total); }
+.smith-lab text.smith-out { fill: var(--smith-out); }
+.smith-lab text.smith-back { fill: var(--smith-back); }
+.smith-lab text.smith-total { fill: var(--smith-total); }
+.smith-lab .smith-lane-name { font-weight: 600; }
+
+.smith-lab .smith-readout {
+  flex: 1 1 13rem;
+  display: grid;
+  gap: .35rem;
+  margin: 0;
+}
+
+.smith-lab .smith-readout span { display: flex; justify-content: space-between; gap: 1rem; }
+
+.smith-lab .smith-readout b { font-family: var(--sy-f-mono); }
