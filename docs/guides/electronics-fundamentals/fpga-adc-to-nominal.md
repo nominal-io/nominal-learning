@@ -7,6 +7,13 @@ This guide follows ["Hello, world" on an FPGA](fpga-hello-world.md), and uses it
 
 An ADC, an FPGA that reads it and a link to a computer make a small data acquisition (DAQ) system. Commercial instruments such as NI CompactRIO and Red Pitaya pair an FPGA with converters in the same way, for high-speed logic and precise timing.[^crio][^redpitaya] At 100 readings a second, a microcontroller would also do the job.
 
+```{youtube-short} 6TpBZaHjW_U
+:title: FPGA data acquisition, explained
+:length: 1:29
+:uploaded: 2026-12-21T16:09:08-08:00
+:description: A ULX3S FPGA board reads a voltage with its ADC and streams it to a live chart in Nominal, and why data acquisition instruments are built around FPGAs.
+```
+
 % PHOTO: hero. The ULX3S with a potentiometer wired to header J2, LEDs lit, and a laptop behind it showing a live line chart in Nominal. Landscape, 16:9, board in focus.
 
 ## What you need

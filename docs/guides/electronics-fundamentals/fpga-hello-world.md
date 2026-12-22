@@ -5,6 +5,13 @@ Prompt an AI coding agent to write, simulate and build a first FPGA design, then
 
 The design counts on the board's eight LEDs and prints `Hello, world!` to your computer over USB once a second. The agent writes the Verilog and the test. You check its work in a simulator before anything reaches the board, the same way you would review a test script before it runs on a stand.
 
+```{youtube-short} dw2WJOVR5EI
+:title: FPGA hello world, explained
+:length: 0:40
+:uploaded: 2026-12-21T16:00:02-08:00
+:description: An AI agent writes a first FPGA design from one prompt, a simulation test checks it, and open-source tools build it for a ULX3S board.
+```
+
 % PHOTO: hero. The ULX3S on a bench, LEDs lit mid-count, a laptop behind it showing "Hello, world!" scrolling in a terminal. Landscape, 16:9, board in focus.
 
 ## What you need
