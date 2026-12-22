@@ -26,7 +26,8 @@ docs/                       the site: the guides and the reference
 docs/guides/<category>/     a category's landing page and its notebooks
 docs/guides/notebooks/      Running the notebooks, and the notebooks that fit no category
 docs/reference/sample-data/ the learning.data docs
-docs/_ext/                  the {gloss} role, and {youtube-short}, a video card
+docs/_ext/                  the {gloss} role, {youtube-short}, a video card, and the maps on reference/graph.md
+docs/_data/graph-stubs.yml  the placeholder guides on those maps
 docs/_templates/            the page template that writes a page's search title
 docs/_static/thumbnails/    the card pictures, each with a -light version; gen/guide_thumbnails.py draws them
 src/learning/data/          the sample datasets: `from learning.data.rf import sigmf_synthetic`
@@ -56,6 +57,12 @@ toctree in `docs/index.md`, and add a card for it to the category's `index.md`. 
 screenshot from the notebook, or a thumbnail that `gen/guide_thumbnails.py` draws (`just gen-thumbnails`).
 The script also writes each picture's `-light` version, and `docs/_static/thumbnails-light.css`, which shows it on a light page. Add a hand-drawn SVG to `HAND_DRAWN` there so it gets one too.
 Add its dependencies with `uv add --group notebooks <package>`.
+
+The built pages fold every code cell behind a "Show code cell source" toggle, so a reader sees the
+prose and outputs first. The `.md` files stay unfolded in JupyterLab. `docs/_ext/fold_code_cells.py`
+does the folding. The notebooks that connect to Nominal stay expanded, since they teach the client's code. To keep
+another page expanded, add its docname to `fold_code_cells_exclude` in `docs/conf.py`; to keep one cell
+expanded, tag it `show-input`.
 
 `just build` runs every notebook, so the published pages show their outputs. The exception is a
 notebook whose code cells connect to Nominal with a profile: it creates resources in that profile's
