@@ -320,6 +320,7 @@ guides/can-bus
 guides/communications-and-networking/bus-protocols
 guides/network-performance
 guides/communications-and-networking/opc-ua-plc-first-steps
+guides/communications-and-networking/opc-ua-and-twincat
 guides/opc-ua
 ```
 
