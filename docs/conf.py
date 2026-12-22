@@ -194,31 +194,6 @@ _SEARCH = {
         "instro's category interfaces over vendor drivers, virtual instruments, publishers, and how it "
         "relates to PyVISA, pySerial, PyMeasure, QCoDeS and OpenHTF.",
     ),
-    "guides/signal-processing-and-analysis/sdr/iq-files-and-sigmf": (
-        "IQ files and SigMF: storing radio recordings",
-        "How IQ samples are stored in binary files, with data types, interleaving and endianness, read in "
-        "NumPy, and described by SigMF metadata and a spectrogram.",
-    ),
-    "guides/signal-processing-and-analysis/sdr/filtering-and-decimation": (
-        "Filtering and decimation",
-        "How FIR filters pass or block frequencies, how to design a low-pass filter with SciPy, and why a "
-        "filter must precede decimation to avoid aliasing.",
-    ),
-    "guides/signal-processing-and-analysis/sdr/noise-snr-and-link-budgets": (
-        "Noise, SNR and link budgets: thermal noise, NF and path loss",
-        "Thermal noise kTB, dBm arithmetic, SNR from a spectrum, noise figure and the Friis cascade, and a "
-        "link budget with free-space path loss and link margin.",
-    ),
-    "guides/signal-processing-and-analysis/sdr/digital-modulation": (
-        "Digital modulation: constellations and pulse shaping",
-        "How ASK, PSK, FSK and QAM map bits to symbols on the IQ plane, and how raised-cosine pulse shaping "
-        "limits bandwidth and intersymbol interference.",
-    ),
-    "guides/signal-processing-and-analysis/sdr/synchronization": (
-        "Synchronization: timing, frequency and phase recovery",
-        "How an SDR receiver recovers symbol timing and carrier frequency and phase: fourth-power coarse "
-        "correction, Mueller and Muller timing, and a Costas loop.",
-    ),
     "guides/electronics-fundamentals/fpga-adc-to-nominal": (
         "Stream FPGA ADC readings to Nominal from a ULX3S board",
         "How do you get an FPGA board's ADC readings into Nominal? Reads a MAX11125 over SPI in Verilog, "
