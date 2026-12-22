@@ -70,6 +70,9 @@ html.light img[src$="/distributed-control.svg"] {
 html.light img[src$="/engineering-data.svg"] {
   content: url("thumbnails/engineering-data-light.svg");
 }
+html.light img[src$="/experiments-and-datasets.svg"] {
+  content: url("thumbnails/experiments-and-datasets-light.svg");
+}
 html.light img[src$="/flight-sdr.svg"] {
   content: url("thumbnails/flight-sdr-light.svg");
 }
@@ -94,6 +97,15 @@ html.light img[src$="/fpga-open-source-stack.svg"] {
 html.light img[src$="/frequency-domain.svg"] {
   content: url("thumbnails/frequency-domain-light.svg");
 }
+html.light img[src$="/instro-overview.svg"] {
+  content: url("thumbnails/instro-overview-light.svg");
+}
+html.light img[src$="/instrument-control-landscape.svg"] {
+  content: url("thumbnails/instrument-control-landscape-light.svg");
+}
+html.light img[src$="/instrument-drivers.svg"] {
+  content: url("thumbnails/instrument-drivers-light.svg");
+}
 html.light img[src$="/gimbal-lock.svg"] {
   content: url("thumbnails/gimbal-lock-light.svg");
 }
@@ -111,6 +123,12 @@ html.light img[src$="/introduction-to-control.svg"] {
 }
 html.light img[src$="/introduction-to-measurement.svg"] {
   content: url("thumbnails/introduction-to-measurement-light.svg");
+}
+html.light img[src$="/kalman-filter-1d.svg"] {
+  content: url("thumbnails/kalman-filter-1d-light.svg");
+}
+html.light img[src$="/labview-data-lake.svg"] {
+  content: url("thumbnails/labview-data-lake-light.svg");
 }
 html.light img[src$="/kalman-filter-1d.svg"] {
   content: url("thumbnails/kalman-filter-1d-light.svg");
@@ -156,6 +174,12 @@ html.light img[src$="/multivariate-kalman.svg"] {
 }
 html.light img[src$="/network-performance.svg"] {
   content: url("thumbnails/network-performance-light.svg");
+}
+html.light img[src$="/nonlinear-filters.svg"] {
+  content: url("thumbnails/nonlinear-filters-light.svg");
+}
+html.light img[src$="/opc-ua.svg"] {
+  content: url("thumbnails/opc-ua-light.svg");
 }
 html.light img[src$="/nonlinear-filters.svg"] {
   content: url("thumbnails/nonlinear-filters-light.svg");
@@ -214,6 +238,9 @@ html.light img[src$="/self-serve-telemetry-access.svg"] {
 html.light img[src$="/sensors-and-instrumentation.svg"] {
   content: url("thumbnails/sensors-and-instrumentation-light.svg");
 }
+html.light img[src$="/serial-ports-pyserial.svg"] {
+  content: url("thumbnails/serial-ports-pyserial-light.svg");
+}
 html.light img[src$="/series-and-parallel-circuits.svg"] {
   content: url("thumbnails/series-and-parallel-circuits-light.svg");
 }
@@ -253,8 +280,17 @@ html.light img[src$="/test-data-file-formats.svg"] {
 html.light img[src$="/test-design.svg"] {
   content: url("thumbnails/test-design-light.svg");
 }
+html.light img[src$="/test-sequencing-openhtf.svg"] {
+  content: url("thumbnails/test-sequencing-openhtf-light.svg");
+}
 html.light img[src$="/time-series-data.svg"] {
   content: url("thumbnails/time-series-data-light.svg");
+}
+html.light img[src$="/tuning-kalman-filters.svg"] {
+  content: url("thumbnails/tuning-kalman-filters-light.svg");
+}
+html.light img[src$="/visa-and-pyvisa.svg"] {
+  content: url("thumbnails/visa-and-pyvisa-light.svg");
 }
 html.light img[src$="/transistors.svg"] {
   content: url("thumbnails/transistors-light.svg");
