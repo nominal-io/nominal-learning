@@ -401,6 +401,7 @@ guides/process-instrumentation/conductivity-and-ph
 :caption: Reference
 
 reference/glossary
+reference/graph
 ```
 
 ```{toctree}
