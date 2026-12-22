@@ -242,6 +242,10 @@ Voltage, current and resistance, and the circuits, transistors, amplifiers and l
 
 [![A chip with a row of eight LEDs, some lit, and a serial waveform leaving it](/_static/thumbnails/fpga-hello-world.svg)"Hello, world" on an FPGA](guides/electronics-fundamentals/fpga-hello-world.md)
 
+[![Eight LEDs in a row showing a binary number, with the count rising below them](/_static/thumbnails/fpga-counting-leds.svg)Counting on LEDs: three lines of Verilog](guides/electronics-fundamentals/fpga-counting-leds.md)
+
+[![A file passing through three tool stages into a grid of logic cells, a few of them lit](/_static/thumbnails/fpga-open-source-stack.svg)The open-source FPGA stack](guides/electronics-fundamentals/fpga-open-source-stack.md)
+
 [![An analog curve entering a chip, and a row of sampled points leaving it](/_static/thumbnails/fpga-adc-to-nominal.svg)FPGA ADC readings in Nominal](guides/electronics-fundamentals/fpga-adc-to-nominal.md)
 ::::
 :::::
@@ -368,6 +372,8 @@ Operational amplifiers <guides/electronics-fundamentals/operational-amplifiers>
 Logic gates and Boolean algebra <guides/electronics-fundamentals/logic-gates>
 FPGAs, explained like we're all five <guides/electronics-fundamentals/fpga-explained>
 "Hello, world" on an FPGA <guides/electronics-fundamentals/fpga-hello-world>
+Counting on LEDs <guides/electronics-fundamentals/fpga-counting-leds>
+The open-source FPGA stack <guides/electronics-fundamentals/fpga-open-source-stack>
 FPGA ADC readings in Nominal <guides/electronics-fundamentals/fpga-adc-to-nominal>
 ```
 
