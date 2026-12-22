@@ -14,6 +14,13 @@ kernelspec:
 {.lead}
 Telemetry and radio data from one flight
 
+```{youtube-short} rfS3FAVn9mE
+:title: Software-defined radio (SDR), explained
+:length: 2:00
+:uploaded: 2026-12-10T11:31:20-08:00
+:description: What a software-defined radio is, and why almost every modern radio uses one.
+```
+
 ## Intro
 
 Upload a two-minute flight near Washington, DC, by a plane that carries a software-defined
@@ -251,3 +258,10 @@ make a this notebook display
 ```{code-cell} ipython3
 
 ```
+
+## Further reading
+
+- [SigMF stream](sigmf-stream.md), for streaming a SigMF recording into Nominal.
+- [Frequency domain](../frequency-domain.md), for turning samples into a spectrum.
+- [What is a Smith chart?](smith-chart.md), for matching a radio to its antenna.
+- [W-band radios](rf-radio-field-test.md), for a radio's component data and a field test.

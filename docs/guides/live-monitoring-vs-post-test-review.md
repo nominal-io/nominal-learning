@@ -173,10 +173,10 @@ Three limits apply to both:
 
 In Nominal, a workbook can show data live while it streams into an asset or run.[^nominal-workbooks] A check evaluates channels against a condition and creates an event wherever the condition holds, and checks can be performed live or as a post-test analysis step.[^nominal-checks] A streaming checklist evaluates a published checklist against an asset's live data, and when a check fails, it can create an event and notify an integration such as Slack.[^nominal-streaming-checklists]
 
-- [Live monitoring during a test](https://dev.nominal.io/platform/data-model/paradigms/stories/on-console/), on watching a unit's channels from a console.
-- [Post-test analysis](https://dev.nominal.io/platform/data-model/paradigms/stories/post-test/), on pulling data after a run and analyzing it.
-- [Automated pass/fail checks](https://dev.nominal.io/platform/data-model/paradigms/stories/automated-checks/), on checking each test against its limits.
-- [Intro to Nominal MCP](https://dev.nominal.io/quickstart/mcp/), for connecting an AI agent to Nominal.
+- [Live monitoring during a test](https://docs.nominal.io/platform/data-model/paradigms/stories/on-console/), on watching a unit's channels from a console.
+- [Post-test analysis](https://docs.nominal.io/platform/data-model/paradigms/stories/post-test/), on pulling data after a run and analyzing it.
+- [Automated pass/fail checks](https://docs.nominal.io/platform/data-model/paradigms/stories/automated-checks/), on checking each test against its limits.
+- [Intro to Nominal MCP](https://docs.nominal.io/quickstart/mcp/), for connecting an AI agent to Nominal.
 - [nominal.io](https://nominal.io), the product site.
 
 ## Further reading
@@ -195,7 +195,7 @@ In Nominal, a workbook can show data live while it streams into an asset or run.
 [^exida-primer]: exida, ["Alarm Management Primer"](https://www.exida.com/Alarm-Management/Alarm-Management-Primer). Retrieved 2026-12-03.
 [^exida-notifications]: T. Stauffer, exida, ["When is an Alarm not an Alarm?"](https://www.exida.com/Blog/when-is-an-alarm-not-an-alarm), 2019-07-18. Retrieved 2026-12-03.
 [^hse-alarm-mgmt]: HSE, ["Alarm management"](https://www.hse.gov.uk/humanfactors/topics/alarm-management.htm), human factors topic page. Retrieved 2026-12-03.
-[^nominal-workbooks]: Nominal, ["Workbooks"](https://dev.nominal.io/platform/workbooks/), "Live workbooks". Retrieved 2026-12-03.
-[^nominal-checks]: Nominal, ["Automated pass/fail checks"](https://dev.nominal.io/platform/data-model/paradigms/stories/automated-checks/). Retrieved 2026-12-03.
-[^nominal-streaming-checklists]: Nominal, ["Trigger alerts on live data"](https://dev.nominal.io/python/guides/streaming/streaming-checklists/). Retrieved 2026-12-03.
+[^nominal-workbooks]: Nominal, ["Workbooks"](https://docs.nominal.io/platform/workbooks/), "Live workbooks". Retrieved 2026-12-03.
+[^nominal-checks]: Nominal, ["Automated pass/fail checks"](https://docs.nominal.io/platform/data-model/paradigms/stories/automated-checks/). Retrieved 2026-12-03.
+[^nominal-streaming-checklists]: Nominal, ["Trigger alerts on live data"](https://docs.nominal.io/python/guides/streaming/streaming-checklists/). Retrieved 2026-12-03.
 [^fsae-data]: Nominal, ["UCONN_FSAE_2016_Endurance"](https://huggingface.co/datasets/nominal-io/UCONN_FSAE_2016_Endurance), Hugging Face dataset. Data from the University of Connecticut's 2016 Formula SAE car at FSAE Michigan, recorded on an AIM data logger. MIT license. Retrieved 2026-12-04.

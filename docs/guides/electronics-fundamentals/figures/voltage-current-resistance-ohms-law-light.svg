@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 350" width="520" height="350" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+  <title id="t">Current against voltage for a 120 ohm and a 240 ohm resistor</title>
+  <desc id="d">Two straight lines through the origin. At 48 V, the 120 ohm resistor passes 0.4 A and the 240 ohm resistor passes 0.2 A. A point on the 120 ohm line marks 24 V and 0.2 A.</desc>
+  <g fill="none" stroke="#646970" stroke-width="2" stroke-linecap="round">
+    <path d="M70 60V280H474"/>
+    <path d="M70 280V286"/><path d="M166 280V286"/><path d="M262 280V286"/><path d="M358 280V286"/><path d="M454 280V286"/><path d="M64 280H70"/><path d="M64 230H70"/><path d="M64 180H70"/><path d="M64 130H70"/><path d="M64 80H70"/>
+  </g>
+  <path d="M262 180H70M262 180V280" fill="none" stroke="#646970" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <path d="M70 280L454 80" fill="none" stroke="#087258" stroke-width="3" stroke-linecap="round"/>
+  <path d="M70 280L454 180" fill="none" stroke="#b45f00" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="262" cy="180" r="6" fill="#087258"/>
+  <g fill="#333333">
+    <text x="70" y="304" text-anchor="middle">0</text><text x="166" y="304" text-anchor="middle">12</text><text x="262" y="304" text-anchor="middle">24</text><text x="358" y="304" text-anchor="middle">36</text><text x="454" y="304" text-anchor="middle">48</text>
+    <text x="58" y="285" text-anchor="end">0.0</text><text x="58" y="235" text-anchor="end">0.1</text><text x="58" y="185" text-anchor="end">0.2</text><text x="58" y="135" text-anchor="end">0.3</text><text x="58" y="85" text-anchor="end">0.4</text>
+    <text x="262" y="334" text-anchor="middle">Voltage (V)</text>
+    <text x="20" y="170" text-anchor="middle" transform="rotate(-90 20 170)">Current (A)</text>
+    <text x="252" y="162" text-anchor="end">24 V, 0.2 A</text>
+    <text x="462" y="86" fill="#087258">120 &#937;</text>
+    <text x="462" y="186" fill="#b45f00">240 &#937;</text>
+  </g>
+</svg>

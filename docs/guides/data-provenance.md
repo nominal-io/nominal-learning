@@ -119,6 +119,6 @@ The client's `create_dataset`, `add_channel` and `create_run` take the propertie
 ## References
 
 [^fair]: M. D. Wilkinson et al., ["The FAIR Guiding Principles for scientific data management and stewardship"](https://www.nature.com/articles/sdata201618), *Scientific Data* 3, 160018, 2016. Retrieved 2026-11-24.
-[^nominal-data-model]: Nominal, ["Data model core concepts"](https://dev.nominal.io/platform/data-model/). Retrieved 2026-11-24.
-[^nominal-runs]: Nominal, ["Runs"](https://dev.nominal.io/python/guides/runs/), Python client guide. Retrieved 2026-11-24.
+[^nominal-data-model]: Nominal, ["Data model core concepts"](https://docs.nominal.io/platform/data-model/). Retrieved 2026-11-24.
+[^nominal-runs]: Nominal, ["Runs"](https://docs.nominal.io/python/guides/runs/), Python client guide. Retrieved 2026-11-24.
 [^nominal-client]: Nominal, `NominalClient.create_dataset`, `NominalClient.create_run` and `Dataset.add_channel` in the [nominal](https://pypi.org/project/nominal/) Python client, version 1.186.0. Retrieved 2026-11-30.

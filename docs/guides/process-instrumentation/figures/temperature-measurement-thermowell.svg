@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 306" width="700" height="306" role="img" aria-labelledby="t d" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Thermowell in a pipe wall</title>
+<desc id="d">A closed-bottom tube called a thermowell passes through a pipe wall into the process fluid. A temperature sensor sits inside it with its tip in contact with the bottom of the well, and a connection head sits outside the pipe.</desc>
+<rect x="30" y="120" width="160" height="26" fill="none" stroke="#a7afbd" stroke-width="2.5"/>
+<rect x="290" y="120" width="160" height="26" fill="none" stroke="#a7afbd" stroke-width="2.5"/>
+<text x="440" y="112" fill="#a7afbd" text-anchor="end" font-size="13" font-weight="normal">Pipe wall</text>
+<text x="40" y="112" fill="#a7afbd" text-anchor="start" font-size="13" font-weight="normal">Outside</text>
+<text x="40" y="236" fill="#eeeeee" text-anchor="start" font-size="14" font-weight="bold">Process fluid</text>
+<path d="M210 40L210 220L230 238L250 238L270 220L270 40" fill="none" stroke="#52d9b1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M190 120L210 120" fill="none" stroke="#52d9b1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M270 120L290 120" fill="none" stroke="#52d9b1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M190 146L210 146" fill="none" stroke="#52d9b1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M270 146L290 146" fill="none" stroke="#52d9b1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="234" y="60" width="12" height="172" rx="3" fill="#ffb000" fill-opacity="0.35" stroke="#ffb000" stroke-width="2"/>
+<rect x="205" y="14" width="70" height="26" rx="4" fill="none" stroke="#eeeeee" stroke-width="2"/>
+<text x="240" y="32" fill="#eeeeee" text-anchor="middle" font-size="13" font-weight="bold">Head</text>
+<path d="M290 28L330 28" fill="none" stroke="#a7afbd" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="336" y="33" fill="#eeeeee" text-anchor="start" font-size="14" font-weight="normal">Connection head, outside the process</text>
+<path d="M290 146L318 172" fill="none" stroke="#a7afbd" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="324" y="178" fill="#eeeeee" text-anchor="start" font-size="14" font-weight="normal">Thermowell, sealed through the wall</text>
+<path d="M234 190L150 190" fill="none" stroke="#ffb000" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="144" y="195" fill="#ffb000" text-anchor="end" font-size="13" font-weight="bold">Sensor element</text>
+<path d="M262 232L330 232" fill="none" stroke="#a7afbd" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="336" y="237" fill="#eeeeee" text-anchor="start" font-size="14" font-weight="normal">Closed tip, wetted by the process</text>
+<text x="336" y="270" fill="#eeeeee" text-anchor="start" font-size="13" font-weight="normal">The sensor tip must touch the bottom of the well;</text>
+<text x="336" y="288" fill="#eeeeee" text-anchor="start" font-size="13" font-weight="normal">an air gap adds a second lag.</text>
+</svg>

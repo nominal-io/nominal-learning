@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 540" width="780" height="540" role="img" aria-labelledby="t d" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Two-, three- and four-wire RTD connections</title>
+<desc id="d">Three schematics connect an instrument to an RTD through wires that each have 1 ohm of resistance. The two-wire circuit has only the current-carrying wires. The three-wire circuit adds one sense wire. The four-wire circuit adds two sense wires.</desc>
+<text x="20" y="20" fill="#333333" text-anchor="start" font-size="15" font-weight="bold">Two-wire</text>
+<rect x="20" y="36" width="150" height="84" rx="6" fill="none" stroke="#646970" stroke-width="2"/>
+<text x="95" y="82" fill="#333333" text-anchor="middle" font-size="13" font-weight="normal">Ohmmeter</text>
+<rect x="560" y="58" width="40" height="40" fill="none" stroke="#087258" stroke-width="3"/>
+<text x="580" y="82" fill="#087258" text-anchor="middle" font-size="12" font-weight="bold">RTD</text>
+<path d="M170 46L312 46" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="312" y="39" width="36" height="14" fill="none" stroke="#646970" stroke-width="2"/>
+<text x="330" y="34" fill="#646970" text-anchor="middle" font-size="13" font-weight="normal">1 Ω</text>
+<path d="M170 110L312 110" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="312" y="103" width="36" height="14" fill="none" stroke="#646970" stroke-width="2"/>
+<text x="330" y="98" fill="#646970" text-anchor="middle" font-size="13" font-weight="normal">1 Ω</text>
+<path d="M348 46L580 46L580 58" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M348 110L580 110L580 98" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="760" y="20" fill="#646970" text-anchor="end" font-size="13" font-weight="normal">Wire resistance adds to the reading: 102 Ω instead of 100 Ω.</text>
+<text x="20" y="190" fill="#333333" text-anchor="start" font-size="15" font-weight="bold">Three-wire</text>
+<rect x="20" y="206" width="150" height="84" rx="6" fill="none" stroke="#646970" stroke-width="2"/>
+<text x="95" y="252" fill="#333333" text-anchor="middle" font-size="13" font-weight="normal">Source + voltmeter</text>
+<rect x="560" y="228" width="40" height="40" fill="none" stroke="#087258" stroke-width="3"/>
+<text x="580" y="252" fill="#087258" text-anchor="middle" font-size="12" font-weight="bold">RTD</text>
+<path d="M170 216L312 216" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="312" y="209" width="36" height="14" fill="none" stroke="#646970" stroke-width="2"/>
+<text x="330" y="204" fill="#646970" text-anchor="middle" font-size="13" font-weight="normal">1 Ω</text>
+<path d="M170 280L312 280" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="312" y="273" width="36" height="14" fill="none" stroke="#646970" stroke-width="2"/>
+<text x="330" y="268" fill="#646970" text-anchor="middle" font-size="13" font-weight="normal">1 Ω</text>
+<path d="M348 216L580 216L580 228" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M348 280L580 280L580 268" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M540 280L540 300L170 300L170 278" fill="none" stroke="#b45f00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="540" cy="280" r="3.5" fill="#b45f00" stroke="#b45f00" stroke-width="2"/>
+<text x="360" y="320" fill="#b45f00" text-anchor="middle" font-size="12" font-weight="normal">third wire: senses, carries no current</text>
+<text x="760" y="190" fill="#646970" text-anchor="end" font-size="13" font-weight="normal">Cancels wire resistance if both current-carrying wires match.</text>
+<text x="20" y="370" fill="#333333" text-anchor="start" font-size="15" font-weight="bold">Four-wire</text>
+<rect x="20" y="386" width="150" height="84" rx="6" fill="none" stroke="#646970" stroke-width="2"/>
+<text x="95" y="432" fill="#333333" text-anchor="middle" font-size="13" font-weight="normal">Source + voltmeter</text>
+<rect x="560" y="408" width="40" height="40" fill="none" stroke="#087258" stroke-width="3"/>
+<text x="580" y="432" fill="#087258" text-anchor="middle" font-size="12" font-weight="bold">RTD</text>
+<path d="M170 396L312 396" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="312" y="389" width="36" height="14" fill="none" stroke="#646970" stroke-width="2"/>
+<text x="330" y="384" fill="#646970" text-anchor="middle" font-size="13" font-weight="normal">1 Ω</text>
+<path d="M170 460L312 460" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="312" y="453" width="36" height="14" fill="none" stroke="#646970" stroke-width="2"/>
+<text x="330" y="448" fill="#646970" text-anchor="middle" font-size="13" font-weight="normal">1 Ω</text>
+<path d="M348 396L580 396L580 408" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M348 460L580 460L580 448" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M520 396L520 480L170 480L170 458" fill="none" stroke="#b45f00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="520" cy="396" r="3.5" fill="#b45f00" stroke="#b45f00" stroke-width="2"/>
+<path d="M540 460L540 496L170 496L170 462" fill="none" stroke="#b45f00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="540" cy="460" r="3.5" fill="#b45f00" stroke="#b45f00" stroke-width="2"/>
+<text x="360" y="516" fill="#b45f00" text-anchor="middle" font-size="12" font-weight="normal">two sense wires: carry no current</text>
+<text x="760" y="370" fill="#646970" text-anchor="end" font-size="13" font-weight="normal">Removes wire resistance; needs four wires per RTD.</text>
+</svg>

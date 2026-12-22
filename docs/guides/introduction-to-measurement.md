@@ -105,6 +105,6 @@ The unit is a UCUM symbol, such as `Cel` for degrees Celsius, so workbooks can c
 
 [^ee-sampling]: EE Notebook, ["Sampling Theory"](https://applied-ee.github.io/ee-notebook/docs/audio-signal/sampling-and-conversion/sampling-theory/). Retrieved 2026-11-12.
 [^ee-quantization]: EE Notebook, ["Quantization Effects"](https://applied-ee.github.io/ee-notebook/docs/audio-signal/practical-signal-reality/quantization-effects/). Retrieved 2026-11-12.
-[^nominal-csv-parquet]: Nominal, ["CSV and Parquet"](https://dev.nominal.io/file-ingestion/csv-parquet/). Retrieved 2026-11-24.
-[^nominal-channels]: Nominal, ["Channels and data types"](https://dev.nominal.io/python/guides/datasets/channels/), Python client guide. Retrieved 2026-11-24.
+[^nominal-csv-parquet]: Nominal, ["CSV and Parquet"](https://docs.nominal.io/file-ingestion/csv-parquet/). Retrieved 2026-11-24.
+[^nominal-channels]: Nominal, ["Channels and data types"](https://docs.nominal.io/python/guides/datasets/channels/), Python client guide. Retrieved 2026-11-24.
 [^nominal-client]: Nominal, `NominalClient.create_dataset`, `Dataset.add_tabular_data` and `Dataset.add_channel` in the [nominal](https://pypi.org/project/nominal/) Python client, version 1.186.0. Retrieved 2026-11-30.

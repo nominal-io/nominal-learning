@@ -92,10 +92,10 @@ Writing a value queues it, and doesn't upload it. If uploads fall behind, a writ
 
 A Nominal dataset takes data both ways: streamed from the system as it runs, or uploaded from files.[^nominal-data-model] Besides the Python client used above, Nominal provides libraries for Rust, MATLAB and LabVIEW, and a streaming library for Go.[^nominal-stack] instro, Nominal's open-source Python library for test equipment, streams measurements through the Python client.[^nominal-stack]
 
-- [Python client quickstart](https://dev.nominal.io/python/guides/quickstart/), for a first upload.
-- [nominal-streaming](https://dev.nominal.io/nominal-streaming/), the library the Python client streams through.
-- [The Nominal stack](https://dev.nominal.io/platform/stack/), on the client libraries, connectors and APIs.
-- [instro](https://dev.nominal.io/instro/), for reading and controlling test equipment from Python.
+- [Python client quickstart](https://docs.nominal.io/python/guides/quickstart/), for a first upload.
+- [nominal-streaming](https://docs.nominal.io/nominal-streaming/), the library the Python client streams through.
+- [The Nominal stack](https://docs.nominal.io/platform/stack/), on the client libraries, connectors and APIs.
+- [instro](https://docs.nominal.io/instro/), for reading and controlling test equipment from Python.
 - [nominal.io](https://nominal.io), the product site.
 
 ## Further reading
@@ -117,5 +117,5 @@ A Nominal dataset takes data both ways: streamed from the system as it runs, or 
 [^nominal-client]: Nominal, `Dataset.get_write_stream` in the [nominal](https://pypi.org/project/nominal/) Python client, version 1.186.0: the `batch_size`, `max_wait` and `file_fallback` parameters. Retrieved 2026-11-30.
 [^nominal-streaming]: Nominal, [nominal-streaming](https://pypi.org/project/nominal-streaming/) README, version 0.11.1. Retrieved 2026-11-16.
 [^nominal-streaming-api]: Nominal, `PyNominalStreamOpts` and `PyNominalDatasetStream.enqueue_batch` docstrings in [nominal-streaming](https://pypi.org/project/nominal-streaming/), version 0.11.0. Retrieved 2026-11-16.
-[^nominal-data-model]: Nominal, ["Data model core concepts"](https://dev.nominal.io/platform/data-model/). Retrieved 2026-12-03.
-[^nominal-stack]: Nominal, ["The Nominal stack"](https://dev.nominal.io/platform/stack/). Retrieved 2026-12-03.
+[^nominal-data-model]: Nominal, ["Data model core concepts"](https://docs.nominal.io/platform/data-model/). Retrieved 2026-12-03.
+[^nominal-stack]: Nominal, ["The Nominal stack"](https://docs.nominal.io/platform/stack/). Retrieved 2026-12-03.
