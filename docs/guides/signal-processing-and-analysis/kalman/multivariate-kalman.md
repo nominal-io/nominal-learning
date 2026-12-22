@@ -9,7 +9,7 @@ kernelspec:
   name: python3
 ---
 
-# 3. Multivariate Kalman filter
+# Multivariate Kalman filter
 {.lead}
 A multivariate Kalman filter estimates a vector of related quantities, such as position and velocity, from noisy measurements of some of them, using a covariance matrix to carry the uncertainty.
 

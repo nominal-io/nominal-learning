@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" role="img" aria-labelledby="t d">
+<title id="t">Loop diagram for level loop 204</title>
+<desc id="d">A loop diagram with field instruments on the left, a junction box in the middle and the panel controller on the right. Level transmitter LT 204 sends 4 to 20 milliamps through junction box terminals 1 and 2 to controller LIC 204. The controller output returns through terminals 3 and 4 to current-to-pressure converter LY 204, which drives valve LV 204 with 3 to 15 psi. A table below lists each tag, its description, input and output calibration and notes.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#a7afbd" stroke-width="1.6"/></marker></defs>
+<rect x="10" y="10" width="740" height="410" rx="0" fill="none" stroke="#a7afbd" stroke-width="2"/>
+<line x1="10" y1="40" x2="750" y2="40" stroke="#a7afbd" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="10" y1="66" x2="750" y2="66" stroke="#a7afbd" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="330" y1="40" x2="330" y2="420" stroke="#a7afbd" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="430" y1="40" x2="430" y2="420" stroke="#a7afbd" stroke-width="1.5" stroke-linecap="round"/>
+<text x="20" y="31" font-size="15" text-anchor="start" fill="#eeeeee" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Loop diagram:</text>
+<text x="130" y="31" font-size="15" text-anchor="start" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Level control, loop 204</text>
+<text x="170" y="58" font-size="14" text-anchor="middle" fill="#a7afbd" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Field process area</text>
+<text x="380" y="58" font-size="14" text-anchor="middle" fill="#a7afbd" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Junction box</text>
+<text x="590" y="58" font-size="14" text-anchor="middle" fill="#a7afbd" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Panel</text>
+<circle cx="110" cy="120" r="36" fill="none" stroke="#eeeeee" stroke-width="2"/>
+<text x="110" y="118" font-size="14" text-anchor="middle" fill="#eeeeee" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">LT</text>
+<text x="110" y="135" font-size="14" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">204</text>
+<rect x="162.0" y="95.0" width="20" height="20" rx="0" fill="none" stroke="#eeeeee" stroke-width="1.8"/>
+<text x="172" y="110" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">+</text>
+<rect x="162.0" y="125.0" width="20" height="20" rx="0" fill="none" stroke="#eeeeee" stroke-width="1.8"/>
+<text x="172" y="140" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">−</text>
+<circle cx="110" cy="240" r="36" fill="none" stroke="#eeeeee" stroke-width="2"/>
+<text x="110" y="238" font-size="14" text-anchor="middle" fill="#eeeeee" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">LY</text>
+<text x="110" y="255" font-size="14" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">204</text>
+<rect x="162.0" y="215.0" width="20" height="20" rx="0" fill="none" stroke="#eeeeee" stroke-width="1.8"/>
+<text x="172" y="230" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">+</text>
+<rect x="162.0" y="245.0" width="20" height="20" rx="0" fill="none" stroke="#eeeeee" stroke-width="1.8"/>
+<text x="172" y="260" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">−</text>
+<line x1="14" y1="240" x2="72" y2="240" stroke="#a7afbd" stroke-width="1.8" marker-end="url(#arr)" stroke-linecap="round"/>
+<text x="16" y="228" font-size="12" text-anchor="start" fill="#a7afbd" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">AS 20 psi</text>
+<line x1="110" y1="276" x2="110" y2="344" stroke="#eeeeee" stroke-width="2" stroke-linecap="round"/>
+<polyline points="92,368 92,392 110,380 128,368 128,392 110,380" fill="none" stroke="#eeeeee" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="110" y1="380" x2="110" y2="358" stroke="#eeeeee" stroke-width="2" stroke-linecap="round"/>
+<path d="M94 358 A16 16 0 0 1 126 358 Z" fill="none" stroke="#eeeeee" stroke-width="2"/>
+<line x1="62" y1="380" x2="158" y2="380" stroke="#eeeeee" stroke-width="3" stroke-linecap="round"/>
+<text x="172" y="385" font-size="14" text-anchor="start" fill="#eeeeee" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">LV 204</text>
+<text x="122" y="316" font-size="13" text-anchor="start" fill="#a7afbd" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">3–15 psi</text>
+<rect x="352" y="88" width="56" height="182" rx="0" fill="none" stroke="#eeeeee" stroke-width="2"/>
+<text x="380" y="82" font-size="13" text-anchor="middle" fill="#a7afbd" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">JB 1</text>
+<rect x="370.0" y="95.0" width="20" height="20" rx="0" fill="none" stroke="#eeeeee" stroke-width="1.8"/>
+<text x="380" y="110" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">1</text>
+<rect x="370.0" y="125.0" width="20" height="20" rx="0" fill="none" stroke="#eeeeee" stroke-width="1.8"/>
+<text x="380" y="140" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">2</text>
+<rect x="370.0" y="215.0" width="20" height="20" rx="0" fill="none" stroke="#eeeeee" stroke-width="1.8"/>
+<text x="380" y="230" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">3</text>
+<rect x="370.0" y="245.0" width="20" height="20" rx="0" fill="none" stroke="#eeeeee" stroke-width="1.8"/>
+<text x="380" y="260" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">4</text>
+<line x1="182" y1="105" x2="370" y2="105" stroke="#52d9b1" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+<text x="276" y="99" font-size="12" text-anchor="middle" fill="#a7afbd" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Red</text>
+<line x1="182" y1="135" x2="370" y2="135" stroke="#52d9b1" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+<text x="276" y="129" font-size="12" text-anchor="middle" fill="#a7afbd" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Blk</text>
+<line x1="182" y1="225" x2="370" y2="225" stroke="#52d9b1" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+<text x="276" y="219" font-size="12" text-anchor="middle" fill="#a7afbd" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Red</text>
+<line x1="182" y1="255" x2="370" y2="255" stroke="#52d9b1" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+<text x="276" y="249" font-size="12" text-anchor="middle" fill="#a7afbd" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Blk</text>
+<circle cx="660" cy="195" r="52" fill="none" stroke="#eeeeee" stroke-width="2"/>
+<line x1="608" y1="195" x2="712" y2="195" stroke="#eeeeee" stroke-width="2" stroke-linecap="round"/>
+<text x="660" y="188" font-size="14" text-anchor="middle" fill="#eeeeee" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">LIC</text>
+<text x="660" y="214" font-size="14" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">204</text>
+<rect x="582.0" y="140.0" width="20" height="20" rx="0" fill="none" stroke="#eeeeee" stroke-width="1.8"/>
+<text x="592" y="155" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">1</text>
+<rect x="582.0" y="160.0" width="20" height="20" rx="0" fill="none" stroke="#eeeeee" stroke-width="1.8"/>
+<text x="592" y="175" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">2</text>
+<rect x="582.0" y="200.0" width="20" height="20" rx="0" fill="none" stroke="#eeeeee" stroke-width="1.8"/>
+<text x="592" y="215" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">3</text>
+<rect x="582.0" y="220.0" width="20" height="20" rx="0" fill="none" stroke="#eeeeee" stroke-width="1.8"/>
+<text x="592" y="235" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">4</text>
+<polyline points="390,105 500,105 500,150 582,150" fill="none" stroke="#52d9b1" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="390,135 470,135 470,170 582,170" fill="none" stroke="#52d9b1" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="390,225 470,225 470,210 582,210" fill="none" stroke="#52d9b1" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="390,255 500,255 500,230 582,230" fill="none" stroke="#52d9b1" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="560" y="120" font-size="12" text-anchor="middle" fill="#a7afbd" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">4–20 mA</text>
+<text x="560" y="280" font-size="12" text-anchor="middle" fill="#a7afbd" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">4–20 mA</text>
+<rect x="10" y="430" width="740" height="120" rx="0" fill="none" stroke="#a7afbd" stroke-width="2"/>
+<line x1="10" y1="454" x2="750" y2="454" stroke="#a7afbd" stroke-width="1" stroke-linecap="round"/>
+<line x1="10" y1="478" x2="750" y2="478" stroke="#a7afbd" stroke-width="1" stroke-linecap="round"/>
+<line x1="10" y1="502" x2="750" y2="502" stroke="#a7afbd" stroke-width="1" stroke-linecap="round"/>
+<line x1="10" y1="526" x2="750" y2="526" stroke="#a7afbd" stroke-width="1" stroke-linecap="round"/>
+<line x1="100" y1="430" x2="100" y2="550" stroke="#a7afbd" stroke-width="1" stroke-linecap="round"/>
+<line x1="330" y1="430" x2="330" y2="550" stroke="#a7afbd" stroke-width="1" stroke-linecap="round"/>
+<line x1="470" y1="430" x2="470" y2="550" stroke="#a7afbd" stroke-width="1" stroke-linecap="round"/>
+<line x1="610" y1="430" x2="610" y2="550" stroke="#a7afbd" stroke-width="1" stroke-linecap="round"/>
+<text x="55.0" y="447" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Tag</text>
+<text x="215.0" y="447" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Description</text>
+<text x="400.0" y="447" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Input cal.</text>
+<text x="540.0" y="447" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Output cal.</text>
+<text x="680.0" y="447" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Notes</text>
+<text x="55.0" y="471" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">LT 204</text>
+<text x="215.0" y="471" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Level transmitter</text>
+<text x="400.0" y="471" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">0–100 in.</text>
+<text x="540.0" y="471" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">4–20 mA</text>
+<text x="680.0" y="471" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"></text>
+<text x="55.0" y="495" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">LIC 204</text>
+<text x="215.0" y="495" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Level indicating controller</text>
+<text x="400.0" y="495" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">4–20 mA</text>
+<text x="540.0" y="495" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">4–20 mA</text>
+<text x="680.0" y="495" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"></text>
+<text x="55.0" y="519" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">LY 204</text>
+<text x="215.0" y="519" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Current-to-pressure converter</text>
+<text x="400.0" y="519" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">4–20 mA</text>
+<text x="540.0" y="519" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">3–15 psi</text>
+<text x="680.0" y="519" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"></text>
+<text x="55.0" y="543" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">LV 204</text>
+<text x="215.0" y="543" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Level control valve</text>
+<text x="400.0" y="543" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">3–15 psi</text>
+<text x="540.0" y="543" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">0–100 % open</text>
+<text x="680.0" y="543" font-size="13" text-anchor="middle" fill="#eeeeee" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Air-to-open</text>
+</svg>

@@ -31,7 +31,28 @@ import numpy as np
 
 OUT = Path(__file__).parent.parent / "docs" / "_static" / "thumbnails"
 LIGHT_CSS = OUT.parent / "thumbnails-light.css"
-HAND_DRAWN = ("bus-protocols", "what-is-a-plc")  # SVGs drawn by hand, not by this script; it only lightens them
+HAND_DRAWN = (
+    "bus-protocols",
+    "what-is-a-plc",
+    "voltage-current-resistance",
+    "series-and-parallel-circuits",
+    "circuit-analysis",
+    "capacitors-and-inductors",
+    "ac-circuits-and-phasors",
+    "impedance-and-resonance",
+    "diodes-and-rectifiers",
+    "transistors",
+    "operational-amplifiers",
+    "logic-gates",
+    "instrumentation-diagrams",
+    "pressure-measurement",
+    "level-measurement",
+    "temperature-measurement",
+    "flow-measurement",
+    "control-valves",
+    "vibration-measurement",
+    "conductivity-and-ph",
+)  # SVGs drawn by hand, not by this script; it only lightens them
 PHOTOS = ("bench-bringup", "leak-check", "telemetry-ingestion")
 W, H = 800, 500  # 16:10
 
@@ -349,6 +370,54 @@ def pid_control(s: Svg) -> None:
     _frame(s)
 
 
+def pid_tuning(s: Svg) -> None:
+    """A step response with dead time, and its steepest tangent down to the time axis."""
+    t = np.linspace(0, 10, 400)
+    y = np.where(t < 1.5, 0.0, 1 - np.exp(-(t - 1.5) / 2.6))
+    x = _map(t, 0, 10, 90, 760)
+    s.line(90, 400, 760, 400, INK, 2.5)
+    s.line(90, 400, 90, 80, INK, 2.5)
+    s.line(90, 130, 760, 130, MUTE, 3, "10 8")
+    s.poly(x, _map(y, 0, 1, 400, 130), CYAN, 8)
+    tangent = np.array([0.6, 4.1])
+    s.poly(_map(tangent, 0, 10, 90, 760), _map((tangent - 1.5) / 2.6, 0, 1, 400, 130), AMBER, 5, dash="14 10")
+    s.circle(float(_map(1.5, 0, 10, 90, 760)), 400, 11, AMBER, INK, 3)
+    _frame(s)
+
+
+def rtd_wiring(s: Svg) -> None:
+    """Three RTD circuits, with two, three and four lead wires from an instrument to a resistor."""
+    for row, wires in enumerate((2, 3, 4)):
+        y = 95 + row * 155
+        s.rect(60, y - 50, 150, 100, EDGE, "#1b2434", 12, 5)
+        s.text(135, y + 14, f"{wires}-wire", 34, INK, "middle", 600)
+        zig = np.arange(9)
+        s.poly(680 + 22 * (zig % 2) - 11, y - 44 + 11 * zig, YELLOW, 6)
+        offsets = {2: (-44, 44), 3: (-44, -22, 44), 4: (-44, -22, 22, 44)}[wires]
+        for offset in offsets:
+            end = y - 44 if offset < 0 else y + 44
+            sense = abs(offset) == 22
+            s.path(
+                f"M210 {y + offset}H{620 if sense else 680}V{end}H680",
+                stroke=MUTE if sense else CYAN,
+                sw=4 if sense else 5,
+            )
+    _frame(s)
+
+
+def cold_junction_compensation(s: Svg) -> None:
+    """A thermocouple's two wires from a hot junction to a terminal block with its own sensor."""
+    s.path("M150 250L560 150", stroke=YELLOW, sw=7)
+    s.path("M150 250L560 350", stroke=CYAN, sw=7)
+    s.circle(150, 250, 26, AMBER, INK, 4)
+    s.rect(560, 90, 170, 320, EDGE, "#1b2434", 14, 6)
+    for y in (150, 350):
+        s.circle(600, y, 16, "#0f2a33", INK, 4)
+    s.circle(690, 250, 18, GREEN, INK, 4)
+    s.line(600, 150, 600, 350, MUTE, 3, "8 8")
+    _frame(s)
+
+
 def time_series_data(s: Svg) -> None:
     """Three channels on one time axis: two noisy signals above a stepped one."""
     g = _rng("tsd")
@@ -421,7 +490,7 @@ def engineering_data(s: Svg) -> None:
     _frame(s)
 
 
-def matlab_data_lake(s: Svg) -> None:
+def matlab_lakehouse(s: Svg) -> None:
     """A matrix, with an arrow to a database."""
     for d in ("M96 150H66V356H96", "M254 150H284V356H254"):
         s.path(d, stroke=INK, sw=10, extra='stroke-linecap="round" stroke-linejoin="round"')
@@ -439,7 +508,7 @@ def matlab_data_lake(s: Svg) -> None:
     _frame(s)
 
 
-def labview_data_lake(s: Svg) -> None:
+def labview_lakehouse(s: Svg) -> None:
     """Two wired blocks of a block diagram, with an arrow to a database."""
     s.rect(60, 150, 96, 96, CYAN, "#0f2a3a", 12, 6)
     s.rect(196, 260, 96, 96, AMBER, "#33260a", 12, 6)
@@ -470,6 +539,19 @@ def communications(s: Svg) -> None:
         s.rect(500, y, 270, 112, EDGE, "#161e2e", 16, 5)
         s.text(635, y + 56, proto, 36, INK, "middle", 500)
         s.text(635, y + 90, kind, 24, MUTE, "middle", 400)
+    _frame(s)
+
+
+def choosing_an_industrial_communication_protocol(s: Svg) -> None:
+    """A drive, a PLC, an HMI and a SCADA system in a chain, with the kind of exchange under each."""
+    stages = (("Drive", "cyclic I/O"), ("PLC", "setpoints"), ("HMI", "operator"), ("SCADA", "trends"))
+    for k, (name, job) in enumerate(stages):
+        x = 34 + k * 190
+        if k:
+            s.line(x - 34, 230, x - 8, 230, INK, 5, arrow=True)
+        s.rect(x, 170, 156, 120, CYAN if k == 0 else EDGE, "#0f2a33" if k == 0 else "#161e2e", 14, 5)
+        s.text(x + 78, 243, name, 36, INK, "middle", 600)
+        s.text(x + 78, 334, job, 24, MUTE, "middle", 400)
     _frame(s)
 
 
@@ -539,6 +621,27 @@ def scpi_cheat_sheet(s: Svg) -> None:
             f'<text x="96" y="{y}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
             f'font-size="34" font-weight="600" fill="{color}">{arrow} {html.escape(text)}</text>'
         )
+
+
+def live_dashboard_dash(s: Svg) -> None:
+    """A front panel: a chart where a trace follows a dashed setpoint until it limits, above two knobs."""
+    # (time, volts): the setpoint steps, and the supply follows it up to its 10 V limit.
+    steps = [(0, 5), (2, 5), (2, 8), (4.5, 8), (4.5, 12), (7, 12), (7, 3), (8.8, 3), (8.8, 6), (10, 6)]
+    t = np.array([p[0] for p in steps], dtype=float)
+    v = np.array([p[1] for p in steps], dtype=float)
+    x = _map(t, 0, 10, 80, 720)
+    s.rect(60, 50, 680, 250, MUTE, "#0f1a30", 12, 2.5)
+    s.poly([80, 720], _map(np.array([5.0, 5.0]), 0, 13, 285, 65), GREEN, 5)
+    s.poly(x, _map(v, 0, 13, 285, 65), YELLOW, 4, dash="12 10")
+    s.poly(x, _map(np.minimum(v, 10), 0, 13, 285, 65), CYAN, 7)
+    # Two knobs, each with its pointer dot, and a lit lamp.
+    for cx, color, angle in ((170, CYAN, -0.6), (350, MUTE, -1.9)):
+        s.circle(cx, 385, 52, "none", MUTE, 3)
+        s.circle(cx, 385, 38, color)
+        s.circle(cx + 24 * np.cos(angle), 385 + 24 * np.sin(angle), 6, "#0e1626")
+    s.rect(480, 355, 150, 60, MUTE, "#0f1a30", 8, 2.5)
+    s.circle(690, 385, 12, YELLOW)
+    _frame(s)
 
 
 # -- Spectrograms, with traces over them ------------------------------------------------------------
@@ -794,6 +897,7 @@ def synchronization(s: Svg) -> None:
     s.line(550, 420, 550, 395, EDGE, 4, arrow=True)
     s.line(250, 420, 250, 445, EDGE, 4)
     s.text(400, 460, "PLL", 26, MUTE, "middle", 600)
+# -- Series: software-defined radio, Kalman filters ----------------------------------------
 
 
 def discrete_bayes(s: Svg) -> None:
@@ -1205,14 +1309,258 @@ def test_data_file_formats(s: Svg) -> None:
     _frame(s)
 
 
-def data_lake_vs_test_data_platform(s: Svg) -> None:
-    """Two layers: test data above a data lake, joined by arrows both ways."""
+def mcap_video_lakehouse(s: Svg) -> None:
+    """A video frame with a play button, above a trace on the same time axis."""
+    s.rect(150, 60, 500, 250, CYAN, "#0f2a3a", 18, 6)
+    s.path("M365 135L465 185L365 235Z", fill=INK)
+    x = np.linspace(150, 650, 200)
+    y = 420 - 70 / (1 + np.exp(-(x - 430) / 12))
+    s.poly(x, y, AMBER, 6)
+    s.line(430, 60, 430, 450, GREEN, 4, dash="10 8")
+    _frame(s)
+
+
+def carpet_plot(s: Svg) -> None:
+    """Two families of crossing lines that form a slanted grid, with one point marked on it."""
+    u = np.linspace(0, 1, 5)
+
+    def at(a: float, b: float) -> tuple[float, float]:
+        return 150 + 170 * a + 400 * b, 420 - 250 * a**1.4 - 50 * b - 50 * a * b
+
+    for b in u:  # lines along the first input
+        xs, ys = zip(*(at(a, b) for a in np.linspace(0, 1, 30)), strict=True)
+        s.poly(xs, ys, AMBER, 5)
+    for a in u:  # lines along the second input
+        xs, ys = zip(*(at(a, b) for b in np.linspace(0, 1, 30)), strict=True)
+        s.poly(xs, ys, CYAN, 5)
+    x, y = at(0.62, 0.38)
+    s.line(70, y, x, y, MAGENTA, 4, dash="10 8")
+    s.circle(x, y, 13, fill=MAGENTA)
+    _frame(s)
+
+
+def vn_diagram(s: Svg) -> None:
+    """A closed outline with a curved left side and a flat top, crossed by a dashed line, with one point inside."""
+
+    def at(v: float, n: float) -> tuple[float, float]:
+        return 90 + 3.6 * v, 330 - 62 * n
+
+    up = np.linspace(0, 99, 30)  # the stall line, up to the corner
+    back = np.linspace(80, 0, 20)  # the stall line with the wing lifting downward
+    v = np.concatenate([up, [173, 173, 124], back])
+    n = np.concatenate([(up / 51) ** 2, [3.8, 0, -1.52], -((back / 64.5) ** 2)])
+    xs, ys = zip(*(at(a, b) for a, b in zip(v, n, strict=True)), strict=True)
+    s.poly(xs, ys, AMBER, 6)
+    s.line(90, at(0, 1)[1], 740, at(0, 1)[1], CYAN, 4, dash="12 10")  # level flight, a load factor of 1
+    x, y = at(120, 2.4)
+    s.circle(x, y, 13, fill=MAGENTA)
+    _frame(s)
+
+
+def airfoil_carpet_plot(s: Svg) -> None:
+    """An airfoil tilted into the air, above a slanted grid of crossing lines with one point marked on it."""
+    u = np.linspace(0, 1, 4)
+
+    def at(a: float, b: float) -> tuple[float, float]:
+        return 250 + 130 * a + 260 * b, 440 - 170 * a - 40 * b
+
+    for b in u:  # one line for each camber
+        s.poly(*zip(at(0, b), at(1, b), strict=True), AMBER, 5)
+    for a in u:  # one line for each angle of attack
+        s.poly(*zip(at(a, 0), at(a, 1), strict=True), CYAN, 5)
+    x, y = at(0.6, 0.4)
+    s.circle(x, y, 13, fill=MAGENTA)
+    # A cambered airfoil, nose to the left and tilted up: thickness on a curved middle line
+    t = np.linspace(0, 1, 40)
+    half = 0.6 * (0.2969 * np.sqrt(t) - 0.126 * t - 0.3516 * t**2 + 0.2843 * t**3 - 0.1036 * t**4)
+    middle = 0.32 * t * (1 - t)
+    xs = np.concatenate([t, t[::-1]]) - 0.5
+    ys = np.concatenate([middle + half, (middle - half)[::-1]])
+    tilt = np.radians(-10)
+    px = 400 + 420 * (xs * np.cos(tilt) - ys * np.sin(tilt))
+    py = 150 - 420 * (xs * np.sin(tilt) + ys * np.cos(tilt))
+    s.poly(px, py, AMBER, 5, fill="#3a2a14")
+    s.line(400, 150, 400, 55, CYAN, 6, arrow=True)  # the lift
+    _frame(s)
+
+
+def mavlink(s: Svg) -> None:
+    """A drone and a ground station joined by a row of bytes."""
+    for cx, cy in ((95, 150), (205, 150), (95, 250), (205, 250)):  # the drone's four rotors
+        s.circle(cx, cy, 34, stroke=CYAN, sw=5)
+        s.line(cx, cy, 150, 200, CYAN, 5)
+    s.rect(125, 180, 50, 40, CYAN, "#0f2a3a", 8, 5)
+    s.rect(590, 150, 150, 100, EDGE, "#14243a", 10, 5)  # the ground station's screen
+    s.line(620, 280, 710, 280, EDGE, 6)
+    s.line(665, 250, 665, 280, EDGE, 6)
+    for k, color in enumerate((GREEN, MAGENTA, AMBER, AMBER, AMBER, BLUE)):  # one packet
+        s.rect(268 + k * 50, 180, 40, 40, color, "#14243a", 6, 5)
+    s.text(400, 390, "FD 09 00 00 2A 01", 40, MUTE, "middle", 500)
+    _frame(s)
+
+
+def quaternions(s: Svg) -> None:
+    """A paper airplane turned about an axis through it, above four boxes labeled w, x, y and z."""
+    s.poly([540, 300, 340, 380, 540], [130, 170, 230, 290, 130], CYAN, 6, fill="#0f2a3a")  # the airplane
+    s.line(540, 130, 340, 230, CYAN, 5)
+    s.line(170, 120, 650, 300, GREEN, 6)  # the axis of the turn, through the airplane
+    t = np.linspace(-2.6, 1.6, 40)  # an arc around the axis
+    s.poly(606 + 22 * np.cos(t), 284 + 56 * np.sin(t), AMBER, 5)
+    for k, name in enumerate("wxyz"):
+        color = GREEN if k == 0 else EDGE
+        s.rect(92 + k * 160, 350, 136, 96, color, "#14243a", 10, 5)
+        s.text(160 + k * 160, 414, name, 48, color, "middle", 500)
+    _frame(s)
+
+
+def quaternions_python(s: Svg) -> None:
+    """Four boxes labeled w, x, y and z, an arrow, and a line of Python that reads them with SciPy."""
+    for k, name in enumerate("wxyz"):
+        color = GREEN if k == 0 else EDGE
+        s.rect(92 + k * 160, 70, 136, 96, color, "#14243a", 10, 5)
+        s.text(160 + k * 160, 134, name, 48, color, "middle", 500)
+    s.line(400, 190, 400, 262, INK, 6, arrow=True)
+    s.rect(60, 290, 680, 110, CYAN, "#0f2a3a", 14, 5)
+    s.text(400, 362, "Rotation.from_quat(q)", 44, CYAN, "middle", 500)
+    _frame(s)
+
+
+def gimbal_lock(s: Svg) -> None:
+    """Three nested rings, two of them lying in the same plane, with a line through their shared axis."""
+    t = np.linspace(0, 2 * np.pi, 80)
+    s.poly(400 + 62 * np.cos(t), 250 + 185 * np.sin(t), EDGE, 6)  # the ring that still turns freely
+    s.poly(400 + 190 * np.cos(t), 250 + 70 * np.sin(t), AMBER, 6)  # two rings, lying flat together
+    s.poly(400 + 150 * np.cos(t), 250 + 55 * np.sin(t), GREEN, 6)
+    s.line(400, 40, 400, 460, CYAN, 5, dash="12 10")  # the one axis the two rings now share
+    _frame(s)
+
+
+def rotation_matrix(s: Svg) -> None:
+    """A three by three grid of numbers, with an arrow turned to a new direction beside it."""
+    values = (("0.87", "-0.5", "0"), ("0.5", "0.87", "0"), ("0", "0", "1"))
+    for row, line in enumerate(values):
+        for col, value in enumerate(line):
+            color = (CYAN, AMBER, GREEN)[col]  # one color a column: where each axis ends up
+            s.rect(60 + col * 132, 76 + row * 120, 116, 104, color, "#14243a", 10, 5)
+            s.text(118 + col * 132, 144 + row * 120, value, 38, color, "middle", 500)
+    s.line(520, 380, 740, 380, EDGE, 6, arrow=True)  # a vector, before
+    s.line(520, 380, 710, 270, INK, 6, arrow=True)  # and after a turn of 30 degrees
+    _frame(s)
+
+
+def chapter_10(s: Svg) -> None:
+    """A file drawn as a row of packets of different sizes, each starting with a header."""
+    y = 110
+    for row in ((90, 230, 150, 190), (310, 120, 230), (160, 280, 220)):
+        x = 60
+        for k, w in enumerate(row):
+            color = (CYAN, AMBER, MAGENTA, GREEN)[(k + len(row)) % 4]
+            s.rect(x, y, w - 14, 76, color, "#14243a", 8, 5)
+            s.rect(x, y, 34, 76, color, color, 8, 5)  # the packet's header
+            x += w
+        y += 104
+    _frame(s)
+
+
+def fpga_explained(s: Svg) -> None:
+    """A grid of small squares joined by lines, with a few squares lit."""
+    xs = [130 + c * 135 for c in range(5)]
+    ys = [100 + r * 150 for r in range(3)]
+    for y in ys:  # the wires between the cells
+        s.line(xs[0], y, xs[-1], y, EDGE, 3, op=0.5)
+    for x in xs:
+        s.line(x, ys[0], x, ys[-1], EDGE, 3, op=0.5)
+    lit = {(0, 1), (1, 1), (1, 2), (1, 3), (2, 3)}  # the cells one circuit uses
+    for r, y in enumerate(ys):
+        for c, x in enumerate(xs):
+            on = (r, c) in lit
+            s.rect(x - 34, y - 34, 68, 68, GREEN if on else EDGE, "#10321c" if on else "#14243a", 10, 5)
+    s.poly([xs[1], xs[1], xs[3], xs[3]], [ys[0], ys[1], ys[1], ys[2]], GREEN, 7)  # the path joining them
+    for r, c in lit:
+        s.rect(xs[c] - 34, ys[r] - 34, 68, 68, GREEN, "#10321c", 10, 5)
+    _frame(s)
+
+
+def fpga_hello_world(s: Svg) -> None:
+    """A chip with a row of eight LEDs, some lit, and a serial waveform leaving it."""
+    s.rect(250, 70, 300, 200, EDGE, "#14243a", 14, 5)
+    for k in range(6):  # the chip's pins, on its left and right sides
+        y = 96 + k * 30
+        s.line(214, y, 250, y, EDGE, 5)
+        s.line(550, y, 586, y, EDGE, 5)
+    for k, lit in enumerate((1, 0, 1, 1, 0, 0, 1, 0)):  # the count on the LEDs
+        s.circle(288 + k * 32, 170, 11, GREEN if lit else "none", GREEN, 3, 1.0 if lit else 0.45)
+    # the serial line: idle high, a start bit, then data bits
+    xs = [60, 170, 170, 230, 230, 350, 350, 410, 410, 530, 530, 590, 590, 740]
+    ys = [360, 360, 440, 440, 440, 440, 360, 360, 440, 440, 360, 360, 360, 360]
+    s.poly(xs, ys, CYAN, 7)
+    _frame(s)
+
+
+def fpga_counting_leds(s: Svg) -> None:
+    """Eight LEDs in a row showing a binary number, with the count rising below them."""
+    bits = (0, 1, 0, 1, 1, 0, 1, 0)
+    for k, lit in enumerate(bits):
+        x = 120 + k * 80
+        s.circle(x, 170, 26, GREEN if lit else "none", GREEN, 4, 1.0 if lit else 0.45)
+        s.text(x, 262, str(lit), 44, INK if lit else MUTE, "middle", 600)
+    xs, ys = [80.0], [420.0]  # the count as a rising staircase
+    for k in range(8):
+        xs += [80 + (k + 1) * 80, 80 + (k + 1) * 80]
+        ys += [420 - k * 12, 420 - (k + 1) * 12]
+    s.poly(xs, ys, CYAN, 6)
+    _frame(s)
+
+
+def fpga_open_source_stack(s: Svg) -> None:
+    """A file passing through three tool stages into a grid of logic cells, a few of them lit."""
+    s.rect(60, 180, 100, 140, EDGE, "#14243a", 8, 5)  # the Verilog file
+    for k in range(4):
+        s.line(80, 212 + k * 26, 140 - (k % 2) * 22, 212 + k * 26, CYAN, 5)
+    for k in range(3):  # synthesis, place and route, bitstream
+        x = 210 + k * 96
+        s.line(x - 38, 250, x - 12, 250, EDGE, 5, arrow=True)
+        s.rect(x, 216, 46, 68, AMBER, "#3a2c10", 10, 5)
+    s.line(460, 250, 486, 250, EDGE, 5, arrow=True)
+    s.rect(500, 110, 250, 280, EDGE, "#14243a", 14, 5)  # the chip
+    lit = {(0, 1), (1, 1), (1, 2), (2, 2), (3, 0)}
+    for r in range(4):
+        for c in range(4):
+            on = (r, c) in lit
+            s.rect(528 + c * 52, 146 + r * 56, 36, 40, GREEN, GREEN if on else "none", 6, 3, 1.0 if on else 0.45)
+
+
+def fpga_adc_to_nominal(s: Svg) -> None:
+    """An analog curve entering a chip, and a row of sampled points leaving it."""
+    s.rect(300, 130, 200, 200, EDGE, "#14243a", 14, 5)
+    for k in range(5):  # the chip's pins, on its left and right sides
+        y = 160 + k * 35
+        s.line(264, y, 300, y, EDGE, 5)
+        s.line(500, y, 536, y, EDGE, 5)
+    s.text(400, 246, "ADC", 46, INK, "middle", 500)
+    x = np.linspace(30, 250, 80)  # the analog input
+    s.poly(x, 230 - 90 * np.sin((x - 30) / 220 * 2 * np.pi), AMBER, 7)
+    xs = np.linspace(560, 770, 9)  # its samples
+    for px, py in zip(xs, 230 - 90 * np.sin((xs - 560) / 210 * 2 * np.pi), strict=True):
+        s.line(px, 230, px, py, CYAN, 4)
+        s.circle(px, py, 9, CYAN, CYAN, 3)
+    _frame(s)
+
+
+def legacy_vs_purpose_built_lakehouse(s: Svg) -> None:
+    """A dimmed, dashed legacy lakehouse below, with one arrow up to the purpose-built lakehouse."""
     s.rect(120, 96, 560, 120, GREEN, "#10321c", 22, 5)
-    s.text(400, 172, "Test data", 46, INK, "middle", 500)
-    s.rect(120, 290, 560, 120, EDGE, "#14243a", 22, 5)
-    s.text(400, 366, "Data lake", 46, INK, "middle", 500)
-    s.line(330, 226, 330, 278, INK, 6, arrow=True)
-    s.line(470, 280, 470, 228, INK, 6, arrow=True)
+    s.text(400, 172, "Purpose-built", 46, INK, "middle", 500)
+    s.path(
+        "M142 290H658a22 22 0 0 1 22 22V388a22 22 0 0 1 -22 22H142a22 22 0 0 1 -22 -22V312a22 22 0 0 1 22 -22Z",
+        "#14243a",
+        EDGE,
+        4,
+        0.55,
+        'stroke-dasharray="16 12"',
+    )
+    s.text(400, 366, "Legacy lakehouse", 46, INK, "middle", 500, 0.55)
+    s.line(400, 280, 400, 228, INK, 6, arrow=True)
     _frame(s)
 
 
@@ -1267,6 +1615,128 @@ def live_monitoring_vs_post_test_review(s: Svg) -> None:
 
 
 # name: (drawing, whether the panel has its dashed grid, scale of a drawing made on a 640 x 400 panel)
+def state_space_models(s: Svg) -> None:
+    """A pendulum phase portrait: closed orbits around the origin, and rotation curves above and below."""
+    cx, cy = 400, 250
+    s.line(80, cy, 720, cy, MUTE, 2.5, op=0.6)
+    s.line(cx, 70, cx, 430, MUTE, 2.5, op=0.6)
+    a = np.linspace(0, 2 * np.pi, 120)
+    for rx, ry in ((70, 50), (140, 100)):
+        s.poly(cx + rx * np.cos(a), cy + ry * np.sin(a), CYAN, 5)
+    x = np.linspace(80, 720, 160)
+    omega = np.sqrt(2 * (1.6 + np.cos((x - cx) / 100)))  # rotation: the pendulum never stalls
+    s.poly(x, cy - 30 - 50 * omega, AMBER, 5)
+    s.poly(x, cy + 30 + 50 * omega, AMBER, 5)
+    s.circle(cx, cy, 10, fill=GREEN)
+    s.text(716, cy - 14, "θ", 24, MUTE, "end", 600)
+    s.text(cx + 14, 92, "ω", 24, MUTE, "start", 600)
+
+
+def stability(s: Svg) -> None:
+    """A path that winds into an equilibrium, inside the dashed ring that bounds it."""
+    cx, cy = 400, 250
+    a = np.linspace(0, 2 * np.pi, 160)
+    s.poly(cx + 200 * np.cos(a), cy + 200 * np.sin(a), CYAN, 4, dash="12 10")
+    s.poly(cx + 78 * np.cos(a), cy + 78 * np.sin(a), MUTE, 4, op=0.8)
+    th = np.linspace(0, 6.2 * np.pi, 360)
+    rad = 170 * np.exp(-th / 4.4)
+    s.poly(cx + rad * np.cos(th + 0.6), cy + rad * np.sin(th + 0.6), AMBER, 6)
+    s.circle(cx, cy, 12, fill=GREEN)
+
+
+def linear_systems(s: Svg) -> None:
+    """A damped oscillation inside a dashed exponential envelope, above a time axis."""
+    x0, x1, cy = 80, 720, 250
+    s.line(x0, cy, x1, cy, MUTE, 2.5, op=0.6)
+    s.line(x0, 70, x0, 430, MUTE, 2.5, op=0.6)
+    x = np.linspace(x0, x1, 240)
+    decay = np.exp(-(x - x0) / 230)
+    s.poly(x, cy - 150 * decay, AMBER, 4, dash="10 8")
+    s.poly(x, cy + 150 * decay, AMBER, 4, dash="10 8")
+    s.poly(x, cy - 150 * decay * np.cos((x - x0) / 34), CYAN, 6)
+    s.circle(x0, cy - 150, 10, fill=GREEN)
+    s.text(x1, cy + 32, "t", 24, MUTE, "end", 600)
+
+
+def input_output_behavior(s: Svg) -> None:
+    """A dashed step input and a solid output that overshoots, rings and settles."""
+    s.line(100, 420, 730, 420, MUTE, 2.5, op=0.6)
+    s.line(100, 80, 100, 420, MUTE, 2.5, op=0.6)
+    s.poly([100, 180, 180, 720], [420, 420, 240, 240], AMBER, 5, dash="12 10")
+    t = np.linspace(0, 8, 200)
+    zeta, w0 = 0.2, 2.0
+    wd = w0 * np.sqrt(1 - zeta**2)
+    decay = np.exp(-zeta * w0 * t)
+    y = 1 - decay * (np.cos(wd * t) + zeta / np.sqrt(1 - zeta**2) * np.sin(wd * t))
+    s.poly(180 + 68 * t, 420 - 180 * y, CYAN, 6)
+    s.text(716, 446, "t", 24, MUTE, "end", 600)
+    s.text(112, 100, "u, y", 24, MUTE, "start", 600)
+
+
+def controllability(s: Svg) -> None:
+    """Reachable states: dots that fill a region on the left and collapse onto a line on the right."""
+    g = _rng("controllability")
+    for ox, color, on_line in ((60, CYAN, False), (430, AMBER, True)):
+        s.line(ox, 420, ox + 310, 420, MUTE, 2.5, op=0.6)
+        s.line(ox, 420, ox, 90, MUTE, 2.5, op=0.6)
+        cx, cy = ox + 160, 255
+        n = 90
+        if on_line:
+            t = np.clip(g.normal(0, 55, n), -105, 105)
+            xs, ys = cx + t, cy - t
+            s.line(ox + 40, 385, ox + 290, 135, MUTE, 2, dash="8 8", op=0.5)
+        else:
+            xs = cx + np.clip(g.normal(0, 55, n), -110, 110)
+            ys = cy + np.clip(g.normal(0, 55, n), -110, 110)
+        for x, y in zip(xs, ys, strict=True):
+            s.circle(float(x), float(y), 5, fill=color, op=0.85)
+    _frame(s)
+
+
+def state_feedback(s: Svg) -> None:
+    """A plant block whose output returns through a triangular gain block to its own input."""
+    s.rect(250, 120, 300, 130, CYAN, "#0f2a33", 14, 7)
+    s.text(400, 198, "ẋ = Ax + Bu", 40, INK, "middle", 500)
+    s.line(550, 185, 690, 185, INK, 5, arrow=True)
+    s.path("M620 185V370H520", stroke=INK, sw=5)
+    s.circle(620, 185, 8, INK)
+    s.path("M520 320V420L400 370Z", fill="#1b2434", stroke=AMBER, sw=6)
+    s.text(478, 382, "−K", 34, AMBER, "middle", 600)
+    s.path("M400 370H150V185H244", stroke=INK, sw=5, extra='marker-end="url(#arrow)"')
+    s.text(200, 165, "u", 40, MUTE, "middle", 600)
+    s.text(716, 170, "x", 40, MUTE, "middle", 600)
+
+
+def optimal_control(s: Svg) -> None:
+    """Three U-shaped cost curves of different widths, with the minimum of the middle one marked."""
+    x = np.linspace(100, 700, 240)
+    u = (x - 400) / 300
+    for k, color, op in ((2.2, AMBER, 0.9), (0.5, MAGENTA, 0.9), (1.0, CYAN, 1.0)):
+        y = 395 - 270 * k * u**2
+        keep = y >= 80
+        s.poly(x[keep], y[keep], color, 6, op)
+    s.line(100, 450, 700, 450, MUTE, 2.5, op=0.6)
+    s.line(400, 395, 400, 450, MUTE, 2.5, dash="6 8", op=0.6)
+    s.circle(400, 395, 11, fill=YELLOW)
+    s.text(400, 486, "K", 26, MUTE, "middle", 600)
+    s.text(112, 120, "J", 26, MUTE, "start", 600)
+
+
+def observers(s: Svg) -> None:
+    """A true signal and an observer estimate that starts at zero and converges to it."""
+    s.line(80, 400, 730, 400, MUTE, 2.5, op=0.6)
+    s.line(80, 90, 80, 410, MUTE, 2.5, op=0.6)
+    x = np.linspace(80, 730, 180)
+    truth = 230 - 95 * np.sin((x - 80) / 105)
+    estimate = truth + (400 - truth[0]) * np.exp(-(x - 80) / 85)  # starts at zero, closes the gap
+    s.poly(x, truth, AMBER, 5, dash="12 10")
+    s.poly(x, estimate, CYAN, 6)
+    s.circle(80, 400, 10, fill=GREEN)
+    s.text(716, 440, "t", 24, MUTE, "end", 600)
+    s.text(160, 345, "x̂", 28, CYAN, "start", 700)
+    s.text(380, 128, "x", 26, AMBER, "middle", 700)
+
+
 THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "introduction-to-measurement": (introduction_to_measurement, True, 1.0),
     "alarms": (alarms, True, 1.0),
@@ -1276,17 +1746,26 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "measurement-quality": (measurement_quality, True, 1.0),
     "network-performance": (network_performance, True, 1.0),
     "pid-control": (pid_control, True, 1.0),
+    "pid-tuning": (pid_tuning, True, 1.0),
+    "rtd-wiring": (rtd_wiring, False, 1.0),
+    "cold-junction-compensation": (cold_junction_compensation, True, 1.0),
     "time-series-data": (time_series_data, False, 1.0),
     "data-provenance": (data_provenance, False, 1.0),
     "distributed-control": (distributed_control, False, 1.0),
     "engineering-data": (engineering_data, False, 1.0),
-    "matlab-data-lake": (matlab_data_lake, False, 1.0),
-    "labview-data-lake": (labview_data_lake, False, 1.0),
+    "matlab-lakehouse": (matlab_lakehouse, False, 1.0),
+    "labview-lakehouse": (labview_lakehouse, False, 1.0),
     "systems-engineering": (systems_engineering, False, 1.0),
     "communications": (communications, False, 1.0),
+    "choosing-an-industrial-communication-protocol": (
+        choosing_an_industrial_communication_protocol,
+        False,
+        1.0,
+    ),
     "introduction-to-control": (introduction_to_control, False, 1.0),
     "opc-ua": (opc_ua, False, 1.0),
     "scpi-cheat-sheet": (scpi_cheat_sheet, False, 1.0),
+    "live-dashboard-dash": (live_dashboard_dash, False, 1.0),
     "flight-sdr": (flight_sdr, False, 1.0),
     "sigmf-stream": (sigmf_stream, False, 1.0),
     "rf-radio": (rf_radio, False, 1.0),
@@ -1296,7 +1775,22 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "control": (control, True, 1.25),
     "statistical-analysis": (statistical_analysis, True, 1.25),
     "test-data-file-formats": (test_data_file_formats, False, 1.0),
-    "data-lake-vs-test-data-platform": (data_lake_vs_test_data_platform, False, 1.0),
+    "mcap-video-lakehouse": (mcap_video_lakehouse, False, 1.0),
+    "carpet-plot": (carpet_plot, False, 1.0),
+    "airfoil-carpet-plot": (airfoil_carpet_plot, False, 1.0),
+    "vn-diagram": (vn_diagram, False, 1.0),
+    "quaternions": (quaternions, False, 1.0),
+    "quaternions-python": (quaternions_python, False, 1.0),
+    "gimbal-lock": (gimbal_lock, False, 1.0),
+    "rotation-matrix": (rotation_matrix, False, 1.0),
+    "mavlink": (mavlink, False, 1.0),
+    "chapter-10": (chapter_10, False, 1.0),
+    "fpga-explained": (fpga_explained, False, 1.0),
+    "fpga-hello-world": (fpga_hello_world, False, 1.0),
+    "fpga-counting-leds": (fpga_counting_leds, False, 1.0),
+    "fpga-open-source-stack": (fpga_open_source_stack, False, 1.0),
+    "fpga-adc-to-nominal": (fpga_adc_to_nominal, False, 1.0),
+    "legacy-vs-purpose-built-lakehouse": (legacy_vs_purpose_built_lakehouse, False, 1.0),
     "replacing-a-historian": (replacing_a_historian, True, 1.0),
     "derived-channels": (derived_channels, False, 1.0),
     "self-serve-telemetry-access": (self_serve_telemetry_access, False, 1.0),
@@ -1321,6 +1815,14 @@ THUMBNAILS: dict[str, tuple[Callable[[Svg], None], bool, float]] = {
     "experiments-and-datasets": (experiments_and_datasets, False, 1.0),
     "test-sequencing-openhtf": (test_sequencing_openhtf, False, 1.0),
     "instro-overview": (instro_overview, False, 1.0),
+    "state-space-models": (state_space_models, False, 1.0),
+    "stability": (stability, False, 1.0),
+    "linear-systems": (linear_systems, False, 1.0),
+    "input-output-behavior": (input_output_behavior, False, 1.0),
+    "controllability": (controllability, False, 1.0),
+    "state-feedback": (state_feedback, False, 1.0),
+    "optimal-control": (optimal_control, False, 1.0),
+    "observers": (observers, False, 1.0),
 }
 
 

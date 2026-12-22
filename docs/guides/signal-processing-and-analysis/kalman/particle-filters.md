@@ -9,7 +9,7 @@ kernelspec:
   name: python3
 ---
 
-# 6. Particle filters
+# Particle filters
 {.lead}
 A particle filter estimates a system's state with a set of weighted samples, called particles, and handles nonlinear models and non-Gaussian, multimodal distributions.
 

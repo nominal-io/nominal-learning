@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-labelledby="t d">
+<title id="t">Current and voltage of a silicon diode</title>
+<desc id="d">The diode passes almost no current until the forward voltage reaches about 0.7 volts, then conducts. In reverse it leaks a tiny current until the breakdown voltage.</desc>
+<g fill="none" stroke="#646970" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<path d="M30 220H440M200 24V284"/>
+<path d="M432 214l8 6-8 6M194 32l6-8 6 8" />
+<text x="440" y="244" text-anchor="end" fill="#333333" stroke="none" font-weight="normal">Voltage</text>
+<text x="210" y="36" text-anchor="start" fill="#333333" stroke="none" font-weight="normal">Current</text>
+<path stroke="#087258" stroke-width="3" d="M200 220H250C268 220 276 216 282 190S292 90 298 44"/>
+<path stroke="#b45f00" stroke-width="3" d="M200 220H84C74 221 68 228 66 262"/>
+<path stroke-dasharray="4 5" d="M270 220V198"/>
+<path d="M270 216v8"/>
+<text x="270" y="244" text-anchor="middle" fill="#087258" stroke="none" font-weight="600">0.7 V</text>
+<text x="310" y="112" text-anchor="start" fill="#087258" stroke="none" font-weight="600">Forward: conducts</text>
+<text x="310" y="130" text-anchor="start" fill="#087258" stroke="none" font-weight="normal">above about 0.7 V</text>
+<text x="110" y="190" text-anchor="start" fill="#b45f00" stroke="none" font-weight="600">Reverse: leakage only</text>
+<text x="78" y="278" text-anchor="start" fill="#b45f00" stroke="none" font-weight="600">Breakdown</text>
+</g>
+</svg>

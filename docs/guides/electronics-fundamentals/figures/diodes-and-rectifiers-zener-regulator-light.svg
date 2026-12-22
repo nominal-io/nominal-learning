@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" width="520" height="270" role="img" aria-labelledby="t d">
+<title id="t">Zener diode voltage regulator</title>
+<desc id="d">A 45 volt source feeds a 1 kilohm resistor. A reverse-biased zener diode and a 500 ohm load sit in parallel after it. The zener holds 12.6 volts; 32.4 milliamps split into 25.2 milliamps for the load and 7.2 for the zener.</desc>
+<g fill="none" stroke="#646970" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<path d="M60 60H130M210 60H420M60 60V126M60 142V240H420M300 60V132M300 170V240M420 60V110M420 190V240"/>
+<path stroke="#646970" d="M130.0 60.0L140.0 60.0L145.0 69.0L155.0 51.0L165.0 69.0L175.0 51.0L185.0 69.0L195.0 51.0L200.0 60.0L210.0 60.0"/>
+<path stroke="#646970" d="M420.0 110.0L420.0 120.0L411.0 125.0L429.0 135.0L411.0 145.0L429.0 155.0L411.0 165.0L429.0 175.0L420.0 180.0L420.0 190.0"/>
+<path d="M46 126H74" stroke-width="3"/><path d="M52 142H68" stroke-width="3"/>
+<text x="84" y="140" text-anchor="start" fill="#333333" stroke="none" font-weight="normal">45 V</text>
+<path d="M290 170H310L300 132Z" stroke="#087258"/>
+<path d="M290 126v6h20v6" stroke="#087258"/>
+<text x="318" y="156" text-anchor="start" fill="#087258" stroke="none" font-weight="600">12.6 V</text>
+<text x="318" y="176" text-anchor="start" fill="#333333" stroke="none" font-weight="normal">zener</text>
+<text x="170" y="92" text-anchor="middle" fill="#333333" stroke="none" font-weight="normal">1 kΩ</text>
+<text x="436" y="154" text-anchor="start" fill="#333333" stroke="none" font-weight="normal">500 Ω</text>
+<text x="170" y="44" text-anchor="middle" fill="#b45f00" stroke="none" font-weight="600">32.4 mA →</text>
+<text x="310" y="100" text-anchor="start" fill="#b45f00" stroke="none" font-weight="600">7.2 mA ↓</text>
+<text x="432" y="92" text-anchor="start" fill="#b45f00" stroke="none" font-weight="600">25.2 mA ↓</text>
+<circle cx="300" cy="60" r="3.5" fill="#646970"/><circle cx="300" cy="240" r="3.5" fill="#646970"/>
+</g>
+</svg>

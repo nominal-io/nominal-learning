@@ -151,10 +151,10 @@ A test can still use the historian's data. Facility channels, such as supply pre
 
 A Nominal dataset takes time-series data streamed from the system as it runs, or uploaded from files.[^nominal-data-model] Runs mark time ranges on an asset, which represents a physical piece of equipment, such as a unit under test.[^nominal-data-model] To chart a long recording, Nominal's decimation reads a fixed number of time buckets, each with the minimum, maximum and mean of its points, "while keeping spikes visible".[^nominal-decimate]
 
-- [Data model core concepts](https://dev.nominal.io/platform/data-model/), on datasets, assets, runs and events.
-- [Python client quickstart](https://dev.nominal.io/python/guides/quickstart/), for a first upload.
-- [Direct file ingestion](https://dev.nominal.io/file-ingestion/), for files exported from another system.
-- [The Nominal stack](https://dev.nominal.io/platform/stack/), on the client libraries and connectors.
+- [Data model core concepts](https://docs.nominal.io/platform/data-model/), on datasets, assets, runs and events.
+- [Python client quickstart](https://docs.nominal.io/python/guides/quickstart/), for a first upload.
+- [Direct file ingestion](https://docs.nominal.io/file-ingestion/), for files exported from another system.
+- [The Nominal stack](https://docs.nominal.io/platform/stack/), on the client libraries and connectors.
 - [nominal.io](https://nominal.io), the product site.
 
 ## Further reading
@@ -172,6 +172,6 @@ A Nominal dataset takes time-series data streamed from the system as it runs, or
 
 [^ign-history]: Inductive Automation, ["Configuring Tag History"](https://docs.inductiveautomation.com/docs/8.1/ignition-modules/tag-historian/configuring-tag-history), Ignition 8.1 documentation, updated 2026-01-23. Retrieved 2026-12-03.
 [^ign-historian]: Inductive Automation, ["Tag Historian"](https://docs.inductiveautomation.com/docs/8.1/ignition-modules/tag-historian), Ignition 8.1 documentation, updated 2024-05-23. Retrieved 2026-12-03.
-[^nominal-data-model]: Nominal, ["Data model core concepts"](https://dev.nominal.io/platform/data-model/). Retrieved 2026-12-03.
-[^nominal-decimate]: Nominal, ["Decimate data"](https://dev.nominal.io/python/guides/datasets/decimating-data/), Python client guide. Retrieved 2026-12-03.
+[^nominal-data-model]: Nominal, ["Data model core concepts"](https://docs.nominal.io/platform/data-model/). Retrieved 2026-12-03.
+[^nominal-decimate]: Nominal, ["Decimate data"](https://docs.nominal.io/python/guides/datasets/decimating-data/), Python client guide. Retrieved 2026-12-03.
 [^fsae-data]: Nominal, ["UCONN_FSAE_2016_Endurance"](https://huggingface.co/datasets/nominal-io/UCONN_FSAE_2016_Endurance), Hugging Face dataset. Data from the University of Connecticut's 2016 Formula SAE car at FSAE Michigan, recorded on an AIM data logger. MIT license. Retrieved 2026-12-04.

@@ -58,6 +58,14 @@ notebooks = [
     "openhtf>=1.6.3",
     "pyserial>=3.5",
     "pyvisa>=1.16.2",
+    "av>=14",
+    "opencv-python-headless>=4.10",
+    "mcap-protobuf-support>=0.5",
+    "foxglove-schemas-protobuf>=0.3",
+    "pymavlink>=2.4.40",
+    "pychapter10>=1.1",
+    "neuralfoil>=0.3",
+    "aerosandbox>=4.2",
 ]
 dev = [
     "jupyterlab>=4.4",

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-labelledby="t d">
+<title id="t">Glass electrode voltage against pH</title>
+<desc id="d">Two straight lines cross zero millivolts at 7 pH. The 25 degree line falls 59.2 millivolts per pH unit. The 70 degree line falls 68.1 millivolts per pH unit.</desc>
+<line x1="80" y1="40" x2="80" y2="360" stroke="#646970" stroke-opacity="0.25"/>
+<text x="80" y="382" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal">3</text>
+<line x1="145" y1="40" x2="145" y2="360" stroke="#646970" stroke-opacity="0.25"/>
+<text x="145" y="382" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal">4</text>
+<line x1="210" y1="40" x2="210" y2="360" stroke="#646970" stroke-opacity="0.25"/>
+<text x="210" y="382" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal">5</text>
+<line x1="275" y1="40" x2="275" y2="360" stroke="#646970" stroke-opacity="0.25"/>
+<text x="275" y="382" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal">6</text>
+<line x1="340" y1="40" x2="340" y2="360" stroke="#646970" stroke-opacity="0.25"/>
+<text x="340" y="382" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal">7</text>
+<line x1="405" y1="40" x2="405" y2="360" stroke="#646970" stroke-opacity="0.25"/>
+<text x="405" y="382" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal">8</text>
+<line x1="470" y1="40" x2="470" y2="360" stroke="#646970" stroke-opacity="0.25"/>
+<text x="470" y="382" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal">9</text>
+<line x1="535" y1="40" x2="535" y2="360" stroke="#646970" stroke-opacity="0.25"/>
+<text x="535" y="382" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal">10</text>
+<line x1="600" y1="40" x2="600" y2="360" stroke="#646970" stroke-opacity="0.25"/>
+<text x="600" y="382" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal">11</text>
+<line x1="80" y1="360.0" x2="600" y2="360.0" stroke="#646970" stroke-opacity="0.25"/>
+<text x="70" y="365.0" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" font-weight="normal">-300</text>
+<line x1="80" y1="306.6666666666667" x2="600" y2="306.6666666666667" stroke="#646970" stroke-opacity="0.25"/>
+<text x="70" y="311.6666666666667" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" font-weight="normal">-200</text>
+<line x1="80" y1="253.33333333333334" x2="600" y2="253.33333333333334" stroke="#646970" stroke-opacity="0.25"/>
+<text x="70" y="258.33333333333337" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" font-weight="normal">-100</text>
+<line x1="80" y1="200.0" x2="600" y2="200.0" stroke="#646970" stroke-opacity="0.25"/>
+<text x="70" y="205.0" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" font-weight="normal">0</text>
+<line x1="80" y1="146.66666666666666" x2="600" y2="146.66666666666666" stroke="#646970" stroke-opacity="0.25"/>
+<text x="70" y="151.66666666666666" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" font-weight="normal">100</text>
+<line x1="80" y1="93.33333333333333" x2="600" y2="93.33333333333333" stroke="#646970" stroke-opacity="0.25"/>
+<text x="70" y="98.33333333333333" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" font-weight="normal">200</text>
+<line x1="80" y1="40.0" x2="600" y2="40.0" stroke="#646970" stroke-opacity="0.25"/>
+<text x="70" y="45.0" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" font-weight="normal">300</text>
+<line x1="80" y1="200.0" x2="600" y2="200.0" stroke="#646970" stroke-width="1.8"/>
+<rect x="80" y="40" width="520" height="320" fill="none" stroke="#646970" stroke-width="1.5"/>
+<text x="340" y="408" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal">Solution pH</text>
+<text transform="translate(18 200) rotate(-90)" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle">Electrode voltage (mV)</text>
+<line x1="80" y1="54.7413333333333" x2="600" y2="345.2586666666667" stroke="#b45f00" stroke-width="3"/>
+<line x1="80" y1="73.79200000000002" x2="600" y2="326.20799999999997" stroke="#087258" stroke-width="3"/>
+<line x1="400" y1="64" x2="430" y2="64" stroke="#087258" stroke-width="3"/>
+<text x="440" y="69" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal">25 °C: 59.2 mV per pH</text>
+<line x1="400" y1="88" x2="430" y2="88" stroke="#b45f00" stroke-width="3"/>
+<text x="440" y="93" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal">70 °C: 68.1 mV per pH</text>
+<line x1="80" y1="146.66666666666666" x2="244.53811132324864" y2="146.66666666666666" stroke="#333333" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="230.1" cy="146.7" r="5" fill="#087258" stroke="#333333" stroke-width="1.2"/>
+<circle cx="244.5" cy="146.7" r="5" fill="#b45f00" stroke="#333333" stroke-width="1.2"/>
+<text x="262" y="128" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal">+100 mV reads pH 5.53 at 70 °C</text>
+<text x="262" y="144" fill="#333333" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal">and pH 5.31 at 25 °C</text>
+</svg>
