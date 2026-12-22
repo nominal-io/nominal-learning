@@ -15,6 +15,13 @@ A Smith chart is a round map that shows how much of a radio signal bounces back 
 
 Every chart on this page is interactive: hover to read values, and drag the sliders. {download}`Download this page as a notebook <smith-chart.md>` to run its code in JupyterLab. [Running the notebooks](../notebooks/running.md) explains how to set it up.
 
+```{youtube-short} EJou7fMLhts
+:title: Smith charts, explained
+:length: 1:43
+:uploaded: 2026-12-10T11:13:33-08:00
+:description: What a Smith chart shows, and how engineers use it to get more of a radio's signal into its antenna.
+```
+
 ## The problem the Smith chart solves
 
 Shout across a canyon, and part of your voice comes back as an echo. Radio signals in a cable do the same thing. A signal travels along the cable as a wave. When the wave reaches whatever is plugged into the far end, such as an antenna, some of it can bounce back toward where it came from. The part that bounces back never gets into the antenna.[^keysight-vna]
@@ -603,7 +610,7 @@ sweep = pd.DataFrame(
 sweep.head(3)
 ```
 
-This uploads the sweep with the [Nominal Python Client](https://dev.nominal.io/python/), and creates a workbook for it. It needs a `default` profile, which [Running the notebooks](../notebooks/running.md) covers:
+This uploads the sweep with the [Nominal Python Client](https://docs.nominal.io/python/), and creates a workbook for it. It needs a `default` profile, which [Running the notebooks](../notebooks/running.md) covers:
 
 ```python
 from nominal.core import NominalClient
@@ -646,21 +653,35 @@ other = client.create_asset("Wi-Fi antenna 002", labels=["antenna"])
 copy = workbook.clone(title="Wi-Fi antenna 002 match", assets=[other])
 ```
 
-## Common questions
+## Questions
 
-**Why is a Smith chart round?** It's a map of the echo. For any load with a positive resistance, the echo is never bigger than the signal that was sent, so every dot falls inside a circle.[^caspers]
+### Why is a Smith chart round?
 
-**Does a Smith chart only work for 50 Ω?** No. The numbers on the chart are impedance divided by the cable's impedance, so one chart serves any cable. Multiply what you read by the cable's impedance to get ohms.[^caspers][^keysight-vna]
+It's a map of the echo. For any load with a positive resistance, the echo is never bigger than the signal that was sent, so every dot falls inside a circle.[^caspers]
 
-**What's the difference between an impedance and an admittance Smith chart?** Admittance is 1 divided by impedance. The dot opposite a load, across the center, is 1 divided by that load, so an admittance chart is the same chart turned half a turn.[^caspers]
+### Does a Smith chart only work for 50 Ω?
 
-**Can a dot fall outside the chart?** Yes. A load with a negative resistance, such as an amplifier circuit, falls outside it.[^caspers]
+No. The numbers on the chart are impedance divided by the cable's impedance, so one chart serves any cable. Multiply what you read by the cable's impedance to get ohms.[^caspers][^keysight-vna]
 
-**Who invented the Smith chart?** Phillip H. Smith, an engineer at Bell Telephone Laboratories, published it in *Electronics* in January 1939, and an improved version in January 1944. Mizuhashi Tosaku published a similar chart in Japan in December 1937.[^smith-1939][^smith-1944][^ethw-chart]
+### What's the difference between an impedance and an admittance Smith chart?
 
-**Why is 50 Ω the standard?** For coaxial cable with air between its conductors, 30 Ω carries the most peak power and about 77 Ω has the lowest loss. 50 Ω is a compromise between the two.[^mw101-fifty]
+Admittance is 1 divided by impedance. The dot opposite a load, across the center, is 1 divided by that load, so an admittance chart is the same chart turned half a turn.[^caspers]
 
-**Is the Smith chart still used?** Yes. Software does the arithmetic now, but most modern VNAs can show impedance on a Smith chart.[^ti-antenna][^keysight-format]
+### Can a dot fall outside the chart?
+
+Yes. A load with a negative resistance, such as an amplifier circuit, falls outside it.[^caspers]
+
+### Who invented the Smith chart?
+
+Phillip H. Smith, an engineer at Bell Telephone Laboratories, published it in *Electronics* in January 1939, and an improved version in January 1944. Mizuhashi Tosaku published a similar chart in Japan in December 1937.[^smith-1939][^smith-1944][^ethw-chart]
+
+### Why is 50 Ω the standard?
+
+For coaxial cable with air between its conductors, 30 Ω carries the most peak power and about 77 Ω has the lowest loss. 50 Ω is a compromise between the two.[^mw101-fifty]
+
+### Is the Smith chart still used?
+
+Yes. Software does the arithmetic now, but most modern VNAs can show impedance on a Smith chart.[^ti-antenna][^keysight-format]
 
 ## Further reading
 
@@ -669,6 +690,7 @@ copy = workbook.clone(title="Wi-Fi antenna 002 match", assets=[other])
 - Keysight, [Understanding the Fundamental Principles of Vector Network Analysis](https://www.keysight.com/us/en/assets/7018-06841/application-notes/5965-7707.pdf), on how a VNA measures reflection.
 - [Frequency domain](../frequency-domain.md), for spectra, filters and what a frequency sweep can show.
 - [W-band radios](rf-radio-field-test.md) and [Plane with an SDR](flight-sdr.md), for RF data in Nominal.
+- [What is a carpet plot?](../flight-test/carpet-plot.md), for another chart that turns two numbers into a place on a page.
 
 ## References
 

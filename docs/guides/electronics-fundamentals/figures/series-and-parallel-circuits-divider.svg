@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" role="img" aria-labelledby="t d" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Voltage divider</title>
+  <desc id="d">A 10 V source drives two 10 kilohm resistors in series. The point between them is the output at 5 V, and 0.5 milliamps flows through both resistors.</desc>
+  <polyline points="60,40 60,141.0" fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <line x1="44" y1="141.0" x2="76" y2="141.0" stroke="#ffb000" stroke-width="3.5"/>
+  <line x1="51" y1="159.0" x2="69" y2="159.0" stroke="#ffb000" stroke-width="3.5"/>
+  <text x="82" y="136.0" font-size="14" fill="#eeeeee">+</text>
+  <polyline points="60,159.0 60,260" fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="34" y="155.0" font-size="14" text-anchor="end" fill="#ffb000" font-weight="600">10 V</text>
+  <polyline points="60,40 200,40" fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <polyline points="60,260 200,260" fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <polyline points="200,40 200,60" fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <polyline points="200.0,60.0 209.0,64.2 191.0,72.5 209.0,80.8 191.0,89.2 209.0,97.5 191.0,105.8 200.0,110.0" fill="none" stroke="#52d9b1" stroke-width="3" stroke-linejoin="round"/>
+  <polyline points="200,110 200,150" fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <polyline points="200,150 200,170" fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <polyline points="200.0,170.0 209.0,174.2 191.0,182.5 209.0,190.8 191.0,199.2 209.0,207.5 191.0,215.8 200.0,220.0" fill="none" stroke="#52d9b1" stroke-width="3" stroke-linejoin="round"/>
+  <polyline points="200,220 200,260" fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="200" cy="150" r="4.5" fill="#a7afbd"/>
+  <text x="224" y="90" font-size="14" text-anchor="start" fill="#eeeeee">R1 = 10 kΩ</text>
+  <text x="224" y="200" font-size="14" text-anchor="start" fill="#eeeeee">R2 = 10 kΩ</text>
+  <text x="130" y="28" font-size="14" text-anchor="middle" fill="#ffb000">I = 0.5 mA</text>
+  <polyline points="200,150 300,150" fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="300" cy="150" r="4.5" fill="none" stroke="#a7afbd" stroke-width="2.5"/>
+  <text x="316" y="155" font-size="14" text-anchor="start" fill="#52d9b1" font-weight="600">Vout = 5 V</text>
+  <polyline points="130,260 130,270" fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <line x1="116" y1="270" x2="144" y2="270" stroke="#a7afbd" stroke-width="2.5"/>
+  <line x1="121" y1="276" x2="139" y2="276" stroke="#a7afbd" stroke-width="2.5"/>
+  <line x1="126" y1="282" x2="134" y2="282" stroke="#a7afbd" stroke-width="2.5"/>
+</svg>

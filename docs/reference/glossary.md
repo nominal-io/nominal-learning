@@ -41,6 +41,12 @@ More alarms than an operator can handle. The UK alarm management guide, EEMUA 19
 
 Also called an alarm storm. See [Alarms](../guides/alarms.md#floods).
 
+## Algebraic Riccati equation
+
+The matrix equation whose solution gives the optimal gain of a linear-quadratic regulator.
+
+For the cost with weights $Q$ and $R$, it reads $\Pi B R^{-1} B^\top \Pi - \Pi A - A^\top \Pi - Q = 0$, and the gain is $K = R^{-1} B^\top \Pi$. SciPy's `solve_continuous_are` solves the same equation with the opposite sign. See [Optimal control](../guides/control-and-automation/state-space/optimal-control.md).
+
 ## Aliasing
 
 A false, slower signal that appears in data when a channel is sampled too slowly for how fast its value changes.
@@ -54,6 +60,12 @@ In [design of experiments](#design-of-experiments-doe), aliasing means something
 The part of a DAQ that turns a sensor's voltage or current into a number.
 
 Its number of bits sets its [resolution](#resolution): a 16-bit ADC divides its range into 65,536 steps.
+
+## Asymptotic stability
+
+A property of an equilibrium: nearby solutions converge to it, and the convergence is robust to the choice of the starting state.
+
+An equilibrium that is asymptotically stable is also stable, so a small disturbance stays small and then dies out. Attractivity alone does not imply stability, as the Vinograd system shows. For a linear system $\dot{x} = Ax$, the origin is globally asymptotically stable when every eigenvalue of $A$ has a negative real part. See [Stability](../guides/control-and-automation/state-space/stability.md#asymptotic-stability-and-stability).
 
 ## Backpressure
 
@@ -85,17 +97,17 @@ A probability distribution over the possible values of a state, given everything
 
 In a discrete Bayes filter the belief is an array with one probability per state, summing to 1. The prior is the belief before a measurement and the posterior is the belief after it. See [Discrete Bayes filter](../guides/signal-processing-and-analysis/kalman/discrete-bayes.md).
 
-## CAN bus
-
-A [communications bus](#communications-bus) that connects the controllers in a vehicle or machine, so they can exchange commands and measurements over one pair of wires.
-
-Short for controller area network. See [Communications](../guides/communications.md#can).
-
 ## Calibration
 
 Comparing a sensor or instrument with a known reference, and recording the difference so its readings can be corrected.
 
 Calibration doesn't change the sensor. Changing it so it reads correctly, such as by zeroing it, is a separate step called adjustment. Calibration is repeated on a schedule, because sensors [drift](#drift). Traceable calibration links a result to a reference, such as a national standard, through an unbroken chain of calibrations, each adding to the uncertainty.
+
+## CAN bus
+
+A [communications bus](#communications-bus) that connects the controllers in a vehicle or machine, so they can exchange commands and measurements over one pair of wires.
+
+Short for controller area network. See [Communications](../guides/communications.md#can).
 
 ## Carrier frequency offset
 
@@ -109,7 +121,7 @@ A named value that a system reads or writes, such as `inlet_pressure`, together 
 
 Also called a tag in SCADA, PLC and historian software, a signal, a point, or in flight test a parameter or measurand. In Nominal, a tag is something else: see [Tag](#tag).
 
-A channel has a data type, and units if it's a quantity. It can hold a measurement, a command, a calculated value such as power from voltage and current, or a state such as whether a machine is running. Nominal's own definition is in the [platform glossary](https://dev.nominal.io/platform/reference/glossary/#channel).
+A channel has a data type, and units if it's a quantity. It can hold a measurement, a command, a calculated value such as power from voltage and current, or a state such as whether a machine is running. Nominal's own definition is in the [platform glossary](https://docs.nominal.io/platform/reference/glossary/#channel).
 
 ## Characteristic impedance
 
@@ -186,6 +198,12 @@ Software that reads a system's channels, decides what each actuator should do, a
 Also called control logic, control code, or on a PLC a PLC program or ladder logic.
 
 Control software works with channels, not with hardware. [Drivers](#driver) connect channels to hardware.
+
+## Controllability
+
+The property that some input can move a system from any state to any other state in finite time.
+
+A linear system $\dot{x} = Ax + Bu$ with $n$ states is controllable if and only if the controllability matrix $[B, AB, \dots, A^{n-1}B]$ has rank $n$ (the Kalman criterion). A system that fails the test has states that no input can reach, often because of a symmetry. See [Controllability](../guides/control-and-automation/state-space/controllability.md).
 
 ## Costas loop
 
@@ -330,6 +348,12 @@ An estimate of how many particles in a weighted set contribute to a particle fil
 
 It equals the number of particles $N$ when all weights are equal and 1 when one particle holds all the weight. A filter commonly resamples when it falls below a threshold such as $N/2$. See [Particle filters](../guides/signal-processing-and-analysis/kalman/particle-filters.md#degeneracy-and-resampling).
 
+## Eigenvalue
+
+A number by which a matrix scales some nonzero vector, the eigenvector, without changing its direction.
+
+A matrix $A$ has eigenvalue $s$ and eigenvector $v$ when $A v = s v$. For the system $\dot{x} = A x$, the real part of an eigenvalue sets whether the matching mode decays or grows, and the imaginary part sets its oscillation rate. The eigenvalues are the roots of $\det(sI - A) = 0$. See [Eigenvalues, modes and poles](../guides/control-and-automation/state-space/linear-systems.md#eigenvalues-modes-and-poles).
+
 ## Encoder
 
 A sensor on a shaft that reports its position or speed as a stream of pulses.
@@ -354,6 +378,12 @@ The units a quantity is measured in, such as psig, RPM or °C, as opposed to the
 
 Also called EU or scaled units. The raw signal is also called raw counts or the raw value. Converting one to the other is called scaling. [Calibration](#calibration) checks that conversion, so it can be corrected.
 
+## Equilibrium
+
+A state of a dynamical system that stays unchanged if the system starts there.
+
+For a system $\dot{x} = f(x)$, an equilibrium $x_e$ satisfies $f(x_e) = 0$. A system can have several equilibria, and a globally attractive equilibrium is its only one. See [Stability](../guides/control-and-automation/state-space/stability.md#equilibria).
+
 ## Equipment protection
 
 Protecting a machine, a plant or its product from damage, as opposed to [safety](#safety), which protects people.
@@ -364,7 +394,7 @@ Also called asset protection or machine protection. Accelerators call the system
 
 In Nominal, a named point or span of time on one or more assets, such as a test step, a fault or a limit violation. You review events in a workbook.
 
-See Nominal's [Event](https://dev.nominal.io/platform/reference/glossary/#event) entry.
+See Nominal's [Event](https://docs.nominal.io/platform/reference/glossary/#event) entry.
 
 ## Excitation
 
@@ -545,6 +575,12 @@ Adding parts between a source and a load, such as inductors and capacitors, so t
 
 See [Designing a matching network](../guides/signal-processing-and-analysis/smith-chart.md#designing-a-matching-network).
 
+## Impulse response
+
+The output of a linear system that starts at rest when its input is a unit impulse.
+
+The output for any input is the convolution of the input with the impulse response, and the step response is its running integral. See [Input-output behavior](../guides/control-and-automation/state-space/input-output-behavior.md).
+
 ## Innovation (residual)
 
 The difference between a measurement and the filter's prediction of it, $\mathbf y = \mathbf z - \mathbf H\bar{\mathbf x}$.
@@ -620,7 +656,7 @@ In one dimension, K = P / (P + R), where P is the variance of the prediction and
 
 A data lake with database features added over its files, such as transactions, data versioning, auditing and query optimization.
 
-The files stay in open formats, such as Parquet, so other tools can still read them directly. See [Data lake](#data-lake), and [Data lake or test data platform](../guides/data-lake-vs-test-data-platform.md) for where a lakehouse and a test data platform meet.
+The files stay in open formats, such as Parquet, so other tools can still read them directly. See [Data lake](#data-lake), and [Legacy data lakehouse or purpose-built lakehouse](../guides/legacy-vs-purpose-built-lakehouse.md) for what engineering data needs from one.
 
 ## Latency
 
@@ -645,6 +681,18 @@ The likelihood is not a distribution over the state and does not sum to 1. A Bay
 A value a measurement must stay above or below. A test limit decides pass or fail. An alarm limit causes an [alarm](#alarm), which asks an operator to act. A protection limit causes a [trip](#trip), which protects the equipment.
 
 Also called a threshold or a bound, or in rocket engine testing a redline. Upper and lower limits together make an allowed range.
+
+## Linear time-invariant (LTI) system
+
+A system whose state-space equations have constant matrices, so that responses add up and shift with the input.
+
+The model has the form $\dot{x} = A x + B u$ with output $y = C x + D u$. Responses to weighted sums of inputs and initial states are the same weighted sums of responses, and delaying the input delays the response by the same time. The response splits into an internal part, from the initial state, and an external part, from the input. See [Linear systems](../guides/control-and-automation/state-space/linear-systems.md).
+
+## Linear-quadratic regulator (LQR)
+
+A state feedback controller whose gain minimizes a cost that adds a weighted quadratic penalty on the state and on the input.
+
+For a plant $\dot{x} = A x + B u$, the cost is $J = \int_0^\infty x^\top Q x + u^\top R u \, dt$ with symmetric positive definite weights $Q$ and $R$. When the plant is controllable, the minimizer is $u = -K x$ with $K = R^{-1} B^\top \Pi$, where $\Pi$ solves the algebraic Riccati equation, and the closed loop is asymptotically stable. Only the relative size of the weights matters. See [Optimal control](../guides/control-and-automation/state-space/optimal-control.md).
 
 ## Link budget
 
@@ -726,6 +774,18 @@ Also called fail-open. A normally closed (NC) valve is the opposite.
 
 For an electrical contact, normally open means the circuit is open, so no current flows, when it isn't actuated. That's the opposite effect from a normally open valve.
 
+## Observability
+
+The property that the measured output of a system determines its initial state, and with it every later state.
+
+A linear system is observable if and only if the matrix $[C; CA; \dots; CA^{n-1}]$ has rank $n$, the number of state variables. The number and position of sensors both matter: in a symmetric network, a single sensor can leave a pattern of states invisible. Observability of $(A, C)$ is equivalent to controllability of $(A^\top, C^\top)$. See [Observers](../guides/control-and-automation/state-space/observers.md).
+
+## Observer (state observer)
+
+A model of a system that is run alongside it and corrected with the measured output, so that its state estimate converges to the true state.
+
+The observer has the form $\dot{\hat{x}} = A\hat{x} + Bu - L(\hat{y} - y)$ for a linear system, and the estimation error obeys $\dot{e} = (A - LC)e$. The observer gain $L$ sets the eigenvalues of $A - LC$ and with them the speed of convergence. A high gain converges fast but passes more sensor noise into the estimate. See [Observers](../guides/control-and-automation/state-space/observers.md).
+
 ## Operating envelope
 
 The range of conditions, such as speed, load, pressure and temperature, that a device or system is designed to run in.
@@ -772,13 +832,25 @@ Detail: A phase detector compares the oscillator's phase with the input's, a loo
 
 A closed-loop control method that sets its output from the error between the setpoint and the measurement: in proportion to the error (P), to its sum over time (I), and to its rate of change (D).
 
-Tuning a PID controller means choosing how much weight each term gets. See [PID control](../guides/pid-control.md#tuning).
+Tuning a PID controller means choosing how much weight each term gets. See [PID control](../guides/pid-control.md#pid-tuning).
 
 ## PLC
 
 Short for programmable logic controller: a rugged industrial computer that reads inputs, runs control software in a fixed scan cycle, and drives outputs.
 
 PLCs are programmed in languages such as ladder logic.
+
+## Pole (of a linear system)
+
+An eigenvalue of the state matrix of a linear system.
+
+The system is asymptotically stable when every pole has a negative real part. A pair with a nonzero imaginary part makes the response oscillate. See [Eigenvalues, modes and poles](../guides/control-and-automation/state-space/linear-systems.md#eigenvalues-modes-and-poles).
+
+## Pole placement
+
+The design of a feedback gain so that the poles of the closed loop are at chosen locations.
+
+For a controllable system, any set of $n$ poles that is closed under complex conjugation can be assigned with a state feedback gain. SciPy's `scipy.signal.place_poles` computes the gain. See [State feedback](../guides/control-and-automation/state-space/state-feedback.md).
 
 ## Power spectral density (PSD)
 
@@ -920,7 +992,7 @@ It's more accurate and stable than a [thermocouple](#thermocouple), over a small
 
 In general, one execution of a test. In Nominal, a run is a named period of time on one or more assets, such as a test, a flight or a race session.
 
-See Nominal's [Run](https://dev.nominal.io/platform/reference/glossary/#run) entry.
+See Nominal's [Run](https://docs.nominal.io/platform/reference/glossary/#run) entry.
 
 ## Safety
 
@@ -1019,17 +1091,17 @@ Summary: An estimator that computes the state at a past time from measurements t
 
 Detail: A Kalman filter is causal and uses only past data, so it can run live. A smoother adds later measurements, which lowers the error at the cost of a delay (fixed-lag) or of waiting for the whole recording (fixed-interval). See [Smoothing](../guides/signal-processing-and-analysis/kalman/smoothing.md).
 
-## Software-in-the-loop (SiL)
-
-Testing a controller's code on a desktop computer against a model of the system it controls, with no real hardware.
-
-SiL checks that the code behaves like the controller's model. It comes between [MiL](#model-in-the-loop-mil) and [PiL](#processor-in-the-loop-pil). See [Test design](../guides/test-design.md#testing-before-the-hardware-is-ready-mil-sil-pil-and-hil).
-
 ## Software-defined radio (SDR)
 
 Radio signal processing done in software. Also, a device that digitizes a radio signal and sends its samples to a computer.
 
 The samples are [IQ samples](#iq-samples). See [What is a software-defined radio?](../guides/signal-processing-and-analysis/sdr/sdr-overview.md).
+
+## Software-in-the-loop (SiL)
+
+Testing a controller's code on a desktop computer against a model of the system it controls, with no real hardware.
+
+SiL checks that the code behaves like the controller's model. It comes between [MiL](#model-in-the-loop-mil) and [PiL](#processor-in-the-loop-pil). See [Test design](../guides/test-design.md#testing-before-the-hardware-is-ready-mil-sil-pil-and-hil).
 
 ## Solenoid valve
 
@@ -1061,11 +1133,29 @@ A measure of how far a set of values spreads around its mean. For a sample, it's
 
 See [Describing a set of results](../guides/statistical-analysis.md#describing-a-set-of-results).
 
+## State (of a dynamical system)
+
+The vector of variables that, with the input, determines how a dynamical system evolves.
+
+For a pendulum, the state is the angle and the angular velocity. The set of all possible states is the state space, and a vector field assigns a direction and speed to each point of it. See [State-space models](../guides/control-and-automation/state-space/state-space-models.md).
+
 ## State estimation
 
 Computing the values of quantities that cannot be measured directly, such as velocity, from noisy measurements of related quantities and a model of how they evolve.
 
 The state is the vector of quantities estimated. A Kalman filter is a state estimator that alternates a prediction from the model with an update from each measurement. See [Multivariate Kalman filter](../guides/signal-processing-and-analysis/kalman/multivariate-kalman.md).
+
+## State feedback
+
+A control law that computes a system's input from its measured state, usually as a linear combination $u = -Kx$.
+
+For $\dot{x} = Ax + Bu$, the law $u = -Kx$ gives the closed loop $\dot{x} = (A - BK)x$, whose poles are the eigenvalues of $A - BK$. The law needs every component of the state, measured or estimated. See [State feedback](../guides/control-and-automation/state-space/state-feedback.md).
+
+## State-space model
+
+A model that writes a system's dynamics as first-order differential equations in a state vector, with an optional input and output.
+
+The state $x$ collects the variables that determine the system's future, and the model has the form $\dot{x} = f(x, u)$ with the output $y = g(x, u)$. A higher-order differential equation converts to this form by taking the variable and its derivatives as the state. See [State-space models](../guides/control-and-automation/state-space/state-space-models.md).
 
 ## Steady state
 
@@ -1117,13 +1207,13 @@ Detail: Also called clock recovery. The Mueller and Muller detector is a common 
 
 In Nominal, a key-value pair on data points, such as `motor_id: 1`, that lets you filter part of a dataset. In SCADA, PLC and historian software, a tag is what Nominal calls a channel.
 
-See [Channel](#channel), and Nominal's [Tag](https://dev.nominal.io/platform/reference/glossary/#tag) entry.
+See [Channel](#channel), and Nominal's [Tag](https://docs.nominal.io/platform/reference/glossary/#tag) entry.
 
 ## Test executive
 
 Software that runs a test's steps in order, records each step's result, and decides whether the unit passed.
 
-Also called a test sequencer. NI TestStand is one. Nominal's [TestStand steps](https://dev.nominal.io/ni-teststand/) can create runs and events from a TestStand sequence.
+Also called a test sequencer. NI TestStand is one. Nominal's [TestStand steps](https://docs.nominal.io/ni-teststand/) can create runs and events from a TestStand sequence.
 
 ## Test plan
 
@@ -1154,6 +1244,12 @@ It covers a wide range of temperatures. To read it, the DAQ also measures the te
 Putting channels that were sampled at different times onto shared timestamps, so their values can be compared or combined.
 
 One way is to carry each channel's last value forward to each shared timestamp. In a database or in pandas, the same operation on two tables is an as-of join: it matches each row to the nearest row in time, not to an equal key. See [Aligning channels](../guides/time-series-data.md#aligning-channels) and [Derived channels](../guides/derived-channels.md#time-alignment).
+
+## Time constant
+
+The time that sets the speed of an exponential decay in a first-order system, equal to one over the decay rate.
+
+In $\dot{x} = a x$ with $a < 0$, the time constant is $\tau = 1/|a|$. After one time constant the distance to the final value has fallen to about 37% of its initial size, and after three it has fallen to about 5%. See [Scalar solutions and the time constant](../guides/control-and-automation/state-space/linear-systems.md#scalar-solutions-and-the-time-constant).
 
 ## Time-series database
 
@@ -1186,6 +1282,12 @@ In metrology, traceability, or metrological traceability, means a result can be 
 A device that converts energy from one form to another, such as a pressure into an electrical signal, or an electrical signal into motion.
 
 A [sensor](#sensor), such as a pressure transducer, is a transducer that measures. An [actuator](#actuator) is one that acts. A transmitter is a transducer with built-in electronics that output a standard signal, such as a 4–20 mA [current loop](#current-loop). In metrology, a measuring transducer is any device whose output has a specified relation to its input, such as a thermocouple.
+
+## Transfer function
+
+The Laplace transform of a linear system's impulse response, which turns the output into the input multiplied by a function of s.
+
+For a system $\dot{x} = Ax + Bu$, $y = Cx + Du$ it equals $C(sI - A)^{-1}B + D$. Its poles decide whether every bounded input gives a bounded output, and $H(j\omega)$ gives the gain and phase at each frequency. See [Input-output behavior](../guides/control-and-automation/state-space/input-output-behavior.md).
 
 ## Trip
 
@@ -1252,10 +1354,10 @@ Also called a window. See [Leakage and windows](../guides/frequency-domain.md#le
 
 Where you analyze time-series data in Nominal, in tabs and panels, after a test or live.
 
-Nominal's own definition is in the [platform glossary](https://dev.nominal.io/platform/reference/glossary/#workbook).
+Nominal's own definition is in the [platform glossary](https://docs.nominal.io/platform/reference/glossary/#workbook).
 
 ## Zero offset
 
 A sensor's reading when the quantity it measures is zero.
 
-Also called zero error. It's a kind of bias: a systematic error, in this case the one at zero. Zeroing subtracts the zero offset, and on a scale it's called taring. In Nominal, an [offset](https://dev.nominal.io/platform/reference/glossary/#offset) is a time shift, not this.
+Also called zero error. It's a kind of bias: a systematic error, in this case the one at zero. Zeroing subtracts the zero offset, and on a scale it's called taring. In Nominal, an [offset](https://docs.nominal.io/platform/reference/glossary/#offset) is a time shift, not this.

@@ -540,6 +540,7 @@ The motor's first order is at 25.00 Hz if it has 4 pole pairs, and at 33.33 Hz i
 - S. W. Smith, [The Scientist and Engineer's Guide to Digital Signal Processing](https://www.dspguide.com/), a free textbook. Chapters 8 to 12 cover the DFT and the FFT, and chapter 14 filters.
 - NI, [Understanding FFTs and Windowing](https://www.ni.com/en/shop/data-acquisition/measurement-fundamentals/analog-fundamentals/understanding-ffts-and-windowing.html).
 - Siemens, [Index of Testing Knowledge Articles](https://community.sw.siemens.com/articles/en_US/Knowledge/Index-of-Testing-Knowledge-Articles), short articles on spectra, windows, orders and frequency response functions.
+- [Plane with an SDR](signal-processing-and-analysis/flight-sdr.md), for a radio's IQ samples as data in Nominal.
 
 ## References
 

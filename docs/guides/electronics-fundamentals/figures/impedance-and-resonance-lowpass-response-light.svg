@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320" width="520" height="320" role="img" aria-labelledby="t d" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+  <title id="t">RC low-pass response</title>
+  <desc id="d">The output-to-input voltage ratio of an RC low-pass filter against frequency on a log axis. It is near 100 percent at 159 hertz, 70.7 percent at the 1.59 kilohertz cutoff, and 15.7 percent at 10 kilohertz.</desc>
+<g fill="none" stroke="#646970" stroke-width="2" stroke-linecap="round">
+<path d="M80 40V250H490.0"/>
+<path d="M80.0 250v6"/>
+<path d="M280.0 250v6"/>
+<path d="M480.0 250v6"/>
+<path d="M74 250.0h6"/>
+<path d="M74 108.6h6"/>
+<path d="M74 50.0h6"/>
+</g>
+<g fill="none" stroke="#646970" stroke-width="1.5" stroke-dasharray="5 5">
+<path d="M80 108.6H280.0V250"/>
+</g>
+<polyline points="80.0,51.0 83.3,51.1 86.7,51.2 90.0,51.2 93.3,51.3 96.7,51.5 100.0,51.6 103.3,51.7 106.7,51.8 110.0,52.0 113.3,52.1 116.7,52.3 120.0,52.5 123.3,52.7 126.7,52.9 130.0,53.1 133.3,53.3 136.7,53.6 140.0,53.9 143.3,54.2 146.7,54.5 150.0,54.8 153.3,55.2 156.7,55.6 160.0,56.0 163.3,56.5 166.7,57.0 170.0,57.5 173.3,58.1 176.7,58.7 180.0,59.3 183.3,60.0 186.7,60.7 190.0,61.5 193.3,62.3 196.7,63.2 200.0,64.2 203.3,65.2 206.7,66.3 210.0,67.4 213.3,68.6 216.7,69.9 220.0,71.2 223.3,72.6 226.7,74.1 230.0,75.7 233.3,77.3 236.7,79.0 240.0,80.9 243.3,82.7 246.7,84.7 250.0,86.8 253.3,88.9 256.7,91.1 260.0,93.4 263.3,95.8 266.7,98.2 270.0,100.7 273.3,103.3 276.7,105.9 280.0,108.6 283.3,111.3 286.7,114.1 290.0,116.9 293.3,119.8 296.7,122.7 300.0,125.6 303.3,128.5 306.7,131.5 310.0,134.4 313.3,137.4 316.7,140.3 320.0,143.3 323.3,146.2 326.7,149.1 330.0,152.0 333.3,154.8 336.7,157.6 340.0,160.4 343.3,163.1 346.7,165.8 350.0,168.4 353.3,171.0 356.7,173.5 360.0,176.0 363.3,178.4 366.7,180.8 370.0,183.1 373.3,185.4 376.7,187.6 380.0,189.7 383.3,191.8 386.7,193.8 390.0,195.7 393.3,197.6 396.7,199.5 400.0,201.3 403.3,203.0 406.7,204.7 410.0,206.3 413.3,207.9 416.7,209.4 420.0,210.9 423.3,212.3 426.7,213.7 430.0,215.0 433.3,216.3 436.7,217.5 440.0,218.7 443.3,219.8 446.7,221.0 450.0,222.0 453.3,223.1 456.7,224.1 460.0,225.0 463.3,225.9 466.7,226.8 470.0,227.7 473.3,228.5 476.7,229.3 480.0,230.1" fill="none" stroke="#087258" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="280.0" cy="108.6" r="5.5" fill="#087258"/>
+<circle cx="439.6" cy="218.6" r="5.5" fill="#b45f00"/>
+<path d="M439.6 210.6L433.6 128.6" fill="none" stroke="#b45f00" stroke-width="1.5"/>
+<g fill="#333333">
+<text x="68" y="255.0" text-anchor="end">0</text>
+<text x="68" y="113.6" text-anchor="end">70.7%</text>
+<text x="68" y="55.0" text-anchor="end">100%</text>
+<text x="80.0" y="276" text-anchor="middle">159 Hz</text>
+<text x="280.0" y="276" text-anchor="middle">1.59 kHz</text>
+<text x="480.0" y="276" text-anchor="middle">15.9 kHz</text>
+<text x="292.0" y="98.6">f<tspan dy="4" font-size="12">c</tspan></text>
+<text x="451.6" y="120.6" text-anchor="end" fill="#b45f00">10 kHz: 15.7%</text>
+<text x="280.0" y="304" text-anchor="middle">Frequency (log scale)</text>
+<text x="22" y="150.0" text-anchor="middle" transform="rotate(-90 22 150.0)">V<tspan dy="4" font-size="12">out</tspan><tspan dy="-4" dx="4">/ V</tspan><tspan dy="4" font-size="12">in</tspan></text>
+</g>
+</svg>

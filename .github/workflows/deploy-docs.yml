@@ -1,6 +1,6 @@
 name: Deploy docs
 
-# Pushes to main: builds the docs and deploys them to this repo's GitHub Pages. dev.nominal.io
+# Pushes to main: builds the docs and deploys them to this repo's GitHub Pages. docs.nominal.io
 # pulls the Pages upload, so it's kept for 90 days.
 
 on:
@@ -10,18 +10,15 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
   cancel-in-progress: true
 
+# Two jobs, as GitHub's Pages workflows are: a deploy step in the same job as the upload can run before
+# GitHub lists the upload, and then fails with "No artifacts named github-pages were found".
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -41,6 +38,17 @@ jobs:
         with:
           path: docs/_build/dirhtml
           retention-days: 90
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5.0.0

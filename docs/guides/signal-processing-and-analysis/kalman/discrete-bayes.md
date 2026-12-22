@@ -9,7 +9,7 @@ kernelspec:
   name: python3
 ---
 
-# 1. Discrete Bayes filter
+# Discrete Bayes filter
 {.lead}
 A discrete Bayes filter tracks a state with a finite number of values by keeping a probability, the belief, for each value and updating it with every measurement.
 

@@ -109,7 +109,7 @@ Both directions use the same links. Store, for each product, the identities of w
 
 ## In Nominal
 
-Nominal's data model describes physical things as [assets](https://dev.nominal.io/platform/reference/glossary/#asset), and an asset can be "a device/unit under test (DUT/UUT) or the reverse, a test station or harness." A {gloss}`run` is "a labeled time range", and properties are key-value pairs such as a serial number.[^nominal-data-model]
+Nominal's data model describes physical things as [assets](https://docs.nominal.io/platform/reference/glossary/#asset), and an asset can be "a device/unit under test (DUT/UUT) or the reverse, a test station or harness." A {gloss}`run` is "a labeled time range", and properties are key-value pairs such as a serial number.[^nominal-data-model]
 
 Each type maps onto those:
 
@@ -149,7 +149,7 @@ In Nominal, give each e-axle an asset, with its serial number, oil lot and coil 
 - MESA International, [B2MML and BatchML](https://github.com/MESAInternational/B2MML-BatchML), XML schemas that implement ISA-95 and ISA-88.
 - ICH, [Q13: Continuous Manufacturing of Drug Substances and Drug Products](https://database.ich.org/sites/default/files/ICH_Q13_Step4_Guideline_2022_1116.pdf), on batches and traceability in continuous manufacturing.
 - NIST/SEMATECH, [e-Handbook of Statistical Methods: Acceptance sampling](https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc21.htm).
-- Nominal, [Data model core concepts](https://dev.nominal.io/platform/data-model/), with approaches for long-lived units, production testers and nested assets.
+- Nominal, [Data model core concepts](https://docs.nominal.io/platform/data-model/), with approaches for long-lived units, production testers and nested assets.
 
 ## References
 
@@ -173,6 +173,6 @@ In Nominal, give each e-axle an asset, with its serial number, oil lot and coil 
 [^haidenthaler]: Haidenthaler et al., ["Proper Material Tracking for a Continuous Aluminum Production Process"](https://www.scientific.net/KEM.968.153), *Key Engineering Materials* 968, 153–160, 2023, abstract. Retrieved 2026-11-19.
 [^ascospeed]: Christofori, Füßer and Gorzny, ["Certified material tracking with ASCOspeed"](https://tb-sensor.com/assets/fachartikel-aluminium-2021-04.pdf), *ALUMINIUM* 97, 4/2021. Retrieved 2026-11-19.
 [^ich-q13]: ICH, ["Q13: Continuous Manufacturing of Drug Substances and Drug Products"](https://database.ich.org/sites/default/files/ICH_Q13_Step4_Guideline_2022_1116.pdf), Step 4, sections 2.2 and 3.1.6, 2022-11-16. Retrieved 2026-11-19.
-[^nominal-data-model]: Nominal, ["Data model core concepts"](https://dev.nominal.io/platform/data-model/). Retrieved 2026-11-19.
-[^nominal-tagged]: Nominal, ["Using a single dataset for many identical assets"](https://dev.nominal.io/platform/data-model/organization/tagged-data/). Retrieved 2026-11-19.
-[^nominal-assemblies]: Nominal, ["Complex and nested assets"](https://dev.nominal.io/platform/data-model/organization/assemblies/). Retrieved 2026-11-19.
+[^nominal-data-model]: Nominal, ["Data model core concepts"](https://docs.nominal.io/platform/data-model/). Retrieved 2026-11-19.
+[^nominal-tagged]: Nominal, ["Using a single dataset for many identical assets"](https://docs.nominal.io/platform/data-model/organization/tagged-data/). Retrieved 2026-11-19.
+[^nominal-assemblies]: Nominal, ["Complex and nested assets"](https://docs.nominal.io/platform/data-model/organization/assemblies/). Retrieved 2026-11-19.

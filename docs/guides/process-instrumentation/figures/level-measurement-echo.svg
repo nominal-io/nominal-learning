@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-labelledby="t d" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Echo level measurement by time of flight</title>
+<desc id="d">A radar transmitter on top of a tank sends a pulse down to the liquid surface and receives the echo. The ullage is the distance from the transmitter to the surface, and the fillage is the liquid height below it. A timing trace shows the transmitted pulse at time zero and the echo after a delay of twice the ullage divided by the wave speed.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#a7afbd" stroke-width="1.6"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#ffb000" stroke-width="1.6"/></marker><marker id="aha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#52d9b1" stroke-width="1.6"/></marker></defs>
+<rect x="42" y="190" width="156" height="150" fill="#52d9b1" fill-opacity="0.28"/>
+<path d="M40 74V340H200V74" fill="none" stroke="#a7afbd" stroke-width="3" stroke-linejoin="round"/>
+<line x1="40" y1="190" x2="200" y2="190" stroke="#52d9b1" stroke-width="2" stroke-linecap="round" />
+<rect x="92" y="34" width="56" height="40" rx="5" fill="none" stroke="#a7afbd" stroke-width="2"/>
+<text x="120" y="59" text-anchor="middle" font-size="13" font-weight="400" fill="#eeeeee">radar</text>
+<line x1="108" y1="76" x2="108" y2="186" stroke="#52d9b1" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aha)"/>
+<line x1="132" y1="186" x2="132" y2="80" stroke="#ffb000" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ahs)"/>
+<text x="100" y="132" text-anchor="end" font-size="13" font-weight="400" fill="#52d9b1">pulse</text>
+<text x="140" y="132" text-anchor="start" font-size="13" font-weight="400" fill="#ffb000">echo</text>
+<text x="120" y="270" text-anchor="middle" font-size="13" font-weight="400" fill="#eeeeee">liquid</text>
+<line x1="222" y1="74" x2="222" y2="190" stroke="#a7afbd" stroke-width="1.5" stroke-linecap="round" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="232" y="128" text-anchor="start" font-size="13" font-weight="600" fill="#eeeeee">ullage</text>
+<line x1="222" y1="190" x2="222" y2="340" stroke="#a7afbd" stroke-width="1.5" stroke-linecap="round" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="232" y="270" text-anchor="start" font-size="13" font-weight="600" fill="#eeeeee">fillage</text>
+<text x="470" y="26" text-anchor="middle" font-size="15" font-weight="600" fill="#eeeeee">Receiver signal</text>
+<line x1="340" y1="250" x2="610" y2="250" stroke="#a7afbd" stroke-width="2" stroke-linecap="round" marker-end="url(#ah)"/>
+<text x="610" y="272" text-anchor="end" font-size="13" font-weight="400" fill="#eeeeee">time</text>
+<path d="M351 250L360 250L365 120L370 250L379 250" fill="none" stroke="#52d9b1" stroke-width="3" stroke-linejoin="round"/>
+<text x="365" y="272" text-anchor="middle" font-size="13" font-weight="400" fill="#eeeeee">0</text>
+<text x="365" y="110" text-anchor="start" font-size="13" font-weight="400" fill="#52d9b1">transmitted pulse</text>
+<path d="M511 250L520 250L525 180L530 250L539 250" fill="none" stroke="#ffb000" stroke-width="3" stroke-linejoin="round"/>
+<text x="525" y="170" text-anchor="middle" font-size="13" font-weight="400" fill="#ffb000">echo</text>
+<line x1="365" y1="286" x2="525" y2="286" stroke="#a7afbd" stroke-width="1.5" stroke-linecap="round" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="445" y="308" text-anchor="middle" font-size="13" font-weight="600" fill="#eeeeee">t = 2 × ullage / v</text>
+<text x="470" y="340" text-anchor="middle" font-size="13" font-weight="400" fill="#eeeeee">Fillage = total height − ullage</text>
+<text x="470" y="360" text-anchor="middle" font-size="13" font-weight="400" fill="#eeeeee">3 m of ullage: t ≈ 20 ns</text>
+</svg>

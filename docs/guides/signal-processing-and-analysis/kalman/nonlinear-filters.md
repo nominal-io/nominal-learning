@@ -9,7 +9,7 @@ kernelspec:
   name: python3
 ---
 
-# 5. Nonlinear filtering: EKF and UKF
+# Nonlinear filtering: EKF and UKF
 {.lead}
 The extended and unscented Kalman filters extend the Kalman filter to nonlinear models, by linearizing the model at the current estimate or by propagating sample points through it.
 

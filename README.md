@@ -26,7 +26,7 @@ docs/                       the site: the guides and the reference
 docs/guides/<category>/     a category's landing page and its notebooks
 docs/guides/notebooks/      Running the notebooks, and the notebooks that fit no category
 docs/reference/sample-data/ the learning.data docs
-docs/_ext/                  the {gloss} role
+docs/_ext/                  the {gloss} role, and {youtube-short}, a video card
 docs/_templates/            the page template that writes a page's search title
 docs/_static/thumbnails/    the card pictures, each with a -light version; gen/guide_thumbnails.py draws them
 src/learning/data/          the sample datasets: `from learning.data.rf import sigmf_synthetic`
@@ -37,7 +37,7 @@ tests/                      tests of learning.data
 
 ## Search titles and descriptions
 
-A page's `<title>` is "<heading> - Learning", and dev.nominal.io takes its description from its
+A page's `<title>` is "<heading> - Learning", and docs.nominal.io takes its description from its
 lead paragraph. `_SEARCH` in `docs/conf.py` sets both for the pages listed there.
 
 - The title is the whole `<title>`, so it doesn't get " - Learning". Keep it to 60 characters, with
@@ -99,9 +99,9 @@ just hash-files src/learning/data/aero/flight_dc   # print its [[files]] manifes
 
 The theme's README, "CI", has how the bump, the gate and the preview work.
 
-## Publishing on dev.nominal.io
+## Publishing on docs.nominal.io
 
-dev.nominal.io pulls the docs from this repo's latest GitHub Pages upload. To publish them there,
+docs.nominal.io pulls the docs from this repo's latest GitHub Pages upload. To publish them there,
 add a `[[project]]` to its `sites.toml`, and the project to its `[groups]`:
 
 ```toml
