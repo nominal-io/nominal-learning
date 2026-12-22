@@ -15,12 +15,13 @@ from sphinx import addnodes
 
 HERE = Path(__file__).resolve().parent
 
-# _ext holds link_titles, copied from the docs hub's projects/_ext/ for its {gloss} role
+# _ext holds link_titles, copied from the docs hub's projects/_ext/ for its {gloss} role, and page_graph
 sys.path.insert(0, str(HERE / "_ext"))
 
 project = "Learning"
 copyright = "Nominal, Inc."
 
+# fold_code_cells folds the code cells on notebook pages.
 # link_titles makes {gloss} terms, and shows Markdown link titles and card image alt text on hover.
 # shorts makes {youtube-short}, a video card styled by shorts.css, with the player from shorts.js.
 extensions = [
@@ -32,6 +33,8 @@ extensions = [
     "sphinx_copybutton",
     "nominal_sphinx_theme",
     "link_titles",
+    "page_graph",
+    "fold_code_cells",
     "shorts",
 ]
 
@@ -81,6 +84,14 @@ def _connects_to_nominal(path: Path) -> bool:
     cells = re.findall(r"^```\{code-cell\}[^\n]*\n(.*?)^```", path.read_text(encoding="utf-8"), re.M | re.S)
     return any("from_profile(" in cell for cell in cells)
 
+
+# Pages whose code cells connect to Nominal teach that code, so fold_code_cells leaves them expanded.
+# Add a docname here to keep another page expanded, or tag a single cell `show-input`.
+fold_code_cells_exclude = [
+    path.relative_to(HERE).with_suffix("").as_posix()
+    for path in HERE.rglob("*.md")
+    if "_build" not in path.parts and _connects_to_nominal(path)
+]
 
 # Notebooks that connect to Nominal create resources in the workspace of the "default" profile, so a
 # build runs them only when asked: set LEARNING_RUN_NOTEBOOKS=1. Otherwise they render with their code
@@ -471,6 +482,8 @@ def _page_assets(app, pagename, _templatename, context, doctree):
         css, js = _PAGE_ASSETS[pagename]
         app.add_css_file(css)
         app.add_js_file(js, type="module")
+    if pagename == "reference/graph" or pagename.startswith("reference/graph/"):
+        app.add_css_file("page-graph.css")
     if pagename in _FAQ_PAGES:
         app.add_js_file(None, body=_faq_json_ld(doctree.deepcopy()), type="application/ld+json")
 

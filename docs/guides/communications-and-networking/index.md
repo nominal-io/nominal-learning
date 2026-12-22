@@ -30,6 +30,16 @@ How a computer talks to instruments and controllers: the OSI layers, CAN, serial
 Follow a pump’s speed command and pressure reading to see where EtherNet/IP, PROFINET, ADS, OPC UA and MQTT fit.
 :::
 
+:::{grid-item-card} TwinCAT, ADS and OPC UA
+:link: /guides/communications-and-networking/opc-ua-and-twincat
+:link-type: doc
+:img-top: /_static/thumbnails/opc-ua-and-twincat.svg
+:img-alt: A carton count traveling from a TwinCAT controller to a display
+:class-card: category-card
+
+Follow a carton counter from the conveyor to its display through EtherCAT, TwinCAT, ADS and OPC UA.
+:::
+
 :::{grid-item-card} CAN bus
 :link: /guides/can-bus
 :link-type: doc
@@ -58,6 +68,16 @@ How devices take turns on a shared bus, exchange readings each cycle, and synchr
 :class-card: category-card
 
 Bandwidth, latency and backpressure: how much data a link carries, how long it takes, and what happens when a receiver falls behind.
+:::
+
+:::{grid-item-card} Reading and controlling a PLC with OPC UA
+:link: /guides/communications-and-networking/opc-ua-plc-first-steps
+:link-type: doc
+:img-top: /_static/thumbnails/plc-panel.svg
+:img-alt: A lab panel reading 4.98 V with the run label calibration
+:class-card: category-card
+
+Read the supply voltage and change a run label on a simulated panel.
 :::
 
 :::{grid-item-card} OPC UA
