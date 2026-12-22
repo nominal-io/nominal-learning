@@ -9,7 +9,7 @@ kernelspec:
   name: python3
 ---
 
-# 2. One-dimensional Kalman filter
+# One-dimensional Kalman filter
 {.lead}
 A one-dimensional [Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) estimates a single quantity by combining a model's prediction with a noisy measurement, both represented as Gaussian distributions.
 

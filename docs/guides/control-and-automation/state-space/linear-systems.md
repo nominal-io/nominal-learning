@@ -8,7 +8,7 @@ kernelspec:
   name: python3
 ---
 
-# 3. Linear systems
+# Linear systems
 
 {.lead}
 A linear time-invariant system is a state-space model with constant matrices. Its response from an initial state is a matrix exponential, and the eigenvalues of the state matrix decide whether each mode decays, grows or oscillates.
@@ -17,7 +17,7 @@ A linear time-invariant system is a state-space model with constant matrices. It
 
 ## The standard form
 
-A system $\dot{x} = f(x, u)$, $y = g(x, u)$ from [1. State-space models](state-space-models.md) is linear and time-invariant (LTI) when $f$ and $g$ are linear in the state $x \in \mathbb{R}^n$ and the input $u \in \mathbb{R}^m$ and have constant coefficients. The output is $y \in \mathbb{R}^p$. Four constant matrices describe the system:[^lti]
+A system $\dot{x} = f(x, u)$, $y = g(x, u)$ from [State-space models](state-space-models.md) is linear and time-invariant (LTI) when $f$ and $g$ are linear in the state $x \in \mathbb{R}^n$ and the input $u \in \mathbb{R}^m$ and have constant coefficients. The output is $y \in \mathbb{R}^p$. Four constant matrices describe the system:[^lti]
 
 $$
 \dot{x} = A x + B u, \qquad y = C x + D u,
@@ -25,7 +25,7 @@ $$
 
 with $A \in \mathbb{R}^{n \times n}$, $B \in \mathbb{R}^{n \times m}$, $C \in \mathbb{R}^{p \times n}$ and $D \in \mathbb{R}^{p \times m}$. The state may be unknown, and the output is the part that is measured.[^lti]
 
-With no input, the vector field is $f(x) = A x$, whose derivative with respect to $x$ is the constant matrix $A$. The derivative is continuous, so the existence and uniqueness results of [1. State-space models](state-space-models.md) apply. The origin is always an equilibrium because $A\,0 = 0$, and it is the only one when $A$ is invertible.[^lti]
+With no input, the vector field is $f(x) = A x$, whose derivative with respect to $x$ is the constant matrix $A$. The derivative is continuous, so the existence and uniqueness results of [State-space models](state-space-models.md) apply. The origin is always an equilibrium because $A\,0 = 0$, and it is the only one when $A$ is invertible.[^lti]
 
 The book's example is a row of four cells that exchange heat. A cell warms by $T_n - T$ degrees per second when a neighbor at temperature $T_n$ is warmer than the cell at $T$. A heater raises the first cell by $u$ degrees per second, and a sensor reads the fourth cell.[^lti]
 
@@ -80,7 +80,7 @@ The system is called linear because trajectories combine. If one input and initi
 
 The solution therefore splits into two parts. The internal dynamics are the response to the initial state $x_0$ with no input, $\dot{x}_1 = A x_1$ and $x_1(0) = x_0$. The external dynamics are the response to the input from rest, $\dot{x}_2 = A x_2 + B u$ and $x_2(0) = 0$. The solution is the sum $x = x_1 + x_2$.[^lti] Time invariance adds that delaying the input by $t_0$ delays the response by $t_0$.[^lti]
 
-The rest of this page treats the internal dynamics. The external dynamics, the map from input to output, are the subject of [4. Input-output behavior](input-output-behavior.md).
+The rest of this page treats the internal dynamics. The external dynamics, the map from input to output, are the subject of [Input-output behavior](input-output-behavior.md).
 
 ## Scalar solutions and the time constant
 
@@ -137,7 +137,7 @@ A vector $v \neq 0$ with $A v = s v$ is an eigenvector of $A$, and $s$ is the co
 
 When $A$ is diagonalizable, there is an invertible matrix $P$ with $P^{-1} A P = \mathrm{diag}(\lambda_1, \dots, \lambda_n)$. In the coordinates $y = P^{-1} x$ the system separates into $n$ scalar equations, $\dot{y}_i = \lambda_i y_i$, and each one follows the scalar solutions above.[^internal] The location of an eigenvalue in the complex plane therefore fixes the behavior of its mode: the real part sets decay or growth, and the imaginary part sets the oscillation rate. A matrix that is not diagonalizable decomposes into blocks of the form $\lambda I + J$, where $J$ has ones on its superdiagonal and zeros elsewhere, and the same criterion follows.[^internal]
 
-The stability test is the result. The origin of $\dot{x} = A x$ is globally asymptotically stable if and only if every eigenvalue of $A$ has a negative real part, that is, $\max \{\mathrm{Re}\, s : s \in \sigma(A)\} < 0$.[^internal] For a linear system a locally attractive origin is also globally attractive and globally asymptotically stable, so no separate local test exists.[^internal] [2. Stability](stability.md) defines these terms for general systems.
+The stability test is the result. The origin of $\dot{x} = A x$ is globally asymptotically stable if and only if every eigenvalue of $A$ has a negative real part, that is, $\max \{\mathrm{Re}\, s : s \in \sigma(A)\} < 0$.[^internal] For a linear system a locally attractive origin is also globally attractive and globally asymptotically stable, so no separate local test exists.[^internal] [Stability](stability.md) defines these terms for general systems.
 
 ```{raw} html
 <figure style="margin: 1.5rem auto; max-width: 600px; text-align: center;">
@@ -306,7 +306,7 @@ $$
 
 where $A$, $B$, $C$ and $D$ are the partial derivatives of $f$ and $g$ with respect to $x$ and $u$ at $(x_e, u_e)$.[^lti] For $\dot{x} = -x^2 + u$ and $y = xu$ at $u_e = 1$, the equilibrium is $x_e = 1$ with $y_e = 1$, and the derivatives give $A = -2$, $B = 1$, $C = 1$ and $D = 1$.[^lti]
 
-If the origin is locally asymptotically stable for the linearized system, then $x_e$ is locally asymptotically stable for the nonlinear system with the input held at $u_e$. The converse does not hold: $\dot{x} = -x^3$ is asymptotically stable, but its linearization $\Delta\dot{x} = 0$ is not. The converse holds when local exponential stability replaces local asymptotic stability.[^lti] [2. Stability](stability.md) develops the nonlinear picture.
+If the origin is locally asymptotically stable for the linearized system, then $x_e$ is locally asymptotically stable for the nonlinear system with the input held at $u_e$. The converse does not hold: $\dot{x} = -x^3$ is asymptotically stable, but its linearization $\Delta\dot{x} = 0$ is not. The converse holds when local exponential stability replaces local asymptotic stability.[^lti] [Stability](stability.md) develops the nonlinear picture.
 
 ## In Nominal
 
@@ -316,7 +316,7 @@ The step response of a first-order system is a recorded channel that approaches 
 
 - The book's chapters [LTI models](https://github.com/boisgera/control-engineering-with-python/blob/master/2-1-LTI-Models.md) and [Internal dynamics](https://github.com/boisgera/control-engineering-with-python/blob/master/2-2-Internal-Dynamics.md), which include the exercises and proofs omitted here.
 - [Matrix exponential](https://en.wikipedia.org/wiki/Matrix_exponential) on Wikipedia, for the series, its properties and computation methods.
-- [4. Input-output behavior](input-output-behavior.md), on the external dynamics, and [Feedback control basics](../../introduction-to-control.md), for the closed loop in the classical form.
+- [Input-output behavior](input-output-behavior.md), on the external dynamics, and [Feedback control basics](../../introduction-to-control.md), for the closed loop in the classical form.
 
 ## References
 

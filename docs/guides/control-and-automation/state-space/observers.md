@@ -8,7 +8,7 @@ kernelspec:
   name: python3
 ---
 
-# 8. Observers
+# Observers
 
 {.lead}
 An observer estimates the state variables that no sensor measures. It runs a copy of the system's model and corrects the copy with the measured output.
@@ -324,7 +324,7 @@ The estimate $\hat{x}(t)$ is a time series computed from recorded channels, such
 
 - The book's chapter, [Observers](https://github.com/boisgera/control-engineering-with-python/blob/master/4-1-Observers.md), has the integrator-chain exercise, the fully measured system and the Kalman filter section.
 - [Kalman filters](../../signal-processing-and-analysis/kalman/index.md) covers estimators for noisy systems and nonlinear models.
-- [6. Controllability](controllability.md) is the dual of observability, and [7. State feedback](state-feedback.md) covers the same pole placement for the controller.
+- [Controllability](controllability.md) is the dual of observability, and [State feedback](state-feedback.md) covers the same pole placement for the controller.
 - [Feedback control basics](../../introduction-to-control.md) and [PID control](../../pid-control.md) cover control that uses the measured output directly.
 
 ## References

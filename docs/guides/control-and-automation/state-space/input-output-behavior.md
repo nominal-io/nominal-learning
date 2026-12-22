@@ -8,7 +8,7 @@ kernelspec:
   name: python3
 ---
 
-# 4. Input-output behavior
+# Input-output behavior
 
 {.lead}
 A linear system that starts at rest maps an input signal to an output signal by convolution with its impulse response. The Laplace transform turns that convolution into a product with the transfer function, and the poles of the transfer function decide whether every bounded input produces a bounded output.
@@ -328,7 +328,7 @@ fig
 
 The pole locations account for the earlier plots. A pole $\lambda = \sigma + j\omega$ contributes a term $e^{\lambda t}$, whose envelope $e^{\sigma t}$ decays or grows with the real part and whose oscillation frequency is the imaginary part. The lightly damped pair at $-0.4 \pm 1.96j$ gives a slow decay of an oscillation near 1.96 rad/s. The heavily damped model has two real poles, at $-0.76$ and $-5.24$, so it does not oscillate, and the slower pole sets how long it takes to approach 1. For $\zeta = -0.2$ the poles move to $+0.4 \pm 1.96j$ and the step response reaches about 26 at 8 s, while the input is still 1.
 
-[5. Controllability](controllability.md) asks which states an input can reach, and [6. State feedback](state-feedback.md) uses that answer to move the poles.
+[Controllability](controllability.md) asks which states an input can reach, and [State feedback](state-feedback.md) uses that answer to move the poles.
 
 ## In Nominal
 

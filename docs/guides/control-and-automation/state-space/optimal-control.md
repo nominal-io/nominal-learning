@@ -8,7 +8,7 @@ kernelspec:
   name: python3
 ---
 
-# 7. Optimal control
+# Optimal control
 
 {.lead}
 Optimal control selects a state feedback gain by minimizing a cost that adds up the state error and the input effort. Two weighting matrices, $Q$ for the state and $R$ for the input, set the trade, and one matrix equation yields the gain.
@@ -295,7 +295,7 @@ Placing the poles at those of the LQR loop, $-0.87 \pm 0.5j$, returns $K = [1, \
 
 ## Estimation with a quadratic cost
 
-State feedback needs the state, and a sensor often measures only part of it. The book's Kalman-filter section poses state estimation as a cost minimization of the same quadratic form, with the weights acting on the disturbances of the dynamics and of the output instead of on the state and the input.[^ce-obs] [8. Observers](observers.md) covers that half of a controller, and the [Kalman filters](../../signal-processing-and-analysis/kalman/index.md) series develops the noisy case.
+State feedback needs the state, and a sensor often measures only part of it. The book's Kalman-filter section poses state estimation as a cost minimization of the same quadratic form, with the weights acting on the disturbances of the dynamics and of the output instead of on the state and the input.[^ce-obs] [Observers](observers.md) covers that half of a controller, and the [Kalman filters](../../signal-processing-and-analysis/kalman/index.md) series develops the noisy case.
 
 ## In Nominal
 
@@ -304,7 +304,7 @@ The running cost $x^\top Q x + u^\top R u$ is a function of the state and input 
 ## Further reading
 
 - Boisgérault, [Optimal Control](https://github.com/boisgera/control-engineering-with-python/blob/master/3-3-Optimal-Control.md), the chapter this page condenses, with the exercise on the optimal value.
-- [6. State feedback](state-feedback.md), [5. Controllability](controllability.md) and [8. Observers](observers.md) in this series.
+- [State feedback](state-feedback.md), [Controllability](controllability.md) and [Observers](observers.md) in this series.
 - [Feedback control basics](../../introduction-to-control.md) and [PID control](../../pid-control.md), for single-loop control of one measured variable.
 - SciPy's [solve_continuous_are](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.solve_continuous_are.html), [solve_continuous_lyapunov](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.solve_continuous_lyapunov.html) and [place_poles](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.place_poles.html).
 

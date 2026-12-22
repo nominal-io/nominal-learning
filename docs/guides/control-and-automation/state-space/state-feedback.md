@@ -8,7 +8,7 @@ kernelspec:
   name: python3
 ---
 
-# 6. State feedback
+# State feedback
 
 {.lead}
 State feedback computes a system's input from its state through a matrix of gains. When the system is controllable, the choice of that matrix places the poles of the closed loop anywhere, within limits set by the number of inputs.
@@ -29,7 +29,7 @@ $$
 \dot{x} = (A - B K)\, x,
 $$
 
-which is asymptotically stable if and only if every eigenvalue of $A - BK$ lies in the open left half-plane.[^stab] These eigenvalues are the poles of the closed loop, and the eigenvalue test is the one in [4. Linear systems](linear-systems.md). Choosing $K$ therefore chooses the poles.
+which is asymptotically stable if and only if every eigenvalue of $A - BK$ lies in the open left half-plane.[^stab] These eigenvalues are the poles of the closed loop, and the eigenvalue test is the one in [Linear systems](linear-systems.md). Choosing $K$ therefore chooses the poles.
 
 The law needs the whole state $x(t)$ at every instant, so the state must be measured. The measurement is fed back into the system, which closes the loop.[^stab] The loop of [Feedback control basics](../../introduction-to-control.md) differs in what it feeds back: a controller there turns the error between a {gloss}`setpoint` and one measured process variable into the input, while state feedback uses every component of the state.
 
@@ -63,7 +63,7 @@ The law needs the whole state $x(t)$ at every instant, so the state must be meas
 
 ## Pole assignment
 
-The pole assignment theorem states when $K$ can place the poles. If the system $\dot{x} = A x + B u$ is controllable and $\Lambda$ is a multiset of $n$ complex numbers that contains the conjugate of each of its elements with the same multiplicity, then some $K$ gives $A - BK$ the spectrum $\Lambda$.[^stab] A multiset keeps repeated elements, so the spectrum of a diagonal matrix with entries 1, 1 and 2 is $\{1, 1, 2\}$. [5. Controllability](controllability.md) defines the controllability condition.
+The pole assignment theorem states when $K$ can place the poles. If the system $\dot{x} = A x + B u$ is controllable and $\Lambda$ is a multiset of $n$ complex numbers that contains the conjugate of each of its elements with the same multiplicity, then some $K$ gives $A - BK$ the spectrum $\Lambda$.[^stab] A multiset keeps repeated elements, so the spectrum of a diagonal matrix with entries 1, 1 and 2 is $\{1, 1, 2\}$. [Controllability](controllability.md) defines the controllability condition.
 
 In practice, `scipy.signal.place_poles` computes $K$ from $A$, $B$ and the requested poles.[^scipy] It rejects a pole whose multiplicity exceeds the rank of $B$.[^stab] The double integrator $\ddot{p} = u$ has the state $x = (p, \dot{p})$, with
 
@@ -145,7 +145,7 @@ fig
 
 Without feedback, the position stays at 1. Every closed loop brings it to 0, and the poles at $-6$ and $-7$ do so fastest. They also demand an initial input of 42, against 2 for the poles at $-1$ and $-2$, because the initial input is $-k_1 p(0)$ and the first entry of $K$ is 2, 12 and 42 for the three choices. The simulation puts no limit on $u$, so it does not show what an actuator that saturates would do with such a demand.
 
-The book lists this as a limit of pole assignment. It is not obvious which poles to aim for, and the method gives no explicit control over the trade-off between the speed of convergence and the size of the input, which may be costly or impossible to apply.[^opt] [7. Optimal control](optimal-control.md) selects the gain by weighing the two.
+The book lists this as a limit of pole assignment. It is not obvious which poles to aim for, and the method gives no explicit control over the trade-off between the speed of convergence and the size of the input, which may be costly or impossible to apply.[^opt] [Optimal control](optimal-control.md) selects the gain by weighing the two.
 
 ## Two coupled masses
 
@@ -232,7 +232,7 @@ for k1, k2 in rng.uniform(-10, 10, size=(4, 2)):
 
 ## Holding a pendulum upright
 
-Another exercise in the book stabilizes the pendulum of [1. State-space models](state-space-models.md) at its upright equilibrium $\theta = \pi$, with the dynamics $m\ell^2 \ddot{\theta} + b\dot{\theta} + mg\ell\sin\theta = u$ and the values $m = \ell = 1$, $b = 0.1$ and $g = 9.81$.[^stab] Near the upright position, with $\Delta\theta = \theta - \pi$ and $\sin(\pi + \Delta\theta) = -\sin\Delta\theta \approx -\Delta\theta$, the dynamics linearize to
+Another exercise in the book stabilizes the pendulum of [State-space models](state-space-models.md) at its upright equilibrium $\theta = \pi$, with the dynamics $m\ell^2 \ddot{\theta} + b\dot{\theta} + mg\ell\sin\theta = u$ and the values $m = \ell = 1$, $b = 0.1$ and $g = 9.81$.[^stab] Near the upright position, with $\Delta\theta = \theta - \pi$ and $\sin(\pi + \Delta\theta) = -\sin\Delta\theta \approx -\Delta\theta$, the dynamics linearize to
 
 $$
 \frac{d}{dt}\begin{bmatrix} \Delta\theta \\ \omega \end{bmatrix}
@@ -287,13 +287,13 @@ Both curves approach $\theta = \pi$. The linearized loop, a sum of two decaying 
 
 ## When the state is not measured
 
-Measuring every component of the state may be impossible or too costly. The book asks whether fewer physical sensors can be combined with software or "virtual" sensors that compute the rest of the state.[^obs] [8. Observers](observers.md) builds such an estimate, and the [Kalman filters](../../signal-processing-and-analysis/kalman/index.md) series treats the case of noisy measurements.
+Measuring every component of the state may be impossible or too costly. The book asks whether fewer physical sensors can be combined with software or "virtual" sensors that compute the rest of the state.[^obs] [Observers](observers.md) builds such an estimate, and the [Kalman filters](../../signal-processing-and-analysis/kalman/index.md) series treats the case of noisy measurements.
 
 ## Further reading
 
 - [Asymptotic stabilization](https://github.com/boisgera/control-engineering-with-python/blob/master/3-2-Stabilization.md), the chapter of *Control Engineering with Python* that this page condenses, with the book's own exercises.
 - [`scipy.signal.place_poles`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.place_poles.html) in the SciPy manual, for the algorithms and the limits on repeated poles.
-- [5. Controllability](controllability.md), [7. Optimal control](optimal-control.md) and [8. Observers](observers.md), the neighboring pages of this series.
+- [Controllability](controllability.md), [Optimal control](optimal-control.md) and [Observers](observers.md), the neighboring pages of this series.
 - [Feedback control basics](../../introduction-to-control.md) and [PID control](../../pid-control.md), the classical single-variable loop.
 
 ## References

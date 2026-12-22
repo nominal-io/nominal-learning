@@ -8,7 +8,7 @@ kernelspec:
   name: python3
 ---
 
-# 1. State-space models
+# State-space models
 
 {.lead}
 A state-space model writes the dynamics of a system as first-order differential equations in a vector of variables, the state. An input that acts on the system and an output that is measured complete the model.
@@ -121,7 +121,7 @@ ax.set_title("Frictionless pendulum in the state space")
 plt.show()
 ```
 
-The closed curves around $(0, 0)$ are swings back and forth. The wavy curves at the top and bottom are full rotations, where the pendulum keeps going over the top. The vector field vanishes where $\omega = 0$ and $\sin\theta = 0$, which is $\theta = 0$ for the pendulum hanging at rest and $\theta = \pm\pi$ for the pendulum balanced upright. [2. Stability](stability.md) studies such points.
+The closed curves around $(0, 0)$ are swings back and forth. The wavy curves at the top and bottom are full rotations, where the pendulum keeps going over the top. The vector field vanishes where $\omega = 0$ and $\sin\theta = 0$, which is $\theta = 0$ for the pendulum hanging at rest and $\theta = \pm\pi$ for the pendulum balanced upright. [Stability](stability.md) studies such points.
 
 Without friction the energy stays constant, which fixes the boundary between the two kinds of motion. Starting from the bottom, the pendulum reaches the top only if the kinetic energy at the bottom covers the potential energy difference, which gives $|\omega_0| \ge 2\sqrt{g/\ell}$.[^models] For $\ell = 1$ m the threshold is $2\sqrt{9.81} \approx 6.26$ rad/s.
 
@@ -292,7 +292,7 @@ The output $y(t)$ of a simulated model is a time series, comparable with a recor
 
 - The book's chapters [Models](https://github.com/boisgera/control-engineering-with-python/blob/master/1-1-Models.md), [Simulation](https://github.com/boisgera/control-engineering-with-python/blob/master/1-2-Simulation.md) and [Well-posedness](https://github.com/boisgera/control-engineering-with-python/blob/master/1-3-Well-Posedness.md), with the exercises and proofs this page omits.
 - [`solve_ivp`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html) in the SciPy manual, for the other methods, events and stiff solvers.
-- [2. Stability](stability.md), on where trajectories go as time grows.
+- [Stability](stability.md), on where trajectories go as time grows.
 
 ## References
 

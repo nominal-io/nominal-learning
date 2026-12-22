@@ -9,7 +9,7 @@ kernelspec:
   name: python3
 ---
 
-# 4. Designing and tuning Kalman filters
+# Designing and tuning Kalman filters
 {.lead}
 Designing a [Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) means choosing its state, model and noise covariances, and tuning means checking with its residuals that these choices agree with the data.
 

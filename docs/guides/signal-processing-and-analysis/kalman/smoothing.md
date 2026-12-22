@@ -9,7 +9,7 @@ kernelspec:
   name: python3
 ---
 
-# 7. Smoothing
+# Smoothing
 {.lead}
 A smoother estimates a system's state at a past time using the measurements taken after that time as well as before it.
 
