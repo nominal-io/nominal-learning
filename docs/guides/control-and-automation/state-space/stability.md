@@ -8,7 +8,7 @@ kernelspec:
   name: python3
 ---
 
-# 2. Stability
+# Stability
 
 {.lead}
 Stability describes the long-term behavior of a system $\dot{x} = f(x)$ near an equilibrium: whether solutions approach it, and whether a small disturbance stays small. Attractivity, asymptotic stability and stability are three distinct properties, and a phase portrait shows how they differ.

@@ -8,7 +8,7 @@ kernelspec:
   name: python3
 ---
 
-# 5. Controllability
+# Controllability
 
 {.lead}
 A system is controllable when some input moves it from any state to any other state in finite time. For a linear system, a rank test on the matrices $A$ and $B$ decides it.
@@ -113,7 +113,7 @@ Not every trajectory is admissible. For the system $\dot{x}_1 = x_2$, $\dot{x}_2
 
 ## Swinging up a pendulum
 
-The pendulum of [1. State-space models](state-space-models.md) with a torque $u$ at the pivot obeys $m\ell^2\ddot{\theta} + b\dot{\theta} + mg\ell\sin\theta = u$. The book takes $m = 1$ kg, $\ell = 1$ m, $b = 0.1$ N·m·s/rad and $g = 9.81$ m/s², and asks for a motion from the bottom at rest, $\theta(0) = 0$, to the upright position at rest, $\theta(t_f) = \pi$, with $t_f = 10$ s.[^ctrl]
+The pendulum of [State-space models](state-space-models.md) with a torque $u$ at the pivot obeys $m\ell^2\ddot{\theta} + b\dot{\theta} + mg\ell\sin\theta = u$. The book takes $m = 1$ kg, $\ell = 1$ m, $b = 0.1$ N·m·s/rad and $g = 9.81$ m/s², and asks for a motion from the bottom at rest, $\theta(0) = 0$, to the upright position at rest, $\theta(t_f) = \pi$, with $t_f = 10$ s.[^ctrl]
 
 The four boundary conditions on angle and angular velocity fix the four coefficients of a cubic. The start conditions again remove the constant and linear terms, which leaves $\theta_r(t) = -2\pi (t/t_f)^3 + 3\pi (t/t_f)^2$.[^ctrl] It is admissible, because the torque can be solved for from the equation of motion:
 
@@ -170,7 +170,7 @@ fig.update_layout(xaxis_title="time (s)", yaxis_title="angle θ (rad)", height=3
 fig
 ```
 
-If the torque were set to zero from $t_f$ on, the upright state would persist in theory, because the vector field vanishes at $\theta = \pi$ and $\dot{\theta} = 0$ when $u = 0$. With the default tolerances the pendulum ends near $-1.17$ rad, far from $\pi$. With the tight ones it ends at 3.14159 rad. The book attributes the gap to the unstable upright equilibrium, where small numerical errors grow into large deviations, and it reduces the solver tolerances to mitigate it.[^ctrl] The same growth applies to any error in the state, whatever its origin. [6. State feedback](state-feedback.md) acts on the state instead of following a fixed plan, and [2. Stability](stability.md) explains why the upright equilibrium is unstable.
+If the torque were set to zero from $t_f$ on, the upright state would persist in theory, because the vector field vanishes at $\theta = \pi$ and $\dot{\theta} = 0$ when $u = 0$. With the default tolerances the pendulum ends near $-1.17$ rad, far from $\pi$. With the tight ones it ends at 3.14159 rad. The book attributes the gap to the unstable upright equilibrium, where small numerical errors grow into large deviations, and it reduces the solver tolerances to mitigate it.[^ctrl] The same growth applies to any error in the state, whatever its origin. [State feedback](state-feedback.md) acts on the state instead of following a fixed plan, and [Stability](stability.md) explains why the upright equilibrium is unstable.
 
 ## The Kalman rank criterion
 
@@ -186,7 +186,7 @@ The integrator chain $\dot{x}_n = u$, $\dot{x}_{n-1} = x_n$, $\dots$, $\dot{x}_1
 
 A second case is a fully actuated system, where $\operatorname{rank} B = n$. The controllability matrix contains $B$, so it has full rank, and the system is controllable. Any smooth trajectory is then admissible. The book's argument picks a matrix $S$ with $BS = I$ and sets $u = Sv$, which turns the dynamics into $\dot{x} = Ax + v$. The auxiliary input $v = -Ax_r + \dot{x}_r$ then gives the error $e = x - x_r$ the dynamics $\dot{e} = Ae$ with $e(t_0) = 0$, so $x = x_r$ at all times.[^ctrl]
 
-Controllability also conditions the design methods in the following pages. The pole assignment theorem of [6. State feedback](state-feedback.md) assumes it, and the book's counterexample, a system with a rank-1 controllability matrix, shows pole assignment failing without it.[^pole] Observability, the matching property for measuring states, is controllability of the transposed system $\dot{x} = A^\top x + C^\top u$, which [8. Observers](observers.md) develops.[^dual]
+Controllability also conditions the design methods in the following pages. The pole assignment theorem of [State feedback](state-feedback.md) assumes it, and the book's counterexample, a system with a rank-1 controllability matrix, shows pole assignment failing without it.[^pole] Observability, the matching property for measuring states, is controllability of the transposed system $\dot{x} = A^\top x + C^\top u$, which [Observers](observers.md) develops.[^dual]
 
 ```{code-cell} ipython3
 def controllability_matrix(A, B):
@@ -346,7 +346,7 @@ A reference trajectory and the input that realizes it are time series, like the 
 
 - The book's chapters [Controllability](https://github.com/boisgera/control-engineering-with-python/blob/master/3-1-Controllability.md), with the pendulum and fully actuated exercises and their solutions, and [Stabilization](https://github.com/boisgera/control-engineering-with-python/blob/master/3-2-Stabilization.md), which uses the criterion.
 - [Controllability](https://en.wikipedia.org/wiki/Controllability) on Wikipedia, for the controllability Gramian, which this page leaves out.
-- [6. State feedback](state-feedback.md), which uses controllability to place the closed-loop poles, and [Feedback control basics](../../introduction-to-control.md) for the classical loop.
+- [State feedback](state-feedback.md), which uses controllability to place the closed-loop poles, and [Feedback control basics](../../introduction-to-control.md) for the classical loop.
 
 ## References
 
