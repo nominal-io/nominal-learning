@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="t d">
+<title id="t">A level loop and a flow transmitter on a P&amp;ID</title>
+<desc id="d">A vessel with a feed line carrying flow transmitter FT-101 and an outlet line with control valve LV-204. Field-mounted level transmitter LT-204 on the vessel sends a dashed signal to panel-mounted level indicating controller LIC-204, which sends a dashed signal to the valve actuator.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#646970" stroke-width="1.6"/></marker></defs>
+<rect x="300" y="110" width="160" height="220" rx="18" fill="none" stroke="#333333" stroke-width="2.5"/>
+<text x="380" y="225" font-size="15" text-anchor="middle" fill="#646970" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Vessel</text>
+<line x1="30" y1="160" x2="300" y2="160" stroke="#333333" stroke-width="3" stroke-linecap="round"/>
+<line x1="150" y1="160" x2="200" y2="160" stroke="#333333" stroke-width="3" marker-end="url(#arr)" stroke-linecap="round"/>
+<text x="30" y="148" font-size="15" text-anchor="start" fill="#646970" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Feed</text>
+<line x1="110" y1="112" x2="110" y2="160" stroke="#646970" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="110" cy="88" r="24" fill="none" stroke="#333333" stroke-width="2"/>
+<text x="110" y="86" font-size="14" text-anchor="middle" fill="#333333" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">FT</text>
+<text x="110" y="103" font-size="14" text-anchor="middle" fill="#333333" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">101</text>
+<polyline points="380,330 380,392 650,392" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="560" y1="392" x2="620" y2="392" stroke="#333333" stroke-width="3" marker-end="url(#arr)" stroke-linecap="round"/>
+<rect x="502" y="380" width="36" height="24" fill="#333333" opacity="0"/>
+<polyline points="502,380 502,404 520,392 538,380 538,404 520,392" fill="none" stroke="#333333" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="520" y1="392" x2="520" y2="370" stroke="#333333" stroke-width="2" stroke-linecap="round"/>
+<path d="M504 370 A16 16 0 0 1 536 370 Z" fill="none" stroke="#333333" stroke-width="2"/>
+<text x="520" y="424" font-size="14" text-anchor="middle" fill="#333333" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">LV 204</text>
+<text x="655" y="398" font-size="15" text-anchor="start" fill="#646970" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Product</text>
+<line x1="460" y1="250" x2="516" y2="250" stroke="#646970" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="540" cy="250" r="24" fill="none" stroke="#333333" stroke-width="2"/>
+<text x="540" y="248" font-size="14" text-anchor="middle" fill="#333333" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">LT</text>
+<text x="540" y="265" font-size="14" text-anchor="middle" fill="#333333" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">204</text>
+<circle cx="690" cy="250" r="24" fill="none" stroke="#333333" stroke-width="2"/>
+<line x1="666" y1="250" x2="714" y2="250" stroke="#333333" stroke-width="2" stroke-linecap="round"/>
+<text x="690" y="243" font-size="14" text-anchor="middle" fill="#333333" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">LIC</text>
+<text x="690" y="269" font-size="14" text-anchor="middle" fill="#333333" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">204</text>
+<line x1="564" y1="250" x2="666" y2="250" stroke="#087258" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+<polyline points="690,274 690,330 520,330 520,350" fill="none" stroke="#087258" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M514 342 L520 352 L526 342" fill="none" stroke="#087258" stroke-width="1.8"/>
+<text x="380" y="40" font-size="15" text-anchor="middle" fill="#087258" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Loop 204 measures and controls level</text>
+<text x="380" y="62" font-size="15" text-anchor="middle" fill="#646970" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Loop 101 measures feed flow</text>
+<text x="690" y="300" font-size="14" text-anchor="middle" fill="#646970" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Panel</text>
+<text x="540" y="298" font-size="14" text-anchor="middle" fill="#646970" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Field</text>
+</svg>

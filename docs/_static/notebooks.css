@@ -26,3 +26,25 @@
   object-fit: contain;
   cursor: zoom-out;
 }
+
+/* Pictures are centered. A {figure} is a block, so its picture is centered in it and the caption under it,
+   and a figure given a width is centered in the column. Code cells' image outputs are centered by
+   nb_render_image_options in conf.py. */
+.yue figure.align-default,
+.yue figure.align-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+.yue figure.align-default img,
+.yue figure.align-center img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+.yue figure.align-default figcaption,
+.yue figure.align-center figcaption {
+  text-align: center;
+}

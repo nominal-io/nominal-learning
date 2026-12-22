@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-labelledby="t d">
+<title id="t">The parts of the instrument tag 12-LIC-204A</title>
+<desc id="d">The tag 12-LIC-204A with six numbered parts: unit area 12, measured variable L, passive function I, active function C, loop number 204 and suffix A.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#646970" stroke-width="1.6"/></marker></defs>
+<text x="213.0" y="76" font-size="56" text-anchor="middle" fill="#333333" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">1</text>
+<text x="247.0" y="76" font-size="56" text-anchor="middle" fill="#333333" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">2</text>
+<text x="281.0" y="76" font-size="56" text-anchor="middle" fill="#333333" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">-</text>
+<text x="315.0" y="76" font-size="56" text-anchor="middle" fill="#333333" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">L</text>
+<text x="349.0" y="76" font-size="56" text-anchor="middle" fill="#333333" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">I</text>
+<text x="383.0" y="76" font-size="56" text-anchor="middle" fill="#333333" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">C</text>
+<text x="417.0" y="76" font-size="56" text-anchor="middle" fill="#333333" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">-</text>
+<text x="451.0" y="76" font-size="56" text-anchor="middle" fill="#333333" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">2</text>
+<text x="485.0" y="76" font-size="56" text-anchor="middle" fill="#333333" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">0</text>
+<text x="519.0" y="76" font-size="56" text-anchor="middle" fill="#333333" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">4</text>
+<text x="553.0" y="76" font-size="56" text-anchor="middle" fill="#333333" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">A</text>
+<polyline points="199.0,96 199.0,104 261.0,104 261.0,96" fill="none" stroke="#b45f00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="230.0" cy="126" r="12" fill="none" stroke="#b45f00" stroke-width="2"/>
+<text x="230.0" y="131" font-size="14" text-anchor="middle" fill="#b45f00" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">1</text>
+<polyline points="301.0,96 301.0,104 329.0,104 329.0,96" fill="none" stroke="#087258" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="315.0" cy="126" r="12" fill="none" stroke="#087258" stroke-width="2"/>
+<text x="315.0" y="131" font-size="14" text-anchor="middle" fill="#087258" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">2</text>
+<polyline points="335.0,96 335.0,104 363.0,104 363.0,96" fill="none" stroke="#087258" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="349.0" cy="126" r="12" fill="none" stroke="#087258" stroke-width="2"/>
+<text x="349.0" y="131" font-size="14" text-anchor="middle" fill="#087258" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">3</text>
+<polyline points="369.0,96 369.0,104 397.0,104 397.0,96" fill="none" stroke="#087258" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="383.0" cy="126" r="12" fill="none" stroke="#087258" stroke-width="2"/>
+<text x="383.0" y="131" font-size="14" text-anchor="middle" fill="#087258" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">4</text>
+<polyline points="437.0,96 437.0,104 533.0,104 533.0,96" fill="none" stroke="#087258" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="485.0" cy="126" r="12" fill="none" stroke="#087258" stroke-width="2"/>
+<text x="485.0" y="131" font-size="14" text-anchor="middle" fill="#087258" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">5</text>
+<polyline points="539.0,96 539.0,104 567.0,104 567.0,96" fill="none" stroke="#b45f00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="553.0" cy="126" r="12" fill="none" stroke="#b45f00" stroke-width="2"/>
+<text x="553.0" y="131" font-size="14" text-anchor="middle" fill="#b45f00" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">6</text>
+<circle cx="60" cy="181" r="12" fill="none" stroke="#b45f00" stroke-width="2"/>
+<text x="60" y="186" font-size="14" text-anchor="middle" fill="#b45f00" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">1</text>
+<text x="92" y="186" font-size="16" text-anchor="start" fill="#333333" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">12</text>
+<text x="160" y="186" font-size="15" text-anchor="start" fill="#333333" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Unit area (optional)</text>
+<circle cx="60" cy="213" r="12" fill="none" stroke="#087258" stroke-width="2"/>
+<text x="60" y="218" font-size="14" text-anchor="middle" fill="#087258" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">2</text>
+<text x="92" y="218" font-size="16" text-anchor="start" fill="#333333" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">L</text>
+<text x="160" y="218" font-size="15" text-anchor="start" fill="#333333" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">First letter: the variable the loop senses or controls, here level</text>
+<circle cx="60" cy="245" r="12" fill="none" stroke="#087258" stroke-width="2"/>
+<text x="60" y="250" font-size="14" text-anchor="middle" fill="#087258" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">3</text>
+<text x="92" y="250" font-size="16" text-anchor="start" fill="#333333" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">I</text>
+<text x="160" y="250" font-size="15" text-anchor="start" fill="#333333" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Passive function, shown to a person: indicate</text>
+<circle cx="60" cy="277" r="12" fill="none" stroke="#087258" stroke-width="2"/>
+<text x="60" y="282" font-size="14" text-anchor="middle" fill="#087258" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">4</text>
+<text x="92" y="282" font-size="16" text-anchor="start" fill="#333333" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">C</text>
+<text x="160" y="282" font-size="15" text-anchor="start" fill="#333333" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Active function, automatic: control</text>
+<circle cx="60" cy="309" r="12" fill="none" stroke="#087258" stroke-width="2"/>
+<text x="60" y="314" font-size="14" text-anchor="middle" fill="#087258" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">5</text>
+<text x="92" y="314" font-size="16" text-anchor="start" fill="#333333" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">204</text>
+<text x="160" y="314" font-size="15" text-anchor="start" fill="#333333" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Loop number: every instrument in this loop shares it</text>
+<circle cx="60" cy="341" r="12" fill="none" stroke="#b45f00" stroke-width="2"/>
+<text x="60" y="346" font-size="14" text-anchor="middle" fill="#b45f00" font-weight="600" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">6</text>
+<text x="92" y="346" font-size="16" text-anchor="start" fill="#333333" font-weight="600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">A</text>
+<text x="160" y="346" font-size="15" text-anchor="start" fill="#333333" font-weight="normal" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">Suffix (optional): tells apart instruments of one kind in a loop</text>
+</svg>

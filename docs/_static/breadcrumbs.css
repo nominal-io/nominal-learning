@@ -1,0 +1,67 @@
+/* The trail above a page's title (home > category > series > page), and the previous and next links
+   below a series page. conf.py writes both. Colors come from the theme's variables, so they follow
+   light and dark mode. Shibuya's own breadcrumb bar shows below 1280px, so the trail does above it. */
+.yue .nominal-trail {
+  display: none;
+  margin-bottom: 1.25rem;
+  font-size: 0.875rem;
+}
+@media (min-width: 1280px) {
+  .yue .nominal-trail {
+    display: block;
+  }
+}
+.yue .nominal-trail ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--sy-c-light);
+}
+.yue .nominal-trail li {
+  margin: 0;
+  padding: 0;
+}
+.yue .nominal-trail li + li::before {
+  content: "/";
+  padding: 0 0.4rem;
+  font-weight: 300;
+}
+.yue .nominal-trail a {
+  color: var(--sy-c-light);
+  text-decoration: none;
+}
+.yue .nominal-trail a:hover {
+  color: var(--sy-c-bold);
+}
+.yue .nominal-trail [aria-current] {
+  color: var(--sy-c-text);
+}
+
+.yue .nominal-series {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--sy-c-divider);
+}
+.yue .nominal-series a {
+  display: flex;
+  flex-direction: column;
+  max-width: 48%;
+  color: var(--sy-c-link);
+  text-decoration: none;
+}
+.yue .nominal-series a:hover {
+  color: var(--sy-c-link-hover);
+}
+.yue .nominal-series a span {
+  font-size: 0.8rem;
+  color: var(--sy-c-light);
+}
+.yue .nominal-series-next {
+  margin-left: auto;
+  text-align: right;
+}

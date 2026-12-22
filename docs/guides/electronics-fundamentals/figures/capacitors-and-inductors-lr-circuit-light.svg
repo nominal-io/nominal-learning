@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 220" width="500" height="220" role="img" aria-labelledby="t d">
+<title id="t">Series L/R circuit</title>
+<desc id="d">A battery, a switch, a resistor and an inductor in one loop.</desc>
+<g font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#333333" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" stroke="#646970" stroke-width="2">
+<path d="M60 190V125M60 105V50H100"/>
+<path d="M45 105H75" stroke="#087258"/><path d="M52 121H68" stroke="#087258"/>
+<path d="M150 50H190"/>
+<path d="M100 50L145 30"/><circle cx="100" cy="50" r="3.5" fill="#646970"/><circle cx="150" cy="50" r="3.5" fill="#646970"/>
+<path d="M190 50H200L206 38L216 62L226 38L236 62L246 38L256 62L262 50H270"/>
+<path d="M270 50H340"/>
+<path d="M60 190H340"/>
+<path d="M340 50V82M340 148V190"/><path d="M340 82 A 8 8 0 0 1 340 98 A 8 8 0 0 1 340 114 A 8 8 0 0 1 340 130 A 8 8 0 0 1 340 146 " stroke="#087258"/>
+</g>
+<text x="53" y="98" text-anchor="end" fill="#333333">+</text>
+<text x="34" y="119" text-anchor="end">15 V</text>
+<text x="125" y="26" text-anchor="middle">Switch</text>
+<text x="230" y="28" text-anchor="middle">R = 10 Ω</text>
+<text x="372" y="119">L = 100 mH</text>
+</g>
+</svg>

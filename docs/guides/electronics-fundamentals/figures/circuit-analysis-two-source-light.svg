@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 290" width="540" height="290" role="img">
+<title>A two-source circuit</title>
+<desc>A 12 V source with 2 ohms, a 6 V source with 3 ohms and a 6 ohm resistor meet at node A, which is at 8 V. 2 A flows in from the first source; 0.67 A flows into the second source and 1.33 A through the 6 ohm resistor.</desc>
+<polyline points="60,140 60,60 108,60" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="108,60 120,60 125,52 135,68 145,52 155,68 165,52 175,68 180,60 192,60" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="192,60 270,60" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="270,60 298,60" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="298,60 310,60 315,52 325,68 335,52 345,68 355,52 365,68 370,60 382,60" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="382,60 480,60 480,140" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="60,220 60,250 480,250 480,220" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round"/>
+<line x1="270" y1="60" x2="270" y2="110" stroke="#646970" stroke-width="2" />
+<polyline points="270,110 270,122 262,127.5 278,138.5 262,149.5 278,160.5 262,171.5 278,182.5 270,188 270,200" fill="none" stroke="#646970" stroke-width="2" stroke-linejoin="round"/>
+<line x1="270" y1="200" x2="270" y2="250" stroke="#646970" stroke-width="2" />
+<line x1="60" y1="140" x2="60" y2="175" stroke="#646970" stroke-width="2" /><line x1="46" y1="175" x2="74" y2="175" stroke="#b45f00" stroke-width="3" /><line x1="52" y1="185" x2="68" y2="185" stroke="#b45f00" stroke-width="3" /><line x1="60" y1="185" x2="60" y2="220" stroke="#646970" stroke-width="2" />
+<line x1="480" y1="140" x2="480" y2="175" stroke="#646970" stroke-width="2" /><line x1="466" y1="175" x2="494" y2="175" stroke="#b45f00" stroke-width="3" /><line x1="472" y1="185" x2="488" y2="185" stroke="#b45f00" stroke-width="3" /><line x1="480" y1="185" x2="480" y2="220" stroke="#646970" stroke-width="2" />
+<circle cx="270" cy="60" r="4" fill="#646970"/>
+<circle cx="270" cy="250" r="4" fill="#646970"/>
+<text x="40" y="184" fill="#b45f00" font-size="14" font-weight="normal" text-anchor="end" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >12 V</text>
+<text x="40" y="202" fill="#333333" font-size="14" font-weight="normal" text-anchor="end" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >V1</text>
+<text x="500" y="184" fill="#b45f00" font-size="14" font-weight="normal" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >6 V</text>
+<text x="500" y="202" fill="#333333" font-size="14" font-weight="normal" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >V2</text>
+<text x="150" y="40" fill="#333333" font-size="14" font-weight="normal" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >R1 = 2 Ω</text>
+<text x="340" y="40" fill="#333333" font-size="14" font-weight="normal" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >R2 = 3 Ω</text>
+<text x="296" y="160" fill="#333333" font-size="14" font-weight="normal" text-anchor="start" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >R3 = 6 Ω</text>
+<text x="270" y="274" fill="#646970" font-size="14" font-weight="normal" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >Reference node</text>
+<text x="270" y="18" fill="#087258" font-size="14" font-weight="normal" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >Node A: 8 V</text>
+<line x1="120" y1="82" x2="171" y2="82" stroke="#087258" stroke-width="2" /><polygon points="180,82 171,86.5 171,77.5" fill="#087258"/>
+<text x="150" y="104" fill="#087258" font-size="14" font-weight="normal" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >I1 = 2 A</text>
+<line x1="310" y1="82" x2="361" y2="82" stroke="#087258" stroke-width="2" /><polygon points="370,82 361,86.5 361,77.5" fill="#087258"/>
+<text x="340" y="104" fill="#087258" font-size="14" font-weight="normal" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >I2 = 0.67 A</text>
+<line x1="246" y1="110" x2="246" y2="141" stroke="#087258" stroke-width="2" /><polygon points="246,150 241.5,141 250.5,141" fill="#087258"/>
+<text x="238" y="134" fill="#087258" font-size="14" font-weight="normal" text-anchor="end" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" >I3 = 1.33 A</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-labelledby="t d" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Three resistors in parallel</title>
+  <desc id="d">A 12 V source across three branches of 1, 2 and 3 kilohms. The branch currents are 12, 6 and 4 milliamps, and they add to 22 milliamps from the source.</desc>
+  <polyline points="60,40 60,141.0" fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <line x1="44" y1="141.0" x2="76" y2="141.0" stroke="#ffb000" stroke-width="3.5"/>
+  <line x1="51" y1="159.0" x2="69" y2="159.0" stroke="#ffb000" stroke-width="3.5"/>
+  <text x="82" y="136.0" font-size="14" fill="#eeeeee">+</text>
+  <polyline points="60,159.0 60,260" fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="34" y="155.0" font-size="14" text-anchor="end" fill="#ffb000" font-weight="600">12 V</text>
+  <polyline points="60,40 390,40" fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <polyline points="60,260 390,260" fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <polyline points="190,40 190,90" fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <polyline points="190.0,90.0 199.0,96.7 181.0,110.0 199.0,123.3 181.0,136.7 199.0,150.0 181.0,163.3 190.0,170.0" fill="none" stroke="#52d9b1" stroke-width="3" stroke-linejoin="round"/>
+  <polyline points="190,170 190,260" fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="190" cy="40" r="4.5" fill="#a7afbd"/>
+  <circle cx="190" cy="260" r="4.5" fill="#a7afbd"/>
+  <text x="206" y="118" font-size="14" text-anchor="start" fill="#eeeeee">R1</text>
+  <text x="206" y="136" font-size="14" text-anchor="start" fill="#eeeeee">1 kΩ</text>
+  <text x="206" y="156" font-size="14" text-anchor="start" fill="#52d9b1" font-weight="600">12 mA</text>
+  <polyline points="290,40 290,90" fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <polyline points="290.0,90.0 299.0,96.7 281.0,110.0 299.0,123.3 281.0,136.7 299.0,150.0 281.0,163.3 290.0,170.0" fill="none" stroke="#52d9b1" stroke-width="3" stroke-linejoin="round"/>
+  <polyline points="290,170 290,260" fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="290" cy="40" r="4.5" fill="#a7afbd"/>
+  <circle cx="290" cy="260" r="4.5" fill="#a7afbd"/>
+  <text x="306" y="118" font-size="14" text-anchor="start" fill="#eeeeee">R2</text>
+  <text x="306" y="136" font-size="14" text-anchor="start" fill="#eeeeee">2 kΩ</text>
+  <text x="306" y="156" font-size="14" text-anchor="start" fill="#52d9b1" font-weight="600">6 mA</text>
+  <polyline points="390,40 390,90" fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <polyline points="390.0,90.0 399.0,96.7 381.0,110.0 399.0,123.3 381.0,136.7 399.0,150.0 381.0,163.3 390.0,170.0" fill="none" stroke="#52d9b1" stroke-width="3" stroke-linejoin="round"/>
+  <polyline points="390,170 390,260" fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="390" cy="40" r="4.5" fill="#a7afbd"/>
+  <circle cx="390" cy="260" r="4.5" fill="#a7afbd"/>
+  <text x="406" y="118" font-size="14" text-anchor="start" fill="#eeeeee">R3</text>
+  <text x="406" y="136" font-size="14" text-anchor="start" fill="#eeeeee">3 kΩ</text>
+  <text x="406" y="156" font-size="14" text-anchor="start" fill="#52d9b1" font-weight="600">4 mA</text>
+  <text x="125" y="28" font-size="14" text-anchor="middle" fill="#ffb000">22 mA total</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" width="480" height="330" role="img" aria-labelledby="t d">
+  <title id="t">U-tube manometer</title>
+  <desc id="d">A U-tube partly filled with liquid. The greater pressure on the left pushes the left level down and the right level up. The height difference h shows the pressure difference.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9z" fill="#a7afbd"/></marker>
+    <marker id="arA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9z" fill="#ffb000"/></marker>
+  </defs>
+  <path d="M156 170H184V240A46 46 0 0 0 276 240V110H304V240A74 74 0 0 1 156 240Z" fill="#52d9b1" fill-opacity="0.35"/>
+  <path d="M156 50V240A74 74 0 0 0 304 240V50M184 50V240A46 46 0 0 0 276 240V50" fill="none" stroke="#a7afbd" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M156 170H350M304 110H350" stroke="#a7afbd" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M336 114V166" stroke="#ffb000" stroke-width="2" marker-start="url(#arA)" marker-end="url(#arA)"/>
+  <text x="352" y="144" font-family="Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#ffb000">h</text>
+  <path d="M170 18V44" stroke="#a7afbd" stroke-width="2.5" marker-end="url(#ar)"/>
+  <path d="M290 28V44" stroke="#a7afbd" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="170" y="14" font-family="Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#eeeeee">Greater pressure</text>
+  <text x="290" y="24" font-family="Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#eeeeee">Lesser pressure</text>
+  <text x="230" y="306" font-family="Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#52d9b1">Liquid</text>
+  <text x="142" y="175" font-family="Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#eeeeee">Level pushed down</text>
+  <text x="142" y="191" font-family="Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="end" fill="#eeeeee">by greater pressure</text>
+  <text x="350" y="105" font-family="Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#eeeeee">Level pushed up</text>
+
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 210" width="480" height="210" role="img" aria-labelledby="t d" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+  <title id="t">RC low-pass filter</title>
+  <desc id="d">A source drives a 1 kilohm resistor in series. A 100 nanofarad capacitor connects the far end of the resistor to ground. The output is taken across the capacitor.</desc>
+<g fill="none" stroke="#a7afbd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M80 98V60H148"/>
+<polyline points="148.0,60.0 156.0,50.0 164.0,70.0 172.0,50.0 180.0,70.0 188.0,50.0 196.0,70.0 204.0,50.0 212.0,60.0"/>
+<path d="M212 60H400"/>
+<path d="M330 60V108M330 128V180"/>
+<path d="M310 108H350M310 128H350"/>
+<path d="M80 142V180H400"/>
+<circle cx="80" cy="120" r="22"/>
+<path d="M68 120C74 108 80 108 80 120S86 132 92 120"/>
+</g>
+<g fill="#a7afbd" stroke="#a7afbd" stroke-width="2.5"><circle cx="400" cy="60" r="4" fill="none"/><circle cx="400" cy="180" r="4" fill="none"/><circle cx="330" cy="60" r="3.5" stroke="none"/></g>
+<g fill="#eeeeee">
+<text x="180" y="38" text-anchor="middle">R = 1 kΩ</text>
+<text x="300" y="123" text-anchor="end">C = 100 nF</text>
+<text x="50" y="125" text-anchor="end">V<tspan dy="4" font-size="12">in</tspan></text>
+<text x="414" y="125">V<tspan dy="4" font-size="12">out</tspan></text>
+</g>
+<path d="M414 66V174" fill="none" stroke="#52d9b1" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" opacity="0"/>
+</svg>

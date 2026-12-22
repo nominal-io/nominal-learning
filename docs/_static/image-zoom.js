@@ -13,8 +13,8 @@
       return;
     }
     const img = event.target instanceof Element ? event.target.closest(".yue img") : null;
-    // gallery cards link to their pages
-    if (!img || img.closest(".sp-gallery")) return;
+    // gallery cards link to their pages, and a video card's picture plays its video
+    if (!img || img.closest(".sp-gallery, .yt-short")) return;
     event.preventDefault(); // images that link to their own file stay on the page
     overlay = document.createElement("div");
     overlay.className = "image-zoom";
